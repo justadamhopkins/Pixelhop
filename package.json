@@ -1,6 +1,7 @@
 {
   "name": "pixelhop",
   "version": "0.1.0",
+  "description": "The business website for the Pixelhop design studio.",
   "private": true,
   "scripts": {
     "dev": "portless pixelhop next dev",
