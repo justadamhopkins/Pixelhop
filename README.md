@@ -1,6 +1,6 @@
-# 🚀 Next.js Boilerplate
+# 🚀 Pixelhop
 
-A modern, production-ready Next.js boilerplate with TypeScript, Tailwind CSS, and comprehensive testing setup.
+The business website for the Pixelhop design studio. Built with Next.js, TypeScript, Tailwind CSS, and a Vitest testing setup.
 
 ## ✨ Features
 
@@ -51,7 +51,7 @@ pnpm install
 pnpm dev
 ```
 
-The dev server runs through [portless](https://github.com/vercel-labs/portless), so open [https://boilerplate.localhost](https://boilerplate.localhost) to view the app. To skip portless, run `pnpm next dev` and open [http://localhost:3000](http://localhost:3000).
+The dev server runs through [portless](https://github.com/vercel-labs/portless), so open [https://pixelhop.localhost](https://pixelhop.localhost) to view the app. To skip portless, run `pnpm next dev` and open [http://localhost:3000](http://localhost:3000).
 
 ## 📜 Available Scripts
 
@@ -69,7 +69,7 @@ pnpm sb:build     # Build Storybook
 
 ## 🧪 Testing
 
-This boilerplate includes a comprehensive testing setup with Vitest and React Testing Library.
+This project includes a comprehensive testing setup with Vitest and React Testing Library.
 
 ```bash
 pnpm test         # Run tests

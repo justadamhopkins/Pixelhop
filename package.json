@@ -1,9 +1,9 @@
 {
-  "name": "next_js_boilerplate",
+  "name": "pixelhop",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "portless boilerplate next dev",
+    "dev": "portless pixelhop next dev",
     "build": "next build",
     "start": "next start",
     "test": "vitest",
