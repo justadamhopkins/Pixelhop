@@ -1,9 +1,17 @@
-import { Nunito_Sans } from 'next/font/google';
+import { Archivo_Black, Space_Grotesk } from 'next/font/google';
 
-export const FONT_NUNITO_SANS = Nunito_Sans({
+export const FONT_ARCHIVO_BLACK = Archivo_Black({
   display: 'swap',
   preload: true,
-  variable: '--font-nunito-sans',
+  variable: '--font-archivo-black',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '900'],
+  weight: '400',
+});
+
+export const FONT_SPACE_GROTESK = Space_Grotesk({
+  display: 'swap',
+  preload: true,
+  variable: '--font-space-grotesk',
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
 });
