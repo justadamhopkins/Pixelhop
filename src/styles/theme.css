@@ -1,0 +1,67 @@
+/*
+ * Semantic layer. Every token here generates Tailwind utilities.
+ * Colour tokens point at the --palette-* primitives in primitives.css.
+ * Fluid values use utopia.clamp(min, max) across 320px to 1440px.
+ * Each `initial` reset sits directly above its group, so it never clears
+ * a token defined earlier in the block.
+ */
+@theme {
+  --color-*: initial;
+  --color-surface: var(--palette-paper);
+  --color-ink: var(--palette-ink);
+  --color-primary: var(--palette-yellow);
+  --color-on-primary: var(--palette-ink);
+  --color-accent-pink: var(--palette-pink);
+  --color-accent-blue: var(--palette-blue);
+  --color-accent-green: var(--palette-green);
+  --color-focus: var(--palette-blue);
+  --color-link: var(--palette-ink);
+  --color-link-hover: var(--palette-ink);
+  --color-selection: var(--palette-yellow);
+  --color-on-selection: var(--palette-ink);
+
+  --font-*: initial;
+  --font-heading: var(--font-archivo-black), sans-serif;
+  --font-body: var(--font-space-grotesk), sans-serif;
+
+  --text-*: initial;
+  --text-display: utopia.clamp(47.78, 112.2);
+  --text-display--line-height: 0.92;
+  --text-h2: utopia.clamp(39.81, 84.17);
+  --text-h2--line-height: 0.95;
+  --text-h3: utopia.clamp(23.04, 35.54);
+  --text-h3--line-height: 1.05;
+  --text-body-lg: utopia.clamp(19.2, 26.66);
+  --text-body-lg--line-height: 1.5;
+  --text-body: utopia.clamp(16, 20);
+  --text-body--line-height: 1.5;
+  --text-small: utopia.clamp(13.33, 15);
+  --text-small--line-height: 1.5;
+
+  --tracking-label: 0.14em;
+  --tracking-tag: 0.08em;
+
+  --spacing-*: initial;
+  --spacing: 0.25rem;
+  --spacing-3xs: utopia.clamp(4, 5);
+  --spacing-2xs: utopia.clamp(8, 10);
+  --spacing-xs: utopia.clamp(12, 15);
+  --spacing-s: utopia.clamp(16, 20);
+  --spacing-m: utopia.clamp(24, 30);
+  --spacing-l: utopia.clamp(32, 40);
+  --spacing-xl: utopia.clamp(48, 60);
+  --spacing-2xl: utopia.clamp(64, 80);
+  --spacing-3xl: utopia.clamp(96, 120);
+  --spacing-2xl-3xl: utopia.clamp(64, 120);
+  --spacing-s-xl: utopia.clamp(16, 60);
+
+  --container-site: 90rem;
+  --container-content: 82.5rem;
+
+  --radius-*: initial;
+
+  --shadow-*: initial;
+  --shadow-sm: 4px 4px 0 var(--color-ink);
+  --shadow-md: 6px 6px 0 var(--color-ink);
+  --shadow-lg: 10px 10px 0 var(--color-ink);
+}
