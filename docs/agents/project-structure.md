@@ -1,0 +1,7 @@
+# Project structure
+
+- Components follow Atomic Design: `src/components/_atoms`, `_molecules`, `_organisms`, `_templates`. Shared app shell in `src/components/core`.
+- Variant classes: `src/libs/cssVariants` (`cx`, `cv`, `scv`).
+- Env vars: Varlock, schema in `.env.schema`, parsed in `src/utils/env.ts`.
+- Test setup and render helpers: `src/tests`.
+- Storybook: `pnpm sb:dev` (port 6006).
