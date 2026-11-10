@@ -45,7 +45,7 @@ importers:
         specifier: 1.3.0
         version: 1.3.0
       varlock:
-        specifier: ^1.22.0
+        specifier: 1.22.0
         version: 1.22.0
     devDependencies:
       '@chromatic-com/storybook':
