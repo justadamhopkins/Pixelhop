@@ -9,14 +9,15 @@
   --color-*: initial;
   --color-surface: var(--palette-paper);
   --color-ink: var(--palette-ink);
+  --color-on-ink: var(--palette-paper);
   --color-primary: var(--palette-yellow);
   --color-on-primary: var(--palette-ink);
   --color-accent-pink: var(--palette-pink);
   --color-accent-blue: var(--palette-blue);
   --color-accent-green: var(--palette-green);
   --color-focus: var(--palette-blue);
-  --color-link: var(--palette-ink);
-  --color-link-hover: var(--palette-ink);
+  --color-link: currentColor;
+  --color-link-hover: currentColor;
   --color-placeholder: color-mix(
     in oklch,
     var(--palette-ink) 60%,
@@ -66,7 +67,10 @@
   --radius-*: initial;
 
   --shadow-*: initial;
+  --shadow-xs: 3px 3px 0 var(--color-ink);
   --shadow-sm: 4px 4px 0 var(--color-ink);
   --shadow-md: 6px 6px 0 var(--color-ink);
   --shadow-lg: 10px 10px 0 var(--color-ink);
+
+  --default-transition-duration: 120ms;
 }

@@ -1,4 +1,10 @@
 @layer base {
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --default-transition-duration: 1ms;
+    }
+  }
+
   html {
     background-color: var(--color-surface);
     color: var(--color-ink);
@@ -20,7 +26,6 @@
   h6 {
     font-family: var(--font-heading);
     font-weight: 400;
-    color: var(--color-ink);
     text-wrap: balance;
   }
 
