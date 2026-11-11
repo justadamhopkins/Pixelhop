@@ -9,6 +9,7 @@ Business website for the Pixelhop design studio (Next.js 16, TypeScript, Tailwin
 ## More
 
 - [Project structure](docs/agents/project-structure.md)
+- [Coding standards](docs/agents/coding-standards.md)
 - [Class recipe](docs/agents/class-recipe.md)
 - [Git workflow](docs/agents/git-workflow.md)
 
