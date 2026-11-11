@@ -126,4 +126,5 @@ Not polymorphic, with no override seen on the boards: `Icon`, `Tile`, `Highlight
 ## Verification
 
 - No tests or stories.
-- Before finishing: `pnpm typecheck`, `pnpm lint`.
+- `src/app/foundations/page.tsx` is the design system page for now. Each atom gets a section there, after the existing ones, showing every variant and state. It uses the existing pattern: `<section className="gap-m flex flex-col">` with a `type-label` `h2`.
+- Before finishing: `pnpm typecheck`, `pnpm lint`, and a visual check of `/foundations` on the dev server.
