@@ -1,4 +1,5 @@
 import { Button } from '@atoms/Button';
+import { Eyebrow } from '@atoms/Eyebrow';
 import { Icon, type TIconName } from '@atoms/Icon';
 import { NavLink } from '@atoms/NavLink';
 import { TextLink } from '@atoms/TextLink';
@@ -355,6 +356,17 @@ const FoundationsPage = () => {
             As Link
           </NavLink>
         </nav>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Eyebrow</h2>
+        <div className="gap-m flex flex-wrap items-center">
+          <Eyebrow>02 Services</Eyebrow>
+          <Eyebrow as="h2">02 Services</Eyebrow>
+        </div>
+        <div className="bg-ink p-l">
+          <Eyebrow variant="on-ink">02 Services</Eyebrow>
+        </div>
       </section>
     </div>
   );
