@@ -1,5 +1,6 @@
 import { Button } from '@atoms/Button';
 import { Eyebrow } from '@atoms/Eyebrow';
+import { Heading } from '@atoms/Heading';
 import { Icon, type TIconName } from '@atoms/Icon';
 import { NavLink } from '@atoms/NavLink';
 import { TextLink } from '@atoms/TextLink';
@@ -367,6 +368,19 @@ const FoundationsPage = () => {
         <div className="bg-ink p-l">
           <Eyebrow variant="on-ink">02 Services</Eyebrow>
         </div>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Heading</h2>
+        <Heading variant="display">Display</Heading>
+        <Heading>Heading 2</Heading>
+        <Heading variant="h3">Heading 3</Heading>
+        <Heading
+          as="h1"
+          variant="h3"
+        >
+          h1 with the h3 look
+        </Heading>
       </section>
     </div>
   );
