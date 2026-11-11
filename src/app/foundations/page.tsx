@@ -1,5 +1,6 @@
 import { Button } from '@atoms/Button';
 import { Icon, type TIconName } from '@atoms/Icon';
+import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
 import Link from 'next/link';
 
@@ -283,6 +284,26 @@ const FoundationsPage = () => {
           >
             On ink md
           </Button>
+        </div>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Text link</h2>
+        <div className="gap-m flex flex-wrap items-center">
+          <TextLink href="/">Plain link</TextLink>
+          <TextLink href="/">
+            With icon
+            <Icon
+              name="arrow-right"
+              size="sm"
+            />
+          </TextLink>
+          <TextLink
+            as={Link}
+            href="/"
+          >
+            As Link
+          </TextLink>
         </div>
       </section>
     </div>
