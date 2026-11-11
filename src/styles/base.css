@@ -19,6 +19,7 @@
   h5,
   h6 {
     font-family: var(--font-heading);
+    font-weight: 400;
     color: var(--color-ink);
     text-wrap: balance;
   }
@@ -42,6 +43,11 @@
   :focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 4px;
+  }
+
+  ::placeholder {
+    color: var(--color-placeholder);
+    opacity: 1;
   }
 
   ::selection {

@@ -17,6 +17,11 @@
   --color-focus: var(--palette-blue);
   --color-link: var(--palette-ink);
   --color-link-hover: var(--palette-ink);
+  --color-placeholder: color-mix(
+    in oklch,
+    var(--palette-ink) 60%,
+    var(--palette-paper)
+  );
   --color-selection: var(--palette-yellow);
   --color-on-selection: var(--palette-ink);
 
