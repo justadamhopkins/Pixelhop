@@ -1,0 +1,16 @@
+/*
+ * Primitive layer: raw values from the Claude Design canvas, stored as oklch()
+ * with the original hex alongside.
+ * Plain custom properties, not @theme tokens, so they generate no utilities.
+ * Only theme.css should reference them; components use the semantic tokens.
+ */
+@layer theme {
+  :root {
+    --palette-ink: oklch(0.1776 0 0); /* #111111 */
+    --palette-paper: oklch(0.9879 0.0163 91.55); /* #FFFBEF */
+    --palette-yellow: oklch(0.8789 0.1617 90.94); /* #FFD23F */
+    --palette-pink: oklch(0.7237 0.1857 1.36); /* #FF6B9E */
+    --palette-blue: oklch(0.6371 0.1953 259.51); /* #3A86FF */
+    --palette-green: oklch(0.7968 0.1636 159.69); /* #3DDC97 */
+  }
+}

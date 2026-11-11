@@ -1,6 +1,5 @@
-@layer theme, base, mui, components, utilities;
 @import 'tailwindcss';
-
-@theme {
-    --spacing-siteMaxWidth: 120rem;
-}
+@import './primitives.css';
+@import './theme.css';
+@import './type.css';
+@import './base.css';
