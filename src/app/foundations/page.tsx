@@ -3,6 +3,7 @@ import { Eyebrow } from '@atoms/Eyebrow';
 import { Heading } from '@atoms/Heading';
 import { Highlight } from '@atoms/Highlight';
 import { Icon, type TIconName } from '@atoms/Icon';
+import { Logo } from '@atoms/Logo';
 import { NavLink } from '@atoms/NavLink';
 import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
@@ -450,6 +451,19 @@ const FoundationsPage = () => {
           >
             Fast turnaround: chat to launch
           </Sticker>
+        </div>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Logo</h2>
+        <div className="gap-l flex flex-wrap items-center">
+          <Logo />
+          <Logo variant="mark" />
+          <Logo variant="wordmark" />
+          <Logo label="Pixelhop" />
+        </div>
+        <div className="bg-ink p-l text-surface">
+          <Logo tone="reversed" />
         </div>
       </section>
     </div>
