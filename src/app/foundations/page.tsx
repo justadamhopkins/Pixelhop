@@ -476,6 +476,18 @@ const FoundationsPage = () => {
           </BrowserFrame>
         </div>
       </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">List</h2>
+        <ul className="list-square max-w-xs">
+          <li>Short item</li>
+          <li>Another item</li>
+          <li>
+            A much longer item that is long enough to wrap onto a second line so
+            the square stays on the first
+          </li>
+        </ul>
+      </section>
     </div>
   );
 };
