@@ -125,13 +125,7 @@ Not polymorphic, with no override seen on the boards: `Icon`, `Tile`, `Highlight
 - Add `@utility list-square` to `src/styles/type.css`.
 - It gives each `li` a 10px ink square marker, the way the Services board does.
 
-## Testing
+## Verification
 
-- One small Vitest test where there is logic:
-  - `Icon`: name lookup, and aria handling with and without `label`.
-  - `Button`: renders `button` with `type="button"` by default, and the `as` element when given.
-  - `Heading`: renders the `as` level with the variant's look.
-  - `NavLink`: `aria-current` when `isCurrent`.
-  - `Logo`: each variant renders.
-- Visual-only atoms get stories only.
-- Before finishing: `pnpm typecheck`, `pnpm lint`, `pnpm test`.
+- No tests. Each atom gets stories only.
+- Before finishing: `pnpm typecheck`, `pnpm lint`.
