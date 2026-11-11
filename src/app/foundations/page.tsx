@@ -1,5 +1,7 @@
+import { Button } from '@atoms/Button';
 import { Icon, type TIconName } from '@atoms/Icon';
 import { Tile } from '@atoms/Tile';
+import Link from 'next/link';
 
 const COLOURS = [
   { name: 'surface', palette: 'paper', className: 'bg-surface' },
@@ -15,19 +17,6 @@ const COLOURS = [
   { name: 'on-selection', palette: 'ink', className: 'bg-on-selection' },
   { name: 'placeholder', palette: '60% ink', className: 'bg-placeholder' },
 ];
-
-const BUTTON_STATES = [
-  { name: 'Rest', className: 'shadow-md' },
-  { name: 'Hover', className: 'translate-0.75 shadow-xs' },
-  { name: 'Press', className: 'translate-1.5 shadow-none' },
-  {
-    name: 'Focus',
-    className: 'shadow-md outline-3 outline-offset-4 outline-focus',
-  },
-];
-
-const BUTTON_CLASS_NAME =
-  'type-body border-ink bg-primary text-on-primary px-m py-xs border-3';
 
 const TYPE = [
   { name: 'type-display', className: 'type-display', sample: 'Display' },
@@ -161,26 +150,8 @@ const FoundationsPage = () => {
           Transitions run at 120ms and are instant when reduced motion is
           requested. Buttons slide into their shadow, cards lift 2px.
         </p>
-        <ul className="gap-l flex flex-wrap items-center">
-          {BUTTON_STATES.map(({ name, className }) => (
-            <li
-              key={name}
-              className="gap-xs flex flex-col items-start"
-            >
-              <code className="type-small">{name}</code>
-              <span className={`${BUTTON_CLASS_NAME} ${className}`}>
-                Button
-              </span>
-            </li>
-          ))}
-        </ul>
         <div className="gap-l flex flex-wrap items-center">
-          <button
-            type="button"
-            className={`${BUTTON_CLASS_NAME} shadow-md transition hover:translate-0.75 hover:shadow-xs active:translate-1.5 active:shadow-none`}
-          >
-            Try me
-          </button>
+          <Button>Try me</Button>
           <a
             href="/"
             className="type-small border-ink bg-surface p-m border-3 no-underline shadow-md transition hover:-translate-y-0.5"
@@ -189,12 +160,7 @@ const FoundationsPage = () => {
           </a>
         </div>
         <div className="bg-ink p-l gap-l flex flex-wrap items-center">
-          <button
-            type="button"
-            className={`${BUTTON_CLASS_NAME} shadow-primary shadow-md transition hover:translate-0.75 hover:shadow-xs active:translate-1.5 active:shadow-none`}
-          >
-            Button on ink
-          </button>
+          <Button variant="on-ink">Button on ink</Button>
         </div>
       </section>
 
@@ -273,6 +239,50 @@ const FoundationsPage = () => {
               size="lg"
             />
           </Tile>
+        </div>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Button</h2>
+        <div className="gap-m flex flex-wrap items-center">
+          <Button>Primary lg</Button>
+          <Button size="md">Primary md</Button>
+          <Button variant="secondary">Secondary lg</Button>
+          <Button
+            variant="secondary"
+            size="md"
+          >
+            Secondary md
+          </Button>
+          <Button disabled>Disabled</Button>
+          <Button>
+            With icon
+            <Icon
+              name="arrow-right"
+              size="sm"
+            />
+          </Button>
+          <Button
+            as={Link}
+            href="/"
+          >
+            As Link
+          </Button>
+          <Button
+            as="a"
+            href="/"
+          >
+            As anchor
+          </Button>
+        </div>
+        <div className="bg-ink p-l gap-l flex flex-wrap items-center">
+          <Button variant="on-ink">On ink lg</Button>
+          <Button
+            variant="on-ink"
+            size="md"
+          >
+            On ink md
+          </Button>
         </div>
       </section>
     </div>
