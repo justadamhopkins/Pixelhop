@@ -4,3 +4,4 @@ build/
 .next/
 .vscode/
 env.d.ts
+.claude/
