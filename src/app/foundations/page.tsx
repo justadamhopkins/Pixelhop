@@ -1,3 +1,5 @@
+import { Icon, type TIconName } from '@atoms/Icon';
+
 const COLOURS = [
   { name: 'surface', palette: 'paper', className: 'bg-surface' },
   { name: 'ink', palette: 'ink', className: 'bg-ink' },
@@ -64,6 +66,19 @@ const SHADOWS = [
   { name: 'shadow-sm', className: 'shadow-sm' },
   { name: 'shadow-md', className: 'shadow-md' },
   { name: 'shadow-lg', className: 'shadow-lg' },
+];
+
+const ICON_NAMES: TIconName[] = [
+  'arrow-right',
+  'arrow-up-right',
+  'menu',
+  'close',
+  'ai-native',
+  'fast-turnaround',
+  'direct-to-team',
+  'attention-to-detail',
+  'quote',
+  'process-arrow',
 ];
 
 const FoundationsPage = () => {
@@ -192,6 +207,44 @@ const FoundationsPage = () => {
           placeholder="Placeholder text"
           className="type-body border-ink bg-surface px-s py-xs border-3 shadow-sm"
         />
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Icon</h2>
+        <ul className="gap-m flex flex-wrap items-center">
+          {ICON_NAMES.map(name => (
+            <li
+              key={name}
+              className="gap-xs flex flex-col items-start"
+            >
+              <Icon name={name} />
+              <code className="type-small">{name}</code>
+            </li>
+          ))}
+        </ul>
+        <div className="gap-m flex flex-wrap items-end">
+          <Icon
+            name="arrow-right"
+            size="sm"
+          />
+          <Icon
+            name="arrow-right"
+            size="md"
+          />
+          <Icon
+            name="arrow-right"
+            size="lg"
+          />
+          <Icon
+            name="arrow-right"
+            size="xl"
+          />
+          <Icon
+            name="quote"
+            size="lg"
+            label="Quote"
+          />
+        </div>
       </section>
     </div>
   );
