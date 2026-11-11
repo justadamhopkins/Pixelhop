@@ -4,6 +4,7 @@ import { Heading } from '@atoms/Heading';
 import { Highlight } from '@atoms/Highlight';
 import { Icon, type TIconName } from '@atoms/Icon';
 import { NavLink } from '@atoms/NavLink';
+import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
 import Link from 'next/link';
@@ -405,6 +406,31 @@ const FoundationsPage = () => {
             Your first <Highlight>proper website.</Highlight>
           </Heading>
         </div>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Tag</h2>
+        <div className="gap-m flex flex-wrap items-center">
+          <Tag>Primary</Tag>
+          <Tag variant="green">Green</Tag>
+          <Tag variant="blue">Blue</Tag>
+          <Tag variant="pink">Pink</Tag>
+        </div>
+        <ul className="flex flex-wrap gap-2.5">
+          <Tag as="li">Branding</Tag>
+          <Tag
+            as="li"
+            variant="green"
+          >
+            Web design
+          </Tag>
+          <Tag
+            as="li"
+            variant="blue"
+          >
+            Next.js
+          </Tag>
+        </ul>
       </section>
     </div>
   );
