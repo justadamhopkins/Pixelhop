@@ -4,6 +4,7 @@ import { Heading } from '@atoms/Heading';
 import { Highlight } from '@atoms/Highlight';
 import { Icon, type TIconName } from '@atoms/Icon';
 import { NavLink } from '@atoms/NavLink';
+import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
@@ -431,6 +432,25 @@ const FoundationsPage = () => {
             Next.js
           </Tag>
         </ul>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Sticker</h2>
+        <div className="gap-l p-s flex flex-wrap items-center">
+          <Sticker>Launching soon</Sticker>
+          <Sticker
+            variant="pink"
+            tilt="right"
+          >
+            Sample quote
+          </Sticker>
+          <Sticker
+            variant="paper"
+            case="sentence"
+          >
+            Fast turnaround: chat to launch
+          </Sticker>
+        </div>
       </section>
     </div>
   );
