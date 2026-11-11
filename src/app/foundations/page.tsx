@@ -1,3 +1,4 @@
+import { BrowserFrame } from '@atoms/BrowserFrame';
 import { Button } from '@atoms/Button';
 import { Eyebrow } from '@atoms/Eyebrow';
 import { Heading } from '@atoms/Heading';
@@ -464,6 +465,15 @@ const FoundationsPage = () => {
         </div>
         <div className="bg-ink p-l text-surface">
           <Logo tone="reversed" />
+        </div>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Browser frame</h2>
+        <div className="bg-accent-blue p-5">
+          <BrowserFrame>
+            <p className="type-small p-m">[SCREENSHOT]</p>
+          </BrowserFrame>
         </div>
       </section>
     </div>
