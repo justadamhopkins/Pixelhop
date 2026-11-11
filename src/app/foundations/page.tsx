@@ -1,6 +1,7 @@
 import { Button } from '@atoms/Button';
 import { Eyebrow } from '@atoms/Eyebrow';
 import { Heading } from '@atoms/Heading';
+import { Highlight } from '@atoms/Highlight';
 import { Icon, type TIconName } from '@atoms/Icon';
 import { NavLink } from '@atoms/NavLink';
 import { TextLink } from '@atoms/TextLink';
@@ -381,6 +382,29 @@ const FoundationsPage = () => {
         >
           h1 with the h3 look
         </Heading>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Highlight</h2>
+        <Heading variant="display">
+          Your first proper website. <Highlight>Fast.</Highlight>
+        </Heading>
+        <div className="bg-accent-blue p-l">
+          <Heading variant="display">
+            Your first proper website.{' '}
+            <Highlight variant="paper">Fast.</Highlight>
+          </Heading>
+        </div>
+        <div className="bg-ink p-l text-surface">
+          <Heading variant="display">
+            Your first proper website. <Highlight>Fast.</Highlight>
+          </Heading>
+        </div>
+        <div className="max-w-xs">
+          <Heading variant="display">
+            Your first <Highlight>proper website.</Highlight>
+          </Heading>
+        </div>
       </section>
     </div>
   );
