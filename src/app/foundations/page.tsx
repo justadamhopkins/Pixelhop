@@ -1,5 +1,6 @@
 import { Button } from '@atoms/Button';
 import { Icon, type TIconName } from '@atoms/Icon';
+import { NavLink } from '@atoms/NavLink';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
 import Link from 'next/link';
@@ -305,6 +306,55 @@ const FoundationsPage = () => {
             As Link
           </TextLink>
         </div>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Nav link</h2>
+        <nav className="gap-xs flex flex-wrap items-center">
+          <NavLink
+            href="/"
+            isCurrent
+          >
+            Work
+          </NavLink>
+          <NavLink href="/">Services</NavLink>
+          <NavLink href="/">About</NavLink>
+          <NavLink href="/">Contact</NavLink>
+        </nav>
+        <nav className="max-w-xs">
+          <NavLink
+            href="/"
+            variant="large"
+          >
+            Work
+          </NavLink>
+          <NavLink
+            href="/"
+            variant="large"
+          >
+            Services
+          </NavLink>
+          <NavLink
+            href="/"
+            variant="large"
+          >
+            About
+          </NavLink>
+          <NavLink
+            href="/"
+            variant="large"
+          >
+            Contact
+          </NavLink>
+        </nav>
+        <nav>
+          <NavLink
+            as={Link}
+            href="/"
+          >
+            As Link
+          </NavLink>
+        </nav>
       </section>
     </div>
   );
