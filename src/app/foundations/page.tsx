@@ -1,13 +1,30 @@
 const COLOURS = [
-  { name: 'surface', className: 'bg-surface' },
-  { name: 'ink', className: 'bg-ink' },
-  { name: 'on-ink', className: 'bg-on-ink' },
-  { name: 'primary', className: 'bg-primary' },
-  { name: 'accent-pink', className: 'bg-accent-pink' },
-  { name: 'accent-blue', className: 'bg-accent-blue' },
-  { name: 'accent-green', className: 'bg-accent-green' },
-  { name: 'placeholder', className: 'bg-placeholder' },
+  { name: 'surface', palette: 'paper', className: 'bg-surface' },
+  { name: 'ink', palette: 'ink', className: 'bg-ink' },
+  { name: 'on-ink', palette: 'paper', className: 'bg-on-ink' },
+  { name: 'primary', palette: 'yellow', className: 'bg-primary' },
+  { name: 'on-primary', palette: 'ink', className: 'bg-on-primary' },
+  { name: 'accent-pink', palette: 'pink', className: 'bg-accent-pink' },
+  { name: 'accent-blue', palette: 'blue', className: 'bg-accent-blue' },
+  { name: 'accent-green', palette: 'green', className: 'bg-accent-green' },
+  { name: 'focus', palette: 'blue', className: 'bg-focus' },
+  { name: 'selection', palette: 'yellow', className: 'bg-selection' },
+  { name: 'on-selection', palette: 'ink', className: 'bg-on-selection' },
+  { name: 'placeholder', palette: '60% ink', className: 'bg-placeholder' },
 ];
+
+const BUTTON_STATES = [
+  { name: 'Rest', className: 'shadow-md' },
+  { name: 'Hover', className: 'translate-0.75 shadow-xs' },
+  { name: 'Press', className: 'translate-1.5 shadow-none' },
+  {
+    name: 'Focus',
+    className: 'shadow-md outline-3 outline-offset-4 outline-focus',
+  },
+];
+
+const BUTTON_CLASS_NAME =
+  'type-body border-ink bg-primary text-on-primary px-m py-xs border-3';
 
 const TYPE = [
   { name: 'type-display', className: 'type-display', sample: 'Display' },
@@ -55,13 +72,16 @@ const FoundationsPage = () => {
       <section className="gap-m flex flex-col">
         <h2 className="type-label">Colour</h2>
         <ul className="gap-s grid grid-cols-2 md:grid-cols-4">
-          {COLOURS.map(({ name, className }) => (
+          {COLOURS.map(({ name, palette, className }) => (
             <li
               key={name}
               className="border-ink border-3"
             >
               <div className={`border-ink h-20 border-b-3 ${className}`} />
-              <p className="type-small p-2xs">{name}</p>
+              <p className="type-small p-2xs flex flex-col">
+                <code>{name}</code>
+                <span>{palette}</span>
+              </p>
             </li>
           ))}
         </ul>
@@ -121,12 +141,29 @@ const FoundationsPage = () => {
 
       <section className="gap-m flex flex-col">
         <h2 className="type-label">Motion</h2>
+        <p>
+          Transitions run at 120ms and are instant when reduced motion is
+          requested. Buttons slide into their shadow, cards lift 2px.
+        </p>
+        <ul className="gap-l flex flex-wrap items-center">
+          {BUTTON_STATES.map(({ name, className }) => (
+            <li
+              key={name}
+              className="gap-xs flex flex-col items-start"
+            >
+              <code className="type-small">{name}</code>
+              <span className={`${BUTTON_CLASS_NAME} ${className}`}>
+                Button
+              </span>
+            </li>
+          ))}
+        </ul>
         <div className="gap-l flex flex-wrap items-center">
           <button
             type="button"
-            className="type-body border-ink bg-primary px-m py-xs border-3 shadow-md transition hover:translate-0.75 hover:shadow-xs active:translate-1.5 active:shadow-none"
+            className={`${BUTTON_CLASS_NAME} shadow-md transition hover:translate-0.75 hover:shadow-xs active:translate-1.5 active:shadow-none`}
           >
-            Button
+            Try me
           </button>
           <a
             href="/"
@@ -134,6 +171,14 @@ const FoundationsPage = () => {
           >
             Card lifts 2px
           </a>
+        </div>
+        <div className="bg-ink p-l gap-l flex flex-wrap items-center">
+          <button
+            type="button"
+            className={`${BUTTON_CLASS_NAME} shadow-primary shadow-md transition hover:translate-0.75 hover:shadow-xs active:translate-1.5 active:shadow-none`}
+          >
+            Button on ink
+          </button>
         </div>
       </section>
 
