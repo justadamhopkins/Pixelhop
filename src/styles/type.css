@@ -66,16 +66,17 @@
   padding: 0;
 
   & > li {
-    display: flex;
-    gap: 0.75rem;
+    position: relative;
+    padding-left: calc(10px + 0.75rem);
   }
 
   & > li::before {
     content: '';
-    flex-shrink: 0;
+    position: absolute;
+    left: 0;
+    top: calc(0.5lh - 5px);
     width: 10px;
     height: 10px;
-    margin-top: calc(0.5lh - 5px);
-    background: var(--color-ink);
+    background: currentColor;
   }
 }

@@ -52,7 +52,7 @@ export const Icon = ({ name, label, variant, size }: IIconProps) => {
     return (
       <svg
         {...ariaProps}
-        viewBox="0 0 52 32"
+        viewBox="0 -1 54 34"
         fill="none"
         stroke="currentColor"
         strokeWidth={7}

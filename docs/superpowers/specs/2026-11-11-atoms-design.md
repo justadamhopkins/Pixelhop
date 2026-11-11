@@ -48,7 +48,7 @@ Build in this order.
 | 2   | `Tile`         | `span`          | no          | `variant`: primary (yellow), paper · `size`: 44, 56, 64 · `hasShadow` (4px) · `children`                                             |
 | 3   | `Button`       | `button`        | yes         | `variant`: primary (yellow), secondary (paper), on-ink (yellow shadow) · `size`: 56, 48 · hover, press, focus, disabled · `children` |
 | 4   | `TextLink`     | `a`             | yes         | primary: 3px underline, 6px offset, hover yellow background · `children`                                                             |
-| 5   | `NavLink`      | `a`             | yes         | `variant`: primary (header), large (stacked caps menu, bottom rule) · hover yellow · current                                         |
+| 5   | `NavLink`      | `a`             | yes         | `variant`: primary (header), large (stacked caps menu; the parent draws dividers) · hover yellow · current                           |
 | 6   | `Eyebrow`      | `span`          | yes         | `variant`: primary (ink square), on-ink (yellow square and text) · `children`                                                        |
 | 7   | `Heading`      | `h2`            | yes         | `variant`: primary (h2 role), display, h3 · `as` sets the level separately from the look                                             |
 | 8   | `Highlight`    | `mark`          | no          | `variant`: primary (yellow, also used on ink), paper · `box-decoration-break: clone`                                                 |

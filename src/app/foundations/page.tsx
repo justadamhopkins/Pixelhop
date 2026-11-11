@@ -328,7 +328,7 @@ const FoundationsPage = () => {
           <NavLink href="/">About</NavLink>
           <NavLink href="/">Contact</NavLink>
         </nav>
-        <nav className="max-w-xs">
+        <nav className="divide-ink flex max-w-80 flex-col divide-y-3">
           <NavLink
             href="/"
             variant="large"
@@ -404,7 +404,7 @@ const FoundationsPage = () => {
             Your first proper website. <Highlight>Fast.</Highlight>
           </Heading>
         </div>
-        <div className="max-w-xs">
+        <div className="max-w-80">
           <Heading variant="display">
             Your first <Highlight>proper website.</Highlight>
           </Heading>
@@ -479,7 +479,7 @@ const FoundationsPage = () => {
 
       <section className="gap-m flex flex-col">
         <h2 className="type-label">List</h2>
-        <ul className="list-square max-w-xs">
+        <ul className="list-square max-w-80">
           <li>Short item</li>
           <li>Another item</li>
           <li>
