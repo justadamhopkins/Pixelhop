@@ -1,6 +1,7 @@
 const COLOURS = [
   { name: 'surface', className: 'bg-surface' },
   { name: 'ink', className: 'bg-ink' },
+  { name: 'on-ink', className: 'bg-on-ink' },
   { name: 'primary', className: 'bg-primary' },
   { name: 'accent-pink', className: 'bg-accent-pink' },
   { name: 'accent-blue', className: 'bg-accent-blue' },
@@ -42,6 +43,7 @@ const SPACING = [
 ];
 
 const SHADOWS = [
+  { name: 'shadow-xs', className: 'shadow-xs' },
   { name: 'shadow-sm', className: 'shadow-sm' },
   { name: 'shadow-md', className: 'shadow-md' },
   { name: 'shadow-lg', className: 'shadow-lg' },
@@ -109,8 +111,29 @@ const FoundationsPage = () => {
             </li>
           ))}
         </ul>
-        <div className="type-small border-ink bg-ink p-m text-surface shadow-primary border-3 shadow-md">
-          shadow-md shadow-primary on ink
+        <div className="border-ink bg-ink p-m text-on-ink shadow-primary gap-xs flex flex-col border-3 shadow-md">
+          <h3 className="type-h3">Heading on ink</h3>
+          <p>
+            Text on ink with an <a href="/">inline link</a>.
+          </p>
+        </div>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Motion</h2>
+        <div className="gap-l flex flex-wrap items-center">
+          <button
+            type="button"
+            className="type-body border-ink bg-primary px-m py-xs border-3 shadow-md transition hover:translate-0.75 hover:shadow-xs active:translate-1.5 active:shadow-none"
+          >
+            Button
+          </button>
+          <a
+            href="/"
+            className="type-small border-ink bg-surface p-m border-3 no-underline shadow-md transition hover:-translate-y-0.5"
+          >
+            Card lifts 2px
+          </a>
         </div>
       </section>
 
