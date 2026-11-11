@@ -47,17 +47,17 @@ const TYPE = [
 ];
 
 const SPACING = [
-  { name: '3xs', className: 'w-3xs' },
-  { name: '2xs', className: 'w-2xs' },
-  { name: 'xs', className: 'w-xs' },
-  { name: 's', className: 'w-s' },
-  { name: 'm', className: 'w-m' },
-  { name: 'l', className: 'w-l' },
-  { name: 'xl', className: 'w-xl' },
-  { name: '2xl', className: 'w-2xl' },
-  { name: '3xl', className: 'w-3xl' },
-  { name: '2xl-3xl', className: 'w-2xl-3xl' },
-  { name: 's-xl', className: 'w-s-xl' },
+  { name: '3xs', className: 'w-space-3xs' },
+  { name: '2xs', className: 'w-space-2xs' },
+  { name: 'xs', className: 'w-space-xs' },
+  { name: 's', className: 'w-space-s' },
+  { name: 'm', className: 'w-space-m' },
+  { name: 'l', className: 'w-space-l' },
+  { name: 'xl', className: 'w-space-xl' },
+  { name: '2xl', className: 'w-space-2xl' },
+  { name: '3xl', className: 'w-space-3xl' },
+  { name: '2xl-3xl', className: 'w-space-2xl-3xl' },
+  { name: 's-xl', className: 'w-space-s-xl' },
 ];
 
 const SHADOWS = [
@@ -82,17 +82,17 @@ const ICON_NAMES: TIconName[] = [
 
 const FoundationsPage = () => {
   return (
-    <div className="max-w-content gap-2xl-3xl px-s-xl py-2xl-3xl mx-auto flex flex-col">
-      <section className="gap-m flex flex-col">
+    <div className="max-w-content gap-space-2xl-3xl px-space-s-xl py-space-2xl-3xl mx-auto flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Colour</h2>
-        <ul className="gap-s grid grid-cols-2 md:grid-cols-4">
+        <ul className="gap-space-s grid grid-cols-2 md:grid-cols-4">
           {COLOURS.map(({ name, palette, className }) => (
             <li
               key={name}
               className="border-ink border-3"
             >
               <div className={`border-ink h-20 border-b-3 ${className}`} />
-              <p className="type-small p-2xs flex flex-col">
+              <p className="type-small p-space-2xs flex flex-col">
                 <code>{name}</code>
                 <span>{palette}</span>
               </p>
@@ -101,13 +101,13 @@ const FoundationsPage = () => {
         </ul>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Type</h2>
         <ul className="flex flex-col">
           {TYPE.map(({ name, className, sample }) => (
             <li
               key={name}
-              className="gap-s border-ink py-xs flex flex-wrap items-baseline justify-between border-b-3"
+              className="gap-space-s border-ink py-space-xs flex flex-wrap items-baseline justify-between border-b-3"
             >
               <span className={className}>{sample}</span>
               <code className="type-small">{name}</code>
@@ -116,13 +116,13 @@ const FoundationsPage = () => {
         </ul>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Spacing</h2>
-        <ul className="gap-2xs flex flex-col">
+        <ul className="gap-space-2xs flex flex-col">
           {SPACING.map(({ name, className }) => (
             <li
               key={name}
-              className="gap-s flex items-center"
+              className="gap-space-s flex items-center"
             >
               <code className="type-small w-20">{name}</code>
               <div
@@ -133,19 +133,19 @@ const FoundationsPage = () => {
         </ul>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Edges and shadows</h2>
-        <ul className="gap-l grid grid-cols-1 sm:grid-cols-3">
+        <ul className="gap-space-l grid grid-cols-1 sm:grid-cols-3">
           {SHADOWS.map(({ name, className }) => (
             <li
               key={name}
-              className={`type-small border-ink bg-surface p-m border-3 ${className}`}
+              className={`type-small border-ink bg-surface p-space-m border-3 ${className}`}
             >
               {name}
             </li>
           ))}
         </ul>
-        <div className="border-ink bg-ink p-m text-on-ink shadow-primary gap-xs flex flex-col border-3 shadow-md">
+        <div className="border-ink bg-ink p-space-m text-on-ink shadow-primary gap-space-xs flex flex-col border-3 shadow-md">
           <h3 className="type-h3">Heading on ink</h3>
           <p>
             Text on ink with an <a href="/">inline link</a>.
@@ -153,27 +153,27 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Motion</h2>
         <p>
           Transitions run at 120ms and are instant when reduced motion is
           requested. Buttons slide into their shadow, cards lift 2px.
         </p>
-        <div className="gap-l flex flex-wrap items-center">
+        <div className="gap-space-l flex flex-wrap items-center">
           <Button>Try me</Button>
           <a
             href="/"
-            className="type-small border-ink bg-surface p-m border-3 no-underline shadow-md transition hover:-translate-y-0.5"
+            className="type-small border-ink bg-surface p-space-m border-3 no-underline shadow-md transition hover:-translate-y-0.5"
           >
             Card lifts 2px
           </a>
         </div>
-        <div className="bg-ink p-l gap-l flex flex-wrap items-center">
+        <div className="bg-ink p-space-l gap-space-l flex flex-wrap items-center">
           <Button variant="on-ink">Button on ink</Button>
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Elements</h2>
         <p>
           Body copy with an <a href="/">inline link</a>.
@@ -181,24 +181,24 @@ const FoundationsPage = () => {
         <input
           type="text"
           placeholder="Placeholder text"
-          className="type-body border-ink bg-surface px-s py-xs border-3 shadow-sm"
+          className="type-body border-ink bg-surface px-space-s py-space-xs border-3 shadow-sm"
         />
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Icon</h2>
-        <ul className="gap-m flex flex-wrap items-center">
+        <ul className="gap-space-m flex flex-wrap items-center">
           {ICON_NAMES.map(name => (
             <li
               key={name}
-              className="gap-xs flex flex-col items-start"
+              className="gap-space-xs flex flex-col items-start"
             >
               <Icon name={name} />
               <code className="type-small">{name}</code>
             </li>
           ))}
         </ul>
-        <div className="gap-m flex flex-wrap items-end">
+        <div className="gap-space-m flex flex-wrap items-end">
           <Icon
             name="arrow-right"
             size="sm"
@@ -223,9 +223,9 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Tile</h2>
-        <div className="gap-m flex flex-wrap items-center">
+        <div className="gap-space-m flex flex-wrap items-center">
           <Tile size="sm" />
           <Tile size="md" />
           <Tile size="lg" />
@@ -251,9 +251,9 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Button</h2>
-        <div className="gap-m flex flex-wrap items-center">
+        <div className="gap-space-m flex flex-wrap items-center">
           <Button>Primary lg</Button>
           <Button size="md">Primary md</Button>
           <Button variant="secondary">Secondary lg</Button>
@@ -284,7 +284,7 @@ const FoundationsPage = () => {
             As anchor
           </Button>
         </div>
-        <div className="bg-ink p-l gap-l flex flex-wrap items-center">
+        <div className="bg-ink p-space-l gap-space-l flex flex-wrap items-center">
           <Button variant="on-ink">On ink lg</Button>
           <Button
             variant="on-ink"
@@ -295,9 +295,9 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Text link</h2>
-        <div className="gap-m flex flex-wrap items-center">
+        <div className="gap-space-m flex flex-wrap items-center">
           <TextLink href="/">Plain link</TextLink>
           <TextLink href="/">
             With icon
@@ -315,9 +315,9 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Nav link</h2>
-        <nav className="gap-xs flex flex-wrap items-center">
+        <nav className="gap-space-xs flex flex-wrap items-center">
           <NavLink
             href="/"
             isCurrent
@@ -364,18 +364,18 @@ const FoundationsPage = () => {
         </nav>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Eyebrow</h2>
-        <div className="gap-m flex flex-wrap items-center">
+        <div className="gap-space-m flex flex-wrap items-center">
           <Eyebrow>02 Services</Eyebrow>
           <Eyebrow as="h2">02 Services</Eyebrow>
         </div>
-        <div className="bg-ink p-l">
+        <div className="bg-ink p-space-l">
           <Eyebrow variant="on-ink">02 Services</Eyebrow>
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Heading</h2>
         <Heading variant="display">Display</Heading>
         <Heading>Heading 2</Heading>
@@ -388,18 +388,18 @@ const FoundationsPage = () => {
         </Heading>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Highlight</h2>
         <Heading variant="display">
           Your first proper website. <Highlight>Fast.</Highlight>
         </Heading>
-        <div className="bg-accent-blue p-l">
+        <div className="bg-accent-blue p-space-l">
           <Heading variant="display">
             Your first proper website.{' '}
             <Highlight variant="paper">Fast.</Highlight>
           </Heading>
         </div>
-        <div className="bg-ink p-l text-surface">
+        <div className="bg-ink p-space-l text-surface">
           <Heading variant="display">
             Your first proper website. <Highlight>Fast.</Highlight>
           </Heading>
@@ -411,9 +411,9 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Tag</h2>
-        <div className="gap-m flex flex-wrap items-center">
+        <div className="gap-space-m flex flex-wrap items-center">
           <Tag>Primary</Tag>
           <Tag variant="green">Green</Tag>
           <Tag variant="blue">Blue</Tag>
@@ -436,9 +436,9 @@ const FoundationsPage = () => {
         </ul>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Sticker</h2>
-        <div className="gap-l p-s flex flex-wrap items-center">
+        <div className="gap-space-l p-space-s flex flex-wrap items-center">
           <Sticker>Launching soon</Sticker>
           <Sticker
             variant="pink"
@@ -455,29 +455,29 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Logo</h2>
-        <div className="gap-l flex flex-wrap items-center">
+        <div className="gap-space-l flex flex-wrap items-center">
           <Logo />
           <Logo variant="mark" />
           <Logo variant="wordmark" />
           <Logo label="Pixelhop" />
         </div>
-        <div className="bg-ink p-l text-surface">
+        <div className="bg-ink p-space-l text-surface">
           <Logo tone="reversed" />
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Browser frame</h2>
         <div className="bg-accent-blue p-5">
           <BrowserFrame>
-            <p className="type-small p-m">[SCREENSHOT]</p>
+            <p className="type-small p-space-m">[SCREENSHOT]</p>
           </BrowserFrame>
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">List</h2>
         <ul className="list-square max-w-[20rem]">
           <li>Short item</li>

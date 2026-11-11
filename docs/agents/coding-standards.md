@@ -10,5 +10,5 @@
 
 ## Styling
 
+- Fluid spacing tokens are prefixed `space-`: `p-space-s`, `gap-space-m`, `py-space-2xl-3xl`. The prefix keeps them apart from Tailwind's sizing scales, so `max-w-xs` stays Tailwind's 20rem container.
 - Widths and containers use rem: the container tokens (`max-w-site`, `max-w-content`) or an arbitrary rem value (`max-w-[20rem]`).
-- Never size widths with spacing names (`max-w-xs`, `w-xl`). Spacing tokens take priority over Tailwind's container sizes, so `max-w-xs` resolves to `--spacing-xs` (12 to 15px), not 20rem.
