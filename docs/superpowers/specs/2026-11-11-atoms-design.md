@@ -22,7 +22,6 @@ From [Atomic design](../../agents/atomic-design.md), [Coding standards](../../ag
 - Each atom lives in `src/components/_atoms/<Name>/`:
   - `<Name>.tsx`
   - `<Name>.variants.ts`
-  - `<Name>.stories.tsx`
   - `index.ts`, exporting the component and its props type.
 - Import with `@atoms/<Name>`.
 - Atoms import no components.
@@ -32,7 +31,6 @@ From [Atomic design](../../agents/atomic-design.md), [Coding standards](../../ag
 - Copy comes in through props or `children`. Nothing hard-coded.
 - Name by what it is, not where it's used.
 - Booleans use an `is` or `has` prefix.
-- Stories titled `Atoms/<Name>`.
 
 Hover, press and focus use the existing tokens:
 
@@ -127,5 +125,5 @@ Not polymorphic, with no override seen on the boards: `Icon`, `Tile`, `Highlight
 
 ## Verification
 
-- No tests. Each atom gets stories only.
+- No tests or stories.
 - Before finishing: `pnpm typecheck`, `pnpm lint`.
