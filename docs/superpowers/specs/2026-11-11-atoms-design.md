@@ -51,7 +51,7 @@ Build in this order.
 | 5   | `NavLink`      | `a`             | yes         | `variant`: primary (header), large (stacked caps menu, bottom rule) · hover yellow · current                                         |
 | 6   | `Eyebrow`      | `span`          | yes         | `variant`: primary (ink square), on-ink (yellow square and text) · `children`                                                        |
 | 7   | `Heading`      | `h2`            | yes         | `variant`: primary (h2 role), display, h3 · `as` sets the level separately from the look                                             |
-| 8   | `Highlight`    | `mark`          | no          | `variant`: primary (yellow), paper, on-ink (yellow, ink text) · `box-decoration-break: clone`                                        |
+| 8   | `Highlight`    | `mark`          | no          | `variant`: primary (yellow, also used on ink), paper · `box-decoration-break: clone`                                                 |
 | 9   | `Tag`          | `span`          | yes         | `variant`: primary (border only), green, blue, pink · padding 5px 10px                                                               |
 | 10  | `Sticker`      | `span`          | no          | `variant`: primary (yellow), pink, paper · `tilt`: left, right · `case`: upper, sentence                                             |
 | 11  | `Logo`         | `svg` + text    | no          | `variant`: primary (lockup), mark, wordmark · `tone`: primary, reversed                                                              |
@@ -127,4 +127,5 @@ Not polymorphic, with no override seen on the boards: `Icon`, `Tile`, `Highlight
 
 - No tests or stories.
 - `src/app/foundations/page.tsx` is the design system page for now. Each atom gets a section there, after the existing ones, showing every variant and state. It uses the existing pattern: `<section className="gap-m flex flex-col">` with a `type-label` `h2`.
+- The Motion section's hand-built button (`BUTTON_CLASS_NAME`) is replaced with the `Button` atom.
 - Before finishing: `pnpm typecheck`, `pnpm lint`, and a visual check of `/foundations` on the dev server.
