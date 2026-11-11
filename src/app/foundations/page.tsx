@@ -1,4 +1,5 @@
 import { Icon, type TIconName } from '@atoms/Icon';
+import { Tile } from '@atoms/Tile';
 
 const COLOURS = [
   { name: 'surface', palette: 'paper', className: 'bg-surface' },
@@ -244,6 +245,34 @@ const FoundationsPage = () => {
             size="lg"
             label="Quote"
           />
+        </div>
+      </section>
+
+      <section className="gap-m flex flex-col">
+        <h2 className="type-label">Tile</h2>
+        <div className="gap-m flex flex-wrap items-center">
+          <Tile size="sm" />
+          <Tile size="md" />
+          <Tile size="lg" />
+          <Tile
+            variant="paper"
+            size="sm"
+          />
+          <Tile
+            variant="paper"
+            size="md"
+          />
+          <Tile
+            variant="paper"
+            size="lg"
+          />
+          <Tile hasShadow />
+          <Tile hasShadow>
+            <Icon
+              name="ai-native"
+              size="lg"
+            />
+          </Tile>
         </div>
       </section>
     </div>
