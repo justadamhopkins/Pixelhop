@@ -1,4 +1,5 @@
 import { sva } from '@libs/classRecipe/recipe';
+import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const logoVariants = sva({
   slots: ['root', 'mark', 'shadow', 'face', 'pixel', 'wordmark'],
@@ -24,3 +25,5 @@ export const logoVariants = sva({
   },
   defaultVariants: { variant: 'primary', tone: 'primary' },
 });
+
+export type TLogoVariants = VariantsOf<typeof logoVariants>;

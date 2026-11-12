@@ -1,12 +1,11 @@
-import { type VariantsOf } from '@lynstack/class-recipe';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
-import { navLinkVariants } from './NavLink.variants';
+import { type TNavLinkVariants, navLinkVariants } from './NavLink.variants';
 
 export type TNavLinkProps<C extends ElementType = 'a'> = TPolymorphicProps<
   C,
-  VariantsOf<typeof navLinkVariants> & {
+  TNavLinkVariants & {
     isCurrent?: boolean;
     className?: never;
   }

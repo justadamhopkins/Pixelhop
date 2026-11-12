@@ -1,11 +1,13 @@
-import { type VariantsOf } from '@lynstack/class-recipe';
 import { type ComponentPropsWithoutRef } from 'react';
 
-import { browserFrameVariants } from './BrowserFrame.variants';
+import {
+  type TBrowserFrameVariants,
+  browserFrameVariants,
+} from './BrowserFrame.variants';
 
 export interface IBrowserFrameProps
   extends
-    VariantsOf<typeof browserFrameVariants>,
+    TBrowserFrameVariants,
     Omit<ComponentPropsWithoutRef<'div'>, 'className'> {}
 
 export const BrowserFrame = ({

@@ -1,12 +1,11 @@
-import { type VariantsOf } from '@lynstack/class-recipe';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
-import { headingVariants } from './Heading.variants';
+import { type THeadingVariants, headingVariants } from './Heading.variants';
 
 export type THeadingProps<C extends ElementType = 'h2'> = TPolymorphicProps<
   C,
-  VariantsOf<typeof headingVariants> & { className?: never }
+  THeadingVariants & { className?: never }
 >;
 
 export const Heading = <C extends ElementType = 'h2'>({

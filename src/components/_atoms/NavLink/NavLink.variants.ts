@@ -1,4 +1,5 @@
 import { cva } from '@libs/classRecipe/recipe';
+import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const navLinkVariants = cva({
   base: 'no-underline',
@@ -11,3 +12,5 @@ export const navLinkVariants = cva({
   },
   defaultVariants: { variant: 'primary' },
 });
+
+export type TNavLinkVariants = VariantsOf<typeof navLinkVariants>;

@@ -1,4 +1,5 @@
 import { sva } from '@libs/classRecipe/recipe';
+import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const browserFrameVariants = sva({
   slots: ['root', 'bar', 'dot', 'body'],
@@ -18,3 +19,5 @@ export const browserFrameVariants = sva({
   },
   defaultVariants: { variant: 'primary' },
 });
+
+export type TBrowserFrameVariants = VariantsOf<typeof browserFrameVariants>;

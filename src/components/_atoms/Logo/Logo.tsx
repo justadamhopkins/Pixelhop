@@ -1,8 +1,6 @@
-import { type VariantsOf } from '@lynstack/class-recipe';
+import { type TLogoVariants, logoVariants } from './Logo.variants';
 
-import { logoVariants } from './Logo.variants';
-
-export interface ILogoProps extends VariantsOf<typeof logoVariants> {
+export interface ILogoProps extends TLogoVariants {
   label?: string;
 }
 

@@ -1,8 +1,7 @@
 import { cx } from '@libs/classRecipe/recipe';
-import { type VariantsOf } from '@lynstack/class-recipe';
 import { LuArrowRight, LuArrowUpRight, LuMenu, LuX } from 'react-icons/lu';
 
-import { iconVariants } from './Icon.variants';
+import { type TIconVariants, iconVariants } from './Icon.variants';
 
 const LINE_ICONS = {
   'arrow-right': LuArrowRight,
@@ -37,7 +36,7 @@ const SYSTEM_ICONS = {
 export type TIconName =
   keyof typeof LINE_ICONS | keyof typeof SYSTEM_ICONS | 'process-arrow';
 
-export interface IIconProps extends VariantsOf<typeof iconVariants> {
+export interface IIconProps extends TIconVariants {
   name: TIconName;
   label?: string;
 }

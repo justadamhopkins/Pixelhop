@@ -1,4 +1,5 @@
 import { cva } from '@libs/classRecipe/recipe';
+import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const tileVariants = cva({
   base: 'inline-flex shrink-0 items-center justify-center border-3',
@@ -12,3 +13,5 @@ export const tileVariants = cva({
   },
   defaultVariants: { variant: 'primary', size: 'lg' },
 });
+
+export type TTileVariants = VariantsOf<typeof tileVariants>;

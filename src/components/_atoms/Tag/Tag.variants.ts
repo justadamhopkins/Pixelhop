@@ -1,4 +1,5 @@
 import { cva } from '@libs/classRecipe/recipe';
+import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const tagVariants = cva({
   base: 'inline-block border-3 px-2.5 py-1.25 font-body text-small font-bold',
@@ -12,3 +13,5 @@ export const tagVariants = cva({
   },
   defaultVariants: { variant: 'primary' },
 });
+
+export type TTagVariants = VariantsOf<typeof tagVariants>;

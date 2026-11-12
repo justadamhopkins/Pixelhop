@@ -1,4 +1,5 @@
 import { cva } from '@libs/classRecipe/recipe';
+import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const stickerVariants = cva({
   base: 'inline-block border-3 px-3.5 py-2 font-body text-small font-bold shadow-sm',
@@ -16,3 +17,5 @@ export const stickerVariants = cva({
   },
   defaultVariants: { variant: 'primary', tilt: 'left', case: 'upper' },
 });
+
+export type TStickerVariants = VariantsOf<typeof stickerVariants>;
