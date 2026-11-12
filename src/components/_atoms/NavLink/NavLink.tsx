@@ -13,6 +13,7 @@ export type TNavLinkProps<C extends ElementType = 'a'> = TPolymorphicProps<
 export const NavLink = <C extends ElementType = 'a'>({
   as,
   variant,
+  size,
   isCurrent,
   children,
   ...rest
@@ -23,7 +24,7 @@ export const NavLink = <C extends ElementType = 'a'>({
     <Component
       {...rest}
       aria-current={isCurrent ? 'page' : undefined}
-      className={navLinkVariants({ variant })}
+      className={navLinkVariants({ variant, size })}
     >
       {children}
     </Component>

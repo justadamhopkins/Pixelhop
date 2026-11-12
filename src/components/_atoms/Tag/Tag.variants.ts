@@ -6,9 +6,9 @@ export const tagVariants = cva({
   variants: {
     variant: {
       primary: 'border-ink bg-transparent text-ink',
-      green: 'border-ink bg-accent-green text-ink',
-      blue: 'border-ink bg-accent-blue text-ink',
-      pink: 'border-ink bg-accent-pink text-ink',
+      accentGreen: 'border-ink bg-accent-green text-ink',
+      accentBlue: 'border-ink bg-accent-blue text-ink',
+      accentPink: 'border-ink bg-accent-pink text-ink',
     },
   },
   defaultVariants: { variant: 'primary' },

@@ -6,8 +6,8 @@ export const stickerVariants = cva({
   variants: {
     variant: {
       primary: 'border-ink bg-primary text-ink',
-      pink: 'border-ink bg-accent-pink text-ink',
-      paper: 'border-ink bg-surface text-ink',
+      accentPink: 'border-ink bg-accent-pink text-ink',
+      secondary: 'border-ink bg-surface text-ink',
     },
     tilt: { left: '-rotate-3', right: 'rotate-3' },
     case: {

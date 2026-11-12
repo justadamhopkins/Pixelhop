@@ -3,13 +3,14 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const headingVariants = cva({
   variants: {
-    variant: {
-      primary: 'type-h2',
+    variant: { primary: '' },
+    size: {
       display: 'type-display',
+      h2: 'type-h2',
       h3: 'type-h3',
     },
   },
-  defaultVariants: { variant: 'primary' },
+  defaultVariants: { variant: 'primary', size: 'h2' },
 });
 
 export type THeadingVariants = VariantsOf<typeof headingVariants>;

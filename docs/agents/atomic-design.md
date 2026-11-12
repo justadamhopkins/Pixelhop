@@ -16,9 +16,28 @@ Components live in `src/components/_atoms`, `_molecules`, `_organisms`, `_templa
 - Every component at every level is variant based. Its styles live in a class recipe file (`<Name>.variants.ts`) with a `variant` that has a `primary` option, set in `defaultVariants`. Change appearance by adding a variant, never with `className`. See [Class recipe](class-recipe.md).
 - Components never accept `className`. `TPolymorphicProps` already drops it; non-polymorphic props wrap native props in `TWithoutClassName<…>` (`@typings/utils`). Don't hand-write `className?: never`.
 - Type `children` and other native props with React's prop types: `extends TWithoutClassName<ComponentPropsWithoutRef<'span'>>` (from `@typings/utils`) and spread `...rest` onto the element, or `PropsWithChildren` to require children. Never hand-write `children: ReactNode`.
+- Name variant options from the fixed list in [Variant naming](#variant-naming). Never invent a name.
 - Import only from the same level or lower. Atoms import no components. Molecules import atoms. Organisms import molecules, atoms or organisms.
 - One job per molecule. If it does two things, split it.
 - Atoms and molecules take content as props, never hard-coded copy or data fetching. Organisms and templates may fetch data.
 - Templates show structure with placeholder content. Test them with real content extremes in stories (short and long text, empty and full lists).
 - Name by what a component is, not where it's used (`Card`, not `HomepageCard`).
 - Not sure which level? Pick the lower one. Promote it when it grows.
+
+## Variant naming
+
+`variant` sets colour only. Its option keys are camelCase and come from this list:
+
+| Kind              | Names                                                       | Use                                                                                                  |
+| ----------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Emphasis          | `primary`, `secondary`, `tertiary`                          | Decreasing emphasis. `primary` is the default look. `secondary` is the `bg-surface` (paper) version. |
+| Background        | `on<Token>`: `onInk`, `onPrimary`                           | The component sits on that token's background. Combine with emphasis when needed: `secondaryOnInk`.  |
+| Decorative colour | `accent<Colour>`: `accentPink`, `accentGreen`, `accentBlue` | Named after the theme token (`bg-accent-pink`).                                                      |
+
+Anything that isn't colour gets its own axis, never `variant`:
+
+- `size`: dimensions or type scale (`sm`/`md`/`lg`, or `display`/`h2`/`h3` for headings).
+- `layout`: which parts render or how they're arranged (Logo `full`/`mark`/`wordmark`).
+- Booleans start with `is`/`has` (`hasShadow`).
+
+Before adding an option, check whether an existing name fits. A new colour needs a theme token first, then an `accent<Colour>` option.

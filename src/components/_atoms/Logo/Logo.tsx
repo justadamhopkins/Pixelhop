@@ -4,8 +4,8 @@ export interface ILogoProps extends TLogoVariants {
   label?: string;
 }
 
-export const Logo = ({ label, variant = 'primary', tone }: ILogoProps) => {
-  const classNames = logoVariants({ variant, tone });
+export const Logo = ({ label, variant, layout = 'full' }: ILogoProps) => {
+  const classNames = logoVariants({ variant, layout });
   const ariaProps = label
     ? { role: 'img', 'aria-label': label }
     : { 'aria-hidden': true };
@@ -15,7 +15,7 @@ export const Logo = ({ label, variant = 'primary', tone }: ILogoProps) => {
       {...ariaProps}
       className={classNames.root}
     >
-      {variant !== 'wordmark' && (
+      {layout !== 'wordmark' && (
         <svg
           viewBox="0 0 40 40"
           className={classNames.mark}
@@ -58,7 +58,7 @@ export const Logo = ({ label, variant = 'primary', tone }: ILogoProps) => {
           />
         </svg>
       )}
-      {variant !== 'mark' && (
+      {layout !== 'mark' && (
         <span className={classNames.wordmark}>PIXELHOP</span>
       )}
     </span>

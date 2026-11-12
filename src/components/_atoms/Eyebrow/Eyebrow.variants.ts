@@ -6,7 +6,7 @@ export const eyebrowVariants = cva({
   variants: {
     variant: {
       primary: 'text-ink before:bg-current',
-      'on-ink': 'text-primary before:bg-current',
+      onInk: 'text-primary before:bg-current',
     },
   },
   defaultVariants: { variant: 'primary' },

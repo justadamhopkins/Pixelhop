@@ -169,7 +169,7 @@ const FoundationsPage = () => {
           </a>
         </div>
         <div className="bg-ink p-space-l gap-space-l flex flex-wrap items-center">
-          <Button variant="on-ink">Button on ink</Button>
+          <Button variant="onInk">Button on ink</Button>
         </div>
       </section>
 
@@ -230,15 +230,15 @@ const FoundationsPage = () => {
           <Tile size="md" />
           <Tile size="lg" />
           <Tile
-            variant="paper"
+            variant="secondary"
             size="sm"
           />
           <Tile
-            variant="paper"
+            variant="secondary"
             size="md"
           />
           <Tile
-            variant="paper"
+            variant="secondary"
             size="lg"
           />
           <Tile hasShadow />
@@ -285,9 +285,9 @@ const FoundationsPage = () => {
           </Button>
         </div>
         <div className="bg-ink p-space-l gap-space-l flex flex-wrap items-center">
-          <Button variant="on-ink">On ink lg</Button>
+          <Button variant="onInk">On ink lg</Button>
           <Button
-            variant="on-ink"
+            variant="onInk"
             size="md"
           >
             On ink md
@@ -331,25 +331,25 @@ const FoundationsPage = () => {
         <nav className="divide-ink flex max-w-xs flex-col divide-y-3">
           <NavLink
             href="/"
-            variant="large"
+            size="lg"
           >
             Work
           </NavLink>
           <NavLink
             href="/"
-            variant="large"
+            size="lg"
           >
             Services
           </NavLink>
           <NavLink
             href="/"
-            variant="large"
+            size="lg"
           >
             About
           </NavLink>
           <NavLink
             href="/"
-            variant="large"
+            size="lg"
           >
             Contact
           </NavLink>
@@ -371,18 +371,18 @@ const FoundationsPage = () => {
           <Eyebrow as="h2">02 Services</Eyebrow>
         </div>
         <div className="bg-ink p-space-l">
-          <Eyebrow variant="on-ink">02 Services</Eyebrow>
+          <Eyebrow variant="onInk">02 Services</Eyebrow>
         </div>
       </section>
 
       <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Heading</h2>
-        <Heading variant="display">Display</Heading>
+        <Heading size="display">Display</Heading>
         <Heading>Heading 2</Heading>
-        <Heading variant="h3">Heading 3</Heading>
+        <Heading size="h3">Heading 3</Heading>
         <Heading
           as="h1"
-          variant="h3"
+          size="h3"
         >
           h1 with the h3 look
         </Heading>
@@ -390,22 +390,22 @@ const FoundationsPage = () => {
 
       <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Highlight</h2>
-        <Heading variant="display">
+        <Heading size="display">
           Your first proper website. <Highlight>Fast.</Highlight>
         </Heading>
         <div className="bg-accent-blue p-space-l">
-          <Heading variant="display">
+          <Heading size="display">
             Your first proper website.{' '}
-            <Highlight variant="paper">Fast.</Highlight>
+            <Highlight variant="secondary">Fast.</Highlight>
           </Heading>
         </div>
         <div className="bg-ink p-space-l text-surface">
-          <Heading variant="display">
+          <Heading size="display">
             Your first proper website. <Highlight>Fast.</Highlight>
           </Heading>
         </div>
         <div className="max-w-xs">
-          <Heading variant="display">
+          <Heading size="display">
             Your first <Highlight>proper website.</Highlight>
           </Heading>
         </div>
@@ -415,21 +415,21 @@ const FoundationsPage = () => {
         <h2 className="type-label">Tag</h2>
         <div className="gap-space-m flex flex-wrap items-center">
           <Tag>Primary</Tag>
-          <Tag variant="green">Green</Tag>
-          <Tag variant="blue">Blue</Tag>
-          <Tag variant="pink">Pink</Tag>
+          <Tag variant="accentGreen">Green</Tag>
+          <Tag variant="accentBlue">Blue</Tag>
+          <Tag variant="accentPink">Pink</Tag>
         </div>
         <ul className="flex flex-wrap gap-2.5">
           <Tag as="li">Branding</Tag>
           <Tag
             as="li"
-            variant="green"
+            variant="accentGreen"
           >
             Web design
           </Tag>
           <Tag
             as="li"
-            variant="blue"
+            variant="accentBlue"
           >
             Next.js
           </Tag>
@@ -441,13 +441,13 @@ const FoundationsPage = () => {
         <div className="gap-space-l p-space-s flex flex-wrap items-center">
           <Sticker>Launching soon</Sticker>
           <Sticker
-            variant="pink"
+            variant="accentPink"
             tilt="right"
           >
             Sample quote
           </Sticker>
           <Sticker
-            variant="paper"
+            variant="secondary"
             case="sentence"
           >
             Fast turnaround: chat to launch
@@ -459,12 +459,12 @@ const FoundationsPage = () => {
         <h2 className="type-label">Logo</h2>
         <div className="gap-space-l flex flex-wrap items-center">
           <Logo />
-          <Logo variant="mark" />
-          <Logo variant="wordmark" />
+          <Logo layout="mark" />
+          <Logo layout="wordmark" />
           <Logo label="Pixelhop" />
         </div>
         <div className="bg-ink p-space-l text-surface">
-          <Logo tone="reversed" />
+          <Logo variant="onInk" />
         </div>
       </section>
 

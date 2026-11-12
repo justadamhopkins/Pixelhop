@@ -9,21 +9,21 @@ export const logoVariants = sva({
     wordmark: 'font-heading text-h3',
   },
   variants: {
-    variant: { primary: {}, mark: {}, wordmark: {} },
-    tone: {
+    variant: {
       primary: {
         shadow: 'fill-ink',
         face: 'fill-primary stroke-ink',
         pixel: 'fill-ink',
       },
-      reversed: {
+      onInk: {
         shadow: 'fill-surface',
         face: 'fill-primary stroke-ink',
         pixel: 'fill-ink',
       },
     },
+    layout: { full: {}, mark: {}, wordmark: {} },
   },
-  defaultVariants: { variant: 'primary', tone: 'primary' },
+  defaultVariants: { variant: 'primary', layout: 'full' },
 });
 
 export type TLogoVariants = VariantsOf<typeof logoVariants>;

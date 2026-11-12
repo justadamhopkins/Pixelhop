@@ -11,6 +11,7 @@ export type THeadingProps<C extends ElementType = 'h2'> = TPolymorphicProps<
 export const Heading = <C extends ElementType = 'h2'>({
   as,
   variant,
+  size,
   children,
   ...rest
 }: THeadingProps<C>) => {
@@ -19,7 +20,7 @@ export const Heading = <C extends ElementType = 'h2'>({
   return (
     <Component
       {...rest}
-      className={headingVariants({ variant })}
+      className={headingVariants({ variant, size })}
     >
       {children}
     </Component>

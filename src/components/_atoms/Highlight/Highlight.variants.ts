@@ -6,7 +6,7 @@ export const highlightVariants = cva({
   variants: {
     variant: {
       primary: 'bg-primary text-ink',
-      paper: 'bg-surface text-ink',
+      secondary: 'bg-surface text-ink',
     },
   },
   defaultVariants: { variant: 'primary' },

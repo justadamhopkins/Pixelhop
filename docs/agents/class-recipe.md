@@ -5,7 +5,7 @@ Variant classes use `@lynstack/class-recipe`. Full rules and examples: the `clas
 - Import `cx`, `cva`, `sva` from `src/libs/classRecipe/recipe.ts`, never from the package. The local ones merge Tailwind conflicts with tailwind-merge.
 - `cva`: one element with variants. `sva`: several elements sharing variants, keyed by `slots`.
 - Name each recipe export `<name>Variants` (`buttonVariants`, `browserFrameVariants`), never `<name>Recipe`.
-- Never put colour classes in `base` (`bg-*`, `text-<colour>`, `border-<colour>`, `fill-*`, `stroke-*`, `shadow-<colour>`, `before:bg-current`, and their `hover:`/`active:`/`disabled:`/`aria-[…]:` forms). Put them in the `primary` option of `variant`, and every sibling option sets its own. Sizes and widths (`border-3`, `text-body`, `shadow-md`) are not colours. In `sva`, put them in the slots of each option; if `variant` is structural (Logo), use the colour axis (`tone`).
+- Never put colour classes in `base` (`bg-*`, `text-<colour>`, `border-<colour>`, `fill-*`, `stroke-*`, `shadow-<colour>`, `before:bg-current`, and their `hover:`/`active:`/`disabled:`/`aria-[…]:` forms). Put them in the `primary` option of `variant`, and every sibling option sets its own. Sizes and widths (`border-3`, `text-body`, `shadow-md`) are not colours. In `sva`, put them in the slots of each option. `variant` is only for colour, so non-colour options go on `size` or `layout` (see [Variant naming](atomic-design.md#variant-naming)).
 - Always set `variants`, even if empty (`variants: {}`).
 - Set `defaultVariants` for every non-boolean variant, or callers must pass it.
 - `null` is not a valid variant value; use `''` (or `{}` in `sva`) for an option with no classes.

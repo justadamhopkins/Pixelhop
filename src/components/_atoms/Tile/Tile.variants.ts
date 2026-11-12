@@ -6,7 +6,7 @@ export const tileVariants = cva({
   variants: {
     variant: {
       primary: 'border-ink bg-primary',
-      paper: 'border-ink bg-surface',
+      secondary: 'border-ink bg-surface',
     },
     size: { sm: 'size-11', md: 'size-14', lg: 'size-16' },
     hasShadow: { true: 'shadow-sm' },

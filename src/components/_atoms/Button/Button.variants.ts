@@ -7,7 +7,7 @@ export const buttonVariants = cva({
     variant: {
       primary: 'border-ink bg-primary text-ink disabled:bg-surface',
       secondary: 'border-ink bg-surface text-ink disabled:bg-surface',
-      'on-ink':
+      onInk:
         'border-ink bg-primary text-ink shadow-primary disabled:bg-surface',
     },
     size: { lg: 'min-h-14 px-6', md: 'min-h-12 px-5' },
