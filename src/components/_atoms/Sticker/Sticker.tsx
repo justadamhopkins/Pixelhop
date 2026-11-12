@@ -1,20 +1,25 @@
 import { type VariantsOf } from '@lynstack/class-recipe';
-import { type ReactNode } from 'react';
+import { type ComponentPropsWithoutRef } from 'react';
 
-import { stickerRecipe } from './Sticker.variants';
+import { stickerVariants } from './Sticker.variants';
 
-export interface IStickerProps extends VariantsOf<typeof stickerRecipe> {
-  children: ReactNode;
-}
+export interface IStickerProps
+  extends
+    VariantsOf<typeof stickerVariants>,
+    Omit<ComponentPropsWithoutRef<'span'>, 'className'> {}
 
 export const Sticker = ({
   children,
   variant,
   tilt,
   case: textCase,
+  ...rest
 }: IStickerProps) => {
   return (
-    <span className={stickerRecipe({ variant, tilt, case: textCase })}>
+    <span
+      {...rest}
+      className={stickerVariants({ variant, tilt, case: textCase })}
+    >
       {children}
     </span>
   );

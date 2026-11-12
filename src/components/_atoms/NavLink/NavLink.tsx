@@ -2,11 +2,11 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
-import { navLinkRecipe } from './NavLink.variants';
+import { navLinkVariants } from './NavLink.variants';
 
 export type TNavLinkProps<C extends ElementType = 'a'> = TPolymorphicProps<
   C,
-  VariantsOf<typeof navLinkRecipe> & {
+  VariantsOf<typeof navLinkVariants> & {
     isCurrent?: boolean;
     className?: never;
   }
@@ -25,7 +25,7 @@ export const NavLink = <C extends ElementType = 'a'>({
     <Component
       {...rest}
       aria-current={isCurrent ? 'page' : undefined}
-      className={navLinkRecipe({ variant })}
+      className={navLinkVariants({ variant })}
     >
       {children}
     </Component>

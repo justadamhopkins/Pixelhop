@@ -1,13 +1,13 @@
 import { type VariantsOf } from '@lynstack/class-recipe';
 
-import { logoRecipe } from './Logo.variants';
+import { logoVariants } from './Logo.variants';
 
-export interface ILogoProps extends VariantsOf<typeof logoRecipe> {
+export interface ILogoProps extends VariantsOf<typeof logoVariants> {
   label?: string;
 }
 
 export const Logo = ({ label, variant = 'primary', tone }: ILogoProps) => {
-  const classNames = logoRecipe({ variant, tone });
+  const classNames = logoVariants({ variant, tone });
   const ariaProps = label
     ? { role: 'img', 'aria-label': label }
     : { 'aria-hidden': true };
@@ -35,28 +35,28 @@ export const Logo = ({ label, variant = 'primary', tone }: ILogoProps) => {
             width={33}
             height={33}
             strokeWidth={3}
-            className="fill-primary stroke-ink"
+            className={classNames.face}
           />
           <rect
             x={7}
             y={23}
             width={6}
             height={6}
-            className="fill-ink"
+            className={classNames.pixel}
           />
           <rect
             x={15}
             y={15}
             width={6}
             height={6}
-            className="fill-ink"
+            className={classNames.pixel}
           />
           <rect
             x={23}
             y={7}
             width={6}
             height={6}
-            className="fill-ink"
+            className={classNames.pixel}
           />
         </svg>
       )}

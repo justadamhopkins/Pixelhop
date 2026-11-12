@@ -1,12 +1,20 @@
 import { type VariantsOf } from '@lynstack/class-recipe';
-import { type ReactNode } from 'react';
+import { type ComponentPropsWithoutRef } from 'react';
 
-import { highlightRecipe } from './Highlight.variants';
+import { highlightVariants } from './Highlight.variants';
 
-export interface IHighlightProps extends VariantsOf<typeof highlightRecipe> {
-  children: ReactNode;
-}
+export interface IHighlightProps
+  extends
+    VariantsOf<typeof highlightVariants>,
+    Omit<ComponentPropsWithoutRef<'mark'>, 'className'> {}
 
-export const Highlight = ({ children, variant }: IHighlightProps) => {
-  return <mark className={highlightRecipe({ variant })}>{children}</mark>;
+export const Highlight = ({ children, variant, ...rest }: IHighlightProps) => {
+  return (
+    <mark
+      {...rest}
+      className={highlightVariants({ variant })}
+    >
+      {children}
+    </mark>
+  );
 };

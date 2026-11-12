@@ -1,19 +1,25 @@
 import { type VariantsOf } from '@lynstack/class-recipe';
-import { type ReactNode } from 'react';
+import { type ComponentPropsWithoutRef } from 'react';
 
-import { browserFrameRecipe } from './BrowserFrame.variants';
+import { browserFrameVariants } from './BrowserFrame.variants';
 
-export interface IBrowserFrameProps extends VariantsOf<
-  typeof browserFrameRecipe
-> {
-  children: ReactNode;
-}
+export interface IBrowserFrameProps
+  extends
+    VariantsOf<typeof browserFrameVariants>,
+    Omit<ComponentPropsWithoutRef<'div'>, 'className'> {}
 
-export const BrowserFrame = ({ children, variant }: IBrowserFrameProps) => {
-  const classNames = browserFrameRecipe({ variant });
+export const BrowserFrame = ({
+  children,
+  variant,
+  ...rest
+}: IBrowserFrameProps) => {
+  const classNames = browserFrameVariants({ variant });
 
   return (
-    <div className={classNames.root}>
+    <div
+      {...rest}
+      className={classNames.root}
+    >
       <div
         aria-hidden="true"
         className={classNames.bar}

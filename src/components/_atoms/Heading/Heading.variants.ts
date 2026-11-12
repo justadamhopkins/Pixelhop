@@ -1,6 +1,6 @@
 import { cva } from '@libs/classRecipe/recipe';
 
-export const headingRecipe = cva({
+export const headingVariants = cva({
   variants: {
     variant: {
       primary: 'type-h2',

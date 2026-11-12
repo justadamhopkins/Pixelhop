@@ -1,12 +1,12 @@
 import { cva } from '@libs/classRecipe/recipe';
 
-export const stickerRecipe = cva({
-  base: 'inline-block border-3 border-ink px-3.5 py-2 font-body text-small font-bold text-ink shadow-sm',
+export const stickerVariants = cva({
+  base: 'inline-block border-3 px-3.5 py-2 font-body text-small font-bold shadow-sm',
   variants: {
     variant: {
-      primary: 'bg-primary',
-      pink: 'bg-accent-pink',
-      paper: 'bg-surface',
+      primary: 'border-ink bg-primary text-ink',
+      pink: 'border-ink bg-accent-pink text-ink',
+      paper: 'border-ink bg-surface text-ink',
     },
     tilt: { left: '-rotate-3', right: 'rotate-3' },
     case: {

@@ -2,11 +2,11 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
-import { eyebrowRecipe } from './Eyebrow.variants';
+import { eyebrowVariants } from './Eyebrow.variants';
 
 export type TEyebrowProps<C extends ElementType = 'span'> = TPolymorphicProps<
   C,
-  VariantsOf<typeof eyebrowRecipe> & { className?: never }
+  VariantsOf<typeof eyebrowVariants> & { className?: never }
 >;
 
 export const Eyebrow = <C extends ElementType = 'span'>({
@@ -20,7 +20,7 @@ export const Eyebrow = <C extends ElementType = 'span'>({
   return (
     <Component
       {...rest}
-      className={eyebrowRecipe({ variant })}
+      className={eyebrowVariants({ variant })}
     >
       {children}
     </Component>

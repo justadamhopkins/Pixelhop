@@ -1,6 +1,6 @@
 import { cva } from '@libs/classRecipe/recipe';
 
-export const iconRecipe = cva({
+export const iconVariants = cva({
   base: 'shrink-0',
   variants: {
     variant: { primary: '' },

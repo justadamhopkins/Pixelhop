@@ -2,11 +2,11 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
-import { buttonRecipe } from './Button.variants';
+import { buttonVariants } from './Button.variants';
 
 export type TButtonProps<C extends ElementType = 'button'> = TPolymorphicProps<
   C,
-  VariantsOf<typeof buttonRecipe> & { className?: never }
+  VariantsOf<typeof buttonVariants> & { className?: never }
 >;
 
 export const Button = <C extends ElementType = 'button'>({
@@ -22,7 +22,7 @@ export const Button = <C extends ElementType = 'button'>({
     <Component
       {...(Component === 'button' && { type: 'button' })}
       {...rest}
-      className={buttonRecipe({ variant, size })}
+      className={buttonVariants({ variant, size })}
     >
       {children}
     </Component>

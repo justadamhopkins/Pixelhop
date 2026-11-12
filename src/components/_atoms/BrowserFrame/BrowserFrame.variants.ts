@@ -1,12 +1,20 @@
 import { sva } from '@libs/classRecipe/recipe';
 
-export const browserFrameRecipe = sva({
+export const browserFrameVariants = sva({
   slots: ['root', 'bar', 'dot', 'body'],
   base: {
-    root: 'border-3 border-ink bg-surface shadow-md',
-    bar: 'flex gap-1.5 border-b-3 border-ink px-2 py-1.5',
-    dot: 'size-2.5 border-3 border-ink first:bg-ink',
+    root: 'border-3 shadow-md',
+    bar: 'flex gap-1.5 border-b-3 px-2 py-1.5',
+    dot: 'size-2.5 border-3',
   },
-  variants: { variant: { primary: {} } },
+  variants: {
+    variant: {
+      primary: {
+        root: 'border-ink bg-surface',
+        bar: 'border-ink',
+        dot: 'border-ink first:bg-ink',
+      },
+    },
+  },
   defaultVariants: { variant: 'primary' },
 });

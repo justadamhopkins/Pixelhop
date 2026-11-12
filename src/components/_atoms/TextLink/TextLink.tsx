@@ -2,11 +2,11 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
-import { textLinkRecipe } from './TextLink.variants';
+import { textLinkVariants } from './TextLink.variants';
 
 export type TTextLinkProps<C extends ElementType = 'a'> = TPolymorphicProps<
   C,
-  VariantsOf<typeof textLinkRecipe> & { className?: never }
+  VariantsOf<typeof textLinkVariants> & { className?: never }
 >;
 
 export const TextLink = <C extends ElementType = 'a'>({
@@ -20,7 +20,7 @@ export const TextLink = <C extends ElementType = 'a'>({
   return (
     <Component
       {...rest}
-      className={textLinkRecipe({ variant })}
+      className={textLinkVariants({ variant })}
     >
       {children}
     </Component>

@@ -1,7 +1,7 @@
 import { sva } from '@libs/classRecipe/recipe';
 
-export const logoRecipe = sva({
-  slots: ['root', 'mark', 'shadow', 'wordmark'],
+export const logoVariants = sva({
+  slots: ['root', 'mark', 'shadow', 'face', 'pixel', 'wordmark'],
   base: {
     root: 'inline-flex items-center gap-3',
     mark: 'size-10 shrink-0',
@@ -10,8 +10,16 @@ export const logoRecipe = sva({
   variants: {
     variant: { primary: {}, mark: {}, wordmark: {} },
     tone: {
-      primary: { shadow: 'fill-ink' },
-      reversed: { shadow: 'fill-surface' },
+      primary: {
+        shadow: 'fill-ink',
+        face: 'fill-primary stroke-ink',
+        pixel: 'fill-ink',
+      },
+      reversed: {
+        shadow: 'fill-surface',
+        face: 'fill-primary stroke-ink',
+        pixel: 'fill-ink',
+      },
     },
   },
   defaultVariants: { variant: 'primary', tone: 'primary' },

@@ -1,13 +1,13 @@
 import { cva } from '@libs/classRecipe/recipe';
 
-export const tagRecipe = cva({
-  base: 'inline-block border-3 border-ink px-2.5 py-1.25 font-body text-small font-bold text-ink',
+export const tagVariants = cva({
+  base: 'inline-block border-3 px-2.5 py-1.25 font-body text-small font-bold',
   variants: {
     variant: {
-      primary: 'bg-transparent',
-      green: 'bg-accent-green',
-      blue: 'bg-accent-blue',
-      pink: 'bg-accent-pink',
+      primary: 'border-ink bg-transparent text-ink',
+      green: 'border-ink bg-accent-green text-ink',
+      blue: 'border-ink bg-accent-blue text-ink',
+      pink: 'border-ink bg-accent-pink text-ink',
     },
   },
   defaultVariants: { variant: 'primary' },
