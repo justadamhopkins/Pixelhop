@@ -1,3 +1,4 @@
+import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
 import {
@@ -8,7 +9,7 @@ import {
 export interface IBrowserFrameProps
   extends
     TBrowserFrameVariants,
-    Omit<ComponentPropsWithoutRef<'div'>, 'className'> {}
+    TWithoutClassName<ComponentPropsWithoutRef<'div'>> {}
 
 export const BrowserFrame = ({
   children,

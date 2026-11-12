@@ -5,7 +5,7 @@ import { type THeadingVariants, headingVariants } from './Heading.variants';
 
 export type THeadingProps<C extends ElementType = 'h2'> = TPolymorphicProps<
   C,
-  THeadingVariants & { className?: never }
+  THeadingVariants
 >;
 
 export const Heading = <C extends ElementType = 'h2'>({

@@ -5,7 +5,7 @@ import { type TButtonVariants, buttonVariants } from './Button.variants';
 
 export type TButtonProps<C extends ElementType = 'button'> = TPolymorphicProps<
   C,
-  TButtonVariants & { className?: never }
+  TButtonVariants
 >;
 
 export const Button = <C extends ElementType = 'button'>({

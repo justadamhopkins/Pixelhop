@@ -7,7 +7,6 @@ export type TNavLinkProps<C extends ElementType = 'a'> = TPolymorphicProps<
   C,
   TNavLinkVariants & {
     isCurrent?: boolean;
-    className?: never;
   }
 >;
 

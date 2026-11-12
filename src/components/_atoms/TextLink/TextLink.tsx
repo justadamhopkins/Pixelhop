@@ -5,7 +5,7 @@ import { type TTextLinkVariants, textLinkVariants } from './TextLink.variants';
 
 export type TTextLinkProps<C extends ElementType = 'a'> = TPolymorphicProps<
   C,
-  TTextLinkVariants & { className?: never }
+  TTextLinkVariants
 >;
 
 export const TextLink = <C extends ElementType = 'a'>({

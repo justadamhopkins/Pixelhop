@@ -5,7 +5,7 @@ import { type TEyebrowVariants, eyebrowVariants } from './Eyebrow.variants';
 
 export type TEyebrowProps<C extends ElementType = 'span'> = TPolymorphicProps<
   C,
-  TEyebrowVariants & { className?: never }
+  TEyebrowVariants
 >;
 
 export const Eyebrow = <C extends ElementType = 'span'>({

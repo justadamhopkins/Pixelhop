@@ -1,3 +1,4 @@
+import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
 import { type TStickerVariants, stickerVariants } from './Sticker.variants';
@@ -5,7 +6,7 @@ import { type TStickerVariants, stickerVariants } from './Sticker.variants';
 export interface IStickerProps
   extends
     TStickerVariants,
-    Omit<ComponentPropsWithoutRef<'span'>, 'className'> {}
+    TWithoutClassName<ComponentPropsWithoutRef<'span'>> {}
 
 export const Sticker = ({
   children,

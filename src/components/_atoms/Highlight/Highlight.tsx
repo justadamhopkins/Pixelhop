@@ -1,3 +1,4 @@
+import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
 import {
@@ -8,7 +9,7 @@ import {
 export interface IHighlightProps
   extends
     THighlightVariants,
-    Omit<ComponentPropsWithoutRef<'mark'>, 'className'> {}
+    TWithoutClassName<ComponentPropsWithoutRef<'mark'>> {}
 
 export const Highlight = ({ children, variant, ...rest }: IHighlightProps) => {
   return (

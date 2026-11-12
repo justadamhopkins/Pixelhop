@@ -5,7 +5,7 @@ import { type TTagVariants, tagVariants } from './Tag.variants';
 
 export type TTagProps<C extends ElementType = 'span'> = TPolymorphicProps<
   C,
-  TTagVariants & { className?: never }
+  TTagVariants
 >;
 
 export const Tag = <C extends ElementType = 'span'>({
