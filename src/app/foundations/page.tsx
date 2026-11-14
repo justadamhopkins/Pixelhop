@@ -67,7 +67,7 @@ const SHADOWS = [
   { name: 'shadow-lg', className: 'shadow-lg' },
 ];
 
-const ICON_SIZES = ['sm', 'md', 'lg', 'xl'] as const;
+const ICON_SIZES = ['inherit', 'sm', 'md', 'lg', 'xl'] as const;
 
 const FoundationsPage = () => {
   return (
@@ -251,7 +251,7 @@ const FoundationsPage = () => {
             With icon
             <Icon
               name="arrow-right"
-              size="sm"
+              size="inherit"
             />
           </Button>
           <Button
@@ -286,7 +286,7 @@ const FoundationsPage = () => {
             With icon
             <Icon
               name="arrow-right"
-              size="sm"
+              size="inherit"
             />
           </TextLink>
           <TextLink
