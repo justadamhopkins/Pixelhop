@@ -31,9 +31,7 @@ export type TIconName = keyof typeof INLINE_ICON_MAP;
 export const ICON_NAMES = Object.keys(INLINE_ICON_MAP) as TIconName[];
 
 export interface IIconProps
-  extends
-    Omit<TIconVariants, 'turn'>,
-    TWithoutClassName<ComponentPropsWithoutRef<'svg'>> {
+  extends TIconVariants, TWithoutClassName<ComponentPropsWithoutRef<'svg'>> {
   name: TIconName;
   /** Accessible name. Without it the icon is hidden from assistive tech. */
   label?: string;
@@ -44,14 +42,12 @@ export const Icon = ({ name, label, variant, size, ...rest }: IIconProps) => {
   const ariaProps = label
     ? { role: 'img', 'aria-label': label }
     : { 'aria-hidden': true };
-  // The process arrow points down once steps stack below `md`.
-  const turn = name === 'process-arrow' ? 'belowMd' : 'none';
 
   return (
     <IconComponent
       {...ariaProps}
       {...rest}
-      className={iconVariants({ variant, size, turn })}
+      className={iconVariants({ variant, size })}
     />
   );
 };
