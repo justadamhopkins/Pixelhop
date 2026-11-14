@@ -6,7 +6,7 @@ export const navLinkVariants = cva({
   variants: {
     variant: { primary: 'hover:bg-primary' },
     size: {
-      md: 'inline-flex min-h-11 items-center border-3 px-3 font-body text-body font-bold',
+      md: 'inline-flex items-center border-3 px-3 py-1.75 font-body text-body font-bold',
       lg: 'block py-3 type-h3',
     },
   },

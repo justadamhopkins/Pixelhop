@@ -13,6 +13,7 @@ Components live in `src/components/_atoms`, `_molecules`, `_organisms`, `_templa
 ## Rules
 
 - Components only set internal spacing (padding, gap). Never external spacing (margin, positioning, width in a layout). The parent sets layout, so each component can be composed anywhere.
+- Size components with padding, so they grow with fluid type. Convert a design's height to vertical padding: (height − borders − line height) / 2 at the smallest font size. Use `min-h-*` only when padding can't do it. Never set `max-h-*` or fixed `w-*`/`h-*` on a component. A `min-w-*` floor is fine (Button has `min-w-24`).
 - Every component at every level is variant based. Its styles live in a class recipe file (`<Name>.variants.ts`) with a `variant` that has a `primary` option, set in `defaultVariants`. Change appearance by adding a variant, never with `className`. See [Class recipe](class-recipe.md).
 - Components never accept `className`. `TPolymorphicProps` already drops it; non-polymorphic props wrap native props in `TWithoutClassName<…>` (`@typings/utils`). Don't hand-write `className?: never`.
 - Type `children` and other native props with React's prop types: `extends TWithoutClassName<ComponentPropsWithoutRef<'span'>>` (from `@typings/utils`) and spread `...rest` onto the element, or `PropsWithChildren` to require children. Never hand-write `children: ReactNode`.
