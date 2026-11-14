@@ -28,6 +28,8 @@ const INLINE_ICON_MAP = {
 
 export type TIconName = keyof typeof INLINE_ICON_MAP;
 
+export const ICON_NAMES = Object.keys(INLINE_ICON_MAP) as TIconName[];
+
 export interface IIconProps
   extends
     Omit<TIconVariants, 'turn'>,

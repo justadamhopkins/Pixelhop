@@ -1,1 +1,1 @@
-export { Icon, type IIconProps, type TIconName } from './Icon';
+export { ICON_NAMES, Icon, type IIconProps, type TIconName } from './Icon';

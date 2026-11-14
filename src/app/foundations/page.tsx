@@ -3,7 +3,7 @@ import { Button } from '@atoms/Button';
 import { Eyebrow } from '@atoms/Eyebrow';
 import { Heading } from '@atoms/Heading';
 import { Highlight } from '@atoms/Highlight';
-import { Icon, type TIconName } from '@atoms/Icon';
+import { ICON_NAMES, Icon } from '@atoms/Icon';
 import { Logo } from '@atoms/Logo';
 import { NavLink } from '@atoms/NavLink';
 import { Sticker } from '@atoms/Sticker';
@@ -67,18 +67,7 @@ const SHADOWS = [
   { name: 'shadow-lg', className: 'shadow-lg' },
 ];
 
-const ICON_NAMES: TIconName[] = [
-  'arrow-right',
-  'arrow-up-right',
-  'menu',
-  'close',
-  'ai-native',
-  'fast-turnaround',
-  'direct-to-team',
-  'attention-to-detail',
-  'quote',
-  'process-arrow',
-];
+const ICON_SIZES = ['sm', 'md', 'lg', 'xl'] as const;
 
 const FoundationsPage = () => {
   return (
@@ -187,39 +176,33 @@ const FoundationsPage = () => {
 
       <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Icon</h2>
-        <ul className="gap-space-m flex flex-wrap items-center">
+        <ul className="gap-space-m grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {ICON_NAMES.map(name => (
             <li
               key={name}
-              className="gap-space-xs flex flex-col items-start"
+              className="gap-space-xs border-ink p-space-s flex flex-col border-3"
             >
-              <Icon name={name} />
               <code className="type-small">{name}</code>
+              <div className="gap-space-s flex flex-wrap items-end">
+                {ICON_SIZES.map(size => (
+                  <Icon
+                    key={size}
+                    name={name}
+                    size={size}
+                  />
+                ))}
+              </div>
             </li>
           ))}
         </ul>
-        <div className="gap-space-m flex flex-wrap items-end">
-          <Icon
-            name="arrow-right"
-            size="sm"
-          />
-          <Icon
-            name="arrow-right"
-            size="md"
-          />
-          <Icon
-            name="arrow-right"
-            size="lg"
-          />
-          <Icon
-            name="arrow-right"
-            size="xl"
-          />
-          <Icon
-            name="quote"
-            size="lg"
-            label="Quote"
-          />
+        <div className="gap-space-m bg-ink p-space-s text-surface flex flex-wrap items-end">
+          {ICON_NAMES.map(name => (
+            <Icon
+              key={name}
+              name={name}
+              size="lg"
+            />
+          ))}
         </div>
       </section>
 
