@@ -2,7 +2,7 @@
 
 import { varlockNextConfigPlugin } from '@varlock/nextjs-integration/plugin';
 
-import svgoConfig from './svgo.config.ts';
+import svgoConfig from './svgo.config.mts';
 
 /**
  * @type {import('next').NextConfig}
