@@ -1,41 +1,55 @@
-import { type ComponentType } from 'react';
+import { type TWithoutClassName } from '@typings/utils';
+import { type ComponentPropsWithoutRef } from 'react';
 
-import { type IIconGlyphProps } from './IconBase';
-import {
-  AiNativeIcon,
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  AttentionToDetailIcon,
-  CloseIcon,
-  DirectToTeamIcon,
-  FastTurnaroundIcon,
-  MenuIcon,
-  ProcessArrowIcon,
-  QuoteIcon,
-} from './icons';
+import { type TIconVariants, iconVariants } from './Icon.variants';
+import AiNative from './icons/ai-native.inline.svg';
+import ArrowRight from './icons/arrow-right.inline.svg';
+import ArrowUpRight from './icons/arrow-up-right.inline.svg';
+import AttentionToDetail from './icons/attention-to-detail.inline.svg';
+import Close from './icons/close.inline.svg';
+import DirectToTeam from './icons/direct-to-team.inline.svg';
+import FastTurnaround from './icons/fast-turnaround.inline.svg';
+import Menu from './icons/menu.inline.svg';
+import ProcessArrow from './icons/process-arrow.inline.svg';
+import Quote from './icons/quote.inline.svg';
 
-const ICONS = {
-  'ai-native': AiNativeIcon,
-  'arrow-right': ArrowRightIcon,
-  'arrow-up-right': ArrowUpRightIcon,
-  'attention-to-detail': AttentionToDetailIcon,
-  close: CloseIcon,
-  'direct-to-team': DirectToTeamIcon,
-  'fast-turnaround': FastTurnaroundIcon,
-  menu: MenuIcon,
-  'process-arrow': ProcessArrowIcon,
-  quote: QuoteIcon,
-} satisfies Record<string, ComponentType<IIconGlyphProps>>;
+const INLINE_ICON_MAP = {
+  'ai-native': AiNative,
+  'arrow-right': ArrowRight,
+  'arrow-up-right': ArrowUpRight,
+  'attention-to-detail': AttentionToDetail,
+  close: Close,
+  'direct-to-team': DirectToTeam,
+  'fast-turnaround': FastTurnaround,
+  menu: Menu,
+  'process-arrow': ProcessArrow,
+  quote: Quote,
+};
 
-export type TIconName = keyof typeof ICONS;
+export type TIconName = keyof typeof INLINE_ICON_MAP;
 
-export interface IIconProps extends IIconGlyphProps {
+export interface IIconProps
+  extends
+    Omit<TIconVariants, 'turn'>,
+    TWithoutClassName<ComponentPropsWithoutRef<'svg'>> {
   name: TIconName;
+  /** Accessible name. Without it the icon is hidden from assistive tech. */
+  label?: string;
 }
 
-/** Looks an icon up by name. Import a glyph from `./icons` directly to skip the lookup. */
-export const Icon = ({ name, ...rest }: IIconProps) => {
-  const Glyph = ICONS[name];
+export const Icon = ({ name, label, variant, size, ...rest }: IIconProps) => {
+  const IconComponent = INLINE_ICON_MAP[name];
+  const ariaProps = label
+    ? { role: 'img', 'aria-label': label }
+    : { 'aria-hidden': true };
+  // The process arrow points down once steps stack below `md`.
+  const turn = name === 'process-arrow' ? 'belowMd' : 'none';
 
-  return <Glyph {...rest} />;
+  return (
+    <IconComponent
+      {...ariaProps}
+      {...rest}
+      className={iconVariants({ variant, size, turn })}
+    />
+  );
 };
