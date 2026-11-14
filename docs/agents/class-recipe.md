@@ -4,6 +4,8 @@ Variant classes use `@lynstack/class-recipe`. Full rules and examples: the `clas
 
 - Import `cx`, `cva`, `sva` from `src/libs/classRecipe/recipe.ts`, never from the package. The local ones merge Tailwind conflicts with tailwind-merge.
 - `cva`: one element with variants. `sva`: several elements sharing variants, keyed by `slots`.
+- Name each recipe export `<name>Variants` (`buttonVariants`, `browserFrameVariants`), never `<name>Recipe`.
+- Never put colour classes in `base` (`bg-*`, `text-<colour>`, `border-<colour>`, `fill-*`, `stroke-*`, `shadow-<colour>`, `before:bg-current`, and their `hover:`/`active:`/`disabled:`/`aria-[…]:` forms). Put them in the `primary` option of `variant`, and every sibling option sets its own. Sizes and widths (`border-3`, `text-body`, `shadow-md`) are not colours. In `sva`, put them in the slots of each option. `variant` is only for colour, so non-colour options go on `size` or `layout` (see [Variant naming](atomic-design.md#variant-naming)).
 - Always set `variants`, even if empty (`variants: {}`).
 - Set `defaultVariants` for every non-boolean variant, or callers must pass it.
 - `null` is not a valid variant value; use `''` (or `{}` in `sva`) for an option with no classes.
@@ -18,7 +20,7 @@ Variant classes use `@lynstack/class-recipe`. Full rules and examples: the `clas
 - Share classes and variants with `composes`, not by copying config. The composing recipe only sets properties the composed one leaves alone.
 - Write the config inline in `cva(…)` / `sva(…)`. A config declared before the call must be `as const`. Fix every warning about undeclared names.
 - Keep class strings that never vary as module-level constants, not recipes.
-- Prop types: `VariantsOf<typeof recipe>` (`import type { VariantsOf } from '@lynstack/class-recipe'`, the only direct package import).
+- Prop types: export the type from the variants file, under the recipe: `export type TEyebrowVariants = VariantsOf<typeof eyebrowVariants>;` (`import { type VariantsOf } from '@lynstack/class-recipe'`, the only direct package import). Components import `type TEyebrowVariants` from `./Eyebrow.variants`, never `VariantsOf`.
 - Use `cx` only to add classes that set new properties: `cx(classNames.label, loading && 'invisible')`.
 
 ## Don't

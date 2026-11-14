@@ -1,3 +1,17 @@
+import { BrowserFrame } from '@atoms/BrowserFrame';
+import { Button } from '@atoms/Button';
+import { Eyebrow } from '@atoms/Eyebrow';
+import { Heading } from '@atoms/Heading';
+import { Highlight } from '@atoms/Highlight';
+import { ICON_NAMES, Icon } from '@atoms/Icon';
+import { Logo } from '@atoms/Logo';
+import { NavLink } from '@atoms/NavLink';
+import { Sticker } from '@atoms/Sticker';
+import { Tag } from '@atoms/Tag';
+import { TextLink } from '@atoms/TextLink';
+import { Tile } from '@atoms/Tile';
+import Link from 'next/link';
+
 const COLOURS = [
   { name: 'surface', palette: 'paper', className: 'bg-surface' },
   { name: 'ink', palette: 'ink', className: 'bg-ink' },
@@ -12,19 +26,6 @@ const COLOURS = [
   { name: 'on-selection', palette: 'ink', className: 'bg-on-selection' },
   { name: 'placeholder', palette: '60% ink', className: 'bg-placeholder' },
 ];
-
-const BUTTON_STATES = [
-  { name: 'Rest', className: 'shadow-md' },
-  { name: 'Hover', className: 'translate-0.75 shadow-xs' },
-  { name: 'Press', className: 'translate-1.5 shadow-none' },
-  {
-    name: 'Focus',
-    className: 'shadow-md outline-3 outline-offset-4 outline-focus',
-  },
-];
-
-const BUTTON_CLASS_NAME =
-  'type-body border-ink bg-primary text-on-primary px-m py-xs border-3';
 
 const TYPE = [
   { name: 'type-display', className: 'type-display', sample: 'Display' },
@@ -46,17 +47,17 @@ const TYPE = [
 ];
 
 const SPACING = [
-  { name: '3xs', className: 'w-3xs' },
-  { name: '2xs', className: 'w-2xs' },
-  { name: 'xs', className: 'w-xs' },
-  { name: 's', className: 'w-s' },
-  { name: 'm', className: 'w-m' },
-  { name: 'l', className: 'w-l' },
-  { name: 'xl', className: 'w-xl' },
-  { name: '2xl', className: 'w-2xl' },
-  { name: '3xl', className: 'w-3xl' },
-  { name: '2xl-3xl', className: 'w-2xl-3xl' },
-  { name: 's-xl', className: 'w-s-xl' },
+  { name: '3xs', className: 'w-space-3xs' },
+  { name: '2xs', className: 'w-space-2xs' },
+  { name: 'xs', className: 'w-space-xs' },
+  { name: 's', className: 'w-space-s' },
+  { name: 'm', className: 'w-space-m' },
+  { name: 'l', className: 'w-space-l' },
+  { name: 'xl', className: 'w-space-xl' },
+  { name: '2xl', className: 'w-space-2xl' },
+  { name: '3xl', className: 'w-space-3xl' },
+  { name: '2xl-3xl', className: 'w-space-2xl-3xl' },
+  { name: 's-xl', className: 'w-space-s-xl' },
 ];
 
 const SHADOWS = [
@@ -66,19 +67,21 @@ const SHADOWS = [
   { name: 'shadow-lg', className: 'shadow-lg' },
 ];
 
+const ICON_SIZES = ['inherit', 'sm', 'md', 'lg', 'xl'] as const;
+
 const FoundationsPage = () => {
   return (
-    <div className="max-w-content gap-2xl-3xl px-s-xl py-2xl-3xl mx-auto flex flex-col">
-      <section className="gap-m flex flex-col">
+    <div className="max-w-content gap-space-2xl-3xl px-space-s-xl py-space-2xl-3xl mx-auto flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Colour</h2>
-        <ul className="gap-s grid grid-cols-2 md:grid-cols-4">
+        <ul className="gap-space-s grid grid-cols-2 md:grid-cols-4">
           {COLOURS.map(({ name, palette, className }) => (
             <li
               key={name}
               className="border-ink border-3"
             >
               <div className={`border-ink h-20 border-b-3 ${className}`} />
-              <p className="type-small p-2xs flex flex-col">
+              <p className="type-small p-space-2xs flex flex-col">
                 <code>{name}</code>
                 <span>{palette}</span>
               </p>
@@ -87,13 +90,13 @@ const FoundationsPage = () => {
         </ul>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Type</h2>
         <ul className="flex flex-col">
           {TYPE.map(({ name, className, sample }) => (
             <li
               key={name}
-              className="gap-s border-ink py-xs flex flex-wrap items-baseline justify-between border-b-3"
+              className="gap-space-s border-ink py-space-xs flex flex-wrap items-baseline justify-between border-b-3"
             >
               <span className={className}>{sample}</span>
               <code className="type-small">{name}</code>
@@ -102,13 +105,13 @@ const FoundationsPage = () => {
         </ul>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Spacing</h2>
-        <ul className="gap-2xs flex flex-col">
+        <ul className="gap-space-2xs flex flex-col">
           {SPACING.map(({ name, className }) => (
             <li
               key={name}
-              className="gap-s flex items-center"
+              className="gap-space-s flex items-center"
             >
               <code className="type-small w-20">{name}</code>
               <div
@@ -119,19 +122,19 @@ const FoundationsPage = () => {
         </ul>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Edges and shadows</h2>
-        <ul className="gap-l grid grid-cols-1 sm:grid-cols-3">
+        <ul className="gap-space-l grid grid-cols-1 sm:grid-cols-3">
           {SHADOWS.map(({ name, className }) => (
             <li
               key={name}
-              className={`type-small border-ink bg-surface p-m border-3 ${className}`}
+              className={`type-small border-ink bg-surface p-space-m border-3 ${className}`}
             >
               {name}
             </li>
           ))}
         </ul>
-        <div className="border-ink bg-ink p-m text-on-ink shadow-primary gap-xs flex flex-col border-3 shadow-md">
+        <div className="border-ink bg-ink p-space-m text-on-ink shadow-primary gap-space-xs flex flex-col border-3 shadow-md">
           <h3 className="type-h3">Heading on ink</h3>
           <p>
             Text on ink with an <a href="/">inline link</a>.
@@ -139,50 +142,27 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Motion</h2>
         <p>
           Transitions run at 120ms and are instant when reduced motion is
           requested. Buttons slide into their shadow, cards lift 2px.
         </p>
-        <ul className="gap-l flex flex-wrap items-center">
-          {BUTTON_STATES.map(({ name, className }) => (
-            <li
-              key={name}
-              className="gap-xs flex flex-col items-start"
-            >
-              <code className="type-small">{name}</code>
-              <span className={`${BUTTON_CLASS_NAME} ${className}`}>
-                Button
-              </span>
-            </li>
-          ))}
-        </ul>
-        <div className="gap-l flex flex-wrap items-center">
-          <button
-            type="button"
-            className={`${BUTTON_CLASS_NAME} shadow-md transition hover:translate-0.75 hover:shadow-xs active:translate-1.5 active:shadow-none`}
-          >
-            Try me
-          </button>
+        <div className="gap-space-l flex flex-wrap items-center">
+          <Button>Try me</Button>
           <a
             href="/"
-            className="type-small border-ink bg-surface p-m border-3 no-underline shadow-md transition hover:-translate-y-0.5"
+            className="type-small border-ink bg-surface p-space-m border-3 no-underline shadow-md transition hover:-translate-y-0.5"
           >
             Card lifts 2px
           </a>
         </div>
-        <div className="bg-ink p-l gap-l flex flex-wrap items-center">
-          <button
-            type="button"
-            className={`${BUTTON_CLASS_NAME} shadow-primary shadow-md transition hover:translate-0.75 hover:shadow-xs active:translate-1.5 active:shadow-none`}
-          >
-            Button on ink
-          </button>
+        <div className="bg-ink p-space-l gap-space-l flex flex-wrap items-center">
+          <Button variant="onInk">Button on ink</Button>
         </div>
       </section>
 
-      <section className="gap-m flex flex-col">
+      <section className="gap-space-m flex flex-col">
         <h2 className="type-label">Elements</h2>
         <p>
           Body copy with an <a href="/">inline link</a>.
@@ -190,8 +170,306 @@ const FoundationsPage = () => {
         <input
           type="text"
           placeholder="Placeholder text"
-          className="type-body border-ink bg-surface px-s py-xs border-3 shadow-sm"
+          className="type-body border-ink bg-surface px-space-s py-space-xs border-3 shadow-sm"
         />
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Icon</h2>
+        <ul className="gap-space-m grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          {ICON_NAMES.map(name => (
+            <li
+              key={name}
+              className="gap-space-xs border-ink p-space-s flex flex-col border-3"
+            >
+              <code className="type-small">{name}</code>
+              <div className="gap-space-s flex flex-wrap items-end">
+                {ICON_SIZES.map(size => (
+                  <Icon
+                    key={size}
+                    name={name}
+                    size={size}
+                  />
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="gap-space-m bg-ink p-space-s text-surface flex flex-wrap items-end">
+          {ICON_NAMES.map(name => (
+            <Icon
+              key={name}
+              name={name}
+              size="lg"
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Tile</h2>
+        <div className="gap-space-m flex flex-wrap items-center">
+          <Tile size="sm" />
+          <Tile size="md" />
+          <Tile size="lg" />
+          <Tile
+            variant="secondary"
+            size="sm"
+          />
+          <Tile
+            variant="secondary"
+            size="md"
+          />
+          <Tile
+            variant="secondary"
+            size="lg"
+          />
+          <Tile hasShadow />
+          <Tile hasShadow>
+            <Icon
+              name="ai-native"
+              size="lg"
+            />
+          </Tile>
+        </div>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Button</h2>
+        <div className="gap-space-m flex flex-wrap items-center">
+          <Button>Primary lg</Button>
+          <Button size="md">Primary md</Button>
+          <Button variant="secondary">Secondary lg</Button>
+          <Button
+            variant="secondary"
+            size="md"
+          >
+            Secondary md
+          </Button>
+          <Button disabled>Disabled</Button>
+          <Button>
+            With icon
+            <Icon
+              name="arrow-right"
+              size="inherit"
+            />
+          </Button>
+          <Button
+            as={Link}
+            href="/"
+          >
+            As Link
+          </Button>
+          <Button
+            as="a"
+            href="/"
+          >
+            As anchor
+          </Button>
+        </div>
+        <div className="bg-ink p-space-l gap-space-l flex flex-wrap items-center">
+          <Button variant="onInk">On ink lg</Button>
+          <Button
+            variant="onInk"
+            size="md"
+          >
+            On ink md
+          </Button>
+        </div>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Text link</h2>
+        <div className="gap-space-m flex flex-wrap items-center">
+          <TextLink href="/">Plain link</TextLink>
+          <TextLink href="/">
+            With icon
+            <Icon
+              name="arrow-right"
+              size="inherit"
+            />
+          </TextLink>
+          <TextLink
+            as={Link}
+            href="/"
+          >
+            As Link
+          </TextLink>
+        </div>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Nav link</h2>
+        <nav className="gap-space-xs flex flex-wrap items-center">
+          <NavLink
+            href="/"
+            isCurrent
+          >
+            Work
+          </NavLink>
+          <NavLink href="/">Services</NavLink>
+          <NavLink href="/">About</NavLink>
+          <NavLink href="/">Contact</NavLink>
+        </nav>
+        <nav className="divide-ink flex max-w-xs flex-col divide-y-3">
+          <NavLink
+            href="/"
+            size="lg"
+          >
+            Work
+          </NavLink>
+          <NavLink
+            href="/"
+            size="lg"
+          >
+            Services
+          </NavLink>
+          <NavLink
+            href="/"
+            size="lg"
+          >
+            About
+          </NavLink>
+          <NavLink
+            href="/"
+            size="lg"
+          >
+            Contact
+          </NavLink>
+        </nav>
+        <nav>
+          <NavLink
+            as={Link}
+            href="/"
+          >
+            As Link
+          </NavLink>
+        </nav>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Eyebrow</h2>
+        <div className="gap-space-m flex flex-wrap items-center">
+          <Eyebrow>02 Services</Eyebrow>
+          <Eyebrow as="h2">02 Services</Eyebrow>
+        </div>
+        <div className="bg-ink p-space-l">
+          <Eyebrow variant="onInk">02 Services</Eyebrow>
+        </div>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Heading</h2>
+        <Heading size="display">Display</Heading>
+        <Heading>Heading 2</Heading>
+        <Heading size="h3">Heading 3</Heading>
+        <Heading
+          as="h1"
+          size="h3"
+        >
+          h1 with the h3 look
+        </Heading>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Highlight</h2>
+        <Heading size="display">
+          Your first proper website. <Highlight>Fast.</Highlight>
+        </Heading>
+        <div className="bg-accent-blue p-space-l">
+          <Heading size="display">
+            Your first proper website.{' '}
+            <Highlight variant="secondary">Fast.</Highlight>
+          </Heading>
+        </div>
+        <div className="bg-ink p-space-l text-surface">
+          <Heading size="display">
+            Your first proper website. <Highlight>Fast.</Highlight>
+          </Heading>
+        </div>
+        <div className="max-w-xs">
+          <Heading size="display">
+            Your first <Highlight>proper website.</Highlight>
+          </Heading>
+        </div>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Tag</h2>
+        <div className="gap-space-m flex flex-wrap items-center">
+          <Tag>Primary</Tag>
+          <Tag variant="accentGreen">Green</Tag>
+          <Tag variant="accentBlue">Blue</Tag>
+          <Tag variant="accentPink">Pink</Tag>
+        </div>
+        <ul className="flex flex-wrap gap-2.5">
+          <Tag as="li">Branding</Tag>
+          <Tag
+            as="li"
+            variant="accentGreen"
+          >
+            Web design
+          </Tag>
+          <Tag
+            as="li"
+            variant="accentBlue"
+          >
+            Next.js
+          </Tag>
+        </ul>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Sticker</h2>
+        <div className="gap-space-l p-space-s flex flex-wrap items-center">
+          <Sticker>Launching soon</Sticker>
+          <Sticker
+            variant="accentPink"
+            tilt="right"
+          >
+            Sample quote
+          </Sticker>
+          <Sticker
+            variant="secondary"
+            case="sentence"
+          >
+            Fast turnaround: chat to launch
+          </Sticker>
+        </div>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Logo</h2>
+        <div className="gap-space-l flex flex-wrap items-center">
+          <Logo />
+          <Logo layout="mark" />
+          <Logo layout="wordmark" />
+          <Logo label="Pixelhop" />
+        </div>
+        <div className="bg-ink p-space-l text-surface">
+          <Logo variant="onInk" />
+        </div>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">Browser frame</h2>
+        <div className="bg-accent-blue p-5">
+          <BrowserFrame>
+            <p className="type-small p-space-m">[SCREENSHOT]</p>
+          </BrowserFrame>
+        </div>
+      </section>
+
+      <section className="gap-space-m flex flex-col">
+        <h2 className="type-label">List</h2>
+        <ul className="list-square max-w-xs">
+          <li>Short item</li>
+          <li>Another item</li>
+          <li>
+            A much longer item that is long enough to wrap onto a second line so
+            the square stays on the first
+          </li>
+        </ul>
       </section>
     </div>
   );

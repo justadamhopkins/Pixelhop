@@ -1,0 +1,124 @@
+# Claude memory export
+
+Component conventions agreed on `feat/atoms` (2026-11-12), exported from Claude Code's project memory so other machines can load them.
+
+## How to import
+
+In Claude Code on the other machine, from this repo, say:
+
+> Read `docs/agents/claude-memory.md` and save each memory in it to your project memory, updating any existing memory that covers the same rule.
+
+Or by hand: create each file below in `~/.claude/projects/<project-folder>/memory/` with the content shown, and put the index lines in that folder's `MEMORY.md`. `<project-folder>` is the repo's absolute path with `/` and `.` replaced by `-`.
+
+## Index (`MEMORY.md`)
+
+```markdown
+- [Variants naming](variants-naming.md) — recipe exports end in `Variants`, not `Recipe`
+- [Variant option naming](variant-option-naming.md) — `variant` is colour only: primary/secondary/tertiary, onInk, accentPink; size/layout axes for the rest
+- [Variants type colocated](variants-type-colocated.md) — `<Name>.variants.ts` exports `T<Name>Variants`; components import it, not `VariantsOf`
+- [No className prop](no-classname-prop.md) — never accept `className`; `TWithoutClassName` / `TPolymorphicProps` handle it centrally
+- [Native children props](native-children-props.md) — use React native prop types for children, not `children: ReactNode`
+- [Colours in primary variant](colours-in-primary-variant.md) — no colours in recipe `base`; they live in `primary` and every sibling option
+```
+
+## `variants-naming.md`
+
+```markdown
+---
+name: variants-naming
+description: Class recipe exports in <Name>.variants.ts are named <name>Variants, never <name>Recipe
+metadata:
+  type: feedback
+---
+
+Recipe functions exported from `<Name>.variants.ts` end in `Variants` (`browserFrameVariants`, `buttonVariants`), not `Recipe`.
+
+**Why:** User asked for the rename on feat/atoms (2026-11-12) so the export name matches the `.variants.ts` file.
+**How to apply:** Any new atom/molecule/organism recipe. Related: [[native-children-props]], [[colours-in-primary-variant]].
+```
+
+## `variant-option-naming.md`
+
+```markdown
+---
+name: variant-option-naming
+description: Fixed camelCase vocabulary for recipe variant options — primary/secondary/tertiary, on<Token> (onInk), accent<Colour>; non-colour options go on size/layout axes
+metadata:
+  type: feedback
+---
+
+`variant` sets colour only, and its option keys are camelCase from a fixed list:
+
+- Emphasis: `primary` (default), `secondary` (the bg-surface/paper version), `tertiary`.
+- Background context: `on<Token>` (`onInk`, `onPrimary`), combined if needed (`secondaryOnInk`).
+- Decorative colours: `accent<Colour>`, named after the theme token (`accentPink`, `accentGreen`, `accentBlue`).
+
+Non-colour options get their own axis: `size` (sm/md/lg, or display/h2/h3 for Heading), `layout` (Logo full/mark/wordmark), booleans as `is*`/`has*`. Never invent names like `paper`, `reversed`, `large`. Full table in `docs/agents/atomic-design.md` under "Variant naming".
+
+**Why:** User (2026-11-12) wanted consistent names (primary, secondary, onInk…) instead of ad-hoc ones (paper, pink, on-ink, reversed). They chose `onInk` as a variant option over a separate surface axis, and token-named accents in `variant` over a separate accent axis.
+**How to apply:** Any new or edited component variant. Related: [[colours-in-primary-variant]], [[variants-naming]], [[variants-type-colocated]].
+```
+
+## `variants-type-colocated.md`
+
+```markdown
+---
+name: variants-type-colocated
+description: Each <Name>.variants.ts exports its own T<Name>Variants = VariantsOf<typeof <name>Variants> type; components import it instead of calling VariantsOf
+metadata:
+  type: feedback
+---
+
+The variant prop type lives next to the recipe: `<Name>.variants.ts` ends with `export type T<Name>Variants = VariantsOf<typeof <name>Variants>;` (e.g. `TEyebrowVariants`). The component imports `type T<Name>Variants` from `./<Name>.variants` and never imports `VariantsOf` itself.
+
+**Why:** User request on feat/atoms (2026-11-12): keep the type colocated with the variants it describes.
+**How to apply:** Every new or edited component recipe. Related: [[variants-naming]], [[colours-in-primary-variant]], [[native-children-props]].
+```
+
+## `no-classname-prop.md`
+
+```markdown
+---
+name: no-classname-prop
+description: Components never accept className; use TWithoutClassName from @typings/utils (TPolymorphicProps already applies it), never hand-written className?: never
+metadata:
+  type: feedback
+---
+
+Components must never be restyled by passing `className`. `TPolymorphicProps` (`src/types/polymorphic.ts`) drops `className` itself. Non-polymorphic components wrap native props in `TWithoutClassName<ComponentPropsWithoutRef<'x'>>` from `@typings/utils`. Never repeat `& { className?: never }` per component.
+
+**Why:** User (2026-11-12): "i never want to override by passing classNames about". Appearance changes go through variants only. Centralising the exclusion means a new component can't forget it.
+**How to apply:** Every component props type. Related: [[native-children-props]], [[colours-in-primary-variant]], [[variants-type-colocated]].
+```
+
+## `native-children-props.md`
+
+```markdown
+---
+name: native-children-props
+description: Type component children via React's native props (PropsWithChildren / ComponentProps), not a hand-written children: ReactNode
+metadata:
+  type: feedback
+---
+
+Don't declare `children: ReactNode` in component props. Use React's native prop types that already carry children, e.g. `TWithoutClassName<ComponentPropsWithoutRef<'span'>>` / `PropsWithChildren<…>` (or `TPolymorphicProps` for polymorphic atoms). See [[no-classname-prop]].
+
+**Why:** User request on feat/atoms (2026-11-12): reuse native element prop typings instead of re-declaring children.
+**How to apply:** Every component props type. Related: [[variants-naming]].
+```
+
+## `colours-in-primary-variant.md`
+
+```markdown
+---
+name: colours-in-primary-variant
+description: Atomic design components keep no colour classes in recipe base; colours live in the primary variant (and every other option of that variant)
+metadata:
+  type: feedback
+---
+
+In every atomic design component recipe, colour classes (bg-, text-, border-<colour>, fill-, stroke-, shadow-<colour>, and their hover:/disabled:/aria-/before: forms) are not in `base`. They live in the `primary` option of `variant`, and every other option of that variant sets the same properties itself. `variant` is the only colour axis (Logo's old `tone` axis was merged into it; see [[variant-option-naming]]). Hard-coded colour classes in the TSX move into the recipe too.
+
+**Why:** User request on feat/atoms (2026-11-12): `base` holds structure only, so a new colour scheme is just a new variant option.
+**How to apply:** Any new or edited component under `src/components/_*`. Related: [[variants-naming]], [[native-children-props]].
+```
