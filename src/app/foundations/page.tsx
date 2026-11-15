@@ -71,17 +71,17 @@ const ICON_SIZES = ['inherit', 'sm', 'md', 'lg', 'xl'] as const;
 
 const FoundationsPage = () => {
   return (
-    <div className="max-w-content gap-space-2xl-3xl px-space-s-xl py-space-2xl-3xl mx-auto flex flex-col">
-      <section className="gap-space-m flex flex-col">
+    <div className="mx-auto flex max-w-content flex-col gap-space-2xl-3xl px-space-s-xl py-space-2xl-3xl">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Colour</h2>
-        <ul className="gap-space-s grid grid-cols-2 md:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-space-s md:grid-cols-4">
           {COLOURS.map(({ name, palette, className }) => (
             <li
               key={name}
-              className="border-ink border-3"
+              className="border-3 border-ink"
             >
-              <div className={`border-ink h-20 border-b-3 ${className}`} />
-              <p className="type-small p-space-2xs flex flex-col">
+              <div className={`h-20 border-b-3 border-ink ${className}`} />
+              <p className="flex flex-col p-space-2xs type-small">
                 <code>{name}</code>
                 <span>{palette}</span>
               </p>
@@ -90,13 +90,13 @@ const FoundationsPage = () => {
         </ul>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Type</h2>
         <ul className="flex flex-col">
           {TYPE.map(({ name, className, sample }) => (
             <li
               key={name}
-              className="gap-space-s border-ink py-space-xs flex flex-wrap items-baseline justify-between border-b-3"
+              className="flex flex-wrap items-baseline justify-between gap-space-s border-b-3 border-ink py-space-xs"
             >
               <span className={className}>{sample}</span>
               <code className="type-small">{name}</code>
@@ -105,36 +105,36 @@ const FoundationsPage = () => {
         </ul>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Spacing</h2>
-        <ul className="gap-space-2xs flex flex-col">
+        <ul className="flex flex-col gap-space-2xs">
           {SPACING.map(({ name, className }) => (
             <li
               key={name}
-              className="gap-space-s flex items-center"
+              className="flex items-center gap-space-s"
             >
-              <code className="type-small w-20">{name}</code>
+              <code className="w-20 type-small">{name}</code>
               <div
-                className={`border-ink bg-primary h-4 border-3 ${className}`}
+                className={`h-4 border-3 border-ink bg-primary ${className}`}
               />
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Edges and shadows</h2>
-        <ul className="gap-space-l grid grid-cols-1 sm:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-space-l sm:grid-cols-3">
           {SHADOWS.map(({ name, className }) => (
             <li
               key={name}
-              className={`type-small border-ink bg-surface p-space-m border-3 ${className}`}
+              className={`border-3 border-ink bg-surface p-space-m type-small ${className}`}
             >
               {name}
             </li>
           ))}
         </ul>
-        <div className="border-ink bg-ink p-space-m text-on-ink shadow-primary gap-space-xs flex flex-col border-3 shadow-md">
+        <div className="flex flex-col gap-space-xs border-3 border-ink bg-ink p-space-m text-on-ink shadow-md shadow-primary">
           <h3 className="type-h3">Heading on ink</h3>
           <p>
             Text on ink with an <a href="/">inline link</a>.
@@ -142,27 +142,27 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Motion</h2>
         <p>
           Transitions run at 120ms and are instant when reduced motion is
           requested. Buttons slide into their shadow, cards lift 2px.
         </p>
-        <div className="gap-space-l flex flex-wrap items-center">
+        <div className="flex flex-wrap items-center gap-space-l">
           <Button>Try me</Button>
           <a
             href="/"
-            className="type-small border-ink bg-surface p-space-m border-3 no-underline shadow-md transition hover:-translate-y-0.5"
+            className="border-3 border-ink bg-surface p-space-m type-small shadow-md transition hover:-translate-y-0.5"
           >
             Card lifts 2px
           </a>
         </div>
-        <div className="bg-ink p-space-l gap-space-l flex flex-wrap items-center">
+        <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
           <Button variant="onInk">Button on ink</Button>
         </div>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Elements</h2>
         <p>
           Body copy with an <a href="/">inline link</a>.
@@ -170,20 +170,20 @@ const FoundationsPage = () => {
         <input
           type="text"
           placeholder="Placeholder text"
-          className="type-body border-ink bg-surface px-space-s py-space-xs border-3 shadow-sm"
+          className="border-3 border-ink bg-surface px-space-s py-space-xs type-body shadow-sm"
         />
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Icon</h2>
-        <ul className="gap-space-m grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-space-m sm:grid-cols-2 lg:grid-cols-3">
           {ICON_NAMES.map(name => (
             <li
               key={name}
-              className="gap-space-xs border-ink p-space-s flex flex-col border-3"
+              className="flex flex-col gap-space-xs border-3 border-ink p-space-s"
             >
               <code className="type-small">{name}</code>
-              <div className="gap-space-s flex flex-wrap items-end">
+              <div className="flex flex-wrap items-end gap-space-s">
                 {ICON_SIZES.map(size => (
                   <Icon
                     key={size}
@@ -195,7 +195,7 @@ const FoundationsPage = () => {
             </li>
           ))}
         </ul>
-        <div className="gap-space-m bg-ink p-space-s text-surface flex flex-wrap items-end">
+        <div className="flex flex-wrap items-end gap-space-m bg-ink p-space-s text-surface">
           {ICON_NAMES.map(name => (
             <Icon
               key={name}
@@ -206,9 +206,9 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Tile</h2>
-        <div className="gap-space-m flex flex-wrap items-center">
+        <div className="flex flex-wrap items-center gap-space-m">
           <Tile size="sm" />
           <Tile size="md" />
           <Tile size="lg" />
@@ -234,9 +234,9 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Button</h2>
-        <div className="gap-space-m flex flex-wrap items-center">
+        <div className="flex flex-wrap items-center gap-space-m">
           <Button>Primary lg</Button>
           <Button size="md">Primary md</Button>
           <Button variant="secondary">Secondary lg</Button>
@@ -267,7 +267,7 @@ const FoundationsPage = () => {
             As anchor
           </Button>
         </div>
-        <div className="bg-ink p-space-l gap-space-l flex flex-wrap items-center">
+        <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
           <Button variant="onInk">On ink lg</Button>
           <Button
             variant="onInk"
@@ -278,9 +278,9 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Text link</h2>
-        <div className="gap-space-m flex flex-wrap items-center">
+        <div className="flex flex-wrap items-center gap-space-m">
           <TextLink href="/">Plain link</TextLink>
           <TextLink href="/">
             With icon
@@ -298,9 +298,9 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Nav link</h2>
-        <nav className="gap-space-xs flex flex-wrap items-center">
+        <nav className="flex flex-wrap items-center gap-space-xs">
           <NavLink
             href="/"
             isCurrent
@@ -311,7 +311,7 @@ const FoundationsPage = () => {
           <NavLink href="/">About</NavLink>
           <NavLink href="/">Contact</NavLink>
         </nav>
-        <nav className="divide-ink flex max-w-xs flex-col divide-y-3">
+        <nav className="flex max-w-xs flex-col divide-y-3 divide-ink">
           <NavLink
             href="/"
             size="lg"
@@ -347,9 +347,9 @@ const FoundationsPage = () => {
         </nav>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Eyebrow</h2>
-        <div className="gap-space-m flex flex-wrap items-center">
+        <div className="flex flex-wrap items-center gap-space-m">
           <Eyebrow>02 Services</Eyebrow>
           <Eyebrow as="h2">02 Services</Eyebrow>
         </div>
@@ -358,7 +358,7 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Heading</h2>
         <Heading size="display">Display</Heading>
         <Heading>Heading 2</Heading>
@@ -371,7 +371,7 @@ const FoundationsPage = () => {
         </Heading>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Highlight</h2>
         <Heading size="display">
           Your first proper website. <Highlight>Fast.</Highlight>
@@ -394,9 +394,9 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Tag</h2>
-        <div className="gap-space-m flex flex-wrap items-center">
+        <div className="flex flex-wrap items-center gap-space-m">
           <Tag>Primary</Tag>
           <Tag variant="accentGreen">Green</Tag>
           <Tag variant="accentBlue">Blue</Tag>
@@ -419,9 +419,9 @@ const FoundationsPage = () => {
         </ul>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Sticker</h2>
-        <div className="gap-space-l p-space-s flex flex-wrap items-center">
+        <div className="flex flex-wrap items-center gap-space-l p-space-s">
           <Sticker>Launching soon</Sticker>
           <Sticker
             variant="accentPink"
@@ -438,9 +438,9 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Logo</h2>
-        <div className="gap-space-l flex flex-wrap items-center">
+        <div className="flex flex-wrap items-center gap-space-l">
           <Logo />
           <Logo layout="mark" />
           <Logo layout="wordmark" />
@@ -451,16 +451,16 @@ const FoundationsPage = () => {
         </div>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Browser frame</h2>
         <div className="bg-accent-blue p-5">
           <BrowserFrame>
-            <p className="type-small p-space-m">[SCREENSHOT]</p>
+            <p className="p-space-m type-small">[SCREENSHOT]</p>
           </BrowserFrame>
         </div>
       </section>
 
-      <section className="gap-space-m flex flex-col">
+      <section className="flex flex-col gap-space-m">
         <h2 className="type-label">List</h2>
         <ul className="list-square max-w-xs">
           <li>Short item</li>

@@ -2,7 +2,7 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const tagVariants = cva({
-  base: 'inline-block border-3 px-2.5 py-1.25 font-body text-small font-bold',
+  base: 'inline-block border-3 px-2.5 py-1.25 type-tag',
   variants: {
     variant: {
       primary: 'border-ink bg-transparent text-ink',

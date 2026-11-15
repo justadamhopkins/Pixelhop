@@ -16,8 +16,6 @@
   --color-accent-blue: var(--palette-blue);
   --color-accent-green: var(--palette-green);
   --color-focus: var(--palette-blue);
-  --color-link: currentColor;
-  --color-link-hover: currentColor;
   --color-placeholder: color-mix(
     in oklch,
     var(--palette-ink) 60%,

@@ -2,7 +2,7 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const highlightVariants = cva({
-  base: 'px-2 box-decoration-clone',
+  base: 'box-decoration-clone px-2',
   variants: {
     variant: {
       primary: 'bg-primary text-ink',

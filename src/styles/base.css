@@ -33,16 +33,12 @@
     text-wrap: pretty;
   }
 
-  a {
-    color: var(--color-link);
+  /* Prose links (body copy, rich text). Classed links style themselves. */
+  a:not([class]) {
     font-weight: 700;
     text-decoration-line: underline;
     text-decoration-thickness: 3px;
     text-underline-offset: 6px;
-
-    &:hover {
-      color: var(--color-link-hover);
-    }
   }
 
   :focus-visible {

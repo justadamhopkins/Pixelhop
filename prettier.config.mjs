@@ -8,4 +8,6 @@ export default {
   arrowParens: 'avoid',
   singleAttributePerLine: true,
   plugins: ['prettier-plugin-tailwindcss'],
+  tailwindStylesheet: './src/styles/index.css',
+  tailwindFunctions: ['cva', 'sva', 'cx'],
 };
