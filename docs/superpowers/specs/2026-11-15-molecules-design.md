@@ -37,17 +37,17 @@ From [Atomic design](../../agents/atomic-design.md), [Coding standards](../../ag
 
 Build these first.
 
-| #   | Atom             | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| --- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A1  | `Card` (new)     | Surface for every card. Polymorphic, default `div` (`a`, next/link `Link`, `figure`, `article`). `variant`: primary (`border-ink bg-surface`). `size`: md (`shadow-md`), lg (`shadow-lg`). `isInteractive`: hover moves up-left 2px and the shadow grows to `shadow-lg`, 120ms, as the board's `.px-card`. Base: `border-3`, flex column. No padding: cards differ (the project card's screenshot is flush), so each molecule pads its own inner element. |
-| A2  | `SiteLogo` (new) | Home link. next/link `Link` with `href` (default `/`) and a required `label` used as `aria-label` (e.g. "Pixelhop home"). Renders `<Logo label="" />` inside, passing `variant` (primary, onInk) and `layout` (full, mark) through. Used by header, mobile menu and footer.                                                                                                                                                                               |
-| A3  | `Button`         | New `size: 'icon'`: equal padding, no `min-w-24`, square. Height matches `md`. `min-w-24` moves from `base` into the `lg` and `md` options so `icon` can drop it.                                                                                                                                                                                                                                                                                         |
+| #   | Atom             | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1  | `Card` (new)     | Surface for every card. Polymorphic, default `div` (`a`, next/link `Link`, `figure`, `article`). `variant`: primary (`border-ink bg-surface`). `size`: md (`shadow-md`), lg (`shadow-lg`). `isInteractive`: hover moves up-left 2px and the shadow grows to `shadow-lg`, 120ms, as the board's `.px-card`. Base: `border-3`, flex column. `hasPadding` (default `true`): padding scales with `size` through compound variants, md `p-space-m`, lg `p-space-l` (check against the Testimonial board). Only ProjectCard passes `hasPadding={false}`: its Ink screenshot panel runs to the card edges, so it pads its two panels itself. |
+| A2  | `SiteLogo` (new) | Home link. next/link `Link` with `href` (default `/`) and a required `label` used as `aria-label` (e.g. "Pixelhop home"). Renders `<Logo label="" />` inside, passing `variant` (primary, onInk) and `layout` (full, mark) through. Used by header, mobile menu and footer.                                                                                                                                                                                                                                                                                                                                                           |
+| A3  | `Button`         | No change. `min-w-24` stays in `base`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 ## Molecules
 
 | #   | Molecule       | Built from                                                  | Where it sits                                |
 | --- | -------------- | ----------------------------------------------------------- | -------------------------------------------- |
-| 1   | `IconButton`   | Button (`size="icon"`) + Icon                               | Mobile header menu toggle, mobile menu close |
+| 1   | `IconButton`   | native `button` + Icon                                      | Mobile header menu toggle, mobile menu close |
 | 2   | `NavList`      | NavLink list                                                | Header nav (desktop), mobile menu            |
 | 3   | `HeadingGroup` | Eyebrow + Heading + intro                                   | Every section heading and page hero          |
 | 4   | `LinkGroup`    | Label + TextLinks                                           | Footer Pages, Contact, Follow columns        |
@@ -60,15 +60,17 @@ Build these first.
 
 ### 1. IconButton
 
-- Props: Button's props minus `children` and `size`, plus `icon` (Icon name) and required `label`.
+- Not built on Button. The board's menu button is a different control: 48px square, 3px Ink border, Paper fill, no shadow, no press movement. It renders a native `button` (`type="button"`) with its own recipe and an Icon (22px on the board).
+- Props: native button props minus `children`, plus `icon` (Icon name) and required `label`.
 - `label` becomes `aria-label`; the Icon stays `aria-hidden`.
-- `variant` passes through to Button (primary, secondary, onInk).
+- `variant`: primary (`border-ink bg-surface`). Hover: `bg-primary`, as NavLink.
 - Not polymorphic. The menu toggle passes `aria-expanded` and `aria-controls` through `...rest`.
 
 ### 2. NavList
 
-- Renders a `ul` of `li > NavLink`. The organism wraps it in `<nav aria-label>`, because the mobile menu's `nav` also holds the logo, close button and CTA.
-- Props: `items: { href: string; label: string; isCurrent?: boolean }[]`, `size` (md: row, lg: stacked).
+- Renders `<nav aria-label>` around a `ul` of `li > NavLink`. `label` is a required prop ("Main").
+- The mobile menu organism is a dialog that holds SiteLogo, the close IconButton, this NavList and the CTA. Only the links sit in the `nav`.
+- Props: `label`, `items: { href: string; label: string; isCurrent?: boolean }[]`, `size` (md: row, lg: stacked).
 - `size` maps to NavLink's `size`. `lg` draws the 3px Ink dividers between items (the NavLink spec says the parent draws them).
 - Links render next/link `Link`.
 
@@ -108,8 +110,8 @@ Build these first.
 
 ### 8. ProjectCard
 
-- Card `size="lg" isInteractive`, polymorphic (next/link `Link`).
-- Props: `image` (ReactNode, usually next/image, placed in BrowserFrame), `tag`, `title`, `children?` (one-line description), `meta?` ("Launch: [date]"), `sticker?` ("Launching soon"), `ctaLabel`.
+- Card `size="lg" isInteractive hasPadding={false}`, polymorphic (next/link `Link`).
+- Props: `image: { src: string | StaticImageData; alt: string }`, rendered with next/image inside BrowserFrame, `tag`, `title`, `children?` (one-line description), `meta?` ("Launch: [date]"), `sticker?` ("Launching soon"), `ctaLabel`.
 - `layout`: featured (BrowserFrame and the text side by side, Home and the Work hero card), compact (the smaller "next project" tiles on the Work page).
 - Arrow square: `<Tile>` + `<Icon name="arrow-up-right">`.
 
@@ -122,8 +124,8 @@ Build these first.
 ### 10. TeamMember
 
 - Polymorphic, default `div` (organism passes `li`).
-- Props: `photo` (ReactNode, usually next/image), `name`, `role`.
-- Photo frame: `bg-accent-green` with the board's 3px offset shadow, styled inside this molecule. There is no image atom; promote one if a second use appears.
+- Props: `photo: { src: string | StaticImageData; alt: string }`, `name`, `role`.
+- Renders next/image directly inside a frame styled in this molecule: `bg-accent-green` with the board's 3px offset shadow. No image atom is planned.
 
 ## Verification
 
@@ -136,5 +138,6 @@ Same as the atoms round:
 ## Left to the builder
 
 - Exact padding and gaps, taken from the boards and converted to padding per the sizing rule.
-- `IconButton` padding to match Button `md` height.
+- `IconButton` padding to reach the board's 48px, per the sizing rule.
+- next/image `sizes` for ProjectCard and TeamMember, from the grid widths on the boards.
 - LinkGroup link style, from the footer board.
