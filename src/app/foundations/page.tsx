@@ -1,5 +1,6 @@
 import { BrowserFrame } from '@atoms/BrowserFrame';
 import { Button } from '@atoms/Button';
+import { Card } from '@atoms/Card';
 import { Eyebrow } from '@atoms/Eyebrow';
 import { Heading } from '@atoms/Heading';
 import { Highlight } from '@atoms/Highlight';
@@ -470,6 +471,31 @@ const FoundationsPage = () => {
             the square stays on the first
           </li>
         </ul>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Card</h2>
+        <div className="grid grid-cols-1 gap-space-l md:grid-cols-2">
+          <Card size="md">Medium card, padded.</Card>
+          <Card size="lg">Large card, padded.</Card>
+          <Card hasPadding={false}>
+            <p className="p-space-xs">No padding, the child pads itself.</p>
+          </Card>
+          <Card
+            as={Link}
+            href="/"
+            isInteractive
+          >
+            Interactive card as a Link. Lifts 2px, shadow grows.
+          </Card>
+          <Card
+            as="figure"
+            size="lg"
+          >
+            <blockquote>Card as a figure.</blockquote>
+            <figcaption>Caption</figcaption>
+          </Card>
+        </div>
       </section>
     </div>
   );
