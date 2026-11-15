@@ -1,9 +1,6 @@
-export {
-  ServiceCard,
-  type TServiceCardHeaderProps,
-  type TServiceCardNumberProps,
-  type TServiceCardTextProps,
-  type IServiceCardTitleProps,
-  type TServiceCardCtaProps,
-  type TServiceCardProps,
-} from './ServiceCard';
+export { ServiceCard, type TServiceCardProps } from './ServiceCard';
+export { type TServiceCardHeaderProps } from './components/Header';
+export { type TServiceCardNumberProps } from './components/Number';
+export { type TServiceCardTextProps } from './components/Text';
+export { type IServiceCardTitleProps } from './components/Title';
+export { type TServiceCardCtaProps } from './components/Cta';
