@@ -1,9 +1,12 @@
+'use client';
+
 import { Card } from '@atoms/Card';
 import { Heading } from '@atoms/Heading';
 import { Icon } from '@atoms/Icon';
 import { Tag } from '@atoms/Tag';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type TWithoutClassName } from '@typings/utils';
+import { createContext } from '@utilities/createContext';
 import { type ComponentPropsWithoutRef, type ElementType } from 'react';
 
 import {
@@ -11,12 +14,23 @@ import {
   serviceCardVariants,
 } from './ServiceCard.variants';
 
+type TServiceCardContext = Required<TServiceCardVariants>;
+
+const [ServiceCardProvider, useServiceCardContext] =
+  createContext<TServiceCardContext>('ServiceCard');
+
+const useServiceCardClassNames = (consumerName: string) => {
+  const { variant } = useServiceCardContext(consumerName);
+
+  return serviceCardVariants({ variant });
+};
+
 export type TServiceCardProps<C extends ElementType = 'article'> =
   TPolymorphicProps<C, TServiceCardVariants>;
 
 const ServiceCardRoot = <C extends ElementType = 'article'>({
   as,
-  variant,
+  variant = 'primary',
   children,
   ...rest
 }: TServiceCardProps<C>) => {
@@ -24,52 +38,52 @@ const ServiceCardRoot = <C extends ElementType = 'article'>({
   const classNames = serviceCardVariants({ variant });
 
   return (
-    <Card
-      {...rest}
-      as={Component}
-      size="md"
-      isInteractive={true}
-    >
-      <div className={classNames.body}>{children}</div>
-    </Card>
+    <ServiceCardProvider variant={variant}>
+      <Card
+        {...rest}
+        as={Component}
+        size="md"
+        isInteractive={true}
+      >
+        <div className={classNames.body}>{children}</div>
+      </Card>
+    </ServiceCardProvider>
   );
 };
 
-export interface IServiceCardHeaderProps
-  extends
-    TServiceCardVariants,
-    TWithoutClassName<ComponentPropsWithoutRef<'div'>> {}
+export type TServiceCardHeaderProps = TWithoutClassName<
+  ComponentPropsWithoutRef<'div'>
+>;
 
-const ServiceCardHeader = ({
-  variant,
-  children,
-  ...rest
-}: IServiceCardHeaderProps) => (
-  <div
-    {...rest}
-    className={serviceCardVariants({ variant }).header}
-  >
-    {children}
-  </div>
-);
+const ServiceCardHeader = ({ children, ...rest }: TServiceCardHeaderProps) => {
+  const classNames = useServiceCardClassNames('ServiceCard.Header');
 
-export interface IServiceCardNumberProps
-  extends
-    TServiceCardVariants,
-    TWithoutClassName<ComponentPropsWithoutRef<'span'>> {}
+  return (
+    <div
+      {...rest}
+      className={classNames.header}
+    >
+      {children}
+    </div>
+  );
+};
 
-const ServiceCardNumber = ({
-  variant,
-  children,
-  ...rest
-}: IServiceCardNumberProps) => (
-  <span
-    {...rest}
-    className={serviceCardVariants({ variant }).number}
-  >
-    {children}
-  </span>
-);
+export type TServiceCardNumberProps = TWithoutClassName<
+  ComponentPropsWithoutRef<'span'>
+>;
+
+const ServiceCardNumber = ({ children, ...rest }: TServiceCardNumberProps) => {
+  const classNames = useServiceCardClassNames('ServiceCard.Number');
+
+  return (
+    <span
+      {...rest}
+      className={classNames.number}
+    >
+      {children}
+    </span>
+  );
+};
 
 export interface IServiceCardTitleProps extends TWithoutClassName<
   Omit<ComponentPropsWithoutRef<'h3'>, 'color'>
@@ -91,39 +105,38 @@ const ServiceCardTitle = ({
   </Heading>
 );
 
-export interface IServiceCardTextProps
-  extends
-    TServiceCardVariants,
-    TWithoutClassName<ComponentPropsWithoutRef<'p'>> {}
+export type TServiceCardTextProps = TWithoutClassName<
+  ComponentPropsWithoutRef<'p'>
+>;
 
-const ServiceCardText = ({
-  variant,
-  children,
-  ...rest
-}: IServiceCardTextProps) => (
-  <p
-    {...rest}
-    className={serviceCardVariants({ variant }).text}
-  >
-    {children}
-  </p>
-);
+const ServiceCardText = ({ children, ...rest }: TServiceCardTextProps) => {
+  const classNames = useServiceCardClassNames('ServiceCard.Text');
+
+  return (
+    <p
+      {...rest}
+      className={classNames.text}
+    >
+      {children}
+    </p>
+  );
+};
 
 export type TServiceCardCtaProps<C extends ElementType = 'span'> =
-  TPolymorphicProps<C, TServiceCardVariants>;
+  TPolymorphicProps<C, object>;
 
 const ServiceCardCta = <C extends ElementType = 'span'>({
   as,
-  variant,
   children,
   ...rest
 }: TServiceCardCtaProps<C>) => {
   const Component: ElementType = as ?? 'span';
+  const classNames = useServiceCardClassNames('ServiceCard.Cta');
 
   return (
     <Component
       {...rest}
-      className={serviceCardVariants({ variant }).cta}
+      className={classNames.cta}
     >
       {children}
       <Icon

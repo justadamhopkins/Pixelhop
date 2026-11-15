@@ -1,8 +1,8 @@
 export {
   ServiceCard,
-  type IServiceCardHeaderProps,
-  type IServiceCardNumberProps,
-  type IServiceCardTextProps,
+  type TServiceCardHeaderProps,
+  type TServiceCardNumberProps,
+  type TServiceCardTextProps,
   type IServiceCardTitleProps,
   type TServiceCardCtaProps,
   type TServiceCardProps,
