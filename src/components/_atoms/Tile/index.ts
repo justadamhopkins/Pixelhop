@@ -1,1 +1,1 @@
-export { Tile, type ITileProps } from './Tile';
+export { Tile, type TTileProps } from './Tile';

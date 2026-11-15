@@ -1,10 +1,23 @@
+import { type TWithoutClassName } from '@typings/utils';
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { type TLogoVariants, logoVariants } from './Logo.variants';
 
-export interface ILogoProps extends TLogoVariants {
+export interface ILogoProps
+  extends TLogoVariants, TWithoutClassName<ComponentPropsWithoutRef<'span'>> {
+  /**
+   * Accessible name. Defaults to "Pixelhop". Pass `""` when the logo is
+   * decorative (e.g. a link or heading next to it already names the brand).
+   */
   label?: string;
 }
 
-export const Logo = ({ label, variant, layout = 'full' }: ILogoProps) => {
+export const Logo = ({
+  label = 'Pixelhop',
+  variant,
+  layout = 'full',
+  ...rest
+}: ILogoProps) => {
   const classNames = logoVariants({ variant, layout });
   const ariaProps = label
     ? { role: 'img', 'aria-label': label }
@@ -13,6 +26,7 @@ export const Logo = ({ label, variant, layout = 'full' }: ILogoProps) => {
   return (
     <span
       {...ariaProps}
+      {...rest}
       className={classNames.root}
     >
       {layout !== 'wordmark' && (
@@ -59,7 +73,7 @@ export const Logo = ({ label, variant, layout = 'full' }: ILogoProps) => {
         </svg>
       )}
       {layout !== 'mark' && (
-        <span className={classNames.wordmark}>PIXELHOP</span>
+        <span className={classNames.wordmark}>Pixelhop</span>
       )}
     </span>
   );

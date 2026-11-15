@@ -1,24 +1,33 @@
-import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
+import { type TPolymorphicProps } from '@typings/polymorphic';
+import { type ElementType } from 'react';
 
 import { type TTileVariants, tileVariants } from './Tile.variants';
 
-export interface ITileProps
-  extends TTileVariants, TWithoutClassName<ComponentPropsWithoutRef<'span'>> {}
+export type TTileProps<C extends ElementType = 'span'> = TPolymorphicProps<
+  C,
+  TTileVariants
+>;
 
-export const Tile = ({
-  children,
+/**
+ * Square frame, usually around an icon. Renders a `span` by default; pass
+ * `as="div"` when it wraps block content (paragraphs, headings, divs).
+ */
+export const Tile = <C extends ElementType = 'span'>({
+  as,
   variant,
   size,
   hasShadow,
+  children,
   ...rest
-}: ITileProps) => {
+}: TTileProps<C>) => {
+  const Component: ElementType = as ?? 'span';
+
   return (
-    <span
+    <Component
       {...rest}
       className={tileVariants({ variant, size, hasShadow })}
     >
       {children}
-    </span>
+    </Component>
   );
 };

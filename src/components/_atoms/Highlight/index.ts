@@ -1,1 +1,1 @@
-export { Highlight, type IHighlightProps } from './Highlight';
+export { Highlight, type THighlightProps } from './Highlight';

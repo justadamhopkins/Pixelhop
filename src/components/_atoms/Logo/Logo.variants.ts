@@ -6,7 +6,7 @@ export const logoVariants = sva({
   base: {
     root: 'inline-flex items-center gap-3',
     mark: 'size-10 shrink-0',
-    wordmark: 'font-heading text-h3',
+    wordmark: 'font-heading text-h3 uppercase',
   },
   variants: {
     variant: {

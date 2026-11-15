@@ -444,7 +444,7 @@ const FoundationsPage = () => {
           <Logo />
           <Logo layout="mark" />
           <Logo layout="wordmark" />
-          <Logo label="Pixelhop" />
+          <Logo label="" />
         </div>
         <div className="bg-ink p-space-l text-surface">
           <Logo variant="onInk" />

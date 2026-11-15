@@ -1,23 +1,35 @@
-import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
+import { type TPolymorphicProps } from '@typings/polymorphic';
+import { type ElementType } from 'react';
 
 import {
   type THighlightVariants,
   highlightVariants,
 } from './Highlight.variants';
 
-export interface IHighlightProps
-  extends
-    THighlightVariants,
-    TWithoutClassName<ComponentPropsWithoutRef<'mark'>> {}
+export type THighlightProps<C extends ElementType = 'span'> = TPolymorphicProps<
+  C,
+  THighlightVariants
+>;
 
-export const Highlight = ({ children, variant, ...rest }: IHighlightProps) => {
+/**
+ * Brand emphasis on a run of text. Renders a `span` by default; pass
+ * `as="mark"` only when the text is highlighted for relevance (e.g. a
+ * search match), or `as="em"` / `as="strong"` when it carries stress.
+ */
+export const Highlight = <C extends ElementType = 'span'>({
+  as,
+  variant,
+  children,
+  ...rest
+}: THighlightProps<C>) => {
+  const Component: ElementType = as ?? 'span';
+
   return (
-    <mark
+    <Component
       {...rest}
       className={highlightVariants({ variant })}
     >
       {children}
-    </mark>
+    </Component>
   );
 };
