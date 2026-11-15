@@ -12,6 +12,7 @@ import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
+import { IconButton } from '@molecules/IconButton';
 import Link from 'next/link';
 
 const COLOURS = [
@@ -529,6 +530,22 @@ const FoundationsPage = () => {
             label="Pixelhop home"
             variant="onInk"
             layout="mark"
+          />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Icon button</h2>
+        <div className="flex flex-wrap items-center gap-space-m">
+          <IconButton
+            variant="secondary"
+            icon="menu"
+            label="Menu"
+            aria-expanded={false}
+          />
+          <IconButton
+            icon="close"
+            label="Close menu"
           />
         </div>
       </section>
