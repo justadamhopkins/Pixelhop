@@ -164,6 +164,7 @@ export default [
       ...eslintPluginJsxA11y.flatConfigs.recommended.rules,
       'react/prop-types': 0,
       'react/jsx-no-useless-fragment': 'error',
+      'react/jsx-boolean-value': ['error', 'always'],
       'react/hook-use-state': 'error',
       'react/function-component-definition': [
         'error',
