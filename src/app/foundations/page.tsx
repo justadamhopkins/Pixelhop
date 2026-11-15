@@ -20,6 +20,7 @@ import { ProcessStep } from '@molecules/ProcessStep';
 import { ProjectCard } from '@molecules/ProjectCard';
 import { ReasonItem } from '@molecules/ReasonItem';
 import { ServiceCard } from '@molecules/ServiceCard';
+import { Testimonial } from '@molecules/Testimonial';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -829,6 +830,19 @@ const FoundationsPage = () => {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Testimonial</h2>
+        <div className="bg-accent-pink p-space-l">
+          <Testimonial
+            name="[Client name]"
+            business="[Business name]"
+            sticker="Sample quote"
+          >
+            [A short quote from a real client goes here once collected.]
+          </Testimonial>
+        </div>
       </section>
     </div>
   );
