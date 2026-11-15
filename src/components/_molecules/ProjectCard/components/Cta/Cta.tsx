@@ -17,9 +17,9 @@ export const Cta = <C extends ElementType = 'span'>({
   ...rest
 }: TProjectCardCtaProps<C>) => {
   const Component: ElementType = as ?? 'span';
-  const { variant, layout } = useProjectCardContext('ProjectCard.Cta');
-  const classNames = projectCardVariants({ variant, layout });
-  const size = layout === 'compact' ? 'md' : 'lg';
+  const { variants } = useProjectCardContext('ProjectCard.Cta');
+  const classNames = projectCardVariants(variants);
+  const size = variants.layout === 'compact' ? 'md' : 'lg';
 
   return (
     <Component

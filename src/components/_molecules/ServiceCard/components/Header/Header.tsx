@@ -11,8 +11,8 @@ export type TServiceCardHeaderProps = TWithoutClassName<
 >;
 
 export const Header = ({ children, ...rest }: TServiceCardHeaderProps) => {
-  const { variant } = useServiceCardContext('ServiceCard.Header');
-  const classNames = serviceCardVariants({ variant });
+  const { variants } = useServiceCardContext('ServiceCard.Header');
+  const classNames = serviceCardVariants(variants);
 
   return (
     <div

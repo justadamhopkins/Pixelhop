@@ -11,8 +11,8 @@ export type TProjectCardContentProps = TWithoutClassName<
 >;
 
 export const Content = ({ children, ...rest }: TProjectCardContentProps) => {
-  const { variant, layout } = useProjectCardContext('ProjectCard.Content');
-  const classNames = projectCardVariants({ variant, layout });
+  const { variants } = useProjectCardContext('ProjectCard.Content');
+  const classNames = projectCardVariants(variants);
 
   return (
     <div

@@ -12,8 +12,8 @@ export type TProjectCardStickerProps = TWithoutClassName<
 >;
 
 export const Sticker = ({ children, ...rest }: TProjectCardStickerProps) => {
-  const { variant, layout } = useProjectCardContext('ProjectCard.Sticker');
-  const classNames = projectCardVariants({ variant, layout });
+  const { variants } = useProjectCardContext('ProjectCard.Sticker');
+  const classNames = projectCardVariants(variants);
 
   return (
     <div

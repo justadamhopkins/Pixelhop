@@ -4,7 +4,7 @@ import { Card } from '@atoms/Card';
 import { Tag } from '@atoms/Tag';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { createContext } from '@utilities/createContext';
-import { type ElementType } from 'react';
+import { type ElementType, useMemo } from 'react';
 
 import { Cta } from './components/Cta';
 import { Header } from './components/Header';
@@ -16,7 +16,7 @@ import {
   serviceCardVariants,
 } from './ServiceCard.variants';
 
-type TServiceCardContext = Required<TServiceCardVariants>;
+type TServiceCardContext = { variants: Required<TServiceCardVariants> };
 
 const [ServiceCardProvider, useServiceCardContext] =
   createContext<TServiceCardContext>('ServiceCard');
@@ -33,10 +33,11 @@ export const ServiceCard = <C extends ElementType = 'article'>({
   ...rest
 }: TServiceCardProps<C>) => {
   const Component: ElementType = as ?? 'article';
-  const classNames = serviceCardVariants({ variant });
+  const variants = useMemo(() => ({ variant }), [variant]);
+  const classNames = serviceCardVariants(variants);
 
   return (
-    <ServiceCardProvider variant={variant}>
+    <ServiceCardProvider variants={variants}>
       <Card
         {...rest}
         as={Component}

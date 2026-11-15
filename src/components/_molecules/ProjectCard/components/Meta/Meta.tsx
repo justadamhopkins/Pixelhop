@@ -11,8 +11,8 @@ export type TProjectCardMetaProps = TWithoutClassName<
 >;
 
 export const Meta = ({ children, ...rest }: TProjectCardMetaProps) => {
-  const { variant, layout } = useProjectCardContext('ProjectCard.Meta');
-  const classNames = projectCardVariants({ variant, layout });
+  const { variants } = useProjectCardContext('ProjectCard.Meta');
+  const classNames = projectCardVariants(variants);
 
   return (
     <p

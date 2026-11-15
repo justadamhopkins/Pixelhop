@@ -14,8 +14,8 @@ export const Description = ({
   children,
   ...rest
 }: TProjectCardDescriptionProps) => {
-  const { variant, layout } = useProjectCardContext('ProjectCard.Description');
-  const classNames = projectCardVariants({ variant, layout });
+  const { variants } = useProjectCardContext('ProjectCard.Description');
+  const classNames = projectCardVariants(variants);
 
   return (
     <p

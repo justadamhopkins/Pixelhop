@@ -12,8 +12,8 @@ export type TProjectCardMediaProps = TWithoutClassName<
 >;
 
 export const Media = ({ children, ...rest }: TProjectCardMediaProps) => {
-  const { variant, layout } = useProjectCardContext('ProjectCard.Media');
-  const classNames = projectCardVariants({ variant, layout });
+  const { variants } = useProjectCardContext('ProjectCard.Media');
+  const classNames = projectCardVariants(variants);
 
   return (
     <div

@@ -11,8 +11,8 @@ export type TServiceCardTextProps = TWithoutClassName<
 >;
 
 export const Text = ({ children, ...rest }: TServiceCardTextProps) => {
-  const { variant } = useServiceCardContext('ServiceCard.Text');
-  const classNames = serviceCardVariants({ variant });
+  const { variants } = useServiceCardContext('ServiceCard.Text');
+  const classNames = serviceCardVariants(variants);
 
   return (
     <p
