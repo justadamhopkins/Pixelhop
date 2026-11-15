@@ -1,13 +1,12 @@
-import { type FC, type ReactNode } from 'react';
+import { MAIN_CONTENT_ID } from '@core/SkipLink';
+import { type PropsWithChildren } from 'react';
 
-interface IAppContainerProps {
-  children: ReactNode;
-}
-
-export const AppContainer: FC<IAppContainerProps> = ({ children }) => {
+export const AppContainer = ({ children }: PropsWithChildren) => {
   return (
-    <main>
-      <h1 className="type-display">Hello world!</h1>
+    <main
+      id={MAIN_CONTENT_ID}
+      className="flex-1"
+    >
       {children}
     </main>
   );
