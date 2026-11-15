@@ -15,6 +15,7 @@ import { Tile } from '@atoms/Tile';
 import { HeadingGroup } from '@molecules/HeadingGroup';
 import { IconButton } from '@molecules/IconButton';
 import { NavList } from '@molecules/NavList';
+import { ReasonItem } from '@molecules/ReasonItem';
 import Link from 'next/link';
 
 const COLOURS = [
@@ -78,6 +79,29 @@ const NAV_ITEMS = [
   { href: '/#about', label: 'About' },
   { href: '/#contact', label: 'Contact' },
 ];
+
+const REASONS = [
+  {
+    icon: 'ai-native',
+    title: 'AI-native',
+    text: 'We work with the latest AI tools and technology.',
+  },
+  {
+    icon: 'fast-turnaround',
+    title: 'Fast turnaround',
+    text: 'From first chat to launch in weeks, not months.',
+  },
+  {
+    icon: 'direct-to-team',
+    title: 'Direct to the team',
+    text: 'You talk to the people building your site.',
+  },
+  {
+    icon: 'attention-to-detail',
+    title: 'Attention to detail',
+    text: 'Every pixel is placed on purpose.',
+  },
+] as const;
 
 const ICON_SIZES = ['inherit', 'sm', 'md', 'lg', 'xl'] as const;
 
@@ -604,6 +628,25 @@ const FoundationsPage = () => {
         >
           A section with a long intro paragraph
         </HeadingGroup>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Reason item</h2>
+        <ol className="border-t-3 border-ink bg-primary px-space-m">
+          {REASONS.map(({ icon, title, text }) => (
+            <li
+              key={title}
+              className="border-b-3 border-ink py-space-s last:border-b-0"
+            >
+              <ReasonItem
+                icon={icon}
+                title={title}
+              >
+                {text}
+              </ReasonItem>
+            </li>
+          ))}
+        </ol>
       </section>
     </div>
   );
