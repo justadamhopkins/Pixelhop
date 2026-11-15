@@ -1,16 +1,31 @@
 import { BrowserFrame } from '@atoms/BrowserFrame';
 import { Button } from '@atoms/Button';
+import { Card } from '@atoms/Card';
 import { Eyebrow } from '@atoms/Eyebrow';
 import { Heading } from '@atoms/Heading';
 import { Highlight } from '@atoms/Highlight';
 import { ICON_NAMES, Icon } from '@atoms/Icon';
 import { Logo } from '@atoms/Logo';
 import { NavLink } from '@atoms/NavLink';
+import { SiteLogo } from '@atoms/SiteLogo';
 import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
+import { HeadingGroup } from '@molecules/HeadingGroup';
+import { IconButton } from '@molecules/IconButton';
+import { LinkGroup } from '@molecules/LinkGroup';
+import { NavList } from '@molecules/NavList';
+import { ProcessStep } from '@molecules/ProcessStep';
+import { ReasonItem } from '@molecules/ReasonItem';
+import { TeamMember } from '@molecules/TeamMember';
+import { Testimonial } from '@molecules/Testimonial';
+import Image from 'next/image';
 import Link from 'next/link';
+
+import placeholder from './placeholder.svg';
+import { ProjectCardShowcase } from './ProjectCardShowcase';
+import { ServiceCardShowcase } from './ServiceCardShowcase';
 
 const COLOURS = [
   { name: 'surface', palette: 'paper', className: 'bg-surface' },
@@ -65,6 +80,45 @@ const SHADOWS = [
   { name: 'shadow-sm', className: 'shadow-sm' },
   { name: 'shadow-md', className: 'shadow-md' },
   { name: 'shadow-lg', className: 'shadow-lg' },
+];
+
+const NAV_ITEMS = [
+  { href: '/#work', label: 'Work', isCurrent: true },
+  { href: '/#services', label: 'Services' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
+];
+
+const REASONS = [
+  {
+    icon: 'ai-native',
+    title: 'AI-native',
+    text: 'We work with the latest AI tools and technology.',
+  },
+  {
+    icon: 'fast-turnaround',
+    title: 'Fast turnaround',
+    text: 'From first chat to launch in weeks, not months.',
+  },
+  {
+    icon: 'direct-to-team',
+    title: 'Direct to the team',
+    text: 'You talk to the people building your site.',
+  },
+  {
+    icon: 'attention-to-detail',
+    title: 'Attention to detail',
+    text: 'Every pixel is placed on purpose.',
+  },
+] as const;
+
+const TEAM = [
+  { name: '[Name]', role: '[Role]' },
+  { name: '[Name]two', role: '[Role]' },
+  {
+    name: 'Alexandria Montgomery-Featherstonehaugh',
+    role: 'Founder, lead designer and general head of long job titles',
+  },
 ];
 
 const ICON_SIZES = ['inherit', 'sm', 'md', 'lg', 'xl'] as const;
@@ -224,8 +278,8 @@ const FoundationsPage = () => {
             variant="secondary"
             size="lg"
           />
-          <Tile hasShadow />
-          <Tile hasShadow>
+          <Tile hasShadow={true} />
+          <Tile hasShadow={true}>
             <Icon
               name="ai-native"
               size="lg"
@@ -246,7 +300,7 @@ const FoundationsPage = () => {
           >
             Secondary md
           </Button>
-          <Button disabled>Disabled</Button>
+          <Button disabled={true}>Disabled</Button>
           <Button>
             With icon
             <Icon
@@ -303,7 +357,7 @@ const FoundationsPage = () => {
         <nav className="flex flex-wrap items-center gap-space-xs">
           <NavLink
             href="/"
-            isCurrent
+            isCurrent={true}
           >
             Work
           </NavLink>
@@ -469,6 +523,255 @@ const FoundationsPage = () => {
             A much longer item that is long enough to wrap onto a second line so
             the square stays on the first
           </li>
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Card</h2>
+        <div className="grid grid-cols-1 gap-space-l md:grid-cols-2">
+          <Card size="md">Medium card, padded.</Card>
+          <Card
+            size="lg"
+            padding="lg"
+          >
+            Large card, large padding.
+          </Card>
+          <Card padding="none">
+            <p className="p-space-xs">No padding, the child pads itself.</p>
+          </Card>
+          <Card
+            as={Link}
+            href="/"
+            isInteractive={true}
+          >
+            Interactive card as a Link. Lifts 2px, shadow grows.
+          </Card>
+          <Card
+            as="figure"
+            size="lg"
+            padding="lg"
+          >
+            <blockquote>Card as a figure.</blockquote>
+            <figcaption>Caption</figcaption>
+          </Card>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Site logo</h2>
+        <div className="flex flex-wrap items-center gap-space-l">
+          <SiteLogo label="Pixelhop home" />
+          <SiteLogo
+            label="Pixelhop home"
+            layout="mark"
+          />
+          <SiteLogo
+            label="Pixelhop home"
+            size="sm"
+          />
+          <SiteLogo
+            label="Pixelhop home"
+            size="md"
+          />
+          <SiteLogo
+            label="Pixelhop home"
+            size="lg"
+          />
+        </div>
+        <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
+          <SiteLogo
+            label="Pixelhop home"
+            variant="onInk"
+          />
+          <SiteLogo
+            label="Pixelhop home"
+            variant="onInk"
+            layout="mark"
+          />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Icon button</h2>
+        <div className="flex flex-wrap items-center gap-space-m">
+          <IconButton
+            variant="secondary"
+            icon="menu"
+            label="Menu"
+            aria-expanded={false}
+          />
+          <IconButton
+            icon="close"
+            label="Close menu"
+          />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Nav list</h2>
+        <NavList
+          label="Main"
+          items={NAV_ITEMS}
+        />
+        <div className="max-w-xs border-3 border-ink">
+          <NavList
+            label="Mobile menu"
+            size="lg"
+            items={NAV_ITEMS}
+          />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Heading group</h2>
+        <HeadingGroup eyebrow="01 Why Pixelhop">
+          Four ways we&apos;re different
+        </HeadingGroup>
+        {/* The hero uses headingAs="h1" on a real page; h2 here keeps one h1 per page. */}
+        <HeadingGroup
+          eyebrow="About"
+          headingAs="h2"
+          size="display"
+          intro="We are a small studio that builds fast, proper websites for small businesses."
+        >
+          Your first proper website. <Highlight>Built fast.</Highlight>
+        </HeadingGroup>
+        <div className="bg-ink p-space-l">
+          <HeadingGroup
+            variant="onInk"
+            eyebrow="06 Contact"
+            size="display"
+            intro="Tell us about your business and what you need. We reply within a day."
+          >
+            Got a project? <Highlight>Let&apos;s talk.</Highlight>
+          </HeadingGroup>
+        </div>
+        <HeadingGroup
+          eyebrow="Long intro"
+          intro="We start with a short chat to understand your business, your customers and what you want your website to do. Then we design it, build it and launch it, keeping you in the loop at every step so there are no surprises when it goes live."
+        >
+          A section with a long intro paragraph
+        </HeadingGroup>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Reason item</h2>
+        <ol className="border-t-3 border-ink bg-primary px-space-m">
+          {REASONS.map(({ icon, title, text }) => (
+            <li
+              key={title}
+              className="border-b-3 border-ink py-space-s last:border-b-0"
+            >
+              <ReasonItem
+                icon={icon}
+                title={title}
+              >
+                {text}
+              </ReasonItem>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Link group</h2>
+        <div className="grid grid-cols-1 gap-space-l sm:grid-cols-2">
+          <LinkGroup
+            as="nav"
+            aria-label="Footer"
+            label="Pages"
+            items={NAV_ITEMS}
+          />
+          <LinkGroup
+            label="Contact"
+            items={[
+              {
+                href: 'mailto:hello@pixelhop.example',
+                label: 'hello@pixelhop.example',
+              },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Process step</h2>
+        <ol className="grid grid-cols-1 gap-space-l sm:grid-cols-2 lg:grid-cols-4">
+          <li>
+            <ProcessStep
+              number="01"
+              title="Chat"
+            >
+              Tell us about your business and what you need.
+            </ProcessStep>
+          </li>
+          <li>
+            <ProcessStep
+              number="02"
+              title="Design"
+            >
+              We design it and share it for feedback.
+            </ProcessStep>
+          </li>
+          <li>
+            <ProcessStep
+              number="03"
+              title="Build"
+              detail="More detail on this step"
+            >
+              We build it fast and keep you in the loop.
+            </ProcessStep>
+          </li>
+          <li>
+            <ProcessStep
+              number="04"
+              title="Launch"
+            >
+              We go live and hand it over.
+            </ProcessStep>
+          </li>
+        </ol>
+      </section>
+
+      <ServiceCardShowcase />
+
+      <ProjectCardShowcase />
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Testimonial</h2>
+        <div className="bg-accent-pink p-space-l">
+          <Testimonial
+            name="[Client name]"
+            business="[Business name]"
+            sticker="Sample quote"
+          >
+            [A short quote from a real client goes here once collected.]
+          </Testimonial>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Team member</h2>
+        <ul className="grid grid-cols-1 gap-space-l md:grid-cols-3">
+          {TEAM.map(({ name, role }) => (
+            <li
+              key={name}
+              className="grid"
+            >
+              <TeamMember
+                name={name}
+                role={role}
+              >
+                <Image
+                  src={placeholder}
+                  alt=""
+                  fill={true}
+                  sizes="(min-width: 48rem) 33vw, 100vw"
+                  unoptimized={true}
+                />
+              </TeamMember>
+            </li>
+          ))}
         </ul>
       </section>
     </div>
