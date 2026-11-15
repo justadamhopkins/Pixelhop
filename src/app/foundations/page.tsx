@@ -20,6 +20,7 @@ import { ProcessStep } from '@molecules/ProcessStep';
 import { ProjectCard } from '@molecules/ProjectCard';
 import { ReasonItem } from '@molecules/ReasonItem';
 import { ServiceCard } from '@molecules/ServiceCard';
+import { TeamMember } from '@molecules/TeamMember';
 import { Testimonial } from '@molecules/Testimonial';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -141,6 +142,15 @@ const SERVICES = [
     text: 'Ongoing help once the site is live. Accent pink shows the tagVariant prop.',
   },
 ] as const;
+
+const TEAM = [
+  { name: '[Name]', role: '[Role]' },
+  { name: '[Name]two', role: '[Role]' },
+  {
+    name: 'Alexandria Montgomery-Featherstonehaugh',
+    role: 'Founder, lead designer and general head of long job titles',
+  },
+];
 
 const ICON_SIZES = ['inherit', 'sm', 'md', 'lg', 'xl'] as const;
 
@@ -843,6 +853,31 @@ const FoundationsPage = () => {
             [A short quote from a real client goes here once collected.]
           </Testimonial>
         </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Team member</h2>
+        <ul className="grid grid-cols-1 gap-space-l md:grid-cols-3">
+          {TEAM.map(({ name, role }) => (
+            <li
+              key={name}
+              className="grid"
+            >
+              <TeamMember
+                name={name}
+                role={role}
+              >
+                <Image
+                  src={placeholder}
+                  alt=""
+                  fill
+                  sizes="(min-width: 48rem) 33vw, 100vw"
+                  unoptimized
+                />
+              </TeamMember>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );
