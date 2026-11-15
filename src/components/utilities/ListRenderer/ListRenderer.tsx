@@ -1,16 +1,33 @@
 import { Fragment, type Key, type ReactNode } from 'react';
 
-export interface IListRendererProps<T> {
-  items: readonly T[];
-  renderItem: (item: T, index: number) => ReactNode;
-  getKey: (item: T, index: number) => Key;
-}
+type TMaybeWithId<T> = T & { id?: string };
 
-export const ListRenderer = <T,>({
+type TListRendererArgs<T> = {
+  item: TMaybeWithId<T>;
+  index: number;
+  self: TMaybeWithId<T>[];
+};
+
+export type TListRendererProps<T> = {
+  items: TMaybeWithId<T>[];
+  render: (args: TListRendererArgs<T>) => ReactNode;
+  getId?: (args: TListRendererArgs<T>) => Key;
+};
+
+export function ListRenderer<T>({
   items,
-  renderItem,
-  getKey,
-}: IListRendererProps<T>) =>
-  items.map((item, index) => (
-    <Fragment key={getKey(item, index)}>{renderItem(item, index)}</Fragment>
-  ));
+  getId,
+  render,
+}: TListRendererProps<T>) {
+  return items.map((item, index, self) => {
+    if (!item) {
+      return null;
+    }
+
+    return (
+      <Fragment key={getId?.({ item, self, index }) || item?.id || index}>
+        {render({ item, self, index })}
+      </Fragment>
+    );
+  });
+}

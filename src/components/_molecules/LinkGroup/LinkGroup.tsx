@@ -41,8 +41,8 @@ export const LinkGroup = <C extends ElementType = 'div'>({
       <ul className={classNames.list}>
         <ListRenderer
           items={items}
-          getKey={item => item.href}
-          renderItem={item => (
+          getId={({ item }) => item.href}
+          render={({ item }) => (
             <li>
               <TextLink
                 as={Link}

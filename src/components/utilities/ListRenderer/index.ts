@@ -1,1 +1,1 @@
-export { ListRenderer, type IListRendererProps } from './ListRenderer';
+export { ListRenderer, type TListRendererProps } from './ListRenderer';
