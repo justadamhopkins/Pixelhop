@@ -5,7 +5,7 @@ export const processStepVariants = sva({
   slots: ['body', 'number', 'text', 'detail'],
   base: {
     body: 'flex flex-col items-start gap-space-xs',
-    number: 'font-heading text-body',
+    number: 'type-number',
     text: 'type-body',
     detail: 'self-stretch border-t-2 pt-space-xs type-small',
   },

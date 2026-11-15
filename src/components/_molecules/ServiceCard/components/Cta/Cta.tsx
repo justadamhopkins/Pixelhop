@@ -17,7 +17,10 @@ export const Cta = <C extends ElementType = 'span'>({
 }: TServiceCardCtaProps<C>) => {
   const Component: ElementType = as ?? 'span';
   const { variants } = useServiceCardContext('ServiceCard.Cta');
-  const classNames = serviceCardVariants(variants);
+  const classNames = serviceCardVariants({
+    ...variants,
+    isDecorative: Component === 'span',
+  });
 
   return (
     <Component

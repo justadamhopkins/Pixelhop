@@ -5,7 +5,7 @@ export const testimonialVariants = sva({
   slots: ['sticker', 'quote', 'caption', 'business'],
   base: {
     sticker: 'absolute -top-4 right-space-s',
-    quote: 'mt-space-m font-body text-h3 leading-tight font-bold',
+    quote: 'mt-space-m type-quote',
     caption: 'mt-space-m flex flex-col type-body',
     business: 'type-small',
   },

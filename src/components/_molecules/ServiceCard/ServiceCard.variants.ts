@@ -6,12 +6,13 @@ export const serviceCardVariants = sva({
   base: {
     body: 'flex grow flex-col gap-space-xs',
     header: 'flex items-center justify-between gap-space-xs',
-    number: 'font-heading text-body',
+    number: 'type-number',
     text: 'grow type-body',
-    cta: 'inline-flex items-center gap-2 font-bold underline decoration-3 underline-offset-6 max-md:hidden',
+    cta: 'inline-flex items-center gap-2 font-bold underline decoration-3 underline-offset-6',
   },
   variants: {
     variant: { primary: { text: 'text-ink', cta: 'text-ink' } },
+    isDecorative: { true: { cta: 'max-md:hidden' } },
   },
   defaultVariants: { variant: 'primary' },
 });

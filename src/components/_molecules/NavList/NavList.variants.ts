@@ -7,7 +7,7 @@ export const navListVariants = sva({
   variants: {
     variant: { primary: { item: 'border-ink' } },
     size: {
-      md: { list: 'flex flex-wrap gap-2' },
+      md: { list: 'flex flex-wrap gap-space-2xs' },
       lg: { list: 'flex flex-col', item: 'border-b-3' },
     },
   },
