@@ -6,14 +6,10 @@ export const cardVariants = cva({
   variants: {
     variant: { primary: 'border-ink bg-surface shadow-ink' },
     size: { md: 'shadow-md', lg: 'shadow-lg' },
+    padding: { none: '', md: 'p-space-m', lg: 'p-space-l' },
     isInteractive: { true: 'hover:-translate-0.5 hover:shadow-lg' },
-    hasPadding: { true: '' },
   },
-  compoundVariants: [
-    { variants: { size: 'md', hasPadding: true }, className: 'p-space-m' },
-    { variants: { size: 'lg', hasPadding: true }, className: 'p-space-l' },
-  ],
-  defaultVariants: { variant: 'primary', size: 'md', hasPadding: true },
+  defaultVariants: { variant: 'primary', size: 'md', padding: 'md' },
 });
 
 export type TCardVariants = VariantsOf<typeof cardVariants>;

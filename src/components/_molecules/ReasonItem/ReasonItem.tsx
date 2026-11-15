@@ -22,7 +22,6 @@ export interface IReasonItemProps
   title: string;
 }
 
-/** One "why us" row. `children` is the text. The organism's `li` draws the divider. */
 export const ReasonItem = ({
   icon,
   title,
@@ -40,7 +39,7 @@ export const ReasonItem = ({
       <Tile
         variant="secondary"
         size="lg"
-        hasShadow
+        hasShadow={true}
       >
         <Icon
           name={icon}

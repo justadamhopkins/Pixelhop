@@ -1,5 +1,6 @@
 import { TextLink } from '@atoms/TextLink';
 import { type TPolymorphicProps } from '@typings/polymorphic';
+import { ListRenderer } from '@utilities/ListRenderer';
 import Link from 'next/link';
 import { type ElementType } from 'react';
 
@@ -38,16 +39,20 @@ export const LinkGroup = <C extends ElementType = 'div'>({
     >
       <p className={classNames.label}>{label}</p>
       <ul className={classNames.list}>
-        {items.map(item => (
-          <li key={item.href}>
-            <TextLink
-              as={Link}
-              href={item.href}
-            >
-              {item.label}
-            </TextLink>
-          </li>
-        ))}
+        <ListRenderer
+          items={items}
+          getKey={item => item.href}
+          renderItem={item => (
+            <li>
+              <TextLink
+                as={Link}
+                href={item.href}
+              >
+                {item.label}
+              </TextLink>
+            </li>
+          )}
+        />
       </ul>
     </Component>
   );

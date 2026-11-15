@@ -1,34 +1,39 @@
 import { Icon, type TIconName } from '@atoms/Icon';
-import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
+import { type TPolymorphicProps } from '@typings/polymorphic';
+import { type ElementType } from 'react';
 
 import {
   type TIconButtonVariants,
   iconButtonVariants,
 } from './IconButton.variants';
 
-export interface IIconButtonProps
-  extends
-    TIconButtonVariants,
-    TWithoutClassName<Omit<ComponentPropsWithoutRef<'button'>, 'children'>> {
-  icon: TIconName;
-  /** Accessible name, rendered as `aria-label`. */
-  label: string;
-}
+export type TIconButtonProps<C extends ElementType = 'button'> =
+  TPolymorphicProps<
+    C,
+    TIconButtonVariants & {
+      icon: TIconName;
+      label: string;
+      children?: never;
+    }
+  >;
 
-export const IconButton = ({
+export const IconButton = <C extends ElementType = 'button'>({
+  as,
   icon,
   label,
   variant,
-  type = 'button',
   ...rest
-}: IIconButtonProps) => (
-  <button
-    {...rest}
-    type={type}
-    aria-label={label}
-    className={iconButtonVariants({ variant })}
-  >
-    <Icon name={icon} />
-  </button>
-);
+}: TIconButtonProps<C>) => {
+  const Component: ElementType = as ?? 'button';
+
+  return (
+    <Component
+      {...(Component === 'button' && { type: 'button' })}
+      {...rest}
+      aria-label={label}
+      className={iconButtonVariants({ variant })}
+    >
+      <Icon name={icon} />
+    </Component>
+  );
+};

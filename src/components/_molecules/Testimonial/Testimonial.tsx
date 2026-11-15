@@ -18,7 +18,6 @@ export interface ITestimonialProps
   sticker?: string;
 }
 
-/** Client quote. `children` is the quote text. */
 export const Testimonial = ({
   name,
   business,
@@ -34,6 +33,7 @@ export const Testimonial = ({
       {...rest}
       as="figure"
       size="lg"
+      padding="lg"
     >
       {sticker && (
         <div className={classNames.sticker}>

@@ -18,7 +18,6 @@ export interface IProcessStepProps
   detail?: string;
 }
 
-/** One step of the process. `children` is the summary. The organism draws the arrows between steps. */
 export const ProcessStep = ({
   number,
   title,

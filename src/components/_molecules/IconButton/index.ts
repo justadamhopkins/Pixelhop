@@ -1,1 +1,1 @@
-export { IconButton, type IIconButtonProps } from './IconButton';
+export { IconButton, type TIconButtonProps } from './IconButton';

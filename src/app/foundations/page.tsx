@@ -309,8 +309,8 @@ const FoundationsPage = () => {
             variant="secondary"
             size="lg"
           />
-          <Tile hasShadow />
-          <Tile hasShadow>
+          <Tile hasShadow={true} />
+          <Tile hasShadow={true}>
             <Icon
               name="ai-native"
               size="lg"
@@ -331,7 +331,7 @@ const FoundationsPage = () => {
           >
             Secondary md
           </Button>
-          <Button disabled>Disabled</Button>
+          <Button disabled={true}>Disabled</Button>
           <Button>
             With icon
             <Icon
@@ -388,7 +388,7 @@ const FoundationsPage = () => {
         <nav className="flex flex-wrap items-center gap-space-xs">
           <NavLink
             href="/"
-            isCurrent
+            isCurrent={true}
           >
             Work
           </NavLink>
@@ -561,20 +561,26 @@ const FoundationsPage = () => {
         <h2 className="type-label">Card</h2>
         <div className="grid grid-cols-1 gap-space-l md:grid-cols-2">
           <Card size="md">Medium card, padded.</Card>
-          <Card size="lg">Large card, padded.</Card>
-          <Card hasPadding={false}>
+          <Card
+            size="lg"
+            padding="lg"
+          >
+            Large card, large padding.
+          </Card>
+          <Card padding="none">
             <p className="p-space-xs">No padding, the child pads itself.</p>
           </Card>
           <Card
             as={Link}
             href="/"
-            isInteractive
+            isInteractive={true}
           >
             Interactive card as a Link. Lifts 2px, shadow grows.
           </Card>
           <Card
             as="figure"
             size="lg"
+            padding="lg"
           >
             <blockquote>Card as a figure.</blockquote>
             <figcaption>Caption</figcaption>
@@ -761,19 +767,58 @@ const FoundationsPage = () => {
       <section className="flex flex-col gap-space-m">
         <h2 className="type-label">Service card</h2>
         <ul className="grid grid-cols-1 gap-space-l md:grid-cols-2">
-          {SERVICES.map(({ tag, tagVariant, number, title, text }) => (
+          {SERVICES.map(({ tag, tagVariant, number, title, text }, index) => (
             <li key={number}>
-              <ServiceCard
-                as={Link}
-                href="/"
-                tag={tag}
-                tagVariant={tagVariant}
-                number={number}
-                title={title}
-                ctaLabel="Learn more"
-              >
-                {text}
-              </ServiceCard>
+              {index % 3 === 0 ? (
+                <ServiceCard
+                  as={Link}
+                  href="/"
+                >
+                  <ServiceCard.Header>
+                    <ServiceCard.Tag variant={tagVariant}>
+                      {tag}
+                    </ServiceCard.Tag>
+                    <ServiceCard.Number>{number}</ServiceCard.Number>
+                  </ServiceCard.Header>
+                  <ServiceCard.Title>{title}</ServiceCard.Title>
+                  <ServiceCard.Text>{text}</ServiceCard.Text>
+                  <ServiceCard.Cta>Learn more</ServiceCard.Cta>
+                </ServiceCard>
+              ) : index % 3 === 1 ? (
+                <ServiceCard>
+                  <ServiceCard.Header>
+                    <ServiceCard.Tag variant={tagVariant}>
+                      {tag}
+                    </ServiceCard.Tag>
+                    <ServiceCard.Number>{number}</ServiceCard.Number>
+                  </ServiceCard.Header>
+                  <ServiceCard.Title>{title}</ServiceCard.Title>
+                  <ServiceCard.Text>{text}</ServiceCard.Text>
+                  <ServiceCard.Cta
+                    as={Link}
+                    href="/"
+                  >
+                    Learn more
+                  </ServiceCard.Cta>
+                </ServiceCard>
+              ) : (
+                <ServiceCard>
+                  <ServiceCard.Header>
+                    <ServiceCard.Tag variant={tagVariant}>
+                      {tag}
+                    </ServiceCard.Tag>
+                    <ServiceCard.Number>{number}</ServiceCard.Number>
+                  </ServiceCard.Header>
+                  <ServiceCard.Title>{title}</ServiceCard.Title>
+                  <ServiceCard.Text>{text}</ServiceCard.Text>
+                  <ServiceCard.Cta
+                    as="button"
+                    type="button"
+                  >
+                    Learn more
+                  </ServiceCard.Cta>
+                </ServiceCard>
+              )}
             </li>
           ))}
         </ul>
@@ -794,9 +839,9 @@ const FoundationsPage = () => {
           <Image
             src={placeholder}
             alt="Placeholder screenshot"
-            fill
+            fill={true}
             sizes="(min-width: 48rem) 60vw, 100vw"
-            unoptimized
+            unoptimized={true}
           />
         </ProjectCard>
         <ProjectCard
@@ -811,9 +856,9 @@ const FoundationsPage = () => {
           <Image
             src={placeholder}
             alt="Placeholder screenshot"
-            fill
+            fill={true}
             sizes="(min-width: 48rem) 60vw, 100vw"
-            unoptimized
+            unoptimized={true}
           />
         </ProjectCard>
         <ul className="grid grid-cols-1 gap-space-l md:grid-cols-2">
@@ -832,9 +877,9 @@ const FoundationsPage = () => {
                 <Image
                   src={placeholder}
                   alt="Placeholder screenshot"
-                  fill
+                  fill={true}
                   sizes="(min-width: 48rem) 50vw, 100vw"
-                  unoptimized
+                  unoptimized={true}
                 />
               </ProjectCard>
             </li>
@@ -870,9 +915,9 @@ const FoundationsPage = () => {
                 <Image
                   src={placeholder}
                   alt=""
-                  fill
+                  fill={true}
                   sizes="(min-width: 48rem) 33vw, 100vw"
-                  unoptimized
+                  unoptimized={true}
                 />
               </TeamMember>
             </li>

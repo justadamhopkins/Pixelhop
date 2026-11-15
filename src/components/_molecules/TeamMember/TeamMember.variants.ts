@@ -6,15 +6,14 @@ export const teamMemberVariants = sva({
   base: {
     root: 'flex grow md:flex-col',
     photo:
-      'relative aspect-square shrink-0 basis-30 self-start overflow-hidden md:aspect-4/5 md:basis-auto md:self-auto',
+      'relative aspect-square shrink-0 basis-30 self-start overflow-hidden border-r-3 md:aspect-4/5 md:basis-auto md:self-auto md:border-r-0 md:border-b-3',
     body: 'flex min-w-0 grow flex-col justify-center gap-1.5 px-5.5 py-5 wrap-break-word',
     role: 'type-body font-medium',
   },
   variants: {
     variant: {
       primary: {
-        photo:
-          'bg-accent-green shadow-[0_3px_0_var(--color-ink),3px_0_0_var(--color-ink)]',
+        photo: 'border-ink bg-accent-green',
         role: 'text-ink',
       },
     },

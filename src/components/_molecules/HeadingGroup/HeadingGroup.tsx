@@ -18,7 +18,6 @@ export interface IHeadingGroupProps
   size?: Extract<NonNullable<THeadingVariants['size']>, 'display' | 'h2'>;
 }
 
-/** Section or page heading. `children` is the title, so words can be wrapped in `<Highlight>`. */
 export const HeadingGroup = ({
   eyebrow,
   intro,

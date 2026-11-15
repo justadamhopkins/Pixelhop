@@ -16,7 +16,6 @@ export interface ITeamMemberProps
   role: string;
 }
 
-/** Team card. `children` is the photo, usually `<Image fill sizes>`. */
 export const TeamMember = ({
   name,
   role,
@@ -30,7 +29,7 @@ export const TeamMember = ({
     <Card
       {...rest}
       size="lg"
-      hasPadding={false}
+      padding="none"
     >
       <div className={classNames.root}>
         <div className={classNames.photo}>{children}</div>

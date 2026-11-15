@@ -26,10 +26,6 @@ export type TProjectCardProps<C extends ElementType = 'div'> =
     }
   >;
 
-/**
- * Project card. `children` is the screenshot, usually `<Image fill sizes>`.
- * With `as={Link}` the whole card is the link, so the CTA is a `span`.
- */
 export const ProjectCard = <C extends ElementType = 'div'>({
   as,
   tag,
@@ -51,14 +47,14 @@ export const ProjectCard = <C extends ElementType = 'div'>({
       {...(rest as Record<string, unknown>)}
       as={as as ElementType}
       size={isCompact ? 'md' : 'lg'}
-      isInteractive
-      hasPadding={false}
+      isInteractive={true}
+      padding="none"
     >
       <div className={classNames.root}>
         <div className={classNames.media}>
           <div className={classNames.frame}>
             <BrowserFrame
-              hasUrlBar
+              hasUrlBar={true}
               hasShadow={false}
             >
               <div className={classNames.screen}>{children}</div>
@@ -83,7 +79,7 @@ export const ProjectCard = <C extends ElementType = 'div'>({
             <span className={classNames.cta}>{ctaLabel}</span>
             <Tile
               size={isCompact ? 'md' : 'lg'}
-              hasShadow
+              hasShadow={true}
             >
               <Icon
                 name="arrow-up-right"
