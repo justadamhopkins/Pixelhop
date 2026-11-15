@@ -21,11 +21,7 @@ type TServiceCardContext = Required<TServiceCardVariants>;
 const [ServiceCardProvider, useServiceCardContext] =
   createContext<TServiceCardContext>('ServiceCard');
 
-export const useServiceCardClassNames = (consumerName: string) => {
-  const { variant } = useServiceCardContext(consumerName);
-
-  return serviceCardVariants({ variant });
-};
+export { useServiceCardContext };
 
 export type TServiceCardProps<C extends ElementType = 'article'> =
   TPolymorphicProps<C, TServiceCardVariants>;

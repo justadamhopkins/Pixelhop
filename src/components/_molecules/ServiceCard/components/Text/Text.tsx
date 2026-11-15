@@ -3,14 +3,16 @@
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
-import { useServiceCardClassNames } from '../../ServiceCard';
+import { useServiceCardContext } from '../../ServiceCard';
+import { serviceCardVariants } from '../../ServiceCard.variants';
 
 export type TServiceCardTextProps = TWithoutClassName<
   ComponentPropsWithoutRef<'p'>
 >;
 
 export const Text = ({ children, ...rest }: TServiceCardTextProps) => {
-  const classNames = useServiceCardClassNames('ServiceCard.Text');
+  const { variant } = useServiceCardContext('ServiceCard.Text');
+  const classNames = serviceCardVariants({ variant });
 
   return (
     <p

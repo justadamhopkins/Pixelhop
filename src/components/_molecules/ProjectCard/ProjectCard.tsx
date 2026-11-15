@@ -24,11 +24,7 @@ type TProjectCardContext = Required<TProjectCardVariants>;
 const [ProjectCardProvider, useProjectCardContext] =
   createContext<TProjectCardContext>('ProjectCard');
 
-export const useProjectCardClassNames = (consumerName: string) => {
-  const { variant, layout } = useProjectCardContext(consumerName);
-
-  return { layout, classNames: projectCardVariants({ variant, layout }) };
-};
+export { useProjectCardContext };
 
 export type TProjectCardProps<C extends ElementType = 'article'> =
   TPolymorphicProps<C, TProjectCardVariants>;

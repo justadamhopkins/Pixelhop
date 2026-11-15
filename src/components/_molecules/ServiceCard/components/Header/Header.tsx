@@ -3,14 +3,16 @@
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
-import { useServiceCardClassNames } from '../../ServiceCard';
+import { useServiceCardContext } from '../../ServiceCard';
+import { serviceCardVariants } from '../../ServiceCard.variants';
 
 export type TServiceCardHeaderProps = TWithoutClassName<
   ComponentPropsWithoutRef<'div'>
 >;
 
 export const Header = ({ children, ...rest }: TServiceCardHeaderProps) => {
-  const classNames = useServiceCardClassNames('ServiceCard.Header');
+  const { variant } = useServiceCardContext('ServiceCard.Header');
+  const classNames = serviceCardVariants({ variant });
 
   return (
     <div

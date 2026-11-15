@@ -4,7 +4,8 @@ import { Icon } from '@atoms/Icon';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
-import { useServiceCardClassNames } from '../../ServiceCard';
+import { useServiceCardContext } from '../../ServiceCard';
+import { serviceCardVariants } from '../../ServiceCard.variants';
 
 export type TServiceCardCtaProps<C extends ElementType = 'span'> =
   TPolymorphicProps<C, object>;
@@ -15,7 +16,8 @@ export const Cta = <C extends ElementType = 'span'>({
   ...rest
 }: TServiceCardCtaProps<C>) => {
   const Component: ElementType = as ?? 'span';
-  const classNames = useServiceCardClassNames('ServiceCard.Cta');
+  const { variant } = useServiceCardContext('ServiceCard.Cta');
+  const classNames = serviceCardVariants({ variant });
 
   return (
     <Component

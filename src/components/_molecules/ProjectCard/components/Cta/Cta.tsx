@@ -5,7 +5,8 @@ import { Tile } from '@atoms/Tile';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
-import { useProjectCardClassNames } from '../../ProjectCard';
+import { useProjectCardContext } from '../../ProjectCard';
+import { projectCardVariants } from '../../ProjectCard.variants';
 
 export type TProjectCardCtaProps<C extends ElementType = 'span'> =
   TPolymorphicProps<C, object>;
@@ -16,7 +17,8 @@ export const Cta = <C extends ElementType = 'span'>({
   ...rest
 }: TProjectCardCtaProps<C>) => {
   const Component: ElementType = as ?? 'span';
-  const { layout, classNames } = useProjectCardClassNames('ProjectCard.Cta');
+  const { variant, layout } = useProjectCardContext('ProjectCard.Cta');
+  const classNames = projectCardVariants({ variant, layout });
   const size = layout === 'compact' ? 'md' : 'lg';
 
   return (
