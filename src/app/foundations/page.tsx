@@ -13,6 +13,7 @@ import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
 import { IconButton } from '@molecules/IconButton';
+import { NavList } from '@molecules/NavList';
 import Link from 'next/link';
 
 const COLOURS = [
@@ -68,6 +69,13 @@ const SHADOWS = [
   { name: 'shadow-sm', className: 'shadow-sm' },
   { name: 'shadow-md', className: 'shadow-md' },
   { name: 'shadow-lg', className: 'shadow-lg' },
+];
+
+const NAV_ITEMS = [
+  { href: '/#work', label: 'Work', isCurrent: true },
+  { href: '/#services', label: 'Services' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ];
 
 const ICON_SIZES = ['inherit', 'sm', 'md', 'lg', 'xl'] as const;
@@ -546,6 +554,21 @@ const FoundationsPage = () => {
           <IconButton
             icon="close"
             label="Close menu"
+          />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Nav list</h2>
+        <NavList
+          label="Main"
+          items={NAV_ITEMS}
+        />
+        <div className="max-w-xs border-3 border-ink">
+          <NavList
+            label="Mobile menu"
+            size="lg"
+            items={NAV_ITEMS}
           />
         </div>
       </section>
