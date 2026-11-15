@@ -110,10 +110,38 @@ Build these first.
 
 ### 8. ProjectCard
 
-- Card `size="lg" isInteractive hasPadding={false}`, polymorphic (next/link `Link`).
-- Props: `image: { src: string | StaticImageData; alt: string }`, rendered with next/image inside BrowserFrame, `tag`, `title`, `children?` (one-line description), `meta?` ("Launch: [date]"), `sticker?` ("Launching soon"), `ctaLabel`.
-- `layout`: featured (BrowserFrame and the text side by side, Home and the Work hero card), compact (the smaller "next project" tiles on the Work page).
-- Arrow square: `<Tile>` + `<Icon name="arrow-up-right">`.
+Compound, so the page uses next/image directly. See [Compound cards](#compound-cards).
+
+```tsx
+<ProjectCard
+  as={Link}
+  href="/work/speech-hoppy"
+  layout="featured"
+>
+  <ProjectCard.Media>
+    <Image
+      src={speechHoppy}
+      alt="Speech Hoppy home page"
+      fill
+      sizes="…"
+    />
+  </ProjectCard.Media>
+  <ProjectCard.Body>
+    <ProjectCard.Sticker>Launching soon</ProjectCard.Sticker>
+    <ProjectCard.Tag>Web design</ProjectCard.Tag>
+    <ProjectCard.Title>Speech Hoppy</ProjectCard.Title>
+    <ProjectCard.Description>One line on the project</ProjectCard.Description>
+    <ProjectCard.Meta>Launch: [date]</ProjectCard.Meta>
+    <ProjectCard.Cta>View project</ProjectCard.Cta>
+  </ProjectCard.Body>
+</ProjectCard>
+```
+
+- Root: Card `size="lg" isInteractive hasPadding={false}`, polymorphic (next/link `Link`). `layout`: featured (media and body side by side, Home and the Work hero card), compact (the smaller "next project" tiles on the Work page).
+- `Media`: the Ink panel and BrowserFrame. The screenshot area is `relative` with the board's 16 / 10 aspect ratio, so `<Image fill sizes>` works. Also accepts a fixed-size `<Image>`.
+- `Body`: the text panel with its padding and the 3px Ink edge against the media.
+- `Sticker`, `Tag`, `Title` (`h3`), `Description`, `Meta`: thin wrappers over the atoms. All optional except `Title`.
+- `Cta`: text in a `span` (the whole card is the link) plus the arrow square, `<Tile>` + `<Icon name="arrow-up-right">`.
 
 ### 9. Testimonial
 
@@ -123,9 +151,36 @@ Build these first.
 
 ### 10. TeamMember
 
-- Polymorphic, default `div` (organism passes `li`).
-- Props: `photo: { src: string | StaticImageData; alt: string }`, `name`, `role`.
-- Renders next/image directly inside a frame styled in this molecule: `bg-accent-green` with the board's 3px offset shadow. No image atom is planned.
+Compound, so the page uses next/image directly. See [Compound cards](#compound-cards).
+
+```tsx
+<TeamMember as="li">
+  <TeamMember.Photo>
+    <Image
+      src={sam}
+      alt=""
+      fill
+      sizes="…"
+    />
+  </TeamMember.Photo>
+  <TeamMember.Name>Sam</TeamMember.Name>
+  <TeamMember.Role>Designer</TeamMember.Role>
+</TeamMember>
+```
+
+- Root: polymorphic, default `div` (organism passes `li`).
+- `Photo`: the frame, `bg-accent-green` with the board's 3px offset shadow, `relative` with a fixed aspect ratio so `<Image fill sizes>` works. No image atom is planned.
+- `Name` (`h3`), `Role` (`p`).
+
+### Compound cards
+
+ProjectCard and TeamMember are the only compound molecules: they are the two that hold an image. The other cards stay prop based.
+
+- Parts are attached as static properties (`ProjectCard.Media`) and also exported by name (`ProjectCardMedia`) from `index.ts`.
+- No React context. Context doesn't run in Server Components, and these cards render on the server. Parts that change with the root's `layout` read it through CSS: the root sets `data-layout` and a named group (`group/project-card`), and part recipes use `group-data-[layout=compact]/project-card:` classes.
+- Every part has its own recipe slot with a `primary` variant, and takes native props through `TWithoutClassName`.
+- The root sets the order and layout with grid areas, so the card looks right whatever order the parts are written in.
+- Alt text: decorative photos (the name sits next to them) take `alt=""`. Screenshots take a real description.
 
 ## Verification
 
@@ -139,5 +194,5 @@ Same as the atoms round:
 
 - Exact padding and gaps, taken from the boards and converted to padding per the sizing rule.
 - `IconButton` padding to reach the board's 48px, per the sizing rule.
-- next/image `sizes` for ProjectCard and TeamMember, from the grid widths on the boards.
+- The `sizes` values in the foundations page examples, from the grid widths on the boards.
 - LinkGroup link style, from the footer board.
