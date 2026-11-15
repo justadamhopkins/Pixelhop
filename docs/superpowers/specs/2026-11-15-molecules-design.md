@@ -85,7 +85,7 @@ Build these first.
 - Polymorphic root, default `div`. The footer's Pages column passes `as="nav"` and `aria-label`.
 - Props: `label` (rendered as a `p` with `type-label`, not a heading, so the footer adds nothing to the page outline), `items: { href: string; label: string }[]`.
 - Renders a `ul` of TextLinks. Match the footer board for link style and gap.
-- `variant`: primary, onInk if the footer board is Ink (check the board).
+- `variant`: primary only. The footer is Paper on every board.
 
 ### 5. ReasonItem
 
@@ -137,4 +137,4 @@ Same as the atoms round:
 
 - Exact padding and gaps, taken from the boards and converted to padding per the sizing rule.
 - `IconButton` padding to match Button `md` height.
-- LinkGroup link style and colour, from the footer board.
+- LinkGroup link style, from the footer board.
