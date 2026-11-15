@@ -16,6 +16,7 @@ import { HeadingGroup } from '@molecules/HeadingGroup';
 import { IconButton } from '@molecules/IconButton';
 import { LinkGroup } from '@molecules/LinkGroup';
 import { NavList } from '@molecules/NavList';
+import { ProcessStep } from '@molecules/ProcessStep';
 import { ReasonItem } from '@molecules/ReasonItem';
 import Link from 'next/link';
 
@@ -669,6 +670,45 @@ const FoundationsPage = () => {
             ]}
           />
         </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Process step</h2>
+        <ol className="grid grid-cols-1 gap-space-l sm:grid-cols-2 lg:grid-cols-4">
+          <li>
+            <ProcessStep
+              number="01"
+              title="Chat"
+            >
+              Tell us about your business and what you need.
+            </ProcessStep>
+          </li>
+          <li>
+            <ProcessStep
+              number="02"
+              title="Design"
+            >
+              We design it and share it for feedback.
+            </ProcessStep>
+          </li>
+          <li>
+            <ProcessStep
+              number="03"
+              title="Build"
+              detail="More detail on this step"
+            >
+              We build it fast and keep you in the loop.
+            </ProcessStep>
+          </li>
+          <li>
+            <ProcessStep
+              number="04"
+              title="Launch"
+            >
+              We go live and hand it over.
+            </ProcessStep>
+          </li>
+        </ol>
       </section>
     </div>
   );
