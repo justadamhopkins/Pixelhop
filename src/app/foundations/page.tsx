@@ -17,9 +17,13 @@ import { IconButton } from '@molecules/IconButton';
 import { LinkGroup } from '@molecules/LinkGroup';
 import { NavList } from '@molecules/NavList';
 import { ProcessStep } from '@molecules/ProcessStep';
+import { ProjectCard } from '@molecules/ProjectCard';
 import { ReasonItem } from '@molecules/ReasonItem';
 import { ServiceCard } from '@molecules/ServiceCard';
+import Image from 'next/image';
 import Link from 'next/link';
+
+import placeholder from './placeholder.svg';
 
 const COLOURS = [
   { name: 'surface', palette: 'paper', className: 'bg-surface' },
@@ -759,6 +763,69 @@ const FoundationsPage = () => {
               >
                 {text}
               </ServiceCard>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Project card</h2>
+        <ProjectCard
+          as={Link}
+          href="/"
+          tag="Web design"
+          title="Speech Hoppy"
+          description="One line on the project and what we built."
+          meta="Launch: [date]"
+          sticker="Launching soon"
+          ctaLabel="View project"
+        >
+          <Image
+            src={placeholder}
+            alt="Placeholder screenshot"
+            fill
+            sizes="(min-width: 48rem) 60vw, 100vw"
+            unoptimized
+          />
+        </ProjectCard>
+        <ProjectCard
+          as={Link}
+          href="/"
+          variant="accentBlue"
+          tag="Branding"
+          title="A deliberately long project title that has to wrap at 320px"
+          description="Blue media panel, as on the Work page."
+          ctaLabel="View project"
+        >
+          <Image
+            src={placeholder}
+            alt="Placeholder screenshot"
+            fill
+            sizes="(min-width: 48rem) 60vw, 100vw"
+            unoptimized
+          />
+        </ProjectCard>
+        <ul className="grid grid-cols-1 gap-space-l md:grid-cols-2">
+          {['Project one', 'Project two'].map(title => (
+            <li key={title}>
+              <ProjectCard
+                as={Link}
+                href="/"
+                variant="accentBlue"
+                layout="compact"
+                tag="Web design"
+                title={title}
+                sticker="Launching soon"
+                ctaLabel="View project"
+              >
+                <Image
+                  src={placeholder}
+                  alt="Placeholder screenshot"
+                  fill
+                  sizes="(min-width: 48rem) 50vw, 100vw"
+                  unoptimized
+                />
+              </ProjectCard>
             </li>
           ))}
         </ul>
