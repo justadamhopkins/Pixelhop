@@ -14,6 +14,7 @@ import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
 import { HeadingGroup } from '@molecules/HeadingGroup';
 import { IconButton } from '@molecules/IconButton';
+import { LinkGroup } from '@molecules/LinkGroup';
 import { NavList } from '@molecules/NavList';
 import { ReasonItem } from '@molecules/ReasonItem';
 import Link from 'next/link';
@@ -647,6 +648,27 @@ const FoundationsPage = () => {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Link group</h2>
+        <div className="grid grid-cols-1 gap-space-l sm:grid-cols-2">
+          <LinkGroup
+            as="nav"
+            aria-label="Footer"
+            label="Pages"
+            items={NAV_ITEMS}
+          />
+          <LinkGroup
+            label="Contact"
+            items={[
+              {
+                href: 'mailto:hello@pixelhop.example',
+                label: 'hello@pixelhop.example',
+              },
+            ]}
+          />
+        </div>
       </section>
     </div>
   );
