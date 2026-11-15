@@ -38,6 +38,32 @@ No tests, so each risk is pinned by an example on `/foundations` in the owning t
 4. Keyboard focus on cards and `IconButton`: the `:focus-visible` outline (3px, 4px offset) shows in full and is not clipped by `overflow-hidden`. Pinned in tasks 1, 3, 10.
 5. Reduced motion: the `Card` hover lift is instant with `prefers-reduced-motion: reduce`. Pinned in task 1.
 
+## Amendments after board review (2026-11-15)
+
+The context-manager compared every component with the boards. The user approved these changes. Where this section and a task disagree, this section wins. Exact board values are in the context folder's `board-specs/<Component>.md`.
+
+- **Task 1 Card:** base gains `relative`.
+- **Task 2 SiteLogo:** first add `size: { sm: 'size-9', md: 'size-10', lg: 'size-11' }` (default `md`) to the `mark` slot of `logoVariants` (move `size-10` out of `base`). `ISiteLogoProps` picks `layout` and `size` from `ILogoProps` and passes both through. Showcase all three sizes.
+- **Task 3 IconButton:** `variant: { primary, secondary }`, default `primary`.
+  - `primary`: `border-ink bg-primary text-ink shadow-sm`, with Button's movement `hover:translate-0.75 hover:shadow-xs active:translate-1 active:shadow-none` (check against the board's close button). Mobile menu close.
+  - `secondary`: `border-ink bg-surface text-ink hover:bg-primary`, no shadow. Header menu toggle.
+  - Showcase both, `menu` on `secondary`, `close` on `primary`.
+- **Task 4 NavList:** `md` row gap `gap-2`. `lg` appends `<Icon name="arrow-right" />` after each label (NavLink `lg` lays out label and icon with `flex justify-between`). In `navLinkVariants`, add a compound variant for `size: 'lg'`: `aria-[current=page]:bg-primary` plus the mobile menu's padding from the board.
+- **Task 5 HeadingGroup:** `children` is the title (no `title` prop). Showcase one title with `<Highlight>` around "Built fast.". Root gap from the boards (24 to 28px on heroes: `gap-space-m`).
+- **Task 6 LinkGroup:** `list` gap 4px (`gap-1`), label to list 6px (`gap-1.5` on root).
+- **Task 7 ReasonItem:** tile is `<Tile size="lg" variant="secondary" hasShadow>` (board: 60px Paper, `shadow-sm`; 64px is the nearest size). Row layout as on Home.
+- **Task 8 ProcessStep:** root is `<Card size="md">` (a `div`), not a bare `div`. `detail` sits under a 2px Ink top rule (`border-t-2 border-ink pt-space-xs`). `variant: primary` only. Do NOT build the highlighted last step: its name is deferred to the user.
+- **Task 9 ServiceCard:** cta `span` is underlined (`underline decoration-3 underline-offset-6`).
+- **Task 10 ProjectCard:**
+  - First, in `BrowserFrame`, add `hasUrlBar: { true: … }` that renders an empty bordered URL field after the dots (render it only when `hasUrlBar`). Match the featured board's bar (12px dots if the board's frame needs them, as a `hasUrlBar` compound).
+  - `variant: { primary: { media: 'bg-ink' }, accentBlue: { media: 'bg-accent-blue' } }`, frame styling per board for each.
+  - Frame gets the board's 10px yellow offset shadow from ProjectCard's own wrapper slot, not from BrowserFrame.
+  - `compact` = the Components board's stacked card (blue media, sticker, arrow square, 6px shadow → Card `size="md"`).
+  - Sticker top-left as on Home.
+  - Showcase featured `primary` and `accentBlue`, and two compact cards.
+- **Task 11 Testimonial:** quote in the `h3` size, body font, bold, as on the board. Sticker on the card's corner (Card is `relative`). No avatar square.
+- **Task 12 TeamMember:** side by side below `md` (photo slot `basis-30 aspect-square shrink-0`), stacked from `md` (photo full width, `md:aspect-4/5`). This replaces "stacked by default" in Step 2.
+
 ---
 
 ### Task 1: Card atom
@@ -49,7 +75,7 @@ No tests, so each risk is pinned by an example on `/foundations` in the owning t
 - Produces: `Card`, `TCardProps<C extends ElementType = 'div'> = TPolymorphicProps<C, TCardVariants>`, `cardVariants`, `TCardVariants`.
 
 - [ ] **Step 1: `cardVariants` (`cva`).**
-  - Base: `flex flex-col border-3 transition`.
+  - Base: `relative flex flex-col border-3 transition`.
   - `variant: { primary: 'border-ink bg-surface shadow-ink' }`.
   - `size: { md: 'shadow-md', lg: 'shadow-lg' }`, default `md`.
   - `isInteractive: { true: 'hover:-translate-0.5 hover:shadow-lg' }`.
@@ -102,7 +128,7 @@ No tests, so each risk is pinned by an example on `/foundations` in the owning t
 - Consumes: `NavLink`, `TNavLinkVariants` from `@atoms/NavLink`.
 - Produces: `NavList`, `INavListItem { href: string; label: string; isCurrent?: boolean }`, `INavListProps extends TNavListVariants, TWithoutClassName<Omit<ComponentPropsWithoutRef<'nav'>, 'children'>> { label: string; items: INavListItem[] }`.
 
-- [ ] **Step 1: `navListVariants` (`sva`, slots `root`, `list`, `item`).** `size: { md: { list: 'flex flex-wrap gap-1' }, lg: { list: 'flex flex-col' , item: 'border-b-3' } }`, default `md`. `variant: { primary: { item: 'border-ink' } }`.
+- [ ] **Step 1: `navListVariants` (`sva`, slots `root`, `list`, `item`).** `size: { md: { list: 'flex flex-wrap gap-2' }, lg: { list: 'flex flex-col' , item: 'border-b-3' } }`, default `md`. `variant: { primary: { item: 'border-ink' } }`.
 - [ ] **Step 2: `NavList`.** `<nav aria-label={label}>` > `ul` > `li` per item > `<NavLink as={Link} href size={size} isCurrent>`. Key by `href`.
 - [ ] **Step 3: `index.ts`** exports `NavList`, `INavListProps`, `INavListItem`.
 - [ ] **Step 4: "Nav list" section on `/foundations`.** Work / Services / About / Contact with Work current, at `md` and `lg`.
@@ -116,7 +142,7 @@ No tests, so each risk is pinned by an example on `/foundations` in the owning t
 **Interfaces:**
 
 - Consumes: `Eyebrow`, `Heading`, `THeadingVariants`.
-- Produces: `HeadingGroup`, `IHeadingGroupProps extends THeadingGroupVariants, TWithoutClassName<Omit<ComponentPropsWithoutRef<'hgroup'>, 'children' | 'title'>> { eyebrow?: string; title: string; intro?: string; headingAs?: 'h1' | 'h2'; size?: 'display' | 'h2' }`.
+- Produces: `HeadingGroup`, `IHeadingGroupProps extends THeadingGroupVariants, TWithoutClassName<Omit<ComponentPropsWithoutRef<'hgroup'>, 'title'>> (`children` is the title) { eyebrow?: string; intro?: string; headingAs?: 'h1' | 'h2'; size?: 'display' | 'h2' }`.
 
 - [ ] **Step 1: Heading gets an `onInk` colour.** `base.css` colours every `h1`–`h6` Ink, so the heading can't inherit. In `headingVariants`: `variant: { primary: 'text-ink', onInk: 'text-surface' }`.
 - [ ] **Step 2: `headingGroupVariants` (`sva`, slots `root`, `intro`).** Base `root: 'flex flex-col gap-space-s'`, `intro: 'type-body-lg'`. `variant: { primary: { intro: 'text-ink' }, onInk: { intro: 'text-surface' } }`.
@@ -152,7 +178,7 @@ No tests, so each risk is pinned by an example on `/foundations` in the owning t
 - Produces: `ReasonItem`, `TReasonIcon = Extract<TIconName, 'ai-native' | 'fast-turnaround' | 'direct-to-team' | 'attention-to-detail'>`, `IReasonItemProps extends TReasonItemVariants, TWithoutClassName<Omit<ComponentPropsWithoutRef<'div'>, 'title'>> { icon: TReasonIcon; title: string }` (`children` is the text).
 
 - [ ] **Step 1: `reasonItemVariants` (`sva`, slots `root`, `body`, `text`).** `root: 'flex items-start gap-space-m'`, `body: 'flex flex-col gap-space-2xs'`, `text: 'type-body'`. `variant: { primary: { text: 'text-ink' } }`.
-- [ ] **Step 2: `ReasonItem`.** `div` > `<Tile size="lg"><Icon name={icon} size="lg" /></Tile>`, body with `<Heading as="h3" size="h3">` and `<p>{children}</p>`. No border.
+- [ ] **Step 2: `ReasonItem`.** `div` > `<Tile size="lg" variant="secondary" hasShadow><Icon name={icon} size="lg" /></Tile>`, body with `<Heading as="h3" size="h3">` and `<p>{children}</p>`. No border.
 - [ ] **Step 3: `index.ts`** exports `ReasonItem`, `IReasonItemProps`.
 - [ ] **Step 4: "Reason item" section on `/foundations`.** All four reasons inside an `<ol>` whose `li`s draw `border-b-3 border-ink`, as the organism will.
 - [ ] **Step 5: Verify.** typecheck, lint. Matches the Home "Why Pixelhop" rows.
@@ -186,7 +212,7 @@ No tests, so each risk is pinned by an example on `/foundations` in the owning t
 - [ ] **Step 1: `serviceCardVariants` (`sva`, slots `header`, `number`, `text`, `cta`).** `header: 'flex items-center justify-between gap-space-xs'`, `number: 'font-heading text-body'`, `text: 'type-body'`, `cta: 'inline-flex items-center gap-2 font-bold max-md:hidden'`. `variant: { primary: { text: 'text-ink', cta: 'text-ink' } }`.
 - [ ] **Step 2: `ServiceCard`.** `<Card as={as} size="md" isInteractive {...rest}>`: header (`<Tag variant={tagVariant}>`, number), `<Heading as="h3" size="h3">`, `<p>{children}</p>`, `<span>` cta with `<Icon name="arrow-right" size="sm" />`. The cta is never a link.
 - [ ] **Step 3: `index.ts`** exports `ServiceCard`, `TServiceCardProps`.
-- [ ] **Step 4: "Service card" section on `/foundations`.** The four Home services as `as={Link} href="/"`, each with a different `tagVariant`; one with a long title.
+- [ ] **Step 4: "Service card" section on `/foundations`.** The four Home services as `as={Link} href="/"`, all `tagVariant="accentGreen"` as on Home, plus one `accentPink` to show the prop; one with a long title.
 - [ ] **Step 5: Verify.** typecheck, lint. One `a` per card in the DOM; cta hidden below `md`; long title wraps at 320px.
 - [ ] **Step 6: Commit** `feat(molecules): add ServiceCard`.
 
@@ -204,7 +230,7 @@ No tests, so each risk is pinned by an example on `/foundations` in the owning t
   - `root: 'relative grid md:grid-cols-[1.7fr_1fr]'` for `layout: featured`, single column for `compact`. `layout: { featured, compact }`, default `featured`.
   - `media: 'flex items-center justify-center p-space-m'` (featured `md:p-space-xl`); `screen: 'relative aspect-16/10 overflow-hidden'`; `body: 'flex flex-col justify-between gap-space-m p-space-m'` (featured `md:p-space-l`, and the 3px Ink edge against the media: `border-t-3` / `md:border-t-0 md:border-l-3`).
   - `variant: { primary: { media: 'bg-ink', body: 'border-ink', meta: 'text-ink', cta: 'text-ink' } }`.
-  - Sticker sits top-right of the card as on the Home board: the card's own `relative` + the sticker wrapper `absolute -top-3 right-space-m`. This is positioning inside the component, not external layout.
+  - Sticker sits top-left, rotated, as on the Home board (`top: 14px; left: 14px`): the card's own `relative` + an `absolute` sticker wrapper. This is positioning inside the component, not external layout.
 - [ ] **Step 3: `ProjectCard`.** `<Card as={as} size="lg" isInteractive hasPadding={false} {...rest}>` > grid wrapper: media (`<BrowserFrame><div className={screen}>{children}</div></BrowserFrame>`), body (`<Tag>`, `<Heading as="h3" size="h3">`, `description && <p>`, `meta && <p>`, cta row: `<span>{ctaLabel}</span>` + `<Tile size="sm"><Icon name="arrow-up-right" size="sm" /></Tile>`), `sticker && <Sticker>`.
 - [ ] **Step 4: `index.ts`** exports `ProjectCard`, `TProjectCardProps`.
 - [ ] **Step 5: "Project card" section on `/foundations`.** Featured "Speech Hoppy" with sticker, meta and `as={Link} href="/"`, child `<Image src={placeholder} alt="Placeholder screenshot" fill sizes="(min-width: 48rem) 60vw, 100vw" unoptimized />`; two compact cards side by side; one with a long title.
@@ -220,7 +246,7 @@ No tests, so each risk is pinned by an example on `/foundations` in the owning t
 - Consumes: `Card`, `Sticker`, `Icon`.
 - Produces: `Testimonial`, `ITestimonialProps extends TTestimonialVariants, TWithoutClassName<ComponentPropsWithoutRef<'figure'>> { name: string; business: string; sticker?: string }` (`children` is the quote).
 
-- [ ] **Step 1: `testimonialVariants` (`sva`, slots `quote`, `caption`, `business`).** `quote: 'type-body-lg'`, `caption: 'flex flex-col'`, `business: 'type-small'`. `variant: { primary: { quote: 'text-ink', caption: 'text-ink' } }`.
+- [ ] **Step 1: `testimonialVariants` (`sva`, slots `quote`, `caption`, `business`).** `quote: 'font-body text-h3 font-bold leading-tight'`, `caption: 'flex flex-col'`, `business: 'type-small'`. `variant: { primary: { quote: 'text-ink', caption: 'text-ink' } }`.
 - [ ] **Step 2: `Testimonial`.** `<Card as="figure" size="lg" {...rest}>`: `sticker && <Sticker>`, `<Icon name="quote" size="lg" />`, `<blockquote><p>{children}</p></blockquote>`, `<figcaption><b>{name}</b><span>{business}</span></figcaption>`. Not interactive.
 - [ ] **Step 3: `index.ts`** exports `Testimonial`, `ITestimonialProps`.
 - [ ] **Step 4: "Testimonial" section on `/foundations`.** The Home placeholder quote with `sticker="Sample quote"`.
