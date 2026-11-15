@@ -213,12 +213,12 @@ Define reusable custom utilities:
 ```css
 /* Custom utility for decorative lines */
 @utility line-t {
-  @apply before:bg-gray-950/5 dark:before:bg-white/10 relative before:absolute before:top-0 before:-left-[100vw] before:h-px before:w-[200vw];
+  @apply relative before:absolute before:top-0 before:-left-[100vw] before:h-px before:w-[200vw] before:bg-gray-950/5 dark:before:bg-white/10;
 }
 
 /* Custom utility for text gradients */
 @utility text-gradient {
-  @apply to-accent bg-gradient-to-r from-primary bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
 }
 ```
 
@@ -236,7 +236,7 @@ Define reusable custom utilities:
 }
 
 /* Import with theme options */
-@import 'tailwindcss' theme(static);
+@import "tailwindcss" theme(static);
 ```
 
 ### Namespace Overrides
