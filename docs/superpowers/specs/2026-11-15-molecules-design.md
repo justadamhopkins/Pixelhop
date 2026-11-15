@@ -28,6 +28,9 @@ From [Atomic design](../../agents/atomic-design.md), [Coding standards](../../ag
 - Internal spacing only. No margin, positioning or layout width. Size with padding.
 - All copy comes in through props or `children`, including link text ("Learn more", "View project"), sticker text and accessible labels.
 - Card headings render `h3` with Heading `size="h3"`, as on every board. Promote to an `as` prop only if a page needs another level.
+- No compound molecules. Coding standards: one component with props by default, compound only when parts share state and the consumer controls their order. No molecule here meets that.
+- Images come in as `children`, so the page uses next/image directly (`<Image fill sizes>`). The molecule owns the frame around it.
+- No molecule renders an `li`. A list item belongs to the list, so the organism renders `ul`/`ol` > `li` and puts the molecule inside. The `li` is the grid item, and draws any dividers between items.
 
 ### Agreed deviation
 
@@ -37,11 +40,11 @@ From [Atomic design](../../agents/atomic-design.md), [Coding standards](../../ag
 
 Build these first.
 
-| #   | Atom             | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| --- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A1  | `Card` (new)     | Surface for every card. Polymorphic, default `div` (`a`, next/link `Link`, `figure`, `article`). `variant`: primary (`border-ink bg-surface`). `size`: md (`shadow-md`), lg (`shadow-lg`). `isInteractive`: hover moves up-left 2px and the shadow grows to `shadow-lg`, 120ms, as the board's `.px-card`. Base: `border-3`, flex column. `hasPadding` (default `true`): padding scales with `size` through compound variants, md `p-space-m`, lg `p-space-l` (check against the Testimonial board). Only ProjectCard passes `hasPadding={false}`: its Ink screenshot panel runs to the card edges, so it pads its two panels itself. |
-| A2  | `SiteLogo` (new) | Home link. next/link `Link` with `href` (default `/`) and a required `label` used as `aria-label` (e.g. "Pixelhop home"). Renders `<Logo label="" />` inside, passing `variant` (primary, onInk) and `layout` (full, mark) through. Used by header, mobile menu and footer.                                                                                                                                                                                                                                                                                                                                                           |
-| A3  | `Button`         | No change. `min-w-24` stays in `base`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| #   | Atom             | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| --- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1  | `Card` (new)     | Surface for every card. Polymorphic, default `div` (`a`, next/link `Link`, `figure`, `article`). `variant`: primary (`border-ink bg-surface`). `size`: md (`shadow-md`), lg (`shadow-lg`). `isInteractive`: hover moves up-left 2px and the shadow grows to `shadow-lg`, 120ms, as the board's `.px-card`. Base: `border-3`, flex column. `hasPadding` (default `true`): padding scales with `size` through compound variants, md `p-space-m`, lg `p-space-l` (check against the Testimonial board). ProjectCard and TeamMember pass `hasPadding={false}`: their image panel runs to the card edges, so they pad their text panel themselves. |
+| A2  | `SiteLogo` (new) | Home link. next/link `Link` with `href` (default `/`) and a required `label` used as `aria-label` (e.g. "Pixelhop home"). Renders `<Logo label="" />` inside, passing `variant` (primary, onInk) and `layout` (full, mark) through. Used by header, mobile menu and footer.                                                                                                                                                                                                                                                                                                                                                                   |
+| A3  | `Button`         | No change. `min-w-24` stays in `base`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## Molecules
 
@@ -56,7 +59,7 @@ Build these first.
 | 7   | `ServiceCard`  | Card + Tag + Heading + text                                 | Services grid (Home)                         |
 | 8   | `ProjectCard`  | Card + BrowserFrame + Sticker + Tag + Heading + Tile + Icon | Featured work (Home), Work page              |
 | 9   | `Testimonial`  | Card + Sticker + Icon + blockquote                          | Testimonials (Home)                          |
-| 10  | `TeamMember`   | Photo frame + Heading + role                                | Team (About)                                 |
+| 10  | `TeamMember`   | Card + photo frame + Heading + role                         | Team (About)                                 |
 
 ### 1. IconButton
 
@@ -91,13 +94,13 @@ Build these first.
 
 ### 5. ReasonItem
 
-- Polymorphic, default `div`. The organism passes `as="li"` inside its `ol`.
+- Not polymorphic. Renders a `div`; the organism wraps each one in an `li` inside its `ol`.
 - Props: `icon` (pixel icon names: `ai-native`, `fast-turnaround`, `direct-to-team`, `attention-to-detail`), `title`, `children` (the text).
-- Row: icon Tile, then heading and text. No border (see Out of scope).
+- Row: icon Tile, then heading and text. No border: the organism's `li` draws the divider.
 
 ### 6. ProcessStep
 
-- Polymorphic, default `div` (organism passes `li`).
+- Not polymorphic. Renders a `div`; the organism wraps each one in an `li`.
 - Props: `number` (string, e.g. "01"), `title`, `children` (summary), `detail?` (Services page's extra paragraph).
 - Number renders `<Tile size="sm">` in the heading font, as on the Components board.
 - No arrow (see Out of scope).
@@ -110,38 +113,34 @@ Build these first.
 
 ### 8. ProjectCard
 
-Compound, so the page uses next/image directly. See [Compound cards](#compound-cards).
-
 ```tsx
 <ProjectCard
   as={Link}
   href="/work/speech-hoppy"
   layout="featured"
+  tag="Web design"
+  title="Speech Hoppy"
+  description="One line on the project"
+  meta="Launch: [date]"
+  sticker="Launching soon"
+  ctaLabel="View project"
 >
-  <ProjectCard.Media>
-    <Image
-      src={speechHoppy}
-      alt="Speech Hoppy home page"
-      fill
-      sizes="…"
-    />
-  </ProjectCard.Media>
-  <ProjectCard.Body>
-    <ProjectCard.Sticker>Launching soon</ProjectCard.Sticker>
-    <ProjectCard.Tag>Web design</ProjectCard.Tag>
-    <ProjectCard.Title>Speech Hoppy</ProjectCard.Title>
-    <ProjectCard.Description>One line on the project</ProjectCard.Description>
-    <ProjectCard.Meta>Launch: [date]</ProjectCard.Meta>
-    <ProjectCard.Cta>View project</ProjectCard.Cta>
-  </ProjectCard.Body>
+  <Image
+    src={speechHoppy}
+    alt="Speech Hoppy home page"
+    fill
+    sizes="…"
+  />
 </ProjectCard>
 ```
 
-- Root: Card `size="lg" isInteractive hasPadding={false}`, polymorphic (next/link `Link`). `layout`: featured (media and body side by side, Home and the Work hero card), compact (the smaller "next project" tiles on the Work page).
-- `Media`: the Ink panel and BrowserFrame. The screenshot area is `relative` with the board's 16 / 10 aspect ratio, so `<Image fill sizes>` works. Also accepts a fixed-size `<Image>`.
-- `Body`: the text panel with its padding and the 3px Ink edge against the media.
-- `Sticker`, `Tag`, `Title` (`h3`), `Description`, `Meta`: thin wrappers over the atoms. All optional except `Title`.
-- `Cta`: text in a `span` (the whole card is the link) plus the arrow square, `<Tile>` + `<Icon name="arrow-up-right">`.
+- Card `size="lg" isInteractive hasPadding={false}`, polymorphic (next/link `Link`).
+- Props: `tag`, `title`, `description?`, `meta?`, `sticker?`, `ctaLabel`. `children` is the screenshot.
+- `layout`: featured (media and text side by side, Home and the Work hero card), compact (the smaller "next project" tiles on the Work page).
+- Media panel: Ink, padded, holding BrowserFrame. The screenshot area is `relative` with the board's 16 / 10 aspect ratio, so `<Image fill sizes>` works. A fixed-size `<Image>` also works.
+- Text panel: its own padding and the 3px Ink edge against the media.
+- `ctaLabel` renders in a `span` (the whole card is the link) next to the arrow square, `<Tile>` + `<Icon name="arrow-up-right">`.
+- Screenshots take real alt text.
 
 ### 9. Testimonial
 
@@ -151,36 +150,90 @@ Compound, so the page uses next/image directly. See [Compound cards](#compound-c
 
 ### 10. TeamMember
 
-Compound, so the page uses next/image directly. See [Compound cards](#compound-cards).
-
 ```tsx
-<TeamMember as="li">
-  <TeamMember.Photo>
-    <Image
-      src={sam}
-      alt=""
-      fill
-      sizes="…"
-    />
-  </TeamMember.Photo>
-  <TeamMember.Name>Sam</TeamMember.Name>
-  <TeamMember.Role>Designer</TeamMember.Role>
-</TeamMember>
+// TeamMember.variants.ts
+export const teamMemberVariants = sva({
+  slots: ['photo', 'body', 'role'],
+  base: {
+    photo: 'relative aspect-4/5 overflow-hidden',
+    body: 'flex flex-col justify-center gap-1.5 px-5.5 py-5',
+    role: 'type-body font-medium',
+  },
+  variants: {
+    variant: {
+      primary: {
+        photo:
+          'bg-accent-green shadow-[0_3px_0_var(--color-ink),3px_0_0_var(--color-ink)]',
+        role: 'text-ink',
+      },
+    },
+  },
+  defaultVariants: { variant: 'primary' },
+});
+
+// TeamMember.tsx
+export interface ITeamMemberProps
+  extends
+    TTeamMemberVariants,
+    TWithoutClassName<ComponentPropsWithoutRef<'div'>> {
+  name: string;
+  role: string;
+}
+
+/** Team card. `children` is the photo, usually `<Image fill sizes>`. */
+export const TeamMember = ({
+  name,
+  role,
+  variant,
+  children,
+  ...rest
+}: ITeamMemberProps) => {
+  const classes = teamMemberVariants({ variant });
+
+  return (
+    <Card
+      size="lg"
+      hasPadding={false}
+      {...rest}
+    >
+      <div className={classes.photo}>{children}</div>
+      <div className={classes.body}>
+        <Heading
+          as="h3"
+          size="h3"
+        >
+          {name}
+        </Heading>
+        <p className={classes.role}>{role}</p>
+      </div>
+    </Card>
+  );
+};
+
+// About team organism
+<ul className="grid gap-space-l …">
+  {team.map(member => (
+    <li key={member.name}>
+      <TeamMember
+        name={member.name}
+        role={member.role}
+      >
+        <Image
+          src={member.photo}
+          alt=""
+          fill
+          sizes="(min-width: 48rem) 33vw, 100vw"
+        />
+      </TeamMember>
+    </li>
+  ))}
+</ul>;
 ```
 
-- Root: polymorphic, default `div` (organism passes `li`).
-- `Photo`: the frame, `bg-accent-green` with the board's 3px offset shadow, `relative` with a fixed aspect ratio so `<Image fill sizes>` works. No image atom is planned.
-- `Name` (`h3`), `Role` (`p`).
-
-### Compound cards
-
-ProjectCard and TeamMember are the only compound molecules: they are the two that hold an image. The other cards stay prop based.
-
-- Parts are attached as static properties (`ProjectCard.Media`) and also exported by name (`ProjectCardMedia`) from `index.ts`.
-- No React context. Context doesn't run in Server Components, and these cards render on the server. Parts that change with the root's `layout` read it through CSS: the root sets `data-layout` and a named group (`group/project-card`), and part recipes use `group-data-[layout=compact]/project-card:` classes.
-- Every part has its own recipe slot with a `primary` variant, and takes native props through `TWithoutClassName`.
-- The root sets the order and layout with grid areas, so the card looks right whatever order the parts are written in.
-- Alt text: decorative photos (the name sits next to them) take `alt=""`. Screenshots take a real description.
+- Not polymorphic. Card `size="lg" hasPadding={false}`, as on the About board.
+- Photo frame: `bg-accent-green` with the board's 3px offset shadow, `relative` with a fixed aspect ratio so `<Image fill sizes>` works. No image atom is planned.
+- Photos take `alt=""`: the name sits next to them.
+- The board switches the card between stacked and side by side (`teamDir`). The builder settles the breakpoint from the board.
 
 ## Verification
 
