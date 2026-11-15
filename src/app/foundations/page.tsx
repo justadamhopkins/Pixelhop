@@ -18,6 +18,7 @@ import { LinkGroup } from '@molecules/LinkGroup';
 import { NavList } from '@molecules/NavList';
 import { ProcessStep } from '@molecules/ProcessStep';
 import { ReasonItem } from '@molecules/ReasonItem';
+import { ServiceCard } from '@molecules/ServiceCard';
 import Link from 'next/link';
 
 const COLOURS = [
@@ -102,6 +103,37 @@ const REASONS = [
     icon: 'attention-to-detail',
     title: 'Attention to detail',
     text: 'Every pixel is placed on purpose.',
+  },
+] as const;
+
+const SERVICES = [
+  {
+    tag: 'Design',
+    tagVariant: 'accentGreen',
+    number: '01',
+    title: 'Website design',
+    text: 'A custom design shaped around your business.',
+  },
+  {
+    tag: 'Build',
+    tagVariant: 'accentGreen',
+    number: '02',
+    title: 'Website build',
+    text: 'Fast, accessible sites built with modern tools.',
+  },
+  {
+    tag: 'Brand',
+    tagVariant: 'accentGreen',
+    number: '03',
+    title: 'Branding',
+    text: 'A logo and look that people remember.',
+  },
+  {
+    tag: 'Support',
+    tagVariant: 'accentPink',
+    number: '04',
+    title: 'A deliberately long service title that has to wrap at 320px',
+    text: 'Ongoing help once the site is live. Accent pink shows the tagVariant prop.',
   },
 ] as const;
 
@@ -709,6 +741,27 @@ const FoundationsPage = () => {
             </ProcessStep>
           </li>
         </ol>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Service card</h2>
+        <ul className="grid grid-cols-1 gap-space-l md:grid-cols-2">
+          {SERVICES.map(({ tag, tagVariant, number, title, text }) => (
+            <li key={number}>
+              <ServiceCard
+                as={Link}
+                href="/"
+                tag={tag}
+                tagVariant={tagVariant}
+                number={number}
+                title={title}
+                ctaLabel="Learn more"
+              >
+                {text}
+              </ServiceCard>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );
