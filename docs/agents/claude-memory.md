@@ -1,6 +1,6 @@
 # Claude memory export
 
-Component conventions agreed on `feat/atoms` (2026-11-12), exported from Claude Code's project memory so other machines can load them.
+Component conventions agreed on `feat/atoms`, `feat/molecules` and later work (2026-11-12 to 2026-11-15), exported from Claude Code's project memory so other machines can load them.
 
 ## How to import
 
@@ -19,6 +19,8 @@ Or by hand: create each file below in `~/.claude/projects/<project-folder>/memor
 - [No className prop](no-classname-prop.md) — never accept `className`; `TWithoutClassName` / `TPolymorphicProps` handle it centrally
 - [Native children props](native-children-props.md) — use React native prop types for children, not `children: ReactNode`
 - [Colours in primary variant](colours-in-primary-variant.md) — no colours in recipe `base`; they live in `primary` and every sibling option
+- [Size with padding](size-with-padding.md) — padding not min-height (rare cases only); never max-height or fixed width/height; buttons min-w-24
+- [Client wrapper pages](client-wrapper-pages.md) — compounds may use context + 'use client'; pages render them in per-page client wrappers
 ```
 
 ## `variants-naming.md`
@@ -26,7 +28,7 @@ Or by hand: create each file below in `~/.claude/projects/<project-folder>/memor
 ```markdown
 ---
 name: variants-naming
-description: Class recipe exports in <Name>.variants.ts are named <name>Variants, never <name>Recipe
+description: 'Class recipe exports in <Name>.variants.ts are named <name>Variants, never <name>Recipe'
 metadata:
   type: feedback
 ---
@@ -42,7 +44,7 @@ Recipe functions exported from `<Name>.variants.ts` end in `Variants` (`browserF
 ```markdown
 ---
 name: variant-option-naming
-description: Fixed camelCase vocabulary for recipe variant options — primary/secondary/tertiary, on<Token> (onInk), accent<Colour>; non-colour options go on size/layout axes
+description: 'Fixed camelCase vocabulary for recipe variant options — primary/secondary/tertiary, on<Token> (onInk), accent<Colour>; non-colour options go on size/layout axes'
 metadata:
   type: feedback
 ---
@@ -80,7 +82,7 @@ The variant prop type lives next to the recipe: `<Name>.variants.ts` ends with `
 ```markdown
 ---
 name: no-classname-prop
-description: Components never accept className; use TWithoutClassName from @typings/utils (TPolymorphicProps already applies it), never hand-written className?: never
+description: 'Components never accept className; use TWithoutClassName from @typings/utils (TPolymorphicProps already applies it), never hand-written className?: never'
 metadata:
   type: feedback
 ---
@@ -96,7 +98,7 @@ Components must never be restyled by passing `className`. `TPolymorphicProps` (`
 ```markdown
 ---
 name: native-children-props
-description: Type component children via React's native props (PropsWithChildren / ComponentProps), not a hand-written children: ReactNode
+description: "Type component children via React's native props (PropsWithChildren / ComponentProps), not a hand-written children: ReactNode"
 metadata:
   type: feedback
 ---
@@ -121,4 +123,36 @@ In every atomic design component recipe, colour classes (bg-, text-, border-<col
 
 **Why:** User request on feat/atoms (2026-11-12): `base` holds structure only, so a new colour scheme is just a new variant option.
 **How to apply:** Any new or edited component under `src/components/_*`. Related: [[variants-naming]], [[native-children-props]].
+```
+
+## `size-with-padding.md`
+
+```markdown
+---
+name: size-with-padding
+description: Size components with padding (content + padding + border), not min-height; min-height only in rare cases; never max-height or fixed width/height
+metadata:
+  type: feedback
+---
+
+Component size comes from content, padding and border. Don't size with `min-h-*`: convert a design's min-height to vertical padding, i.e. (height − 2×border − line-height × font size) / 2 at the smallest fluid font size (Button lg `py-3.25`, md `py-2.25`; NavLink md `py-1.75`; TextLink `py-2.5`). Use `min-h-*` only in rare cases where padding can't do it. Never set `max-h-*`, or fixed `w-*`/`h-*` on components. A `min-w-*` floor is fine (buttons have `min-w-24`, 96px).
+
+**Why:** User (2026-11-14): Button used `min-h-14 px-6` copied from the boards; they want padding so components grow with fluid type, a 96px button min width, min-height only rarely, and no max heights or fixed sizes.
+**How to apply:** Every component recipe in code and every component on the design boards. Related: [[colours-in-primary-variant]], [[variant-option-naming]].
+```
+
+## `client-wrapper-pages.md`
+
+```markdown
+---
+name: client-wrapper-pages
+description: "Pages render compound/context molecules inside a per-page 'use client' wrapper, so context-based compounds are fine"
+metadata:
+  type: project
+---
+
+Compound components may use React context (via `@utilities/createContext`, copied from Speech-Hoppy) and be `'use client'`. Pages will render these components inside a per-page client wrapper, so passing `as={Link}` works there.
+
+**Why:** the user chose this over an `href`-prop API or CSS `data-layout` tricks when ProjectCard moved to context (2026-11-15).
+**How to apply:** don't avoid context in compound components just because of Server Components. Put the context at the top of the root component's file, and render usages from a client wrapper (e.g. `src/app/foundations/ProjectCardShowcase.tsx`).
 ```
