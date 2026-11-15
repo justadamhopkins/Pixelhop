@@ -16,9 +16,10 @@ export const Logo = ({
   label = 'Pixelhop',
   variant,
   layout = 'full',
+  size,
   ...rest
 }: ILogoProps) => {
-  const classNames = logoVariants({ variant, layout });
+  const classNames = logoVariants({ variant, layout, size });
   const ariaProps = label
     ? { role: 'img', 'aria-label': label }
     : { 'aria-hidden': true };

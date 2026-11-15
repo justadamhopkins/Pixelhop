@@ -5,7 +5,7 @@ export const logoVariants = sva({
   slots: ['root', 'mark', 'shadow', 'face', 'pixel', 'wordmark'],
   base: {
     root: 'inline-flex items-center gap-3',
-    mark: 'size-10 shrink-0',
+    mark: 'shrink-0',
     wordmark: 'type-h3',
   },
   variants: {
@@ -22,8 +22,13 @@ export const logoVariants = sva({
       },
     },
     layout: { full: {}, mark: {}, wordmark: {} },
+    size: {
+      sm: { mark: 'size-9' },
+      md: { mark: 'size-10' },
+      lg: { mark: 'size-11' },
+    },
   },
-  defaultVariants: { variant: 'primary', layout: 'full' },
+  defaultVariants: { variant: 'primary', layout: 'full', size: 'md' },
 });
 
 export type TLogoVariants = VariantsOf<typeof logoVariants>;

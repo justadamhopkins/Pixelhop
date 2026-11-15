@@ -7,6 +7,7 @@ import { Highlight } from '@atoms/Highlight';
 import { ICON_NAMES, Icon } from '@atoms/Icon';
 import { Logo } from '@atoms/Logo';
 import { NavLink } from '@atoms/NavLink';
+import { SiteLogo } from '@atoms/SiteLogo';
 import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
@@ -495,6 +496,40 @@ const FoundationsPage = () => {
             <blockquote>Card as a figure.</blockquote>
             <figcaption>Caption</figcaption>
           </Card>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Site logo</h2>
+        <div className="flex flex-wrap items-center gap-space-l">
+          <SiteLogo label="Pixelhop home" />
+          <SiteLogo
+            label="Pixelhop home"
+            layout="mark"
+          />
+          <SiteLogo
+            label="Pixelhop home"
+            size="sm"
+          />
+          <SiteLogo
+            label="Pixelhop home"
+            size="md"
+          />
+          <SiteLogo
+            label="Pixelhop home"
+            size="lg"
+          />
+        </div>
+        <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
+          <SiteLogo
+            label="Pixelhop home"
+            variant="onInk"
+          />
+          <SiteLogo
+            label="Pixelhop home"
+            variant="onInk"
+            layout="mark"
+          />
         </div>
       </section>
     </div>
