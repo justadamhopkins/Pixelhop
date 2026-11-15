@@ -12,6 +12,7 @@ import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
+import { HeadingGroup } from '@molecules/HeadingGroup';
 import { IconButton } from '@molecules/IconButton';
 import { NavList } from '@molecules/NavList';
 import Link from 'next/link';
@@ -571,6 +572,38 @@ const FoundationsPage = () => {
             items={NAV_ITEMS}
           />
         </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Heading group</h2>
+        <HeadingGroup eyebrow="01 Why Pixelhop">
+          Four ways we&apos;re different
+        </HeadingGroup>
+        {/* The hero uses headingAs="h1" on a real page; h2 here keeps one h1 per page. */}
+        <HeadingGroup
+          eyebrow="About"
+          headingAs="h2"
+          size="display"
+          intro="We are a small studio that builds fast, proper websites for small businesses."
+        >
+          Your first proper website. <Highlight>Built fast.</Highlight>
+        </HeadingGroup>
+        <div className="bg-ink p-space-l">
+          <HeadingGroup
+            variant="onInk"
+            eyebrow="06 Contact"
+            size="display"
+            intro="Tell us about your business and what you need. We reply within a day."
+          >
+            Got a project? <Highlight>Let&apos;s talk.</Highlight>
+          </HeadingGroup>
+        </div>
+        <HeadingGroup
+          eyebrow="Long intro"
+          intro="We start with a short chat to understand your business, your customers and what you want your website to do. Then we design it, build it and launch it, keeping you in the loop at every step so there are no surprises when it goes live."
+        >
+          A section with a long intro paragraph
+        </HeadingGroup>
       </section>
     </div>
   );

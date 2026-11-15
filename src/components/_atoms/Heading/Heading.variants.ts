@@ -3,7 +3,7 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const headingVariants = cva({
   variants: {
-    variant: { primary: '' },
+    variant: { primary: 'text-ink', onInk: 'text-surface' },
     size: {
       display: 'type-display',
       h2: 'type-h2',
