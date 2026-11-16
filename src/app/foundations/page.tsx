@@ -24,6 +24,7 @@ import { TeamMember } from '@molecules/TeamMember';
 import { Testimonial } from '@molecules/Testimonial';
 import { TileGrid } from '@molecules/TileGrid';
 import { Hero } from '@organisms/Hero';
+import { ProcessStepList } from '@organisms/ProcessStepList';
 import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
 import Image from 'next/image';
@@ -1026,6 +1027,59 @@ const FoundationsPage = () => {
         <h3 className="py-space-m type-label">Project list</h3>
       </Container>
       <ProjectListShowcase />
+
+      <Container>
+        <h3 className="py-space-m type-label">Process step list</h3>
+      </Container>
+      <ProcessStepList
+        eyebrow="04 How we work"
+        title="Four steps to launch"
+        action={
+          <Sticker
+            variant="primary"
+            case="sentence"
+          >
+            Fast turnaround: chat to launch in [X] weeks
+          </Sticker>
+        }
+        items={[
+          {
+            number: '01',
+            title: 'Chat',
+            children: 'Tell us about your business and what you need.',
+          },
+          {
+            number: '02',
+            title: 'Design',
+            children: 'We design it and share it for feedback.',
+          },
+          {
+            number: '03',
+            title: 'Build',
+            children: 'We build it fast and keep you in the loop.',
+          },
+          {
+            number: '04',
+            title: 'Launch',
+            children: 'We go live and hand it over.',
+          },
+        ]}
+      />
+      <ProcessStepList
+        title="A list with two steps"
+        items={[
+          {
+            number: '01',
+            title: 'Chat',
+            children: 'Tell us about your business and what you need.',
+          },
+          {
+            number: '02',
+            title: 'Launch',
+            children: 'We go live and hand it over.',
+          },
+        ]}
+      />
     </>
   );
 };
