@@ -11,6 +11,7 @@ export type TTagProps<C extends ElementType = 'span'> = TPolymorphicProps<
 export const Tag = <C extends ElementType = 'span'>({
   as,
   variant,
+  case: textCase,
   children,
   ...rest
 }: TTagProps<C>) => {
@@ -19,7 +20,7 @@ export const Tag = <C extends ElementType = 'span'>({
   return (
     <Component
       {...rest}
-      className={tagVariants({ variant })}
+      className={tagVariants({ variant, case: textCase })}
     >
       {children}
     </Component>

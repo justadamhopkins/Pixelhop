@@ -474,6 +474,7 @@ const FoundationsPage = () => {
             <Tag variant="accentGreen">Green</Tag>
             <Tag variant="accentBlue">Blue</Tag>
             <Tag variant="accentPink">Pink</Tag>
+            <Tag case="sentence">Sentence case</Tag>
           </div>
           <ul className="flex flex-wrap gap-2.5">
             <Tag as="li">Branding</Tag>
