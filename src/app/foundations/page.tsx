@@ -23,6 +23,7 @@ import { ReasonItem } from '@molecules/ReasonItem';
 import { TeamMember } from '@molecules/TeamMember';
 import { Testimonial } from '@molecules/Testimonial';
 import { TileGrid } from '@molecules/TileGrid';
+import { Hero } from '@organisms/Hero';
 import { SectionLayout } from '@organisms/SectionLayout';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -949,6 +950,42 @@ const FoundationsPage = () => {
       >
         <p>Body content.</p>
       </SectionLayout>
+
+      <Container>
+        <h3 className="py-space-m type-label">Hero</h3>
+      </Container>
+      <Hero
+        label="AI-native web studio"
+        title={
+          <>
+            Your first proper website. <Highlight>Built fast.</Highlight>
+          </>
+        }
+        intro="We design and build fast, proper websites for small businesses."
+        actions={
+          <>
+            <Button
+              as={Link}
+              href="/"
+            >
+              Start your project
+              <Icon
+                name="arrow-right"
+                size="inherit"
+              />
+            </Button>
+            <Button
+              as={Link}
+              href="/"
+              variant="secondary"
+            >
+              See our work
+            </Button>
+          </>
+        }
+        tiles={[...TILES]}
+      />
+      <Hero title="Only a title" />
     </>
   );
 };
