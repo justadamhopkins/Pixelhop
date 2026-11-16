@@ -38,6 +38,27 @@ No tests, so each risk is pinned by an example on `/foundations` in the owning t
 4. Lists with 1 item and with an odd count: no stray divider after the last reason, no arrow after the last step, no broken grid row. Pinned in tasks 6, 7, 9.
 5. Keyboard focus in `TileGrid`: the focus outline on each tile is not clipped by the grid's border or gap. Pinned in task 3.
 
+## Amendments after board review (2026-11-16)
+
+The context-manager compared every component with the Home board. The user approved fixing all conflicts. Where this section disagrees with a task or the spec, this section wins. Exact board values and token mappings are in `/private/tmp/claude-501/-Users-adamhopkins-Documents-1-Repos-1-personal-Pixelhop/7d21dd2f-bd84-45b2-a120-a3ef43905118/scratchpad/organisms-context/board-specs/<Component>.md`, conflicts in its `README.md`. Use only the project's tokens (`space-*`, `type-*`, `text-*`, `shadow-*`, colour tokens, `max-w-content`). Name any new variant option from the variant naming table in `docs/agents/atomic-design.md`; if no name fits, stop and report rather than inventing one.
+
+- **SectionLayout:** drop `layout` (Why Pixelhop is stacked on the board). `spacing.sm` = `pt-space-l pb-space-2xl md:pt-space-2xl md:pb-space-3xl`. Spread `...rest` after the default `aria-labelledby={title ? headingId : undefined}` so Hero and CallToAction can pass their own.
+- **HeadingGroup:** root gap `gap-space-s` (board 16px).
+- **Container:** not an exception to the no-layout-width rule beyond `mx-auto` + max width + gutter; keep `w-full`.
+- **ActionRow:** hero gaps (28px row, 48px column, nearest `space-*`). `content` slot gets `type-body-lg`, no max width. Mobile: actions full width via `max-md:*:basis-full`, not `*:flex-1`.
+- **TileGrid:** title `font-heading text-body-lg leading-[1.05] uppercase`. Padding `px-space-s py-space-l` instead of min-height. Shadow `shadow-md`.
+- **Hero:** h1 `size="display"`, intro `type-body-lg` (1 to 2px off the board, accepted).
+- **ReasonList:** stacked. Keep the divider after the last item (board). Review focus 4 no longer applies to ReasonList.
+- **ServiceGrid:** 2 columns at desktop, 1 on mobile, via an auto-fit grid (`grid-cols-[repeat(auto-fit,minmax(min(100%,27.5rem),1fr))]`), not 4.
+- **ProcessStepList:** arrows are their own `aria-hidden` `li` between steps, so steps stay equal width. ProcessStep gains a yellow `variant` option for the highlighted last step (board step 04); Home passes it on the last item.
+- **Shadow room:** pad list containers so card shadows aren't clipped: ServiceGrid 6px, ProcessStepList 8px, ProjectList 10px, QuoteBlock 10px (nearest tokens or Tailwind spacing).
+- **ProjectList:** the card keeps ProjectCard's default (ink media); `accentBlue` is only the section bg. Footer link wrapped `self-start`.
+- **Tag:** add a `case` axis (`upper` default, `sentence`) as on Sticker. Board card tags are sentence case; foundations examples use `sentence`.
+- **Testimonial:** add the board's 48px pink avatar square (`aria-hidden`) and the row caption (avatar + name/business); match board padding and quote glyph size.
+- **Button:** add an `onInk` `variant` (paper border, yellow 10px shadow, yellow hover/active shadow as the board's `.px-btn-dark`) and, if the board's 19 to 27px CTA text doesn't match an existing `size`, a larger `size` option named per the table. CallToAction's foundations example uses it.
+- **CallToAction:** renders its own HeadingGroup inside ActionRow (spec exception). Body gap drift on Why Pixelhop accepted.
+- Verify in the browser that arbitrary sizes (`max-w-160`, `max-w-250`, `min-w-240`, `basis-105`, `max-w-120`, `leading-[1.05]`) generate, and that `useId` works in the Server Component rendering SectionLayout.
+
 ---
 
 ### Task 1: Container atom
