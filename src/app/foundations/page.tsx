@@ -13,6 +13,7 @@ import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
+import { ActionRow } from '@molecules/ActionRow';
 import { HeadingGroup } from '@molecules/HeadingGroup';
 import { IconButton } from '@molecules/IconButton';
 import { LinkGroup } from '@molecules/LinkGroup';
@@ -792,6 +793,50 @@ const FoundationsPage = () => {
             </p>
           </Container>
         </div>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Action row</h2>
+        <ActionRow
+          actions={
+            <>
+              <Button
+                as={Link}
+                href="/"
+              >
+                Start your project
+                <Icon
+                  name="arrow-right"
+                  size="inherit"
+                />
+              </Button>
+              <Button
+                as={Link}
+                href="/"
+                variant="secondary"
+              >
+                See our work
+              </Button>
+            </>
+          }
+        >
+          We design and build fast, proper websites for small businesses.
+        </ActionRow>
+        <ActionRow
+          actions={
+            <Button
+              as={Link}
+              href="/"
+            >
+              Start your project
+            </Button>
+          }
+        >
+          We start with a short chat to understand your business, your customers
+          and what you want your website to do. Then we design it, build it and
+          launch it, keeping you in the loop at every step so there are no
+          surprises when it goes live.
+        </ActionRow>
       </section>
     </div>
   );
