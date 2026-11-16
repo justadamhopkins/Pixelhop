@@ -1,6 +1,7 @@
 import { BrowserFrame } from '@atoms/BrowserFrame';
 import { Button } from '@atoms/Button';
 import { Card } from '@atoms/Card';
+import { Container } from '@atoms/Container';
 import { Eyebrow } from '@atoms/Eyebrow';
 import { Heading } from '@atoms/Heading';
 import { Highlight } from '@atoms/Highlight';
@@ -773,6 +774,24 @@ const FoundationsPage = () => {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Container</h2>
+        <div className="bg-ink py-space-s">
+          <Container>
+            <p className="border-3 border-dashed border-surface p-space-2xs type-small text-surface">
+              content
+            </p>
+          </Container>
+        </div>
+        <div className="bg-ink py-space-s">
+          <Container width="site">
+            <p className="border-3 border-dashed border-surface p-space-2xs type-small text-surface">
+              site
+            </p>
+          </Container>
+        </div>
       </section>
     </div>
   );
