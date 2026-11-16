@@ -22,6 +22,7 @@ import { ProcessStep } from '@molecules/ProcessStep';
 import { ReasonItem } from '@molecules/ReasonItem';
 import { TeamMember } from '@molecules/TeamMember';
 import { Testimonial } from '@molecules/Testimonial';
+import { TileGrid } from '@molecules/TileGrid';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -112,6 +113,18 @@ const REASONS = [
     title: 'Attention to detail',
     text: 'Every pixel is placed on purpose.',
   },
+] as const;
+
+const TILES = [
+  { number: '01', title: 'Website design', href: '/design' },
+  {
+    number: '02',
+    title: 'Website build',
+    href: '/build',
+    variant: 'accentBlue',
+  },
+  { number: '03', title: 'Branding', href: '/branding', variant: 'accentPink' },
+  { number: '04', title: 'Support', href: '/support', variant: 'secondary' },
 ] as const;
 
 const TEAM = [
@@ -837,6 +850,22 @@ const FoundationsPage = () => {
           launch it, keeping you in the loop at every step so there are no
           surprises when it goes live.
         </ActionRow>
+      </section>
+
+      <section className="flex flex-col gap-space-m">
+        <h2 className="type-label">Tile grid</h2>
+        <TileGrid items={[...TILES]} />
+        <TileGrid
+          items={[
+            ...TILES.slice(0, 3),
+            {
+              number: '04',
+              title: 'Branding, rebrands and everything in between',
+              href: '/long',
+              variant: 'secondary',
+            },
+          ]}
+        />
       </section>
     </div>
   );
