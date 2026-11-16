@@ -25,6 +25,7 @@ import { Testimonial } from '@molecules/Testimonial';
 import { TileGrid } from '@molecules/TileGrid';
 import { Hero } from '@organisms/Hero';
 import { ProcessStepList } from '@organisms/ProcessStepList';
+import { QuoteBlock } from '@organisms/QuoteBlock';
 import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
 import Image from 'next/image';
@@ -1080,6 +1081,37 @@ const FoundationsPage = () => {
           },
         ]}
       />
+
+      <Container>
+        <h3 className="py-space-m type-label">Quote block</h3>
+      </Container>
+      <QuoteBlock
+        variant="accentPink"
+        eyebrow="05 Testimonials"
+        title="What clients say"
+      >
+        <Testimonial
+          name="[Client name]"
+          business="[Business name]"
+          sticker="Sample quote"
+        >
+          [A short quote from a real client goes here once collected.]
+        </Testimonial>
+      </QuoteBlock>
+      <QuoteBlock
+        variant="accentPink"
+        title="A long quote"
+      >
+        <Testimonial
+          name="Alexandria Montgomery-Featherstonehaugh"
+          business="A very long business name that has to wrap at 320px"
+        >
+          We started with a short chat to understand our business, our customers
+          and what we wanted the website to do. Then they designed it, built it
+          and launched it, keeping us in the loop at every step so there were no
+          surprises when it went live.
+        </Testimonial>
+      </QuoteBlock>
     </>
   );
 };
