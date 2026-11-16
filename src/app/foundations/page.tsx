@@ -316,6 +316,7 @@ const FoundationsPage = () => {
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Button</h2>
           <div className="flex flex-wrap items-center gap-space-m">
+            <Button size="xl">Primary xl</Button>
             <Button>Primary lg</Button>
             <Button size="md">Primary md</Button>
             <Button variant="secondary">Secondary lg</Button>
@@ -353,6 +354,12 @@ const FoundationsPage = () => {
               size="md"
             >
               On ink md
+            </Button>
+            <Button
+              variant="onInk"
+              size="xl"
+            >
+              On ink xl
             </Button>
           </div>
         </section>
