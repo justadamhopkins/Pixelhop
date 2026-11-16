@@ -14,6 +14,7 @@ export interface IHeadingGroupProps
     TWithoutClassName<ComponentPropsWithoutRef<'hgroup'>> {
   eyebrow?: string;
   intro?: string;
+  headingId?: string;
   headingAs?: 'h1' | 'h2';
   size?: Extract<NonNullable<THeadingVariants['size']>, 'display' | 'h2'>;
 }
@@ -21,6 +22,7 @@ export interface IHeadingGroupProps
 export const HeadingGroup = ({
   eyebrow,
   intro,
+  headingId,
   headingAs = 'h2',
   size = 'h2',
   variant,
@@ -43,6 +45,7 @@ export const HeadingGroup = ({
         </Eyebrow>
       )}
       <Heading
+        id={headingId}
         as={headingAs}
         size={size}
         variant={variant}

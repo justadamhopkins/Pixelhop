@@ -4,7 +4,7 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 export const headingGroupVariants = sva({
   slots: ['root', 'intro'],
   base: {
-    root: 'flex flex-col gap-space-m',
+    root: 'flex flex-col gap-space-s',
     intro: 'type-body-lg',
   },
   variants: {

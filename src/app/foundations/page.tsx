@@ -23,6 +23,7 @@ import { ReasonItem } from '@molecules/ReasonItem';
 import { TeamMember } from '@molecules/TeamMember';
 import { Testimonial } from '@molecules/Testimonial';
 import { TileGrid } from '@molecules/TileGrid';
+import { SectionLayout } from '@organisms/SectionLayout';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -140,734 +141,815 @@ const ICON_SIZES = ['inherit', 'sm', 'md', 'lg', 'xl'] as const;
 
 const FoundationsPage = () => {
   return (
-    <div className="mx-auto flex max-w-content flex-col gap-space-2xl-3xl px-space-s-xl py-space-2xl-3xl">
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Colour</h2>
-        <ul className="grid grid-cols-2 gap-space-s md:grid-cols-4">
-          {COLOURS.map(({ name, palette, className }) => (
-            <li
-              key={name}
-              className="border-3 border-ink"
-            >
-              <div className={`h-20 border-b-3 border-ink ${className}`} />
-              <p className="flex flex-col p-space-2xs type-small">
-                <code>{name}</code>
-                <span>{palette}</span>
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <>
+      <div className="mx-auto flex max-w-content flex-col gap-space-2xl-3xl px-space-s-xl py-space-2xl-3xl">
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Colour</h2>
+          <ul className="grid grid-cols-2 gap-space-s md:grid-cols-4">
+            {COLOURS.map(({ name, palette, className }) => (
+              <li
+                key={name}
+                className="border-3 border-ink"
+              >
+                <div className={`h-20 border-b-3 border-ink ${className}`} />
+                <p className="flex flex-col p-space-2xs type-small">
+                  <code>{name}</code>
+                  <span>{palette}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Type</h2>
-        <ul className="flex flex-col">
-          {TYPE.map(({ name, className, sample }) => (
-            <li
-              key={name}
-              className="flex flex-wrap items-baseline justify-between gap-space-s border-b-3 border-ink py-space-xs"
-            >
-              <span className={className}>{sample}</span>
-              <code className="type-small">{name}</code>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Type</h2>
+          <ul className="flex flex-col">
+            {TYPE.map(({ name, className, sample }) => (
+              <li
+                key={name}
+                className="flex flex-wrap items-baseline justify-between gap-space-s border-b-3 border-ink py-space-xs"
+              >
+                <span className={className}>{sample}</span>
+                <code className="type-small">{name}</code>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Spacing</h2>
-        <ul className="flex flex-col gap-space-2xs">
-          {SPACING.map(({ name, className }) => (
-            <li
-              key={name}
-              className="flex items-center gap-space-s"
-            >
-              <code className="w-20 type-small">{name}</code>
-              <div
-                className={`h-4 border-3 border-ink bg-primary ${className}`}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Spacing</h2>
+          <ul className="flex flex-col gap-space-2xs">
+            {SPACING.map(({ name, className }) => (
+              <li
+                key={name}
+                className="flex items-center gap-space-s"
+              >
+                <code className="w-20 type-small">{name}</code>
+                <div
+                  className={`h-4 border-3 border-ink bg-primary ${className}`}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Edges and shadows</h2>
-        <ul className="grid grid-cols-1 gap-space-l sm:grid-cols-3">
-          {SHADOWS.map(({ name, className }) => (
-            <li
-              key={name}
-              className={`border-3 border-ink bg-surface p-space-m type-small ${className}`}
-            >
-              {name}
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-col gap-space-xs border-3 border-ink bg-ink p-space-m text-on-ink shadow-md shadow-primary">
-          <h3 className="type-h3">Heading on ink</h3>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Edges and shadows</h2>
+          <ul className="grid grid-cols-1 gap-space-l sm:grid-cols-3">
+            {SHADOWS.map(({ name, className }) => (
+              <li
+                key={name}
+                className={`border-3 border-ink bg-surface p-space-m type-small ${className}`}
+              >
+                {name}
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-col gap-space-xs border-3 border-ink bg-ink p-space-m text-on-ink shadow-md shadow-primary">
+            <h3 className="type-h3">Heading on ink</h3>
+            <p>
+              Text on ink with an <a href="/">inline link</a>.
+            </p>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Motion</h2>
           <p>
-            Text on ink with an <a href="/">inline link</a>.
+            Transitions run at 120ms and are instant when reduced motion is
+            requested. Buttons slide into their shadow, cards lift 2px.
           </p>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Motion</h2>
-        <p>
-          Transitions run at 120ms and are instant when reduced motion is
-          requested. Buttons slide into their shadow, cards lift 2px.
-        </p>
-        <div className="flex flex-wrap items-center gap-space-l">
-          <Button>Try me</Button>
-          <a
-            href="/"
-            className="border-3 border-ink bg-surface p-space-m type-small shadow-md transition hover:-translate-y-0.5"
-          >
-            Card lifts 2px
-          </a>
-        </div>
-        <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
-          <Button variant="onInk">Button on ink</Button>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Elements</h2>
-        <p>
-          Body copy with an <a href="/">inline link</a>.
-        </p>
-        <input
-          type="text"
-          placeholder="Placeholder text"
-          className="border-3 border-ink bg-surface px-space-s py-space-xs type-body shadow-sm"
-        />
-      </section>
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Icon</h2>
-        <ul className="grid grid-cols-1 gap-space-m sm:grid-cols-2 lg:grid-cols-3">
-          {ICON_NAMES.map(name => (
-            <li
-              key={name}
-              className="flex flex-col gap-space-xs border-3 border-ink p-space-s"
+          <div className="flex flex-wrap items-center gap-space-l">
+            <Button>Try me</Button>
+            <a
+              href="/"
+              className="border-3 border-ink bg-surface p-space-m type-small shadow-md transition hover:-translate-y-0.5"
             >
-              <code className="type-small">{name}</code>
-              <div className="flex flex-wrap items-end gap-space-s">
-                {ICON_SIZES.map(size => (
-                  <Icon
-                    key={size}
-                    name={name}
-                    size={size}
-                  />
-                ))}
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-wrap items-end gap-space-m bg-ink p-space-s text-surface">
-          {ICON_NAMES.map(name => (
-            <Icon
-              key={name}
-              name={name}
+              Card lifts 2px
+            </a>
+          </div>
+          <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
+            <Button variant="onInk">Button on ink</Button>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Elements</h2>
+          <p>
+            Body copy with an <a href="/">inline link</a>.
+          </p>
+          <input
+            type="text"
+            placeholder="Placeholder text"
+            className="border-3 border-ink bg-surface px-space-s py-space-xs type-body shadow-sm"
+          />
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Icon</h2>
+          <ul className="grid grid-cols-1 gap-space-m sm:grid-cols-2 lg:grid-cols-3">
+            {ICON_NAMES.map(name => (
+              <li
+                key={name}
+                className="flex flex-col gap-space-xs border-3 border-ink p-space-s"
+              >
+                <code className="type-small">{name}</code>
+                <div className="flex flex-wrap items-end gap-space-s">
+                  {ICON_SIZES.map(size => (
+                    <Icon
+                      key={size}
+                      name={name}
+                      size={size}
+                    />
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap items-end gap-space-m bg-ink p-space-s text-surface">
+            {ICON_NAMES.map(name => (
+              <Icon
+                key={name}
+                name={name}
+                size="lg"
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Tile</h2>
+          <div className="flex flex-wrap items-center gap-space-m">
+            <Tile size="sm" />
+            <Tile size="md" />
+            <Tile size="lg" />
+            <Tile
+              variant="secondary"
+              size="sm"
+            />
+            <Tile
+              variant="secondary"
+              size="md"
+            />
+            <Tile
+              variant="secondary"
               size="lg"
             />
-          ))}
-        </div>
-      </section>
+            <Tile hasShadow={true} />
+            <Tile hasShadow={true}>
+              <Icon
+                name="ai-native"
+                size="lg"
+              />
+            </Tile>
+          </div>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Tile</h2>
-        <div className="flex flex-wrap items-center gap-space-m">
-          <Tile size="sm" />
-          <Tile size="md" />
-          <Tile size="lg" />
-          <Tile
-            variant="secondary"
-            size="sm"
-          />
-          <Tile
-            variant="secondary"
-            size="md"
-          />
-          <Tile
-            variant="secondary"
-            size="lg"
-          />
-          <Tile hasShadow={true} />
-          <Tile hasShadow={true}>
-            <Icon
-              name="ai-native"
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Button</h2>
+          <div className="flex flex-wrap items-center gap-space-m">
+            <Button>Primary lg</Button>
+            <Button size="md">Primary md</Button>
+            <Button variant="secondary">Secondary lg</Button>
+            <Button
+              variant="secondary"
+              size="md"
+            >
+              Secondary md
+            </Button>
+            <Button disabled={true}>Disabled</Button>
+            <Button>
+              With icon
+              <Icon
+                name="arrow-right"
+                size="inherit"
+              />
+            </Button>
+            <Button
+              as={Link}
+              href="/"
+            >
+              As Link
+            </Button>
+            <Button
+              as="a"
+              href="/"
+            >
+              As anchor
+            </Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
+            <Button variant="onInk">On ink lg</Button>
+            <Button
+              variant="onInk"
+              size="md"
+            >
+              On ink md
+            </Button>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Text link</h2>
+          <div className="flex flex-wrap items-center gap-space-m">
+            <TextLink href="/">Plain link</TextLink>
+            <TextLink href="/">
+              With icon
+              <Icon
+                name="arrow-right"
+                size="inherit"
+              />
+            </TextLink>
+            <TextLink
+              as={Link}
+              href="/"
+            >
+              As Link
+            </TextLink>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Nav link</h2>
+          <nav className="flex flex-wrap items-center gap-space-xs">
+            <NavLink
+              href="/"
+              isCurrent={true}
+            >
+              Work
+            </NavLink>
+            <NavLink href="/">Services</NavLink>
+            <NavLink href="/">About</NavLink>
+            <NavLink href="/">Contact</NavLink>
+          </nav>
+          <nav className="flex max-w-xs flex-col divide-y-3 divide-ink">
+            <NavLink
+              href="/"
               size="lg"
-            />
-          </Tile>
-        </div>
-      </section>
+            >
+              Work
+            </NavLink>
+            <NavLink
+              href="/"
+              size="lg"
+            >
+              Services
+            </NavLink>
+            <NavLink
+              href="/"
+              size="lg"
+            >
+              About
+            </NavLink>
+            <NavLink
+              href="/"
+              size="lg"
+            >
+              Contact
+            </NavLink>
+          </nav>
+          <nav>
+            <NavLink
+              as={Link}
+              href="/"
+            >
+              As Link
+            </NavLink>
+          </nav>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Button</h2>
-        <div className="flex flex-wrap items-center gap-space-m">
-          <Button>Primary lg</Button>
-          <Button size="md">Primary md</Button>
-          <Button variant="secondary">Secondary lg</Button>
-          <Button
-            variant="secondary"
-            size="md"
-          >
-            Secondary md
-          </Button>
-          <Button disabled={true}>Disabled</Button>
-          <Button>
-            With icon
-            <Icon
-              name="arrow-right"
-              size="inherit"
-            />
-          </Button>
-          <Button
-            as={Link}
-            href="/"
-          >
-            As Link
-          </Button>
-          <Button
-            as="a"
-            href="/"
-          >
-            As anchor
-          </Button>
-        </div>
-        <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
-          <Button variant="onInk">On ink lg</Button>
-          <Button
-            variant="onInk"
-            size="md"
-          >
-            On ink md
-          </Button>
-        </div>
-      </section>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Eyebrow</h2>
+          <div className="flex flex-wrap items-center gap-space-m">
+            <Eyebrow>02 Services</Eyebrow>
+            <Eyebrow as="h2">02 Services</Eyebrow>
+          </div>
+          <div className="bg-ink p-space-l">
+            <Eyebrow variant="onInk">02 Services</Eyebrow>
+          </div>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Text link</h2>
-        <div className="flex flex-wrap items-center gap-space-m">
-          <TextLink href="/">Plain link</TextLink>
-          <TextLink href="/">
-            With icon
-            <Icon
-              name="arrow-right"
-              size="inherit"
-            />
-          </TextLink>
-          <TextLink
-            as={Link}
-            href="/"
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Heading</h2>
+          <Heading size="display">Display</Heading>
+          <Heading>Heading 2</Heading>
+          <Heading size="h3">Heading 3</Heading>
+          <Heading
+            as="h1"
+            size="h3"
           >
-            As Link
-          </TextLink>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Nav link</h2>
-        <nav className="flex flex-wrap items-center gap-space-xs">
-          <NavLink
-            href="/"
-            isCurrent={true}
-          >
-            Work
-          </NavLink>
-          <NavLink href="/">Services</NavLink>
-          <NavLink href="/">About</NavLink>
-          <NavLink href="/">Contact</NavLink>
-        </nav>
-        <nav className="flex max-w-xs flex-col divide-y-3 divide-ink">
-          <NavLink
-            href="/"
-            size="lg"
-          >
-            Work
-          </NavLink>
-          <NavLink
-            href="/"
-            size="lg"
-          >
-            Services
-          </NavLink>
-          <NavLink
-            href="/"
-            size="lg"
-          >
-            About
-          </NavLink>
-          <NavLink
-            href="/"
-            size="lg"
-          >
-            Contact
-          </NavLink>
-        </nav>
-        <nav>
-          <NavLink
-            as={Link}
-            href="/"
-          >
-            As Link
-          </NavLink>
-        </nav>
-      </section>
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Eyebrow</h2>
-        <div className="flex flex-wrap items-center gap-space-m">
-          <Eyebrow>02 Services</Eyebrow>
-          <Eyebrow as="h2">02 Services</Eyebrow>
-        </div>
-        <div className="bg-ink p-space-l">
-          <Eyebrow variant="onInk">02 Services</Eyebrow>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Heading</h2>
-        <Heading size="display">Display</Heading>
-        <Heading>Heading 2</Heading>
-        <Heading size="h3">Heading 3</Heading>
-        <Heading
-          as="h1"
-          size="h3"
-        >
-          h1 with the h3 look
-        </Heading>
-      </section>
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Highlight</h2>
-        <Heading size="display">
-          Your first proper website. <Highlight>Fast.</Highlight>
-        </Heading>
-        <div className="bg-accent-blue p-space-l">
-          <Heading size="display">
-            Your first proper website.{' '}
-            <Highlight variant="secondary">Fast.</Highlight>
+            h1 with the h3 look
           </Heading>
-        </div>
-        <div className="bg-ink p-space-l text-surface">
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Highlight</h2>
           <Heading size="display">
             Your first proper website. <Highlight>Fast.</Highlight>
           </Heading>
-        </div>
-        <div className="max-w-xs">
-          <Heading size="display">
-            Your first <Highlight>proper website.</Highlight>
-          </Heading>
-        </div>
-      </section>
+          <div className="bg-accent-blue p-space-l">
+            <Heading size="display">
+              Your first proper website.{' '}
+              <Highlight variant="secondary">Fast.</Highlight>
+            </Heading>
+          </div>
+          <div className="bg-ink p-space-l text-surface">
+            <Heading size="display">
+              Your first proper website. <Highlight>Fast.</Highlight>
+            </Heading>
+          </div>
+          <div className="max-w-xs">
+            <Heading size="display">
+              Your first <Highlight>proper website.</Highlight>
+            </Heading>
+          </div>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Tag</h2>
-        <div className="flex flex-wrap items-center gap-space-m">
-          <Tag>Primary</Tag>
-          <Tag variant="accentGreen">Green</Tag>
-          <Tag variant="accentBlue">Blue</Tag>
-          <Tag variant="accentPink">Pink</Tag>
-        </div>
-        <ul className="flex flex-wrap gap-2.5">
-          <Tag as="li">Branding</Tag>
-          <Tag
-            as="li"
-            variant="accentGreen"
-          >
-            Web design
-          </Tag>
-          <Tag
-            as="li"
-            variant="accentBlue"
-          >
-            Next.js
-          </Tag>
-        </ul>
-      </section>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Tag</h2>
+          <div className="flex flex-wrap items-center gap-space-m">
+            <Tag>Primary</Tag>
+            <Tag variant="accentGreen">Green</Tag>
+            <Tag variant="accentBlue">Blue</Tag>
+            <Tag variant="accentPink">Pink</Tag>
+          </div>
+          <ul className="flex flex-wrap gap-2.5">
+            <Tag as="li">Branding</Tag>
+            <Tag
+              as="li"
+              variant="accentGreen"
+            >
+              Web design
+            </Tag>
+            <Tag
+              as="li"
+              variant="accentBlue"
+            >
+              Next.js
+            </Tag>
+          </ul>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Sticker</h2>
-        <div className="flex flex-wrap items-center gap-space-l p-space-s">
-          <Sticker>Launching soon</Sticker>
-          <Sticker
-            variant="accentPink"
-            tilt="right"
-          >
-            Sample quote
-          </Sticker>
-          <Sticker
-            variant="secondary"
-            case="sentence"
-          >
-            Fast turnaround: chat to launch
-          </Sticker>
-        </div>
-      </section>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Sticker</h2>
+          <div className="flex flex-wrap items-center gap-space-l p-space-s">
+            <Sticker>Launching soon</Sticker>
+            <Sticker
+              variant="accentPink"
+              tilt="right"
+            >
+              Sample quote
+            </Sticker>
+            <Sticker
+              variant="secondary"
+              case="sentence"
+            >
+              Fast turnaround: chat to launch
+            </Sticker>
+          </div>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Logo</h2>
-        <div className="flex flex-wrap items-center gap-space-l">
-          <Logo />
-          <Logo layout="mark" />
-          <Logo layout="wordmark" />
-          <Logo label="" />
-        </div>
-        <div className="bg-ink p-space-l text-surface">
-          <Logo variant="onInk" />
-        </div>
-      </section>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Logo</h2>
+          <div className="flex flex-wrap items-center gap-space-l">
+            <Logo />
+            <Logo layout="mark" />
+            <Logo layout="wordmark" />
+            <Logo label="" />
+          </div>
+          <div className="bg-ink p-space-l text-surface">
+            <Logo variant="onInk" />
+          </div>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Browser frame</h2>
-        <div className="bg-accent-blue p-5">
-          <BrowserFrame>
-            <p className="p-space-m type-small">[SCREENSHOT]</p>
-          </BrowserFrame>
-        </div>
-      </section>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Browser frame</h2>
+          <div className="bg-accent-blue p-5">
+            <BrowserFrame>
+              <p className="p-space-m type-small">[SCREENSHOT]</p>
+            </BrowserFrame>
+          </div>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">List</h2>
-        <ul className="list-square max-w-xs">
-          <li>Short item</li>
-          <li>Another item</li>
-          <li>
-            A much longer item that is long enough to wrap onto a second line so
-            the square stays on the first
-          </li>
-        </ul>
-      </section>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">List</h2>
+          <ul className="list-square max-w-xs">
+            <li>Short item</li>
+            <li>Another item</li>
+            <li>
+              A much longer item that is long enough to wrap onto a second line
+              so the square stays on the first
+            </li>
+          </ul>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Card</h2>
-        <div className="grid grid-cols-1 gap-space-l md:grid-cols-2">
-          <Card size="md">Medium card, padded.</Card>
-          <Card
-            size="lg"
-            padding="lg"
-          >
-            Large card, large padding.
-          </Card>
-          <Card padding="none">
-            <p className="p-space-xs">No padding, the child pads itself.</p>
-          </Card>
-          <Card
-            as={Link}
-            href="/"
-            isInteractive={true}
-          >
-            Interactive card as a Link. Lifts 2px, shadow grows.
-          </Card>
-          <Card
-            as="figure"
-            size="lg"
-            padding="lg"
-          >
-            <blockquote>Card as a figure.</blockquote>
-            <figcaption>Caption</figcaption>
-          </Card>
-        </div>
-      </section>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Card</h2>
+          <div className="grid grid-cols-1 gap-space-l md:grid-cols-2">
+            <Card size="md">Medium card, padded.</Card>
+            <Card
+              size="lg"
+              padding="lg"
+            >
+              Large card, large padding.
+            </Card>
+            <Card padding="none">
+              <p className="p-space-xs">No padding, the child pads itself.</p>
+            </Card>
+            <Card
+              as={Link}
+              href="/"
+              isInteractive={true}
+            >
+              Interactive card as a Link. Lifts 2px, shadow grows.
+            </Card>
+            <Card
+              as="figure"
+              size="lg"
+              padding="lg"
+            >
+              <blockquote>Card as a figure.</blockquote>
+              <figcaption>Caption</figcaption>
+            </Card>
+          </div>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Site logo</h2>
-        <div className="flex flex-wrap items-center gap-space-l">
-          <SiteLogo label="Pixelhop home" />
-          <SiteLogo
-            label="Pixelhop home"
-            layout="mark"
-          />
-          <SiteLogo
-            label="Pixelhop home"
-            size="sm"
-          />
-          <SiteLogo
-            label="Pixelhop home"
-            size="md"
-          />
-          <SiteLogo
-            label="Pixelhop home"
-            size="lg"
-          />
-        </div>
-        <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
-          <SiteLogo
-            label="Pixelhop home"
-            variant="onInk"
-          />
-          <SiteLogo
-            label="Pixelhop home"
-            variant="onInk"
-            layout="mark"
-          />
-        </div>
-      </section>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Site logo</h2>
+          <div className="flex flex-wrap items-center gap-space-l">
+            <SiteLogo label="Pixelhop home" />
+            <SiteLogo
+              label="Pixelhop home"
+              layout="mark"
+            />
+            <SiteLogo
+              label="Pixelhop home"
+              size="sm"
+            />
+            <SiteLogo
+              label="Pixelhop home"
+              size="md"
+            />
+            <SiteLogo
+              label="Pixelhop home"
+              size="lg"
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
+            <SiteLogo
+              label="Pixelhop home"
+              variant="onInk"
+            />
+            <SiteLogo
+              label="Pixelhop home"
+              variant="onInk"
+              layout="mark"
+            />
+          </div>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Icon button</h2>
-        <div className="flex flex-wrap items-center gap-space-m">
-          <IconButton
-            variant="secondary"
-            icon="menu"
-            label="Menu"
-            aria-expanded={false}
-          />
-          <IconButton
-            icon="close"
-            label="Close menu"
-          />
-        </div>
-      </section>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Icon button</h2>
+          <div className="flex flex-wrap items-center gap-space-m">
+            <IconButton
+              variant="secondary"
+              icon="menu"
+              label="Menu"
+              aria-expanded={false}
+            />
+            <IconButton
+              icon="close"
+              label="Close menu"
+            />
+          </div>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Nav list</h2>
-        <NavList
-          label="Main"
-          items={NAV_ITEMS}
-        />
-        <div className="max-w-xs border-3 border-ink">
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Nav list</h2>
           <NavList
-            label="Mobile menu"
-            size="lg"
+            label="Main"
             items={NAV_ITEMS}
           />
-        </div>
-      </section>
+          <div className="max-w-xs border-3 border-ink">
+            <NavList
+              label="Mobile menu"
+              size="lg"
+              items={NAV_ITEMS}
+            />
+          </div>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Heading group</h2>
-        <HeadingGroup eyebrow="01 Why Pixelhop">
-          Four ways we&apos;re different
-        </HeadingGroup>
-        {/* The hero uses headingAs="h1" on a real page; h2 here keeps one h1 per page. */}
-        <HeadingGroup
-          eyebrow="About"
-          headingAs="h2"
-          size="display"
-          intro="We are a small studio that builds fast, proper websites for small businesses."
-        >
-          Your first proper website. <Highlight>Built fast.</Highlight>
-        </HeadingGroup>
-        <div className="bg-ink p-space-l">
-          <HeadingGroup
-            variant="onInk"
-            eyebrow="06 Contact"
-            size="display"
-            intro="Tell us about your business and what you need. We reply within a day."
-          >
-            Got a project? <Highlight>Let&apos;s talk.</Highlight>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Heading group</h2>
+          <HeadingGroup eyebrow="01 Why Pixelhop">
+            Four ways we&apos;re different
           </HeadingGroup>
-        </div>
-        <HeadingGroup
-          eyebrow="Long intro"
-          intro="We start with a short chat to understand your business, your customers and what you want your website to do. Then we design it, build it and launch it, keeping you in the loop at every step so there are no surprises when it goes live."
-        >
-          A section with a long intro paragraph
-        </HeadingGroup>
-      </section>
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Reason item</h2>
-        <ol className="border-t-3 border-ink bg-primary px-space-m">
-          {REASONS.map(({ icon, title, text }) => (
-            <li
-              key={title}
-              className="border-b-3 border-ink py-space-s last:border-b-0"
-            >
-              <ReasonItem
-                icon={icon}
-                title={title}
-              >
-                {text}
-              </ReasonItem>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Link group</h2>
-        <div className="grid grid-cols-1 gap-space-l sm:grid-cols-2">
-          <LinkGroup
-            as="nav"
-            aria-label="Footer"
-            label="Pages"
-            items={NAV_ITEMS}
-          />
-          <LinkGroup
-            label="Contact"
-            items={[
-              {
-                href: 'mailto:hello@pixelhop.example',
-                label: 'hello@pixelhop.example',
-              },
-            ]}
-          />
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Process step</h2>
-        <ol className="grid grid-cols-1 gap-space-l sm:grid-cols-2 lg:grid-cols-4">
-          <li>
-            <ProcessStep
-              number="01"
-              title="Chat"
-            >
-              Tell us about your business and what you need.
-            </ProcessStep>
-          </li>
-          <li>
-            <ProcessStep
-              number="02"
-              title="Design"
-            >
-              We design it and share it for feedback.
-            </ProcessStep>
-          </li>
-          <li>
-            <ProcessStep
-              number="03"
-              title="Build"
-              detail="More detail on this step"
-            >
-              We build it fast and keep you in the loop.
-            </ProcessStep>
-          </li>
-          <li>
-            <ProcessStep
-              number="04"
-              title="Launch"
-            >
-              We go live and hand it over.
-            </ProcessStep>
-          </li>
-        </ol>
-      </section>
-
-      <ServiceCardShowcase />
-
-      <ProjectCardShowcase />
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Testimonial</h2>
-        <div className="bg-accent-pink p-space-l">
-          <Testimonial
-            name="[Client name]"
-            business="[Business name]"
-            sticker="Sample quote"
+          {/* The hero uses headingAs="h1" on a real page; h2 here keeps one h1 per page. */}
+          <HeadingGroup
+            eyebrow="About"
+            headingAs="h2"
+            size="display"
+            intro="We are a small studio that builds fast, proper websites for small businesses."
           >
-            [A short quote from a real client goes here once collected.]
-          </Testimonial>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Team member</h2>
-        <ul className="grid grid-cols-1 gap-space-l md:grid-cols-3">
-          {TEAM.map(({ name, role }) => (
-            <li
-              key={name}
-              className="grid"
+            Your first proper website. <Highlight>Built fast.</Highlight>
+          </HeadingGroup>
+          <div className="bg-ink p-space-l">
+            <HeadingGroup
+              variant="onInk"
+              eyebrow="06 Contact"
+              size="display"
+              intro="Tell us about your business and what you need. We reply within a day."
             >
-              <TeamMember
-                name={name}
-                role={role}
+              Got a project? <Highlight>Let&apos;s talk.</Highlight>
+            </HeadingGroup>
+          </div>
+          <HeadingGroup
+            eyebrow="Long intro"
+            intro="We start with a short chat to understand your business, your customers and what you want your website to do. Then we design it, build it and launch it, keeping you in the loop at every step so there are no surprises when it goes live."
+          >
+            A section with a long intro paragraph
+          </HeadingGroup>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Reason item</h2>
+          <ol className="border-t-3 border-ink bg-primary px-space-m">
+            {REASONS.map(({ icon, title, text }) => (
+              <li
+                key={title}
+                className="border-b-3 border-ink py-space-s last:border-b-0"
               >
-                <Image
-                  src={placeholder}
-                  alt=""
-                  fill={true}
-                  sizes="(min-width: 48rem) 33vw, 100vw"
-                  unoptimized={true}
-                />
-              </TeamMember>
+                <ReasonItem
+                  icon={icon}
+                  title={title}
+                >
+                  {text}
+                </ReasonItem>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Link group</h2>
+          <div className="grid grid-cols-1 gap-space-l sm:grid-cols-2">
+            <LinkGroup
+              as="nav"
+              aria-label="Footer"
+              label="Pages"
+              items={NAV_ITEMS}
+            />
+            <LinkGroup
+              label="Contact"
+              items={[
+                {
+                  href: 'mailto:hello@pixelhop.example',
+                  label: 'hello@pixelhop.example',
+                },
+              ]}
+            />
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Process step</h2>
+          <ol className="grid grid-cols-1 gap-space-l sm:grid-cols-2 lg:grid-cols-4">
+            <li>
+              <ProcessStep
+                number="01"
+                title="Chat"
+              >
+                Tell us about your business and what you need.
+              </ProcessStep>
             </li>
-          ))}
-        </ul>
-      </section>
+            <li>
+              <ProcessStep
+                number="02"
+                title="Design"
+              >
+                We design it and share it for feedback.
+              </ProcessStep>
+            </li>
+            <li>
+              <ProcessStep
+                number="03"
+                title="Build"
+                detail="More detail on this step"
+              >
+                We build it fast and keep you in the loop.
+              </ProcessStep>
+            </li>
+            <li>
+              <ProcessStep
+                number="04"
+                title="Launch"
+              >
+                We go live and hand it over.
+              </ProcessStep>
+            </li>
+          </ol>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Container</h2>
-        <div className="bg-ink py-space-s">
-          <Container>
-            <p className="border-3 border-dashed border-surface p-space-2xs type-small text-surface">
-              content
-            </p>
-          </Container>
-        </div>
-        <div className="bg-ink py-space-s">
-          <Container width="site">
-            <p className="border-3 border-dashed border-surface p-space-2xs type-small text-surface">
-              site
-            </p>
-          </Container>
-        </div>
-      </section>
+        <ServiceCardShowcase />
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Action row</h2>
-        <ActionRow
-          actions={
-            <>
+        <ProjectCardShowcase />
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Testimonial</h2>
+          <div className="bg-accent-pink p-space-l">
+            <Testimonial
+              name="[Client name]"
+              business="[Business name]"
+              sticker="Sample quote"
+            >
+              [A short quote from a real client goes here once collected.]
+            </Testimonial>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Team member</h2>
+          <ul className="grid grid-cols-1 gap-space-l md:grid-cols-3">
+            {TEAM.map(({ name, role }) => (
+              <li
+                key={name}
+                className="grid"
+              >
+                <TeamMember
+                  name={name}
+                  role={role}
+                >
+                  <Image
+                    src={placeholder}
+                    alt=""
+                    fill={true}
+                    sizes="(min-width: 48rem) 33vw, 100vw"
+                    unoptimized={true}
+                  />
+                </TeamMember>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Container</h2>
+          <div className="bg-ink py-space-s">
+            <Container>
+              <p className="border-3 border-dashed border-surface p-space-2xs type-small text-surface">
+                content
+              </p>
+            </Container>
+          </div>
+          <div className="bg-ink py-space-s">
+            <Container width="site">
+              <p className="border-3 border-dashed border-surface p-space-2xs type-small text-surface">
+                site
+              </p>
+            </Container>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Action row</h2>
+          <ActionRow
+            actions={
+              <>
+                <Button
+                  as={Link}
+                  href="/"
+                >
+                  Start your project
+                  <Icon
+                    name="arrow-right"
+                    size="inherit"
+                  />
+                </Button>
+                <Button
+                  as={Link}
+                  href="/"
+                  variant="secondary"
+                >
+                  See our work
+                </Button>
+              </>
+            }
+          >
+            We design and build fast, proper websites for small businesses.
+          </ActionRow>
+          <ActionRow
+            actions={
               <Button
                 as={Link}
                 href="/"
               >
                 Start your project
-                <Icon
-                  name="arrow-right"
-                  size="inherit"
-                />
               </Button>
-              <Button
-                as={Link}
-                href="/"
-                variant="secondary"
-              >
-                See our work
-              </Button>
-            </>
-          }
-        >
-          We design and build fast, proper websites for small businesses.
-        </ActionRow>
-        <ActionRow
-          actions={
-            <Button
-              as={Link}
-              href="/"
-            >
-              Start your project
-            </Button>
-          }
-        >
-          We start with a short chat to understand your business, your customers
-          and what you want your website to do. Then we design it, build it and
-          launch it, keeping you in the loop at every step so there are no
-          surprises when it goes live.
-        </ActionRow>
-      </section>
+            }
+          >
+            We start with a short chat to understand your business, your
+            customers and what you want your website to do. Then we design it,
+            build it and launch it, keeping you in the loop at every step so
+            there are no surprises when it goes live.
+          </ActionRow>
+        </section>
 
-      <section className="flex flex-col gap-space-m">
-        <h2 className="type-label">Tile grid</h2>
-        <TileGrid items={[...TILES]} />
-        <TileGrid
-          items={[
-            ...TILES.slice(0, 3),
-            {
-              number: '04',
-              title: 'Branding, rebrands and everything in between',
-              href: '/long',
-              variant: 'secondary',
-            },
-          ]}
-        />
-      </section>
-    </div>
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Tile grid</h2>
+          <TileGrid items={[...TILES]} />
+          <TileGrid
+            items={[
+              ...TILES.slice(0, 3),
+              {
+                number: '04',
+                title: 'Branding, rebrands and everything in between',
+                href: '/long',
+                variant: 'secondary',
+              },
+            ]}
+          />
+        </section>
+      </div>
+
+      <Container>
+        <h2 className="type-label">Organisms</h2>
+      </Container>
+
+      <Container>
+        <h3 className="py-space-m type-label">Section layout</h3>
+      </Container>
+      <SectionLayout
+        eyebrow="01 Primary"
+        title="Section on paper"
+        intro="The default section. Heading group, then the body."
+      >
+        <p>Body content.</p>
+      </SectionLayout>
+      <SectionLayout
+        variant="onPrimary"
+        eyebrow="02 On primary"
+        title="Section on yellow"
+      >
+        <p>Body content.</p>
+      </SectionLayout>
+      <SectionLayout
+        variant="accentBlue"
+        eyebrow="03 Accent blue"
+        title="Section on blue"
+      >
+        <p>Body content.</p>
+      </SectionLayout>
+      <SectionLayout
+        variant="accentPink"
+        eyebrow="04 Accent pink"
+        title="Section on pink"
+      >
+        <p>Body content.</p>
+      </SectionLayout>
+      <SectionLayout
+        variant="onInk"
+        eyebrow="05 On ink"
+        title="Section on ink"
+        intro="Eyebrow, heading, intro and link are all light on ink."
+        action={<TextLink href="/">Action link</TextLink>}
+      >
+        <p>
+          Body content with an <a href="/">inline link</a>.
+        </p>
+      </SectionLayout>
+      <SectionLayout
+        eyebrow="06 Action"
+        title="Section with an action"
+        action={<TextLink href="/">See all</TextLink>}
+      >
+        <p>The action sits right of the heading and wraps below on mobile.</p>
+      </SectionLayout>
+      <SectionLayout
+        spacing="sm"
+        title="Small spacing"
+      >
+        <p>Smaller vertical padding.</p>
+      </SectionLayout>
+      <SectionLayout
+        flush="top"
+        title="Flush top"
+      >
+        <p>No top padding.</p>
+      </SectionLayout>
+      <SectionLayout
+        variant="accentBlue"
+        eyebrow="07 Long title"
+        title={
+          <>
+            A deliberately long section title that has to{' '}
+            <Highlight>wrap at 320px</Highlight>
+          </>
+        }
+        intro="We start with a short chat to understand your business, your customers and what you want your website to do."
+      >
+        <p>Body content.</p>
+      </SectionLayout>
+    </>
   );
 };
 
