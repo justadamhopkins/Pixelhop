@@ -30,7 +30,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import placeholder from './placeholder.svg';
-import { ProjectCardShowcase } from './ProjectCardShowcase';
+import {
+  ProjectCardShowcase,
+  ProjectListShowcase,
+} from './ProjectCardShowcase';
 import { ServiceCardShowcase } from './ServiceCardShowcase';
 import { ServiceGridShowcase } from './ServiceGridShowcase';
 
@@ -1018,6 +1021,11 @@ const FoundationsPage = () => {
         <h3 className="py-space-m type-label">Service grid</h3>
       </Container>
       <ServiceGridShowcase />
+
+      <Container>
+        <h3 className="py-space-m type-label">Project list</h3>
+      </Container>
+      <ProjectListShowcase />
     </>
   );
 };

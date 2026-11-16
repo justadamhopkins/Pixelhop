@@ -1,6 +1,9 @@
 'use client';
 
+import { Icon } from '@atoms/Icon';
+import { TextLink } from '@atoms/TextLink';
 import { ProjectCard } from '@molecules/ProjectCard';
+import { ProjectList } from '@organisms/ProjectList';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -121,4 +124,63 @@ export const ProjectCardShowcase = () => (
       ))}
     </ul>
   </section>
+);
+
+const PROJECTS = [
+  {
+    id: 'speech-hoppy',
+    tag: 'Web design',
+    title: 'Speech Hoppy',
+    description: 'One line on the project and what we built.',
+    meta: 'Launch: [date]',
+  },
+];
+
+export const ProjectListShowcase = () => (
+  <ProjectList
+    variant="accentBlue"
+    eyebrow="03 Featured work"
+    title="Our latest project"
+    footer={
+      <TextLink
+        as={Link}
+        href="/"
+      >
+        See all work
+        <Icon
+          name="arrow-right"
+          size="sm"
+        />
+      </TextLink>
+    }
+    items={PROJECTS}
+    render={({ item }) => (
+      <ProjectCard
+        as={Link}
+        href="/"
+      >
+        <ProjectCard.Media>
+          <Image
+            src={placeholder}
+            alt="Placeholder screenshot"
+            fill={true}
+            sizes="(min-width: 48rem) 60vw, 100vw"
+            unoptimized={true}
+          />
+        </ProjectCard.Media>
+        <ProjectCard.Body>
+          <ProjectCard.Content>
+            <ProjectCard.Tag case="sentence">{item.tag}</ProjectCard.Tag>
+            <ProjectCard.Title>{item.title}</ProjectCard.Title>
+            <ProjectCard.Description>
+              {item.description}
+            </ProjectCard.Description>
+            <ProjectCard.Meta>{item.meta}</ProjectCard.Meta>
+          </ProjectCard.Content>
+          <ProjectCard.Cta>View project</ProjectCard.Cta>
+        </ProjectCard.Body>
+        <ProjectCard.Sticker>Launching soon</ProjectCard.Sticker>
+      </ProjectCard>
+    )}
+  />
 );
