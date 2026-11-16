@@ -23,6 +23,7 @@ import { ReasonItem } from '@molecules/ReasonItem';
 import { TeamMember } from '@molecules/TeamMember';
 import { Testimonial } from '@molecules/Testimonial';
 import { TileGrid } from '@molecules/TileGrid';
+import { CallToAction } from '@organisms/CallToAction';
 import { Hero } from '@organisms/Hero';
 import { ProcessStepList } from '@organisms/ProcessStepList';
 import { QuoteBlock } from '@organisms/QuoteBlock';
@@ -1119,6 +1120,40 @@ const FoundationsPage = () => {
           surprises when it went live.
         </Testimonial>
       </QuoteBlock>
+
+      <Container>
+        <h3 className="py-space-m type-label">Call to action</h3>
+      </Container>
+      <CallToAction
+        eyebrow="06 Contact"
+        title={
+          <>
+            Got a project? <Highlight>Let&apos;s talk.</Highlight>
+          </>
+        }
+        intro="Tell us about your business and what you need. We reply within a day."
+        actions={
+          <Button
+            as={Link}
+            href="/"
+            variant="onInk"
+            size="xl"
+          >
+            Start your project
+            <Icon
+              name="arrow-right"
+              size="inherit"
+            />
+          </Button>
+        }
+      >
+        <p>
+          Prefer email?{' '}
+          <TextLink href="mailto:hello@pixelhop.example">
+            hello@pixelhop.example
+          </TextLink>
+        </p>
+      </CallToAction>
     </>
   );
 };

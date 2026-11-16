@@ -10,7 +10,10 @@ export const actionRowVariants = sva({
       'flex shrink-0 flex-wrap gap-space-s max-md:basis-full max-md:*:basis-full',
   },
   variants: {
-    variant: { primary: { content: 'text-ink' } },
+    variant: {
+      primary: { content: 'text-ink' },
+      onInk: { content: 'text-surface' },
+    },
   },
   defaultVariants: { variant: 'primary' },
 });
