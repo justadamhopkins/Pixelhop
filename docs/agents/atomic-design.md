@@ -21,6 +21,7 @@ Components live in `src/components/_atoms`, `_molecules`, `_organisms`, `_templa
 - Import only from the same level or lower. Atoms import no components. Exception: `SiteLogo` imports `Logo` (agreed 2026-11-15). Non-visual utilities in `src/components/utilities` (`@utilities/*`, e.g. `ListRenderer`) render no markup of their own, so any level may import them. Molecules import atoms. Organisms import molecules, atoms or organisms.
 - One job per molecule. If it does two things, split it.
 - Atoms and molecules take content as props, never hard-coded copy or data fetching. Organisms and templates may fetch data.
+- Organisms take section headings as `eyebrow` / `title` / `intro` props and forward them to `SectionLayout`, the shared section shell.
 - Templates show structure with placeholder content. Test them with real content extremes in stories (short and long text, empty and full lists).
 - Name by what a component is, not where it's used (`Card`, not `HomepageCard`).
 - Not sure which level? Pick the lower one. Promote it when it grows.

@@ -958,7 +958,7 @@ const FoundationsPage = () => {
         eyebrow="07 Long title"
         title={
           <>
-            A deliberately long section title that has to{' '}
+            A long section title that has to{' '}
             <Highlight>wrap at 320px</Highlight>
           </>
         }
