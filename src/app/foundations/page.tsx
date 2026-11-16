@@ -24,6 +24,7 @@ import { TeamMember } from '@molecules/TeamMember';
 import { Testimonial } from '@molecules/Testimonial';
 import { TileGrid } from '@molecules/TileGrid';
 import { Hero } from '@organisms/Hero';
+import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -986,6 +987,30 @@ const FoundationsPage = () => {
         tiles={[...TILES]}
       />
       <Hero title="Only a title" />
+
+      <Container>
+        <h3 className="py-space-m type-label">Reason list</h3>
+      </Container>
+      <ReasonList
+        variant="onPrimary"
+        eyebrow="01 Why Pixelhop"
+        title="Four ways we're different"
+        items={REASONS.map(({ icon, title, text }) => ({
+          icon,
+          title,
+          children: text,
+        }))}
+      />
+      <ReasonList
+        title="A list with one item"
+        items={[
+          {
+            icon: 'ai-native',
+            title: REASONS[0].title,
+            children: REASONS[0].text,
+          },
+        ]}
+      />
     </>
   );
 };
