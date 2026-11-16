@@ -30,11 +30,11 @@ Components live in `src/components/_atoms`, `_molecules`, `_organisms`, `_templa
 
 `variant` sets colour only. Its option keys are camelCase and come from this list:
 
-| Kind              | Names                                                       | Use                                                                                                  |
-| ----------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Emphasis          | `primary`, `secondary`, `tertiary`                          | Decreasing emphasis. `primary` is the default look. `secondary` is the `bg-surface` (paper) version. |
-| Background        | `on<Token>`: `onInk`, `onPrimary`                           | The component sits on that token's background. Combine with emphasis when needed: `secondaryOnInk`.  |
-| Decorative colour | `accent<Colour>`: `accentPink`, `accentGreen`, `accentBlue` | Named after the theme token (`bg-accent-pink`).                                                      |
+| Kind              | Names                                                                       | Use                                                                                                  |
+| ----------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Emphasis          | `primary`, `secondary`, `tertiary`                                          | Decreasing emphasis. `primary` is the default look. `secondary` is the `bg-surface` (paper) version. |
+| Background        | `on<Token>`: `onInk`, `onPrimary`                                           | The component sits on that token's background. Combine with emphasis when needed: `secondaryOnInk`.  |
+| Decorative colour | `accent<Colour>`: `accentYellow`, `accentPink`, `accentGreen`, `accentBlue` | Named after the theme token (`bg-accent-pink`).                                                      |
 
 Anything that isn't colour gets its own axis, never `variant`:
 

@@ -12,6 +12,7 @@
   --color-on-ink: var(--palette-paper);
   --color-primary: var(--palette-yellow);
   --color-on-primary: var(--palette-ink);
+  --color-accent-yellow: var(--palette-yellow);
   --color-accent-pink: var(--palette-pink);
   --color-accent-blue: var(--palette-blue);
   --color-accent-green: var(--palette-green);

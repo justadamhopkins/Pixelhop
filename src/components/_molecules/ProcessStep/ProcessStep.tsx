@@ -32,9 +32,13 @@ export const ProcessStep = ({
     <Card
       {...rest}
       size="md"
+      variant={variant}
     >
       <div className={classNames.body}>
-        <Tile size="sm">
+        <Tile
+          size="sm"
+          variant={variant === 'accentYellow' ? 'secondary' : 'primary'}
+        >
           <span className={classNames.number}>{number}</span>
         </Tile>
         <Heading

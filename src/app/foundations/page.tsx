@@ -1071,6 +1071,7 @@ const FoundationsPage = () => {
             number: '04',
             title: 'Launch',
             children: 'We go live and hand it over.',
+            variant: 'accentYellow',
           },
         ]}
       />
