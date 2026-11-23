@@ -1,0 +1,28 @@
+import { Heading, type THeadingVariants } from '@atoms/Heading';
+import { type TWithoutClassName } from '@typings/utils';
+import { type ComponentPropsWithoutRef } from 'react';
+
+export interface ISectionLayoutTitleProps extends TWithoutClassName<
+  Pick<ComponentPropsWithoutRef<'h2'>, 'id' | 'children'>
+> {
+  as?: 'h1' | 'h2';
+  size?: Extract<NonNullable<THeadingVariants['size']>, 'display' | 'h2'>;
+  variant?: 'primary' | 'onInk';
+}
+
+export const Title = ({
+  id,
+  as = 'h2',
+  size = 'h2',
+  variant = 'primary',
+  children,
+}: ISectionLayoutTitleProps) => (
+  <Heading
+    id={id}
+    as={as}
+    size={size}
+    variant={variant}
+  >
+    {children}
+  </Heading>
+);

@@ -1,0 +1,13 @@
+import { type TWithoutClassName } from '@typings/utils';
+import { type ComponentPropsWithoutRef } from 'react';
+
+import { type TIntroVariants, introVariants } from './Intro.variants';
+
+export interface ISectionLayoutIntroProps
+  extends
+    TIntroVariants,
+    TWithoutClassName<Pick<ComponentPropsWithoutRef<'p'>, 'children'>> {}
+
+export const Intro = ({ variant, children }: ISectionLayoutIntroProps) => (
+  <p className={introVariants({ variant })}>{children}</p>
+);

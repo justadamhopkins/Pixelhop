@@ -4,6 +4,7 @@ import { Icon } from '@atoms/Icon';
 import { TextLink } from '@atoms/TextLink';
 import { ProjectCard } from '@molecules/ProjectCard';
 import { ProjectList } from '@organisms/ProjectList';
+import { SectionLayout } from '@organisms/SectionLayout';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -139,8 +140,6 @@ const PROJECTS = [
 export const ProjectListShowcase = () => (
   <ProjectList
     variant="accentBlue"
-    eyebrow="03 Featured work"
-    title="Our latest project"
     footer={
       <TextLink
         as={Link}
@@ -182,5 +181,12 @@ export const ProjectListShowcase = () => (
         <ProjectCard.Sticker>Launching soon</ProjectCard.Sticker>
       </ProjectCard>
     )}
-  />
+  >
+    <SectionLayout.Header>
+      <SectionLayout.HeadingGroup>
+        <SectionLayout.Eyebrow>03 Featured work</SectionLayout.Eyebrow>
+        <SectionLayout.Title>Our latest project</SectionLayout.Title>
+      </SectionLayout.HeadingGroup>
+    </SectionLayout.Header>
+  </ProjectList>
 );

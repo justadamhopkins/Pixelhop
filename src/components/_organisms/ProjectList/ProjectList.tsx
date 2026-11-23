@@ -1,15 +1,17 @@
 import {
-  type ISectionLayoutProps,
   SectionLayout,
+  type TSectionLayoutVariants,
 } from '@organisms/SectionLayout';
+import { type TWithoutClassName } from '@typings/utils';
 import { ListRenderer, type TListRendererProps } from '@utilities/ListRenderer';
-import { type ReactNode } from 'react';
+import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
 import { projectListVariants } from './ProjectList.variants';
 
 export interface IProjectListProps<T>
   extends
-    Omit<ISectionLayoutProps, 'children'>,
+    TSectionLayoutVariants,
+    TWithoutClassName<ComponentPropsWithoutRef<'section'>>,
     Pick<TListRendererProps<T>, 'items' | 'render' | 'getId'> {
   footer?: ReactNode;
 }
@@ -19,12 +21,20 @@ export const ProjectList = <T,>({
   render,
   getId,
   footer,
+  variant,
+  size,
+  children,
   ...rest
 }: IProjectListProps<T>) => {
   const classNames = projectListVariants();
 
   return (
-    <SectionLayout {...rest}>
+    <SectionLayout
+      {...rest}
+      variant={variant}
+      size={size}
+    >
+      {children}
       <ul className={classNames.list}>
         <ListRenderer
           items={items}

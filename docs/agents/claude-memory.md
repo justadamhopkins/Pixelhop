@@ -21,6 +21,7 @@ Or by hand: create each file below in `~/.claude/projects/<project-folder>/memor
 - [Colours in primary variant](colours-in-primary-variant.md) — no colours in recipe `base`; they live in `primary` and every sibling option
 - [Size with padding](size-with-padding.md) — padding not min-height (rare cases only); never max-height or fixed width/height; buttons min-w-24
 - [Client wrapper pages](client-wrapper-pages.md) — compounds may use context + 'use client'; pages render them in per-page client wrappers
+- [Explicit props over spread](explicit-props-over-spread.md) — pass props by name; only spread `{...rest}` when more than 7 props
 ```
 
 ## `variants-naming.md`
@@ -155,4 +156,20 @@ Compound components may use React context (via `@utilities/createContext`, copie
 
 **Why:** the user chose this over an `href`-prop API or CSS `data-layout` tricks when ProjectCard moved to context (2026-11-15).
 **How to apply:** don't avoid context in compound components just because of Server Components. Put the context at the top of the root component's file, and render usages from a client wrapper (e.g. `src/app/foundations/ProjectCardShowcase.tsx`).
+```
+
+## `explicit-props-over-spread.md`
+
+```markdown
+---
+name: explicit-props-over-spread
+description: Pass props explicitly instead of spreading {...rest}; only spread when more than 7 props would be passed
+metadata:
+  type: feedback
+---
+
+Be explicit with props: destructure them and pass each one by name (`<SectionLayout variant={variant} size={size}>`) rather than forwarding `{...rest}`. Only spread `{...rest}` when more than 7 props would otherwise be passed.
+
+**Why:** the user's stated preference (2026-11-23), raised while reviewing organisms that forwarded `...rest` into `SectionLayout`. Explicit props show at a glance what a component actually passes down.
+**How to apply:** when writing or refactoring components (organisms forwarding to `SectionLayout`, molecules wrapping atoms), list the forwarded props by name. Count the props being passed; if it's 7 or fewer, no spread. More than 7 (e.g. forwarding all native element attributes), `{...rest}` is fine. Related: [[no-classname-prop]].
 ```

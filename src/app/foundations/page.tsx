@@ -37,6 +37,7 @@ import {
   ProjectCardShowcase,
   ProjectListShowcase,
 } from './ProjectCardShowcase';
+import { SectionLayoutShowcase } from './SectionLayoutShowcase';
 import { ServiceCardShowcase } from './ServiceCardShowcase';
 import { ServiceGridShowcase } from './ServiceGridShowcase';
 
@@ -895,77 +896,7 @@ const FoundationsPage = () => {
       <Container>
         <h3 className="py-space-m type-label">Section layout</h3>
       </Container>
-      <SectionLayout
-        eyebrow="01 Primary"
-        title="Section on paper"
-        intro="The default section. Heading group, then the body."
-      >
-        <p>Body content.</p>
-      </SectionLayout>
-      <SectionLayout
-        variant="onPrimary"
-        eyebrow="02 On primary"
-        title="Section on yellow"
-      >
-        <p>Body content.</p>
-      </SectionLayout>
-      <SectionLayout
-        variant="accentBlue"
-        eyebrow="03 Accent blue"
-        title="Section on blue"
-      >
-        <p>Body content.</p>
-      </SectionLayout>
-      <SectionLayout
-        variant="accentPink"
-        eyebrow="04 Accent pink"
-        title="Section on pink"
-      >
-        <p>Body content.</p>
-      </SectionLayout>
-      <SectionLayout
-        variant="onInk"
-        eyebrow="05 On ink"
-        title="Section on ink"
-        intro="Eyebrow, heading, intro and link are all light on ink."
-        action={<TextLink href="/">Action link</TextLink>}
-      >
-        <p>
-          Body content with an <a href="/">inline link</a>.
-        </p>
-      </SectionLayout>
-      <SectionLayout
-        eyebrow="06 Action"
-        title="Section with an action"
-        action={<TextLink href="/">See all</TextLink>}
-      >
-        <p>The action sits right of the heading and wraps below on mobile.</p>
-      </SectionLayout>
-      <SectionLayout
-        spacing="sm"
-        title="Small spacing"
-      >
-        <p>Smaller vertical padding.</p>
-      </SectionLayout>
-      <SectionLayout
-        flush="top"
-        title="Flush top"
-      >
-        <p>No top padding.</p>
-      </SectionLayout>
-      <SectionLayout
-        variant="accentBlue"
-        eyebrow="07 Long title"
-        title={
-          <>
-            A long section title that has to{' '}
-            <Highlight>wrap at 320px</Highlight>
-          </>
-        }
-        intro="We start with a short chat to understand your business, your customers and what you want your website to do."
-      >
-        <p>Body content.</p>
-      </SectionLayout>
+      <SectionLayoutShowcase />
 
       <Container>
         <h3 className="py-space-m type-label">Hero</h3>
@@ -1008,16 +939,22 @@ const FoundationsPage = () => {
       </Container>
       <ReasonList
         variant="onPrimary"
-        eyebrow="01 Why Pixelhop"
-        title="Four ways we're different"
         items={REASONS.map(({ icon, title, text }) => ({
           icon,
           title,
           children: text,
         }))}
-      />
+      >
+        <SectionLayout.Header>
+          <SectionLayout.HeadingGroup>
+            <SectionLayout.Eyebrow>01 Why Pixelhop</SectionLayout.Eyebrow>
+            <SectionLayout.Title>
+              Four ways we&apos;re different
+            </SectionLayout.Title>
+          </SectionLayout.HeadingGroup>
+        </SectionLayout.Header>
+      </ReasonList>
       <ReasonList
-        title="A list with one item"
         items={[
           {
             icon: 'ai-native',
@@ -1025,7 +962,13 @@ const FoundationsPage = () => {
             children: REASONS[0].text,
           },
         ]}
-      />
+      >
+        <SectionLayout.Header>
+          <SectionLayout.HeadingGroup>
+            <SectionLayout.Title>A list with one item</SectionLayout.Title>
+          </SectionLayout.HeadingGroup>
+        </SectionLayout.Header>
+      </ReasonList>
 
       <Container>
         <h3 className="py-space-m type-label">Service grid</h3>
@@ -1041,16 +984,6 @@ const FoundationsPage = () => {
         <h3 className="py-space-m type-label">Process step list</h3>
       </Container>
       <ProcessStepList
-        eyebrow="04 How we work"
-        title="Four steps to launch"
-        action={
-          <Sticker
-            variant="primary"
-            case="sentence"
-          >
-            Fast turnaround: chat to launch in [X] weeks
-          </Sticker>
-        }
         items={[
           {
             number: '01',
@@ -1074,9 +1007,21 @@ const FoundationsPage = () => {
             variant: 'accentYellow',
           },
         ]}
-      />
+      >
+        <SectionLayout.Header>
+          <SectionLayout.HeadingGroup>
+            <SectionLayout.Eyebrow>04 How we work</SectionLayout.Eyebrow>
+            <SectionLayout.Title>Four steps to launch</SectionLayout.Title>
+          </SectionLayout.HeadingGroup>
+          <Sticker
+            variant="primary"
+            case="sentence"
+          >
+            Fast turnaround: chat to launch in [X] weeks
+          </Sticker>
+        </SectionLayout.Header>
+      </ProcessStepList>
       <ProcessStepList
-        title="A list with two steps"
         items={[
           {
             number: '01',
@@ -1089,37 +1034,55 @@ const FoundationsPage = () => {
             children: 'We go live and hand it over.',
           },
         ]}
-      />
+      >
+        <SectionLayout.Header>
+          <SectionLayout.HeadingGroup>
+            <SectionLayout.Title>A list with two steps</SectionLayout.Title>
+          </SectionLayout.HeadingGroup>
+        </SectionLayout.Header>
+      </ProcessStepList>
 
       <Container>
         <h3 className="py-space-m type-label">Quote block</h3>
       </Container>
       <QuoteBlock
         variant="accentPink"
-        eyebrow="05 Testimonials"
-        title="What clients say"
+        quote={
+          <Testimonial
+            name="[Client name]"
+            business="[Business name]"
+            sticker="Sample quote"
+          >
+            [A short quote from a real client goes here once collected.]
+          </Testimonial>
+        }
       >
-        <Testimonial
-          name="[Client name]"
-          business="[Business name]"
-          sticker="Sample quote"
-        >
-          [A short quote from a real client goes here once collected.]
-        </Testimonial>
+        <SectionLayout.Header>
+          <SectionLayout.HeadingGroup>
+            <SectionLayout.Eyebrow>05 Testimonials</SectionLayout.Eyebrow>
+            <SectionLayout.Title>What clients say</SectionLayout.Title>
+          </SectionLayout.HeadingGroup>
+        </SectionLayout.Header>
       </QuoteBlock>
       <QuoteBlock
         variant="accentPink"
-        title="A long quote"
+        quote={
+          <Testimonial
+            name="Alexandria Montgomery-Featherstonehaugh"
+            business="A very long business name that has to wrap at 320px"
+          >
+            We started with a short chat to understand our business, our
+            customers and what we wanted the website to do. Then they designed
+            it, built it and launched it, keeping us in the loop at every step
+            so there were no surprises when it went live.
+          </Testimonial>
+        }
       >
-        <Testimonial
-          name="Alexandria Montgomery-Featherstonehaugh"
-          business="A very long business name that has to wrap at 320px"
-        >
-          We started with a short chat to understand our business, our customers
-          and what we wanted the website to do. Then they designed it, built it
-          and launched it, keeping us in the loop at every step so there were no
-          surprises when it went live.
-        </Testimonial>
+        <SectionLayout.Header>
+          <SectionLayout.HeadingGroup>
+            <SectionLayout.Title>A long quote</SectionLayout.Title>
+          </SectionLayout.HeadingGroup>
+        </SectionLayout.Header>
       </QuoteBlock>
 
       <Container>

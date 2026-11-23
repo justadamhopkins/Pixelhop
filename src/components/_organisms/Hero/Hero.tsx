@@ -1,17 +1,18 @@
-import { Heading } from '@atoms/Heading';
 import { Sticker } from '@atoms/Sticker';
 import { ActionRow } from '@molecules/ActionRow';
 import { type ITileGridItem, TileGrid } from '@molecules/TileGrid';
 import { SectionLayout } from '@organisms/SectionLayout';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef, type ReactNode, useId } from 'react';
+import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
 import { type THeroVariants, heroVariants } from './Hero.variants';
 
 export interface IHeroProps
   extends
     THeroVariants,
-    TWithoutClassName<Omit<ComponentPropsWithoutRef<'section'>, 'title'>> {
+    TWithoutClassName<
+      Omit<ComponentPropsWithoutRef<'section'>, 'title' | 'children'>
+    > {
   label?: string;
   title: ReactNode;
   intro?: string;
@@ -28,14 +29,12 @@ export const Hero = ({
   variant,
   ...rest
 }: IHeroProps) => {
-  const headingId = useId();
   const classNames = heroVariants({ variant });
 
   return (
     <SectionLayout
-      aria-labelledby={headingId}
-      spacing="sm"
       {...rest}
+      size="sm"
     >
       <div className={classNames.body}>
         <div className={classNames.heading}>
@@ -47,13 +46,12 @@ export const Hero = ({
               {label}
             </Sticker>
           )}
-          <Heading
-            id={headingId}
+          <SectionLayout.Title
             as="h1"
             size="display"
           >
             {title}
-          </Heading>
+          </SectionLayout.Title>
         </div>
         {(intro || actions) && <ActionRow actions={actions}>{intro}</ActionRow>}
         {tiles && <TileGrid items={tiles} />}

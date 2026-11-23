@@ -9,8 +9,10 @@
 - Use a single component with props by default. Use the compound pattern (e.g. `Tabs`, `Tabs.List`, `Tabs.Panel`) when several parts share state and consumers need to control their order or layout.
 - Compound components:
   - Each part lives in its own folder under `components/` inside the root component's folder, e.g. `ProjectCard/components/Media/Media.tsx` with its own `index.ts`.
-  - The root file keeps the shared context at the top (built with `@utilities/createContext`) and attaches parts by assignment: `ProjectCard.Media = Media;`. Don't use `Object.assign`.
-  - Pages render compounds that use context inside a per-page `'use client'` wrapper.
+  - Parts attach to the root by assignment: `ProjectCard.Media = Media;`. Don't use `Object.assign`.
+  - Add a shared context (built with `@utilities/createContext`, kept at the top of the root file) and `'use client'` only when parts share state. Pages render compounds that use context inside a per-page `'use client'` wrapper.
+  - A layout compound with nothing shared (e.g. `SectionLayout`) is plain server parts attached by assignment: no context, no `'use client'`.
+- Be explicit with props: destructure and pass props by name instead of spreading `{...rest}`. Spread only when more than 7 props would otherwise be passed.
 
 ## Styling
 

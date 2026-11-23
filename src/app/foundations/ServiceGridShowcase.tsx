@@ -3,6 +3,7 @@
 import { Icon } from '@atoms/Icon';
 import { TextLink } from '@atoms/TextLink';
 import { ServiceCard } from '@molecules/ServiceCard';
+import { SectionLayout } from '@organisms/SectionLayout';
 import { ServiceGrid } from '@organisms/ServiceGrid';
 import Link from 'next/link';
 
@@ -56,9 +57,15 @@ const renderService = ({ item }: { item: (typeof SERVICES)[number] }) => (
 export const ServiceGridShowcase = () => (
   <>
     <ServiceGrid
-      eyebrow="02 Services"
-      title="What we do"
-      action={
+      items={SERVICES}
+      getId={({ item }) => item.number}
+      render={renderService}
+    >
+      <SectionLayout.Header>
+        <SectionLayout.HeadingGroup>
+          <SectionLayout.Eyebrow>02 Services</SectionLayout.Eyebrow>
+          <SectionLayout.Title>What we do</SectionLayout.Title>
+        </SectionLayout.HeadingGroup>
         <TextLink
           as={Link}
           href="/"
@@ -69,16 +76,18 @@ export const ServiceGridShowcase = () => (
             size="sm"
           />
         </TextLink>
-      }
-      items={SERVICES}
-      getId={({ item }) => item.number}
-      render={renderService}
-    />
+      </SectionLayout.Header>
+    </ServiceGrid>
     <ServiceGrid
-      title="A grid with three items"
       items={SERVICES.slice(0, 3)}
       getId={({ item }) => item.number}
       render={renderService}
-    />
+    >
+      <SectionLayout.Header>
+        <SectionLayout.HeadingGroup>
+          <SectionLayout.Title>A grid with three items</SectionLayout.Title>
+        </SectionLayout.HeadingGroup>
+      </SectionLayout.Header>
+    </ServiceGrid>
   </>
 );

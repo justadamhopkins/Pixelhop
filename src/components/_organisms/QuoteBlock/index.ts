@@ -1,1 +1,1 @@
-export { QuoteBlock, type TQuoteBlockProps } from './QuoteBlock';
+export { QuoteBlock, type IQuoteBlockProps } from './QuoteBlock';

@@ -1,8 +1,12 @@
 import { Container } from '@atoms/Container';
-import { HeadingGroup, type IHeadingGroupProps } from '@molecules/HeadingGroup';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef, type ReactNode, useId } from 'react';
+import { type ComponentPropsWithoutRef } from 'react';
 
+import { Eyebrow } from './components/Eyebrow';
+import { Header } from './components/Header';
+import { HeadingGroup } from './components/HeadingGroup';
+import { Intro } from './components/Intro';
+import { Title } from './components/Title';
 import {
   type TSectionLayoutVariants,
   sectionLayoutVariants,
@@ -11,57 +15,30 @@ import {
 export interface ISectionLayoutProps
   extends
     TSectionLayoutVariants,
-    TWithoutClassName<Omit<ComponentPropsWithoutRef<'section'>, 'title'>> {
-  eyebrow?: string;
-  title?: ReactNode;
-  intro?: string;
-  headingAs?: IHeadingGroupProps['headingAs'];
-  size?: IHeadingGroupProps['size'];
-  action?: ReactNode;
-}
+    TWithoutClassName<ComponentPropsWithoutRef<'section'>> {}
 
 export const SectionLayout = ({
-  eyebrow,
-  title,
-  intro,
-  headingAs,
-  size,
-  action,
   variant,
-  spacing,
-  flush,
+  size,
   children,
   ...rest
 }: ISectionLayoutProps) => {
-  const headingId = useId();
-  const classNames = sectionLayoutVariants({ variant, spacing, flush });
+  const classNames = sectionLayoutVariants({ variant, size });
 
   return (
     <section
-      aria-labelledby={title ? headingId : undefined}
       {...rest}
       className={classNames.root}
     >
       <Container>
-        <div className={classNames.inner}>
-          {title && (
-            <div className={classNames.header}>
-              <HeadingGroup
-                eyebrow={eyebrow}
-                intro={intro}
-                headingAs={headingAs}
-                size={size}
-                variant={variant === 'onInk' ? 'onInk' : 'primary'}
-                headingId={headingId}
-              >
-                {title}
-              </HeadingGroup>
-              {action}
-            </div>
-          )}
-          {children}
-        </div>
+        <div className={classNames.inner}>{children}</div>
       </Container>
     </section>
   );
 };
+
+SectionLayout.Header = Header;
+SectionLayout.HeadingGroup = HeadingGroup;
+SectionLayout.Eyebrow = Eyebrow;
+SectionLayout.Title = Title;
+SectionLayout.Intro = Intro;

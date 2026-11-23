@@ -1,17 +1,20 @@
 import { ActionRow } from '@molecules/ActionRow';
-import { HeadingGroup } from '@molecules/HeadingGroup';
 import {
-  type ISectionLayoutProps,
   SectionLayout,
+  type TSectionLayoutVariants,
 } from '@organisms/SectionLayout';
-import { type ReactNode, useId } from 'react';
+import { type TWithoutClassName } from '@typings/utils';
+import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
 import { callToActionVariants } from './CallToAction.variants';
 
-export interface ICallToActionProps extends Omit<
-  ISectionLayoutProps,
-  'action' | 'variant'
-> {
+export interface ICallToActionProps
+  extends
+    Omit<TSectionLayoutVariants, 'variant'>,
+    TWithoutClassName<Omit<ComponentPropsWithoutRef<'section'>, 'title'>> {
+  eyebrow?: string;
+  title?: ReactNode;
+  intro?: string;
   actions: ReactNode;
 }
 
@@ -20,17 +23,17 @@ export const CallToAction = ({
   title,
   intro,
   actions,
+  size,
   children,
   ...rest
 }: ICallToActionProps) => {
-  const headingId = useId();
   const classNames = callToActionVariants();
 
   return (
     <SectionLayout
-      aria-labelledby={headingId}
       {...rest}
       variant="onInk"
+      size={size}
     >
       <ActionRow
         variant="onInk"
@@ -41,15 +44,23 @@ export const CallToAction = ({
           </div>
         }
       >
-        <HeadingGroup
-          variant="onInk"
-          size="display"
-          eyebrow={eyebrow}
-          intro={intro}
-          headingId={headingId}
-        >
-          {title}
-        </HeadingGroup>
+        <SectionLayout.HeadingGroup>
+          {eyebrow && (
+            <SectionLayout.Eyebrow variant="onInk">
+              {eyebrow}
+            </SectionLayout.Eyebrow>
+          )}
+          <SectionLayout.Title
+            as="h2"
+            size="display"
+            variant="onInk"
+          >
+            {title}
+          </SectionLayout.Title>
+          {intro && (
+            <SectionLayout.Intro variant="onInk">{intro}</SectionLayout.Intro>
+          )}
+        </SectionLayout.HeadingGroup>
       </ActionRow>
     </SectionLayout>
   );

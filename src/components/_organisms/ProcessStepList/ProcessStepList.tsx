@@ -1,25 +1,38 @@
 import { Icon } from '@atoms/Icon';
 import { type IProcessStepProps, ProcessStep } from '@molecules/ProcessStep';
 import {
-  type ISectionLayoutProps,
   SectionLayout,
+  type TSectionLayoutVariants,
 } from '@organisms/SectionLayout';
+import { type TWithoutClassName } from '@typings/utils';
 import { ListRenderer } from '@utilities/ListRenderer';
+import { type ComponentPropsWithoutRef } from 'react';
 
 import { processStepListVariants } from './ProcessStepList.variants';
 
-export interface IProcessStepListProps extends Omit<
-  ISectionLayoutProps,
-  'children'
-> {
+export interface IProcessStepListProps
+  extends
+    TSectionLayoutVariants,
+    TWithoutClassName<ComponentPropsWithoutRef<'section'>> {
   items: IProcessStepProps[];
 }
 
-export const ProcessStepList = ({ items, ...rest }: IProcessStepListProps) => {
+export const ProcessStepList = ({
+  items,
+  variant,
+  size,
+  children,
+  ...rest
+}: IProcessStepListProps) => {
   const classNames = processStepListVariants();
 
   return (
-    <SectionLayout {...rest}>
+    <SectionLayout
+      {...rest}
+      variant={variant}
+      size={size}
+    >
+      {children}
       <div className={classNames.scroll}>
         <ol className={classNames.list}>
           <ListRenderer
