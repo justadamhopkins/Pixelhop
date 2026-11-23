@@ -9,11 +9,16 @@ import { type ComponentPropsWithoutRef } from 'react';
 
 import { reasonListVariants } from './ReasonList.variants';
 
+export type TReasonListItem = Pick<
+  IReasonItemProps,
+  'icon' | 'title' | 'variant' | 'children'
+>;
+
 export interface IReasonListProps
   extends
     TSectionLayoutVariants,
     TWithoutClassName<ComponentPropsWithoutRef<'section'>> {
-  items: IReasonItemProps[];
+  items: TReasonListItem[];
 }
 
 export const ReasonList = ({
@@ -38,7 +43,13 @@ export const ReasonList = ({
           getId={({ item }) => item.title}
           render={({ item }) => (
             <li className={classNames.item}>
-              <ReasonItem {...item} />
+              <ReasonItem
+                icon={item.icon}
+                title={item.title}
+                variant={item.variant}
+              >
+                {item.children}
+              </ReasonItem>
             </li>
           )}
         />

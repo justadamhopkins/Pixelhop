@@ -1,1 +1,5 @@
-export { ProcessStepList, type IProcessStepListProps } from './ProcessStepList';
+export {
+  ProcessStepList,
+  type TProcessStepListItem,
+  type IProcessStepListProps,
+} from './ProcessStepList';

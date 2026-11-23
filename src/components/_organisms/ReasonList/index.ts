@@ -1,1 +1,5 @@
-export { ReasonList, type IReasonListProps } from './ReasonList';
+export {
+  ReasonList,
+  type TReasonListItem,
+  type IReasonListProps,
+} from './ReasonList';
