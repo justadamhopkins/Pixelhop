@@ -9,10 +9,14 @@ export const cardVariants = cva({
       accentYellow: 'border-ink bg-accent-yellow shadow-ink',
     },
     size: { md: 'shadow-md', lg: 'shadow-lg' },
-    padding: { none: '', md: 'p-space-m', lg: 'p-space-l' },
+    layout: { padded: '', bleed: '' },
     isInteractive: { true: 'hover:-translate-0.5 hover:shadow-lg' },
   },
-  defaultVariants: { variant: 'primary', size: 'md', padding: 'md' },
+  compoundVariants: [
+    { variants: { size: 'md', layout: 'padded' }, className: 'p-space-m' },
+    { variants: { size: 'lg', layout: 'padded' }, className: 'p-space-l' },
+  ],
+  defaultVariants: { variant: 'primary', size: 'md', layout: 'padded' },
 });
 
 export type TCardVariants = VariantsOf<typeof cardVariants>;

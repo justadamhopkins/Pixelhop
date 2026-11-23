@@ -47,7 +47,7 @@ export const ProjectCard = <C extends ElementType = 'article'>({
         as={Component}
         size={layout === 'compact' ? 'md' : 'lg'}
         isInteractive={true}
-        padding="none"
+        layout="bleed"
       >
         <div className={classNames.root}>{children}</div>
       </Card>

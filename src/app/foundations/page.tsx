@@ -565,14 +565,9 @@ const FoundationsPage = () => {
           <h2 className="type-label">Card</h2>
           <div className="grid grid-cols-1 gap-space-l md:grid-cols-2">
             <Card size="md">Medium card, padded.</Card>
-            <Card
-              size="lg"
-              padding="lg"
-            >
-              Large card, large padding.
-            </Card>
-            <Card padding="none">
-              <p className="p-space-xs">No padding, the child pads itself.</p>
+            <Card size="lg">Large card, large padding.</Card>
+            <Card layout="bleed">
+              <p className="p-space-xs">Bleed layout, the child pads itself.</p>
             </Card>
             <Card
               as={Link}
@@ -584,7 +579,6 @@ const FoundationsPage = () => {
             <Card
               as="figure"
               size="lg"
-              padding="lg"
             >
               <blockquote>Card as a figure.</blockquote>
               <figcaption>Caption</figcaption>

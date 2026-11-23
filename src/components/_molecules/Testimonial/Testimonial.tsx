@@ -33,7 +33,7 @@ export const Testimonial = ({
       {...rest}
       as="figure"
       size="lg"
-      padding="none"
+      layout="bleed"
     >
       {sticker && (
         <div className={classNames.sticker}>
