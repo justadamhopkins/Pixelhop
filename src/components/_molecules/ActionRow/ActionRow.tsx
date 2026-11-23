@@ -1,33 +1,26 @@
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { type ComponentPropsWithoutRef } from 'react';
 
-import {
-  type TActionRowVariants,
-  actionRowVariants,
-} from './ActionRow.variants';
+import { actionRowVariants } from './ActionRow.variants';
+import { Actions } from './components/Actions';
+import { Content } from './components/Content';
 
-export interface IActionRowProps
-  extends
-    TActionRowVariants,
-    TWithoutClassName<ComponentPropsWithoutRef<'div'>> {
-  actions: ReactNode;
-}
+export type TActionRowProps = TWithoutClassName<
+  ComponentPropsWithoutRef<'div'>
+>;
 
-export const ActionRow = ({
-  actions,
-  variant,
-  children,
-  ...rest
-}: IActionRowProps) => {
-  const classNames = actionRowVariants({ variant });
+export const ActionRow = ({ children, ...rest }: TActionRowProps) => {
+  const classNames = actionRowVariants();
 
   return (
     <div
       {...rest}
       className={classNames.root}
     >
-      <div className={classNames.content}>{children}</div>
-      <div className={classNames.actions}>{actions}</div>
+      {children}
     </div>
   );
 };
+
+ActionRow.Content = Content;
+ActionRow.Actions = Actions;

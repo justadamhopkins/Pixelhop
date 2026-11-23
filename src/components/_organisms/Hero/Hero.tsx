@@ -10,13 +10,10 @@ import { type THeroVariants, heroVariants } from './Hero.variants';
 export interface IHeroProps
   extends
     THeroVariants,
-    TWithoutClassName<
-      Omit<ComponentPropsWithoutRef<'section'>, 'title' | 'children'>
-    > {
+    TWithoutClassName<Omit<ComponentPropsWithoutRef<'section'>, 'title'>> {
   label?: string;
   title: ReactNode;
   intro?: string;
-  actions?: ReactNode;
   tiles?: ITileGridItem[];
 }
 
@@ -24,9 +21,9 @@ export const Hero = ({
   label,
   title,
   intro,
-  actions,
   tiles,
   variant,
+  children,
   ...rest
 }: IHeroProps) => {
   const classNames = heroVariants({ variant });
@@ -53,7 +50,12 @@ export const Hero = ({
             {title}
           </SectionLayout.Title>
         </div>
-        {(intro || actions) && <ActionRow actions={actions}>{intro}</ActionRow>}
+        {(intro || children) && (
+          <ActionRow>
+            {intro && <ActionRow.Content>{intro}</ActionRow.Content>}
+            {children && <ActionRow.Actions>{children}</ActionRow.Actions>}
+          </ActionRow>
+        )}
         {tiles && <TileGrid items={tiles} />}
       </div>
     </SectionLayout>

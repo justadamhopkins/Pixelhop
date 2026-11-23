@@ -824,45 +824,45 @@ const FoundationsPage = () => {
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Action row</h2>
-          <ActionRow
-            actions={
-              <>
-                <Button
-                  as={Link}
-                  href="/"
-                >
-                  Start your project
-                  <Icon
-                    name="arrow-right"
-                    size="inherit"
-                  />
-                </Button>
-                <Button
-                  as={Link}
-                  href="/"
-                  variant="secondary"
-                >
-                  See our work
-                </Button>
-              </>
-            }
-          >
-            We design and build fast, proper websites for small businesses.
+          <ActionRow>
+            <ActionRow.Content>
+              We design and build fast, proper websites for small businesses.
+            </ActionRow.Content>
+            <ActionRow.Actions>
+              <Button
+                as={Link}
+                href="/"
+              >
+                Start your project
+                <Icon
+                  name="arrow-right"
+                  size="inherit"
+                />
+              </Button>
+              <Button
+                as={Link}
+                href="/"
+                variant="secondary"
+              >
+                See our work
+              </Button>
+            </ActionRow.Actions>
           </ActionRow>
-          <ActionRow
-            actions={
+          <ActionRow>
+            <ActionRow.Content>
+              We start with a short chat to understand your business, your
+              customers and what you want your website to do. Then we design it,
+              build it and launch it, keeping you in the loop at every step so
+              there are no surprises when it goes live.
+            </ActionRow.Content>
+            <ActionRow.Actions>
               <Button
                 as={Link}
                 href="/"
               >
                 Start your project
               </Button>
-            }
-          >
-            We start with a short chat to understand your business, your
-            customers and what you want your website to do. Then we design it,
-            build it and launch it, keeping you in the loop at every step so
-            there are no surprises when it goes live.
+            </ActionRow.Actions>
           </ActionRow>
         </section>
 
@@ -903,29 +903,26 @@ const FoundationsPage = () => {
           </>
         }
         intro="We design and build fast, proper websites for small businesses."
-        actions={
-          <>
-            <Button
-              as={Link}
-              href="/"
-            >
-              Start your project
-              <Icon
-                name="arrow-right"
-                size="inherit"
-              />
-            </Button>
-            <Button
-              as={Link}
-              href="/"
-              variant="secondary"
-            >
-              See our work
-            </Button>
-          </>
-        }
         tiles={[...TILES]}
-      />
+      >
+        <Button
+          as={Link}
+          href="/"
+        >
+          Start your project
+          <Icon
+            name="arrow-right"
+            size="inherit"
+          />
+        </Button>
+        <Button
+          as={Link}
+          href="/"
+          variant="secondary"
+        >
+          See our work
+        </Button>
+      </Hero>
       <Hero title="Only a title" />
 
       <Container>
@@ -1090,21 +1087,19 @@ const FoundationsPage = () => {
           </>
         }
         intro="Tell us about your business and what you need. We reply within a day."
-        actions={
-          <Button
-            as={Link}
-            href="/"
-            variant="onInk"
-            size="xl"
-          >
-            Start your project
-            <Icon
-              name="arrow-right"
-              size="inherit"
-            />
-          </Button>
-        }
       >
+        <Button
+          as={Link}
+          href="/"
+          variant="onInk"
+          size="xl"
+        >
+          Start your project
+          <Icon
+            name="arrow-right"
+            size="inherit"
+          />
+        </Button>
         <p>
           Prefer email?{' '}
           <TextLink href="mailto:hello@pixelhop.example">

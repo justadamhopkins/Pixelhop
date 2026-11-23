@@ -1,1 +1,1 @@
-export { ActionRow, type IActionRowProps } from './ActionRow';
+export { ActionRow, type TActionRowProps } from './ActionRow';

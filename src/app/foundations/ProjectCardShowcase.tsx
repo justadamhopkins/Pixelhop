@@ -138,9 +138,45 @@ const PROJECTS = [
 ];
 
 export const ProjectListShowcase = () => (
-  <ProjectList
-    variant="accentBlue"
-    footer={
+  <ProjectList variant="accentBlue">
+    <SectionLayout.Header>
+      <SectionLayout.HeadingGroup>
+        <SectionLayout.Eyebrow>03 Featured work</SectionLayout.Eyebrow>
+        <SectionLayout.Title>Our latest project</SectionLayout.Title>
+      </SectionLayout.HeadingGroup>
+    </SectionLayout.Header>
+    <ProjectList.Items
+      items={PROJECTS}
+      render={({ item }) => (
+        <ProjectCard
+          as={Link}
+          href="/"
+        >
+          <ProjectCard.Media>
+            <Image
+              src={placeholder}
+              alt="Placeholder screenshot"
+              fill={true}
+              sizes="(min-width: 48rem) 60vw, 100vw"
+              unoptimized={true}
+            />
+          </ProjectCard.Media>
+          <ProjectCard.Body>
+            <ProjectCard.Content>
+              <ProjectCard.Tag case="sentence">{item.tag}</ProjectCard.Tag>
+              <ProjectCard.Title>{item.title}</ProjectCard.Title>
+              <ProjectCard.Description>
+                {item.description}
+              </ProjectCard.Description>
+              <ProjectCard.Meta>{item.meta}</ProjectCard.Meta>
+            </ProjectCard.Content>
+            <ProjectCard.Cta>View project</ProjectCard.Cta>
+          </ProjectCard.Body>
+          <ProjectCard.Sticker>Launching soon</ProjectCard.Sticker>
+        </ProjectCard>
+      )}
+    />
+    <ProjectList.Footer>
       <TextLink
         as={Link}
         href="/"
@@ -151,42 +187,6 @@ export const ProjectListShowcase = () => (
           size="sm"
         />
       </TextLink>
-    }
-    items={PROJECTS}
-    render={({ item }) => (
-      <ProjectCard
-        as={Link}
-        href="/"
-      >
-        <ProjectCard.Media>
-          <Image
-            src={placeholder}
-            alt="Placeholder screenshot"
-            fill={true}
-            sizes="(min-width: 48rem) 60vw, 100vw"
-            unoptimized={true}
-          />
-        </ProjectCard.Media>
-        <ProjectCard.Body>
-          <ProjectCard.Content>
-            <ProjectCard.Tag case="sentence">{item.tag}</ProjectCard.Tag>
-            <ProjectCard.Title>{item.title}</ProjectCard.Title>
-            <ProjectCard.Description>
-              {item.description}
-            </ProjectCard.Description>
-            <ProjectCard.Meta>{item.meta}</ProjectCard.Meta>
-          </ProjectCard.Content>
-          <ProjectCard.Cta>View project</ProjectCard.Cta>
-        </ProjectCard.Body>
-        <ProjectCard.Sticker>Launching soon</ProjectCard.Sticker>
-      </ProjectCard>
-    )}
-  >
-    <SectionLayout.Header>
-      <SectionLayout.HeadingGroup>
-        <SectionLayout.Eyebrow>03 Featured work</SectionLayout.Eyebrow>
-        <SectionLayout.Title>Our latest project</SectionLayout.Title>
-      </SectionLayout.HeadingGroup>
-    </SectionLayout.Header>
+    </ProjectList.Footer>
   </ProjectList>
 );

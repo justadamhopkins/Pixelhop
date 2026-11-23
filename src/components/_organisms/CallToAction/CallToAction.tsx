@@ -6,8 +6,6 @@ import {
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
-import { callToActionVariants } from './CallToAction.variants';
-
 export interface ICallToActionProps
   extends
     Omit<TSectionLayoutVariants, 'variant'>,
@@ -15,52 +13,43 @@ export interface ICallToActionProps
   eyebrow?: string;
   title?: ReactNode;
   intro?: string;
-  actions: ReactNode;
 }
 
 export const CallToAction = ({
   eyebrow,
   title,
   intro,
-  actions,
   size,
   children,
   ...rest
 }: ICallToActionProps) => {
-  const classNames = callToActionVariants();
-
   return (
     <SectionLayout
       {...rest}
       variant="onInk"
       size={size}
     >
-      <ActionRow
-        variant="onInk"
-        actions={
-          <div className={classNames.actions}>
-            {actions}
-            {children}
-          </div>
-        }
-      >
-        <SectionLayout.HeadingGroup>
-          {eyebrow && (
-            <SectionLayout.Eyebrow variant="onInk">
-              {eyebrow}
-            </SectionLayout.Eyebrow>
-          )}
-          <SectionLayout.Title
-            as="h2"
-            size="display"
-            variant="onInk"
-          >
-            {title}
-          </SectionLayout.Title>
-          {intro && (
-            <SectionLayout.Intro variant="onInk">{intro}</SectionLayout.Intro>
-          )}
-        </SectionLayout.HeadingGroup>
+      <ActionRow>
+        <ActionRow.Content variant="onInk">
+          <SectionLayout.HeadingGroup>
+            {eyebrow && (
+              <SectionLayout.Eyebrow variant="onInk">
+                {eyebrow}
+              </SectionLayout.Eyebrow>
+            )}
+            <SectionLayout.Title
+              as="h2"
+              size="display"
+              variant="onInk"
+            >
+              {title}
+            </SectionLayout.Title>
+            {intro && (
+              <SectionLayout.Intro variant="onInk">{intro}</SectionLayout.Intro>
+            )}
+          </SectionLayout.HeadingGroup>
+        </ActionRow.Content>
+        <ActionRow.Actions layout="stack">{children}</ActionRow.Actions>
       </ActionRow>
     </SectionLayout>
   );
