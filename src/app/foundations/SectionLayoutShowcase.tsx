@@ -6,6 +6,17 @@ import {
 } from '@organisms/SectionLayout';
 import { type ReactNode } from 'react';
 
+const headingVariantMap = {
+  primary: 'primary',
+  onPrimary: 'primary',
+  accentBlue: 'primary',
+  accentPink: 'primary',
+  onInk: 'onInk',
+} as const satisfies Record<
+  NonNullable<TSectionLayoutVariants['variant']>,
+  'primary' | 'onInk'
+>;
+
 interface IDemoProps extends TSectionLayoutVariants {
   eyebrow?: string;
   title: ReactNode;
@@ -19,11 +30,11 @@ const Demo = ({
   title,
   intro,
   action,
-  variant,
+  variant = 'primary',
   size,
   children,
 }: IDemoProps) => {
-  const headingVariant = variant === 'onInk' ? 'onInk' : 'primary';
+  const headingVariant = headingVariantMap[variant];
 
   return (
     <SectionLayout

@@ -1,6 +1,6 @@
 import { Card } from '@atoms/Card';
 import { Heading } from '@atoms/Heading';
-import { Tile } from '@atoms/Tile';
+import { Tile, type TTileProps } from '@atoms/Tile';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
@@ -8,6 +8,14 @@ import {
   type TProcessStepVariants,
   processStepVariants,
 } from './ProcessStep.variants';
+
+const tileVariantMap = {
+  primary: 'primary',
+  accentYellow: 'secondary',
+} as const satisfies Record<
+  NonNullable<TProcessStepVariants['variant']>,
+  TTileProps['variant']
+>;
 
 export interface IProcessStepProps
   extends
@@ -22,7 +30,7 @@ export const ProcessStep = ({
   number,
   title,
   detail,
-  variant,
+  variant = 'primary',
   children,
   ...rest
 }: IProcessStepProps) => {
@@ -37,7 +45,7 @@ export const ProcessStep = ({
       <div className={classNames.body}>
         <Tile
           size="sm"
-          variant={variant === 'accentYellow' ? 'secondary' : 'primary'}
+          variant={tileVariantMap[variant]}
         >
           <span className={classNames.number}>{number}</span>
         </Tile>
