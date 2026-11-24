@@ -5,9 +5,6 @@ import { SectionLayout } from '@organisms/SectionLayout';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
-const BODY_CLASSES = 'flex flex-col gap-space-l md:gap-space-xl';
-const HEADING_CLASSES = 'flex flex-col items-start gap-space-m';
-
 export interface IHeroProps extends TWithoutClassName<
   Omit<ComponentPropsWithoutRef<'section'>, 'title'>
 > {
@@ -30,8 +27,8 @@ export const Hero = ({
       {...rest}
       size="sm"
     >
-      <div className={BODY_CLASSES}>
-        <div className={HEADING_CLASSES}>
+      <div className="flex flex-col gap-space-l md:gap-space-xl">
+        <div className="flex flex-col items-start gap-space-m">
           {label && (
             <Sticker
               variant="secondary"

@@ -6,10 +6,6 @@ import { type TWithoutClassName } from '@typings/utils';
 import { ListRenderer, type TListRendererProps } from '@utilities/ListRenderer';
 import { type ComponentPropsWithoutRef } from 'react';
 
-const LIST_CLASSES =
-  'grid grid-cols-[repeat(auto-fit,minmax(min(100%,27.5rem),1fr))] gap-space-m pr-1.5 pb-1.5';
-const ITEM_CLASSES = 'grid';
-
 export interface IServiceGridProps<T>
   extends
     TSectionLayoutVariants,
@@ -32,11 +28,11 @@ export const ServiceGrid = <T,>({
       size={size}
     >
       {children}
-      <ul className={LIST_CLASSES}>
+      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,27.5rem),1fr))] gap-space-m pr-1.5 pb-1.5">
         <ListRenderer
           items={items}
           getId={getId}
-          render={args => <li className={ITEM_CLASSES}>{render(args)}</li>}
+          render={args => <li className="grid">{render(args)}</li>}
         />
       </ul>
     </SectionLayout>
