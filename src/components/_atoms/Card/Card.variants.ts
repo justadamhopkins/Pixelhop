@@ -10,7 +10,7 @@ export const cardVariants = cva({
     },
     size: { md: 'shadow-md', lg: 'shadow-lg' },
     layout: { padded: '', bleed: '' },
-    isInteractive: { true: 'hover:-translate-0.5 hover:shadow-lg' },
+    isInteractive: { true: 'hover:shadow-lg motion-safe:hover:-translate-0.5' },
   },
   compoundVariants: [
     { variants: { size: 'md', layout: 'padded' }, className: 'p-space-m' },

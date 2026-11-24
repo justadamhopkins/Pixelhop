@@ -52,31 +52,36 @@ export const ProcessStepList = ({
           <ListRenderer
             items={items}
             getId={({ item }) => item.number}
-            render={({ item, index, self }) => (
-              <li className={classNames.step}>
-                <div className={classNames.body}>
-                  <ProcessStep
-                    number={item.number}
-                    title={item.title}
-                    detail={item.detail}
-                    variant={item.variant}
-                  >
-                    {item.children}
-                  </ProcessStep>
-                </div>
-                {index < self.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className={classNames.arrow}
-                  >
-                    <Icon
-                      name="process-arrow"
-                      size="xl"
-                    />
-                  </span>
-                )}
-              </li>
-            )}
+            render={({ item, index, self }) => {
+              const hasArrow = index < self.length - 1;
+              const stepClassNames = processStepListVariants({ hasArrow });
+
+              return (
+                <li className={stepClassNames.step}>
+                  <div className={classNames.body}>
+                    <ProcessStep
+                      number={item.number}
+                      title={item.title}
+                      detail={item.detail}
+                      variant={item.variant}
+                    >
+                      {item.children}
+                    </ProcessStep>
+                  </div>
+                  {hasArrow && (
+                    <span
+                      aria-hidden="true"
+                      className={classNames.arrow}
+                    >
+                      <Icon
+                        name="process-arrow"
+                        size="xl"
+                      />
+                    </span>
+                  )}
+                </li>
+              );
+            }}
           />
         </ol>
       </div>

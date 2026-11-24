@@ -13,7 +13,6 @@ export type TContainerProps<C extends ElementType = 'div'> = TPolymorphicProps<
 
 export const Container = <C extends ElementType = 'div'>({
   as,
-  variant,
   width,
   children,
   ...rest
@@ -23,7 +22,7 @@ export const Container = <C extends ElementType = 'div'>({
   return (
     <Component
       {...rest}
-      className={containerVariants({ variant, width })}
+      className={containerVariants({ width })}
     >
       {children}
     </Component>

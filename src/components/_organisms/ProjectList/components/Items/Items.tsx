@@ -1,6 +1,6 @@
 import { ListRenderer, type TListRendererProps } from '@utilities/ListRenderer';
 
-import { projectListVariants } from '../../ProjectList.variants';
+const LIST_CLASSES = 'grid grid-cols-1 gap-space-l pr-2.5 pb-2.5';
 
 export type TProjectListItemsProps<T> = Pick<
   TListRendererProps<T>,
@@ -12,10 +12,8 @@ export const Items = <T,>({
   render,
   getId,
 }: TProjectListItemsProps<T>) => {
-  const classNames = projectListVariants();
-
   return (
-    <ul className={classNames.list}>
+    <ul className={LIST_CLASSES}>
       <ListRenderer
         items={items}
         getId={getId}

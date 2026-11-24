@@ -37,7 +37,7 @@ export interface IIconProps
   label?: string;
 }
 
-export const Icon = ({ name, label, variant, size, ...rest }: IIconProps) => {
+export const Icon = ({ name, label, size, ...rest }: IIconProps) => {
   const IconComponent = INLINE_ICON_MAP[name];
   const ariaProps = label
     ? { role: 'img', 'aria-label': label }
@@ -47,7 +47,7 @@ export const Icon = ({ name, label, variant, size, ...rest }: IIconProps) => {
     <IconComponent
       {...ariaProps}
       {...rest}
-      className={iconVariants({ variant, size })}
+      className={iconVariants({ size })}
     />
   );
 };

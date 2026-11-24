@@ -5,12 +5,12 @@ import { SectionLayout } from '@organisms/SectionLayout';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
-import { type THeroVariants, heroVariants } from './Hero.variants';
+const BODY_CLASSES = 'flex flex-col gap-space-l md:gap-space-xl';
+const HEADING_CLASSES = 'flex flex-col items-start gap-space-m';
 
-export interface IHeroProps
-  extends
-    THeroVariants,
-    TWithoutClassName<Omit<ComponentPropsWithoutRef<'section'>, 'title'>> {
+export interface IHeroProps extends TWithoutClassName<
+  Omit<ComponentPropsWithoutRef<'section'>, 'title'>
+> {
   label?: string;
   title: ReactNode;
   intro?: string;
@@ -22,19 +22,16 @@ export const Hero = ({
   title,
   intro,
   tiles,
-  variant,
   children,
   ...rest
 }: IHeroProps) => {
-  const classNames = heroVariants({ variant });
-
   return (
     <SectionLayout
       {...rest}
       size="sm"
     >
-      <div className={classNames.body}>
-        <div className={classNames.heading}>
+      <div className={BODY_CLASSES}>
+        <div className={HEADING_CLASSES}>
           {label && (
             <Sticker
               variant="secondary"

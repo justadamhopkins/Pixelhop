@@ -1,11 +1,11 @@
-import { Eyebrow as EyebrowAtom } from '@atoms/Eyebrow';
+import { Eyebrow as EyebrowAtom, type TEyebrowVariants } from '@atoms/Eyebrow';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
 export interface ISectionLayoutEyebrowProps extends TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'p'>, 'children'>
 > {
-  variant?: 'primary' | 'onInk';
+  variant?: TEyebrowVariants['variant'];
 }
 
 export const Eyebrow = ({

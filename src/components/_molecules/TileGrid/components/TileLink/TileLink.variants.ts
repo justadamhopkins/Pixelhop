@@ -4,9 +4,9 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 export const tileLinkVariants = sva({
   slots: ['root', 'number', 'title'],
   base: {
-    root: 'flex grow flex-col justify-between gap-space-m px-space-s py-space-l transition hover:-translate-y-0.5 focus-visible:relative focus-visible:z-10 motion-reduce:transform-none',
+    root: 'flex grow flex-col justify-between gap-space-m px-space-s py-space-l transition focus-visible:relative focus-visible:z-10 motion-safe:hover:-translate-y-0.5',
     number: 'type-small font-bold',
-    title: 'font-heading text-body-lg leading-[1.05] uppercase',
+    title: 'type-tile',
   },
   variants: {
     variant: {
