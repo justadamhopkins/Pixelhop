@@ -20,10 +20,12 @@ export interface IProcessStepListProps
     TSectionLayoutVariants,
     TWithoutClassName<ComponentPropsWithoutRef<'section'>> {
   items: TProcessStepListItem[];
+  scrollLabel?: string;
 }
 
 export const ProcessStepList = ({
   items,
+  scrollLabel = 'Process steps',
   variant,
   size,
   children,
@@ -38,14 +40,21 @@ export const ProcessStepList = ({
       size={size}
     >
       {children}
-      <div className={classNames.scroll}>
+      <div
+        role="region"
+        aria-label={scrollLabel}
+        // A scrollable region must be focusable so keyboard users can scroll it.
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        className={classNames.scroll}
+      >
         <ol className={classNames.list}>
           <ListRenderer
             items={items}
             getId={({ item }) => item.number}
             render={({ item, index, self }) => (
-              <>
-                <li className={classNames.step}>
+              <li className={classNames.step}>
+                <div className={classNames.body}>
                   <ProcessStep
                     number={item.number}
                     title={item.title}
@@ -54,9 +63,9 @@ export const ProcessStepList = ({
                   >
                     {item.children}
                   </ProcessStep>
-                </li>
+                </div>
                 {index < self.length - 1 && (
-                  <li
+                  <span
                     aria-hidden="true"
                     className={classNames.arrow}
                   >
@@ -64,9 +73,9 @@ export const ProcessStepList = ({
                       name="process-arrow"
                       size="xl"
                     />
-                  </li>
+                  </span>
                 )}
-              </>
+              </li>
             )}
           />
         </ol>

@@ -28,6 +28,7 @@ export const TileLink = ({
       className={classNames.root}
     >
       <span className={classNames.number}>{number}</span>
+      <span className="sr-only">: </span>
       <span className={classNames.title}>{title}</span>
     </Link>
   );

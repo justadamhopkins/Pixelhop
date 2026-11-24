@@ -4,9 +4,9 @@ import { type ComponentPropsWithoutRef } from 'react';
 import { headerVariants } from './Header.variants';
 
 export type TSectionLayoutHeaderProps = TWithoutClassName<
-  Pick<ComponentPropsWithoutRef<'div'>, 'children'>
+  Pick<ComponentPropsWithoutRef<'header'>, 'children'>
 >;
 
 export const Header = ({ children }: TSectionLayoutHeaderProps) => (
-  <div className={headerVariants()}>{children}</div>
+  <header className={headerVariants()}>{children}</header>
 );

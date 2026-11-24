@@ -11,7 +11,7 @@ export interface ICallToActionProps
     Omit<TSectionLayoutVariants, 'variant'>,
     TWithoutClassName<Omit<ComponentPropsWithoutRef<'section'>, 'title'>> {
   eyebrow?: string;
-  title?: ReactNode;
+  title: ReactNode;
   intro?: string;
 }
 

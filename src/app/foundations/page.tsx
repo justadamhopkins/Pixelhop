@@ -826,7 +826,9 @@ const FoundationsPage = () => {
           <h2 className="type-label">Action row</h2>
           <ActionRow>
             <ActionRow.Content>
-              We design and build fast, proper websites for small businesses.
+              <p>
+                We design and build fast, proper websites for small businesses.
+              </p>
             </ActionRow.Content>
             <ActionRow.Actions>
               <Button
@@ -850,10 +852,12 @@ const FoundationsPage = () => {
           </ActionRow>
           <ActionRow>
             <ActionRow.Content>
-              We start with a short chat to understand your business, your
-              customers and what you want your website to do. Then we design it,
-              build it and launch it, keeping you in the loop at every step so
-              there are no surprises when it goes live.
+              <p>
+                We start with a short chat to understand your business, your
+                customers and what you want your website to do. Then we design
+                it, build it and launch it, keeping you in the loop at every
+                step so there are no surprises when it goes live.
+              </p>
             </ActionRow.Content>
             <ActionRow.Actions>
               <Button
@@ -1036,9 +1040,14 @@ const FoundationsPage = () => {
       <Container>
         <h3 className="py-space-m type-label">Quote block</h3>
       </Container>
-      <QuoteBlock
-        variant="accentPink"
-        quote={
+      <QuoteBlock variant="accentPink">
+        <SectionLayout.Header>
+          <SectionLayout.HeadingGroup>
+            <SectionLayout.Eyebrow>05 Testimonials</SectionLayout.Eyebrow>
+            <SectionLayout.Title>What clients say</SectionLayout.Title>
+          </SectionLayout.HeadingGroup>
+        </SectionLayout.Header>
+        <QuoteBlock.Quote>
           <Testimonial
             name="[Client name]"
             business="[Business name]"
@@ -1046,18 +1055,15 @@ const FoundationsPage = () => {
           >
             [A short quote from a real client goes here once collected.]
           </Testimonial>
-        }
-      >
+        </QuoteBlock.Quote>
+      </QuoteBlock>
+      <QuoteBlock variant="accentPink">
         <SectionLayout.Header>
           <SectionLayout.HeadingGroup>
-            <SectionLayout.Eyebrow>05 Testimonials</SectionLayout.Eyebrow>
-            <SectionLayout.Title>What clients say</SectionLayout.Title>
+            <SectionLayout.Title>A long quote</SectionLayout.Title>
           </SectionLayout.HeadingGroup>
         </SectionLayout.Header>
-      </QuoteBlock>
-      <QuoteBlock
-        variant="accentPink"
-        quote={
+        <QuoteBlock.Quote>
           <Testimonial
             name="Alexandria Montgomery-Featherstonehaugh"
             business="A very long business name that has to wrap at 320px"
@@ -1067,13 +1073,7 @@ const FoundationsPage = () => {
             it, built it and launched it, keeping us in the loop at every step
             so there were no surprises when it went live.
           </Testimonial>
-        }
-      >
-        <SectionLayout.Header>
-          <SectionLayout.HeadingGroup>
-            <SectionLayout.Title>A long quote</SectionLayout.Title>
-          </SectionLayout.HeadingGroup>
-        </SectionLayout.Header>
+        </QuoteBlock.Quote>
       </QuoteBlock>
 
       <Container>

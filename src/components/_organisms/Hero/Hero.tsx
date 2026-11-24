@@ -52,7 +52,11 @@ export const Hero = ({
         </div>
         {(intro || children) && (
           <ActionRow>
-            {intro && <ActionRow.Content>{intro}</ActionRow.Content>}
+            {intro && (
+              <ActionRow.Content>
+                <p>{intro}</p>
+              </ActionRow.Content>
+            )}
             {children && <ActionRow.Actions>{children}</ActionRow.Actions>}
           </ActionRow>
         )}

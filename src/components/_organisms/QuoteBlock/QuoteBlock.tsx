@@ -3,36 +3,28 @@ import {
   type TSectionLayoutVariants,
 } from '@organisms/SectionLayout';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { type ComponentPropsWithoutRef } from 'react';
 
-import { quoteBlockVariants } from './QuoteBlock.variants';
+import { Quote } from './components/Quote';
 
 export interface IQuoteBlockProps
   extends
     TSectionLayoutVariants,
-    TWithoutClassName<ComponentPropsWithoutRef<'section'>> {
-  quote: ReactNode;
-}
+    TWithoutClassName<ComponentPropsWithoutRef<'section'>> {}
 
 export const QuoteBlock = ({
-  quote,
   variant,
   size,
   children,
   ...rest
-}: IQuoteBlockProps) => {
-  const classNames = quoteBlockVariants();
+}: IQuoteBlockProps) => (
+  <SectionLayout
+    {...rest}
+    variant={variant}
+    size={size}
+  >
+    {children}
+  </SectionLayout>
+);
 
-  return (
-    <SectionLayout
-      {...rest}
-      variant={variant}
-      size={size}
-    >
-      {children}
-      <div className={classNames.room}>
-        <div className={classNames.quote}>{quote}</div>
-      </div>
-    </SectionLayout>
-  );
-};
+QuoteBlock.Quote = Quote;
