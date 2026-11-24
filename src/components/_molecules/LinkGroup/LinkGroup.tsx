@@ -1,9 +1,8 @@
-import { TextLink } from '@atoms/TextLink';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { ListRenderer } from '@utilities/ListRenderer';
-import Link from 'next/link';
 import { type ElementType } from 'react';
 
+import { LinkGroupItem } from './components/LinkGroupItem';
 import {
   type TLinkGroupVariants,
   linkGroupVariants,
@@ -43,14 +42,10 @@ export const LinkGroup = <C extends ElementType = 'div'>({
           items={items}
           getId={({ item }) => item.href}
           render={({ item }) => (
-            <li>
-              <TextLink
-                as={Link}
-                href={item.href}
-              >
-                {item.label}
-              </TextLink>
-            </li>
+            <LinkGroupItem
+              href={item.href}
+              label={item.label}
+            />
           )}
         />
       </ul>

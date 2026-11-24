@@ -1,4 +1,3 @@
-import { type IReasonItemProps, ReasonItem } from '@molecules/ReasonItem';
 import {
   SectionLayout,
   type TSectionLayoutVariants,
@@ -7,12 +6,13 @@ import { type TWithoutClassName } from '@typings/utils';
 import { ListRenderer } from '@utilities/ListRenderer';
 import { type ComponentPropsWithoutRef } from 'react';
 
+import {
+  type TReasonListItemProps,
+  ReasonListItem,
+} from './components/ReasonListItem';
 import { reasonListVariants } from './ReasonList.variants';
 
-export type TReasonListItem = Pick<
-  IReasonItemProps,
-  'icon' | 'title' | 'variant' | 'children'
->;
+export type TReasonListItem = TReasonListItemProps;
 
 export interface IReasonListProps
   extends
@@ -28,8 +28,6 @@ export const ReasonList = ({
   children,
   ...rest
 }: IReasonListProps) => {
-  const classNames = reasonListVariants();
-
   return (
     <SectionLayout
       {...rest}
@@ -37,20 +35,18 @@ export const ReasonList = ({
       size={size}
     >
       {children}
-      <ol className={classNames.list}>
+      <ol className={reasonListVariants()}>
         <ListRenderer
           items={items}
           getId={({ item }) => item.title}
           render={({ item }) => (
-            <li className={classNames.item}>
-              <ReasonItem
-                icon={item.icon}
-                title={item.title}
-                variant={item.variant}
-              >
-                {item.children}
-              </ReasonItem>
-            </li>
+            <ReasonListItem
+              icon={item.icon}
+              title={item.title}
+              variant={item.variant}
+            >
+              {item.children}
+            </ReasonListItem>
           )}
         />
       </ol>

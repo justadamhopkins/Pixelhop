@@ -24,6 +24,7 @@ Or by hand: create each file below in `~/.claude/projects/<project-folder>/memor
 - [Explicit props over spread](explicit-props-over-spread.md) — pass props by name; only spread `{...rest}` when more than 7 props
 - [Variant maps not ternaries](variant-maps-not-ternaries.md) — derive child variants with a module-level `as const satisfies Record<…>` map, not inline ternaries
 - [Inline static classes](inline-static-classes.md) — classes that never vary go inline in `className`, not a constant or recipe
+- [Componentise list items](componentise-list-items.md) — `ListRenderer` items are their own component: local if not reused, atomic folder if reused
 ```
 
 ## `variants-naming.md`
@@ -217,4 +218,23 @@ Write class strings that never vary directly in `className="..."`. Don't hoist t
 
 **Why:** the user's stated preference (2026-11-24), on seeing `LIST_CLASSES` in `ProjectList.Items`. Reason not given.
 **How to apply:** any element whose classes don't depend on props. This overrides the class-recipe skill's "module-level constants" advice; `docs/agents/class-recipe.md` was updated to match. Variant-dependent classes still belong in a recipe. Related: [[colours-in-primary-variant]], [[variant-maps-not-ternaries]].
+```
+
+## `componentise-list-items.md`
+
+```markdown
+---
+name: componentise-list-items
+description: ListRenderer items are their own component — local to the list if not reused, in an atomic folder if reused
+metadata:
+  type: feedback
+---
+
+Make the item rendered by `ListRenderer` its own component, with its own variants, rather than writing the item markup inline in `render`.
+
+- Used by one component only: keep it local, in `<Component>/components/<Item>/` (e.g. `ProcessStepList/components/ProcessStepItem/`, `TileGrid/components/TileItem/`).
+- Going to be reused elsewhere: put it in the matching atomic folder (`_atoms`, `_molecules`, `_organisms`).
+
+**Why:** the user's stated preference (2026-11-24), after `ProcessStepItem` was extracted from `ProcessStepList`. Reason not given.
+**How to apply:** when writing or refactoring a `ListRenderer`, `render` should return the item component with props passed by name. The item recipe owns classes that depend on the item (e.g. `hasArrow`). Related: [[explicit-props-over-spread]], [[inline-static-classes]], [[variants-type-colocated]].
 ```

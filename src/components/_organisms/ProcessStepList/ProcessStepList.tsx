@@ -1,5 +1,3 @@
-import { Icon } from '@atoms/Icon';
-import { type IProcessStepProps, ProcessStep } from '@molecules/ProcessStep';
 import {
   SectionLayout,
   type TSectionLayoutVariants,
@@ -8,12 +6,12 @@ import { type TWithoutClassName } from '@typings/utils';
 import { ListRenderer } from '@utilities/ListRenderer';
 import { type ComponentPropsWithoutRef } from 'react';
 
-import { processStepListVariants } from './ProcessStepList.variants';
+import {
+  type IProcessStepItemProps,
+  ProcessStepItem,
+} from './components/ProcessStepItem';
 
-export type TProcessStepListItem = Pick<
-  IProcessStepProps,
-  'number' | 'title' | 'detail' | 'variant' | 'children'
->;
+export type TProcessStepListItem = Omit<IProcessStepItemProps, 'hasArrow'>;
 
 export interface IProcessStepListProps
   extends
@@ -31,8 +29,6 @@ export const ProcessStepList = ({
   children,
   ...rest
 }: IProcessStepListProps) => {
-  const classNames = processStepListVariants();
-
   return (
     <SectionLayout
       {...rest}
@@ -46,42 +42,23 @@ export const ProcessStepList = ({
         // A scrollable region must be focusable so keyboard users can scroll it.
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
-        className={classNames.scroll}
+        className="overflow-x-auto pr-2 pb-2"
       >
-        <ol className={classNames.list}>
+        <ol className="flex flex-col items-stretch md:min-w-240 md:flex-row">
           <ListRenderer
             items={items}
             getId={({ item }) => item.number}
-            render={({ item, index, self }) => {
-              const hasArrow = index < self.length - 1;
-              const stepClassNames = processStepListVariants({ hasArrow });
-
-              return (
-                <li className={stepClassNames.step}>
-                  <div className={classNames.body}>
-                    <ProcessStep
-                      number={item.number}
-                      title={item.title}
-                      detail={item.detail}
-                      variant={item.variant}
-                    >
-                      {item.children}
-                    </ProcessStep>
-                  </div>
-                  {hasArrow && (
-                    <span
-                      aria-hidden="true"
-                      className={classNames.arrow}
-                    >
-                      <Icon
-                        name="process-arrow"
-                        size="xl"
-                      />
-                    </span>
-                  )}
-                </li>
-              );
-            }}
+            render={({ item, index, self }) => (
+              <ProcessStepItem
+                number={item.number}
+                title={item.title}
+                detail={item.detail}
+                variant={item.variant}
+                hasArrow={index < self.length - 1}
+              >
+                {item.children}
+              </ProcessStepItem>
+            )}
           />
         </ol>
       </div>

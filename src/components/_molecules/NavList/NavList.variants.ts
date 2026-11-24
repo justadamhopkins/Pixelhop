@@ -1,17 +1,15 @@
-import { sva } from '@libs/classRecipe/recipe';
+import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
-export const navListVariants = sva({
-  slots: ['root', 'list', 'item'],
-  base: {},
+export const navListVariants = cva({
+  base: 'flex',
   variants: {
-    variant: { primary: { item: 'border-ink' } },
     size: {
-      md: { list: 'flex flex-wrap gap-space-2xs' },
-      lg: { list: 'flex flex-col', item: 'border-b-3' },
+      md: 'flex-wrap gap-space-2xs',
+      lg: 'flex-col',
     },
   },
-  defaultVariants: { variant: 'primary', size: 'md' },
+  defaultVariants: { size: 'md' },
 });
 
 export type TNavListVariants = VariantsOf<typeof navListVariants>;
