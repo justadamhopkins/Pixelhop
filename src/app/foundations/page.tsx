@@ -565,7 +565,7 @@ const FoundationsPage = () => {
           <div className="grid grid-cols-1 gap-space-l md:grid-cols-2">
             <Card size="md">Medium card, padded.</Card>
             <Card size="lg">Large card, large padding.</Card>
-            <Card layout="bleed">
+            <Card isFullBleed={true}>
               <p className="p-space-xs">Bleed layout, the child pads itself.</p>
             </Card>
             <Card

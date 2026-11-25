@@ -29,7 +29,7 @@ export const TeamMember = ({
     <Card
       {...rest}
       size="lg"
-      layout="bleed"
+      isFullBleed={true}
     >
       <div className={classNames.root}>
         <div className={classNames.photo}>{children}</div>
