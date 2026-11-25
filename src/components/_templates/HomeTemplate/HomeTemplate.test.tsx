@@ -11,7 +11,7 @@ describe('HomeTemplate', () => {
     render(<HomeTemplate pageData={HOME_PAGE} />);
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Your first proper website. Built fast.',
+      'Your first proper website. Built right.',
     );
   });
 
@@ -109,6 +109,15 @@ describe('HomeTemplate', () => {
     );
   });
 
+  it('treats the project screenshot as decorative inside the card link', () => {
+    render(<HomeTemplate pageData={HOME_PAGE} />);
+
+    const projectLink = screen.getByRole('link', { name: /Speech Hoppy/ });
+
+    expect(projectLink).not.toHaveAccessibleName(/screenshot/i);
+    expect(projectLink.querySelector('img')).toHaveAttribute('alt', '');
+  });
+
   it('omits project meta and sticker when absent', () => {
     const base = createFeaturedWorkModule();
 
@@ -135,7 +144,7 @@ describe('HomeTemplate', () => {
     const base = createFeaturedWorkModule();
     const [project] = base.projects;
 
-    render(
+    const { container } = render(
       <HomeTemplate
         pageData={{
           modules: [
@@ -149,7 +158,6 @@ describe('HomeTemplate', () => {
                   image: {
                     ...project.image,
                     src: '/images/shot.png',
-                    alt: 'png shot',
                   },
                 },
               ],
@@ -158,13 +166,9 @@ describe('HomeTemplate', () => {
         }}
       />,
     );
+    const [svgImage, pngImage] = container.querySelectorAll('img');
 
-    expect(screen.getByAltText(project.image.alt)).toHaveAttribute(
-      'src',
-      '/images/placeholder.svg',
-    );
-    expect(screen.getByAltText('png shot').getAttribute('src')).toContain(
-      '/_next/image',
-    );
+    expect(svgImage).toHaveAttribute('src', '/images/placeholder.svg');
+    expect(pngImage.getAttribute('src')).toContain('/_next/image');
   });
 });

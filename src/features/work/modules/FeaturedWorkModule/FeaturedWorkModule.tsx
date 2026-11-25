@@ -55,7 +55,6 @@ export const FeaturedWorkModule = ({
           href={item.href}
           ctaLabel={item.ctaLabel}
           imageSrc={item.image.src}
-          imageAlt={item.image.alt}
         />
       )}
     />

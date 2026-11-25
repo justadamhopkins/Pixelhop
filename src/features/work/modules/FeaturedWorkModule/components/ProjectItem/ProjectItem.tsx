@@ -11,8 +11,10 @@ export interface IProjectItemProps {
   href: string;
   ctaLabel: string;
   imageSrc: string;
-  imageAlt: string;
 }
+
+// The whole card is the link and its title names the project, so the
+// screenshot is decorative here. The data keeps `image.alt` for uses outside a link.
 
 export const ProjectItem = ({
   tag,
@@ -23,7 +25,6 @@ export const ProjectItem = ({
   href,
   ctaLabel,
   imageSrc,
-  imageAlt,
 }: IProjectItemProps) => {
   const isSvg = imageSrc.endsWith('.svg');
 
@@ -35,7 +36,7 @@ export const ProjectItem = ({
       <ProjectCard.Media>
         <Image
           src={imageSrc}
-          alt={imageAlt}
+          alt=""
           fill={true}
           sizes="(min-width: 48rem) 60vw, 100vw"
           unoptimized={isSvg}
