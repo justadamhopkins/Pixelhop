@@ -3,8 +3,8 @@
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
-import { useServiceCardContext } from '../../ServiceCard';
 import { serviceCardVariants } from '../../ServiceCard.variants';
+import { useServiceCardContext } from '../../ServiceCardProvider';
 
 export type TServiceCardTextProps = TWithoutClassName<
   ComponentPropsWithoutRef<'p'>

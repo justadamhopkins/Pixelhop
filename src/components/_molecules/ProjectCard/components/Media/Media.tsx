@@ -4,8 +4,8 @@ import { BrowserFrame } from '@atoms/BrowserFrame';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
-import { useProjectCardContext } from '../../ProjectCard';
 import { projectCardVariants } from '../../ProjectCard.variants';
+import { useProjectCardContext } from '../../ProjectCardProvider';
 
 export type TProjectCardMediaProps = TWithoutClassName<
   ComponentPropsWithoutRef<'div'>

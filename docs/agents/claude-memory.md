@@ -20,7 +20,7 @@ Or by hand: create each file below in `~/.claude/projects/<project-folder>/memor
 - [Native children props](native-children-props.md) — use React native prop types for children, not `children: ReactNode`
 - [Colours in primary variant](colours-in-primary-variant.md) — no colours in recipe `base`; they live in `primary` and every sibling option
 - [Size with padding](size-with-padding.md) — padding not min-height (rare cases only); never max-height or fixed width/height; buttons min-w-24
-- [Client wrapper pages](client-wrapper-pages.md) — compounds may use context + 'use client'; pages render them in per-page client wrappers
+- [Client wrapper pages](client-wrapper-pages.md) — compounds may use context in `<Name>Provider.tsx` ('use client'); the root stays a server component, so no client wrapper is needed
 - [Explicit props over spread](explicit-props-over-spread.md) — pass props by name; only spread `{...rest}` when more than 7 props
 - [Variant maps not ternaries](variant-maps-not-ternaries.md) — derive child variants with a module-level `as const satisfies Record<…>` map, not inline ternaries
 - [Inline static classes](inline-static-classes.md) — classes that never vary go inline in `className`, not a constant or recipe
@@ -151,15 +151,15 @@ Component size comes from content, padding and border. Don't size with `min-h-*`
 ```markdown
 ---
 name: client-wrapper-pages
-description: "Pages render compound/context molecules inside a per-page 'use client' wrapper, so context-based compounds are fine"
+description: "Compound molecules keep their context in <Name>Provider.tsx ('use client'); the root stays a server component, so pages need no client wrapper"
 metadata:
   type: project
 ---
 
-Compound components may use React context (via `@utilities/createContext`, copied from Speech-Hoppy) and be `'use client'`. Pages will render these components inside a per-page client wrapper, so passing `as={Link}` works there.
+Compound components may use React context (via `@utilities/createContext`, copied from Speech-Hoppy). Put the shared context in `<Name>Provider.tsx` (`'use client'`) next to the root. The root file stays a server component so server code can use its dot parts and pass `as={Link}`; pages no longer need a client wrapper for these cards.
 
-**Why:** the user chose this over an `href`-prop API or CSS `data-layout` tricks when ProjectCard moved to context (2026-11-15).
-**How to apply:** don't avoid context in compound components just because of Server Components. Put the context at the top of the root component's file, and render usages from a client wrapper (e.g. `src/app/foundations/ProjectCardShowcase.tsx`).
+**Why:** the user chose this over an `href`-prop API or CSS `data-layout` tricks when ProjectCard moved to context (2026-11-15). Server code can't dot into a `'use client'` module, so the provider split (2026-11-25) keeps the root on the server.
+**How to apply:** don't avoid context in compound components just because of Server Components. Put the context in `<Name>Provider.tsx` beside the root, and have the root render the provider around its card.
 ```
 
 ## `explicit-props-over-spread.md`
