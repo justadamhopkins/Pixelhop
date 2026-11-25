@@ -10,4 +10,16 @@ describe('HOME_PAGE', () => {
 
     expect(new Set(keys).size).toBe(keys.length);
   });
+
+  it('lists the seven modules in page order', () => {
+    expect(HOME_PAGE.modules.map(module => module.type)).toStrictEqual([
+      'HERO',
+      'WHY_PIXELHOP',
+      'SERVICES',
+      'FEATURED_WORK',
+      'HOW_WE_WORK',
+      'TESTIMONIALS',
+      'CONTACT',
+    ]);
+  });
 });

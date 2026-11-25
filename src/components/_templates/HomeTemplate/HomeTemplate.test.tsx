@@ -1,4 +1,5 @@
 import { HOME_PAGE } from '@features/page/definitions/home';
+import { createFeaturedWorkModule } from '@features/page/definitions/home/modules/featured-work';
 import { createHeroModule } from '@features/page/definitions/home/modules/hero';
 import { createHowWeWorkModule } from '@features/page/definitions/home/modules/how-we-work';
 import { render, screen } from '@testing-library/react';
@@ -87,5 +88,83 @@ describe('HomeTemplate', () => {
     );
 
     expect(screen.queryByText(/Fast turnaround: chat to launch/)).toBeNull();
+  });
+
+  it('renders all seven sections with one h1', () => {
+    render(<HomeTemplate pageData={HOME_PAGE} />);
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(6);
+  });
+
+  it('links each service card and the project card', () => {
+    render(<HomeTemplate pageData={HOME_PAGE} />);
+
+    expect(
+      screen.getByRole('link', { name: /Website design.*Learn more/s }),
+    ).toHaveAttribute('href', '/services');
+    expect(screen.getByRole('link', { name: /Speech Hoppy/ })).toHaveAttribute(
+      'href',
+      '/work',
+    );
+  });
+
+  it('omits project meta and sticker when absent', () => {
+    const base = createFeaturedWorkModule();
+
+    render(
+      <HomeTemplate
+        pageData={{
+          modules: [
+            {
+              ...base,
+              projects: [
+                { ...base.projects[0], sticker: undefined, meta: undefined },
+              ],
+            },
+          ],
+        }}
+      />,
+    );
+
+    expect(screen.queryByText('Launching soon')).toBeNull();
+    expect(screen.queryByText(/^Launch:/)).toBeNull();
+  });
+
+  it('passes unoptimized to svg project images only', () => {
+    const base = createFeaturedWorkModule();
+    const [project] = base.projects;
+
+    render(
+      <HomeTemplate
+        pageData={{
+          modules: [
+            {
+              ...base,
+              projects: [
+                { ...project, slug: 'svg' },
+                {
+                  ...project,
+                  slug: 'png',
+                  image: {
+                    ...project.image,
+                    src: '/images/shot.png',
+                    alt: 'png shot',
+                  },
+                },
+              ],
+            },
+          ],
+        }}
+      />,
+    );
+
+    expect(screen.getByAltText(project.image.alt)).toHaveAttribute(
+      'src',
+      '/images/placeholder.svg',
+    );
+    expect(screen.getByAltText('png shot').getAttribute('src')).toContain(
+      '/_next/image',
+    );
   });
 });

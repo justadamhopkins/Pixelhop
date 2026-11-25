@@ -2,7 +2,9 @@ import { ContactModule } from '@features/marketing/modules/ContactModule';
 import { HeroModule } from '@features/marketing/modules/HeroModule';
 import { WhyPixelhopModule } from '@features/marketing/modules/WhyPixelhopModule';
 import { HowWeWorkModule } from '@features/services/modules/HowWeWorkModule';
+import { ServicesModule } from '@features/services/modules/ServicesModule';
 import { TestimonialsModule } from '@features/testimonials/modules/TestimonialsModule';
+import { FeaturedWorkModule } from '@features/work/modules/FeaturedWorkModule';
 import { assertNever } from 'ts-extras';
 
 import { MODULE_TYPE } from '../constants';
@@ -18,6 +20,10 @@ export const ModuleRenderer = ({ module }: IModuleRendererProps) => {
       return <HeroModule {...module} />;
     case MODULE_TYPE.WHY_PIXELHOP:
       return <WhyPixelhopModule {...module} />;
+    case MODULE_TYPE.SERVICES:
+      return <ServicesModule {...module} />;
+    case MODULE_TYPE.FEATURED_WORK:
+      return <FeaturedWorkModule {...module} />;
     case MODULE_TYPE.HOW_WE_WORK:
       return <HowWeWorkModule {...module} />;
     case MODULE_TYPE.TESTIMONIALS:
