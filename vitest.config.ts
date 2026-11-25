@@ -1,8 +1,27 @@
 import path from 'path';
 
+import { type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
+/**
+ * Next.js turns `*.inline.svg` into React components with SVGR (Turbopack
+ * only). Vite would return a data URL instead, so tests get a plain `svg`.
+ */
+const inlineSvgStub = (): Plugin => ({
+  name: 'inline-svg-stub',
+  enforce: 'pre',
+  load(id) {
+    if (!id.split('?')[0].endsWith('.inline.svg')) {
+      return null;
+    }
+
+    return `import { createElement } from 'react';
+export default (props) => createElement('svg', props);`;
+  },
+});
+
 const testConfig = defineConfig({
+  plugins: [inlineSvgStub()],
   resolve: {
     alias: [
       {
@@ -16,6 +35,10 @@ const testConfig = defineConfig({
       {
         find: '@organisms',
         replacement: path.resolve(__dirname, './src/components/_organisms'),
+      },
+      {
+        find: '@features',
+        replacement: path.resolve(__dirname, './src/features'),
       },
       {
         find: '@templates',

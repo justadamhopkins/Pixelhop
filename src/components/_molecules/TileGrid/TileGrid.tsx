@@ -25,7 +25,7 @@ export const TileGrid = ({ items, variant, ...rest }: ITileGridProps) => {
     >
       <ListRenderer
         items={items}
-        getId={({ item }) => item.href}
+        getId={({ item }) => item.number}
         render={({ item }) => (
           <TileItem
             href={item.href}

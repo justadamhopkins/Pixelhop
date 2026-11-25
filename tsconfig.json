@@ -27,6 +27,7 @@
       "@atoms/*": ["./src/components/_atoms/*"],
       "@molecules/*": ["./src/components/_molecules/*"],
       "@organisms/*": ["./src/components/_organisms/*"],
+      "@features/*": ["./src/features/*"],
       "@core/*": ["./src/components/core/*"],
       "@templates/*": ["./src/components/_templates/*"],
       "@utilities/*": ["./src/components/utilities/*"],
