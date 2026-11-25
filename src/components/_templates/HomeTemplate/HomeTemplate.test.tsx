@@ -1,5 +1,6 @@
 import { HOME_PAGE } from '@features/page/definitions/home';
 import { createHeroModule } from '@features/page/definitions/home/modules/hero';
+import { createHowWeWorkModule } from '@features/page/definitions/home/modules/how-we-work';
 import { render, screen } from '@testing-library/react';
 
 import { HomeTemplate } from './HomeTemplate';
@@ -41,5 +42,50 @@ describe('HomeTemplate', () => {
     expect(
       screen.getByRole('link', { name: /Start your project/ }),
     ).toBeInTheDocument();
+  });
+
+  it('renders the why, how and testimonials headings', () => {
+    render(<HomeTemplate pageData={HOME_PAGE} />);
+
+    expect(
+      screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent),
+    ).toEqual(
+      expect.arrayContaining([
+        "Four ways we're different",
+        'Four steps to launch',
+        'What clients say',
+      ]),
+    );
+  });
+
+  it('renders four reasons and four steps', () => {
+    render(<HomeTemplate pageData={HOME_PAGE} />);
+
+    for (const name of [
+      'AI-native',
+      'Fast turnaround',
+      'Direct to the team',
+      'Attention to detail',
+      'Chat',
+      'Design',
+      'Build',
+      'Launch',
+    ]) {
+      expect(
+        screen.getByRole('heading', { level: 3, name }),
+      ).toBeInTheDocument();
+    }
+  });
+
+  it('omits the how-we-work note when none is given', () => {
+    render(
+      <HomeTemplate
+        pageData={{
+          modules: [{ ...createHowWeWorkModule(), note: undefined }],
+        }}
+      />,
+    );
+
+    expect(screen.queryByText(/Fast turnaround: chat to launch/)).toBeNull();
   });
 });
