@@ -1,5 +1,5 @@
-import { ActionGroup } from '@molecules/ActionGroup';
-import { ActionRow } from '@molecules/ActionRow';
+import { ActionGroup } from '@atoms/ActionGroup';
+import { ActionRow } from '@atoms/ActionRow';
 import {
   SectionLayout,
   type TSectionLayoutVariants,

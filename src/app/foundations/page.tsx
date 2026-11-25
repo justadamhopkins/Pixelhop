@@ -1,3 +1,5 @@
+import { ActionGroup } from '@atoms/ActionGroup';
+import { ActionRow } from '@atoms/ActionRow';
 import { BrowserFrame } from '@atoms/BrowserFrame';
 import { Button } from '@atoms/Button';
 import { Card } from '@atoms/Card';
@@ -13,8 +15,6 @@ import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
-import { ActionGroup } from '@molecules/ActionGroup';
-import { ActionRow } from '@molecules/ActionRow';
 import { IconButton } from '@molecules/IconButton';
 import { LinkGroup } from '@molecules/LinkGroup';
 import { NavList } from '@molecules/NavList';
@@ -621,6 +621,74 @@ const FoundationsPage = () => {
         </section>
 
         <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Action row and action group</h2>
+          <ActionRow>
+            <div className="grow basis-105 type-body-lg text-ink">
+              <p>
+                We design and build fast, proper websites for small businesses.
+              </p>
+            </div>
+            <ActionGroup>
+              <Button
+                as={Link}
+                href="/"
+              >
+                Start your project
+                <Icon
+                  name="arrow-right"
+                  size="inherit"
+                />
+              </Button>
+              <Button
+                as={Link}
+                href="/"
+                variant="secondary"
+              >
+                See our work
+              </Button>
+            </ActionGroup>
+          </ActionRow>
+          <ActionRow>
+            <div className="grow basis-105 type-body-lg text-ink">
+              <p>
+                We start with a short chat to understand your business, your
+                customers and what you want your website to do. Then we design
+                it, build it and launch it, keeping you in the loop at every
+                step so there are no surprises when it goes live.
+              </p>
+            </div>
+            <ActionGroup>
+              <Button
+                as={Link}
+                href="/"
+              >
+                Start your project
+              </Button>
+            </ActionGroup>
+          </ActionRow>
+          <ActionRow>
+            <div className="grow basis-105 type-body-lg text-ink">
+              <p>Stacked action group.</p>
+            </div>
+            <ActionGroup layout="stack">
+              <Button
+                as={Link}
+                href="/"
+              >
+                Start your project
+              </Button>
+              <Button
+                as={Link}
+                href="/"
+                variant="secondary"
+              >
+                See our work
+              </Button>
+            </ActionGroup>
+          </ActionRow>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Icon button</h2>
           <div className="flex flex-wrap items-center gap-space-m">
             <IconButton
@@ -789,75 +857,6 @@ const FoundationsPage = () => {
             </Container>
           </div>
         </section>
-
-        <section className="flex flex-col gap-space-m">
-          <h2 className="type-label">Action row and action group</h2>
-          <ActionRow>
-            <div className="grow basis-105 type-body-lg text-ink">
-              <p>
-                We design and build fast, proper websites for small businesses.
-              </p>
-            </div>
-            <ActionGroup>
-              <Button
-                as={Link}
-                href="/"
-              >
-                Start your project
-                <Icon
-                  name="arrow-right"
-                  size="inherit"
-                />
-              </Button>
-              <Button
-                as={Link}
-                href="/"
-                variant="secondary"
-              >
-                See our work
-              </Button>
-            </ActionGroup>
-          </ActionRow>
-          <ActionRow>
-            <div className="grow basis-105 type-body-lg text-ink">
-              <p>
-                We start with a short chat to understand your business, your
-                customers and what you want your website to do. Then we design
-                it, build it and launch it, keeping you in the loop at every
-                step so there are no surprises when it goes live.
-              </p>
-            </div>
-            <ActionGroup>
-              <Button
-                as={Link}
-                href="/"
-              >
-                Start your project
-              </Button>
-            </ActionGroup>
-          </ActionRow>
-          <ActionRow>
-            <div className="grow basis-105 type-body-lg text-ink">
-              <p>Stacked action group.</p>
-            </div>
-            <ActionGroup layout="stack">
-              <Button
-                as={Link}
-                href="/"
-              >
-                Start your project
-              </Button>
-              <Button
-                as={Link}
-                href="/"
-                variant="secondary"
-              >
-                See our work
-              </Button>
-            </ActionGroup>
-          </ActionRow>
-        </section>
-
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Tile grid</h2>
           <TileGrid items={[...TILES]} />

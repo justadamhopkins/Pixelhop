@@ -1,6 +1,6 @@
+import { ActionGroup } from '@atoms/ActionGroup';
+import { ActionRow } from '@atoms/ActionRow';
 import { Sticker } from '@atoms/Sticker';
-import { ActionGroup } from '@molecules/ActionGroup';
-import { ActionRow } from '@molecules/ActionRow';
 import { type ITileGridItem, TileGrid } from '@molecules/TileGrid';
 import { SectionLayout } from '@organisms/SectionLayout';
 import { type TWithoutClassName } from '@typings/utils';
