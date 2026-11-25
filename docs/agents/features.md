@@ -1,0 +1,48 @@
+# Features
+
+The feature layer sits between the generic organisms and the pages. Organisms hold no content. A feature module is where real content meets an organism, under a name that says where it is used (`WhyPixelhopModule`, not `ReasonList`).
+
+## Flow
+
+```text
+src/app/page.tsx
+  → HomeTemplate pageData={HOME_PAGE}
+    → ListRenderer over pageData.modules (key: _key)
+      → ModuleRenderer (switch on module.type)
+        → <Name>Module (server component)
+          → organism + molecules
+```
+
+## Folder layout
+
+```text
+src/features/
+  page/                          page machinery only
+    constants.ts                 MODULE_TYPE, TModuleType
+    types.ts                     IModuleBase, TModule, IPageDefinition
+    ModuleRenderer/
+    definitions/<page>/          index.ts (module order), modules/<module>.ts (factories)
+  shared/components/             components used by more than one domain (Action, SectionHeader, TitleWithHighlight)
+  <domain>/modules/<Name>Module/ <Name>Module.tsx (data type + component) and index.ts
+```
+
+Domains today: `marketing`, `services`, `work`, `testimonials`. A module that renders a list owns its item component in `<Name>Module/components/<Item>/`.
+
+## Rules
+
+- Page definitions are serialisable data: strings, numbers, booleans, arrays and plain objects. No JSX, functions, component types or variant names, so a CMS can replace them later. Each factory (`create<Name>Module()`) imports only its module's data type and `MODULE_TYPE`, and omits optional keys instead of setting them to `undefined`.
+- Modules own colour. Section `variant`, button, tile, step and tag variants are set in module code. Data holds content only.
+- Every module is a server component. No `'use client'` under `src/features`. Compound cards (`ProjectCard`, `ServiceCard`) keep their context in `<Name>Provider.tsx`, so modules can use their dot parts and pass `as={Link}`.
+- Emphasised title words are a `title` string plus an optional `highlight` string, rendered by `TitleWithHighlight`.
+- Optional content renders nothing when absent.
+- Exactly one `h1` per page, from the Hero. Other module headings are `h2`; card and step titles are `h3`.
+- A module destructures its data and passes props to the organism by name. `ModuleRenderer` is the one place that spreads `{...module}`.
+- Link to real paths (`/work`, `/services`, `/contact`) even if the page isn't built yet.
+
+## Add a module
+
+1. Write the data type `I<Name>ModuleData extends IModuleBase` in `<domain>/modules/<Name>Module/<Name>Module.tsx`, with `type: typeof MODULE_TYPE.<KEY>`, and export it from the folder's `index.ts` with the component.
+2. Add the key to `MODULE_TYPE` in `page/constants.ts`.
+3. Add the data type to the `TModule` union in `page/types.ts`.
+4. Add a `case` to `ModuleRenderer`. The `assertNever` default fails typecheck until you do.
+5. Add `definitions/<page>/modules/<module>.ts` with a `create<Name>Module()` factory and list it in the page's `index.ts`.
