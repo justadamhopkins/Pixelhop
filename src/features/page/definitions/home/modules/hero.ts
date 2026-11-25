@@ -6,7 +6,7 @@ export const createHeroModule = (): IHeroModuleData => ({
   _key: 'hero',
   label: 'AI-native web studio',
   title: 'Your first proper website.',
-  highlight: 'Built fast.',
+  highlight: 'Built right.',
   intro:
     'An AI-native studio helping small businesses launch and rebrand, working directly with you, no layers in between.',
   primaryAction: { label: 'Start your project', href: '/contact' },

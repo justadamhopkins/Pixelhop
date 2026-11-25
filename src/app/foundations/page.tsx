@@ -890,7 +890,7 @@ const FoundationsPage = () => {
         label="AI-native web studio"
         title={
           <>
-            Your first proper website. <Highlight>Built fast.</Highlight>
+            Your first proper website. <Highlight>Built right.</Highlight>
           </>
         }
         intro="We design and build fast, proper websites for small businesses."
