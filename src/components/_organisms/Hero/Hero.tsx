@@ -1,4 +1,5 @@
 import { Sticker } from '@atoms/Sticker';
+import { ActionGroup } from '@molecules/ActionGroup';
 import { ActionRow } from '@molecules/ActionRow';
 import { type ITileGridItem, TileGrid } from '@molecules/TileGrid';
 import { SectionLayout } from '@organisms/SectionLayout';
@@ -47,11 +48,9 @@ export const Hero = ({
         {(intro || children) && (
           <ActionRow>
             {intro && (
-              <ActionRow.Content>
-                <p>{intro}</p>
-              </ActionRow.Content>
+              <p className="grow basis-105 type-body-lg text-ink">{intro}</p>
             )}
-            {children && <ActionRow.Actions>{children}</ActionRow.Actions>}
+            {children && <ActionGroup>{children}</ActionGroup>}
           </ActionRow>
         )}
         {tiles && <TileGrid items={tiles} />}

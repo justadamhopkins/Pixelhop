@@ -13,6 +13,7 @@ import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
+import { ActionGroup } from '@molecules/ActionGroup';
 import { ActionRow } from '@molecules/ActionRow';
 import { IconButton } from '@molecules/IconButton';
 import { LinkGroup } from '@molecules/LinkGroup';
@@ -790,14 +791,14 @@ const FoundationsPage = () => {
         </section>
 
         <section className="flex flex-col gap-space-m">
-          <h2 className="type-label">Action row</h2>
+          <h2 className="type-label">Action row and action group</h2>
           <ActionRow>
-            <ActionRow.Content>
+            <div className="grow basis-105 type-body-lg text-ink">
               <p>
                 We design and build fast, proper websites for small businesses.
               </p>
-            </ActionRow.Content>
-            <ActionRow.Actions>
+            </div>
+            <ActionGroup>
               <Button
                 as={Link}
                 href="/"
@@ -815,25 +816,45 @@ const FoundationsPage = () => {
               >
                 See our work
               </Button>
-            </ActionRow.Actions>
+            </ActionGroup>
           </ActionRow>
           <ActionRow>
-            <ActionRow.Content>
+            <div className="grow basis-105 type-body-lg text-ink">
               <p>
                 We start with a short chat to understand your business, your
                 customers and what you want your website to do. Then we design
                 it, build it and launch it, keeping you in the loop at every
                 step so there are no surprises when it goes live.
               </p>
-            </ActionRow.Content>
-            <ActionRow.Actions>
+            </div>
+            <ActionGroup>
               <Button
                 as={Link}
                 href="/"
               >
                 Start your project
               </Button>
-            </ActionRow.Actions>
+            </ActionGroup>
+          </ActionRow>
+          <ActionRow>
+            <div className="grow basis-105 type-body-lg text-ink">
+              <p>Stacked action group.</p>
+            </div>
+            <ActionGroup layout="stack">
+              <Button
+                as={Link}
+                href="/"
+              >
+                Start your project
+              </Button>
+              <Button
+                as={Link}
+                href="/"
+                variant="secondary"
+              >
+                See our work
+              </Button>
+            </ActionGroup>
           </ActionRow>
         </section>
 

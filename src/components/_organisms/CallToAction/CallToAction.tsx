@@ -1,3 +1,4 @@
+import { ActionGroup } from '@molecules/ActionGroup';
 import { ActionRow } from '@molecules/ActionRow';
 import {
   SectionLayout,
@@ -30,7 +31,7 @@ export const CallToAction = ({
       size={size}
     >
       <ActionRow>
-        <ActionRow.Content variant="onInk">
+        <div className="grow basis-105">
           <SectionLayout.HeadingGroup>
             {eyebrow && (
               <SectionLayout.Eyebrow variant="onInk">
@@ -48,8 +49,8 @@ export const CallToAction = ({
               <SectionLayout.Intro variant="onInk">{intro}</SectionLayout.Intro>
             )}
           </SectionLayout.HeadingGroup>
-        </ActionRow.Content>
-        <ActionRow.Actions layout="stack">{children}</ActionRow.Actions>
+        </div>
+        <ActionGroup layout="stack">{children}</ActionGroup>
       </ActionRow>
     </SectionLayout>
   );

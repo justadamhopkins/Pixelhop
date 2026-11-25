@@ -12,7 +12,7 @@
   - Parts attach to the root by assignment: `ProjectCard.Media = Media;`. Don't use `Object.assign`.
   - Add a shared context (built with `@utilities/createContext`, kept at the top of the root file) and `'use client'` only when parts share state. Pages render compounds that use context inside a per-page `'use client'` wrapper.
   - A layout compound with nothing shared (e.g. `SectionLayout`) is plain server parts attached by assignment: no context, no `'use client'`.
-- No ReactNode slot props for actions or footers (`actions`, `footer`). Compose them as children: `ActionRow.Content` / `ActionRow.Actions`; Hero and CallToAction take their actions as `children`; `ProjectList.Footer` goes inside `ProjectList`.
+- No ReactNode slot props for actions or footers (`actions`, `footer`). Compose them as children: `ActionRow` around the content and an `ActionGroup`; Hero and CallToAction take their actions as `children`; `ProjectList.Footer` goes inside `ProjectList`.
 - Be explicit with props: destructure and pass props by name instead of spreading `{...rest}`. Spread only when more than 7 props would otherwise be passed.
 
 ## Styling
