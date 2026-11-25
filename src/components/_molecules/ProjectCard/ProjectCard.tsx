@@ -1,6 +1,6 @@
 'use client';
 
-import { Card } from '@atoms/Card';
+import { Card, type TCardProps } from '@atoms/Card';
 import { Tag } from '@atoms/Tag';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { createContext } from '@utilities/createContext';
@@ -18,6 +18,14 @@ import {
   type TProjectCardVariants,
   projectCardVariants,
 } from './ProjectCard.variants';
+
+const cardSizeMap = {
+  featured: 'lg',
+  compact: 'md',
+} as const satisfies Record<
+  NonNullable<TProjectCardVariants['layout']>,
+  TCardProps['size']
+>;
 
 type TProjectCardContext = { variants: Required<TProjectCardVariants> };
 
@@ -45,9 +53,9 @@ export const ProjectCard = <C extends ElementType = 'article'>({
       <Card
         {...rest}
         as={Component}
-        size={layout === 'compact' ? 'md' : 'lg'}
+        size={cardSizeMap[layout]}
         isInteractive={true}
-        padding="none"
+        isFullBleed={true}
       >
         <div className={classNames.root}>{children}</div>
       </Card>

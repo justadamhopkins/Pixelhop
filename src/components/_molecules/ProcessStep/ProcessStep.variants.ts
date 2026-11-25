@@ -12,6 +12,7 @@ export const processStepVariants = sva({
   variants: {
     variant: {
       primary: { text: 'text-ink', detail: 'border-ink text-ink' },
+      accentYellow: { text: 'text-ink', detail: 'border-ink text-ink' },
     },
   },
   defaultVariants: { variant: 'primary' },

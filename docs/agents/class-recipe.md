@@ -19,7 +19,7 @@ Variant classes use `@lynstack/class-recipe`. Full rules and examples: the `clas
 - Use `sva` when the same variants style more than one element.
 - Share classes and variants with `composes`, not by copying config. The composing recipe only sets properties the composed one leaves alone.
 - Write the config inline in `cva(…)` / `sva(…)`. A config declared before the call must be `as const`. Fix every warning about undeclared names.
-- Keep class strings that never vary as module-level constants, not recipes.
+- Inline class strings that never vary in `className`. No recipe, and no module-level constant.
 - Prop types: export the type from the variants file, under the recipe: `export type TEyebrowVariants = VariantsOf<typeof eyebrowVariants>;` (`import { type VariantsOf } from '@lynstack/class-recipe'`, the only direct package import). Components import `type TEyebrowVariants` from `./Eyebrow.variants`, never `VariantsOf`.
 - Use `cx` only to add classes that set new properties: `cx(classNames.label, loading && 'invisible')`.
 

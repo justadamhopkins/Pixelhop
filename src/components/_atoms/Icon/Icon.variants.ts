@@ -4,7 +4,6 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 export const iconVariants = cva({
   base: 'shrink-0',
   variants: {
-    variant: { primary: '' },
     size: {
       inherit: 'size-[1em]',
       sm: 'size-4',
@@ -13,7 +12,7 @@ export const iconVariants = cva({
       xl: 'size-12',
     },
   },
-  defaultVariants: { variant: 'primary', size: 'md' },
+  defaultVariants: { size: 'md' },
 });
 
 export type TIconVariants = VariantsOf<typeof iconVariants>;

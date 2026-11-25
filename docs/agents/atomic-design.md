@@ -18,9 +18,11 @@ Components live in `src/components/_atoms`, `_molecules`, `_organisms`, `_templa
 - Components never accept `className`. `TPolymorphicProps` already drops it; non-polymorphic props wrap native props in `TWithoutClassName<…>` (`@typings/utils`). Don't hand-write `className?: never`.
 - Type `children` and other native props with React's prop types: `extends TWithoutClassName<ComponentPropsWithoutRef<'span'>>` (from `@typings/utils`) and spread `...rest` onto the element, or `PropsWithChildren` to require children. Never hand-write `children: ReactNode`.
 - Name variant options from the fixed list in [Variant naming](#variant-naming). Never invent a name.
-- Import only from the same level or lower. Atoms import no components. Exception: `SiteLogo` imports `Logo` (agreed 2026-11-15). Non-visual utilities in `src/components/utilities` (`@utilities/*`, e.g. `ListRenderer`) render no markup of their own, so any level may import them. Molecules import atoms. Organisms import molecules, atoms or organisms.
+- Import only from the same level or lower. Atoms import no components. Exception: `SiteLogo` imports `Logo` (agreed 2026-11-15). Non-visual utilities in `src/components/utilities` (`@utilities/*`, e.g. `ListRenderer`) render no markup of their own, except `VisuallyHidden` (screen-reader-only text), so any level may import them. Molecules import atoms. Organisms import molecules, atoms or organisms.
 - One job per molecule. If it does two things, split it.
 - Atoms and molecules take content as props, never hard-coded copy or data fetching. Organisms and templates may fetch data.
+- Organisms take their section header as `children`, composed by the caller from the `SectionLayout` parts (`SectionLayout.Header`, `HeadingGroup`, `Eyebrow`, `Title`, `Intro`, plus any action as a plain child of `Header`). Sections aren't labelled with `aria-labelledby` by default; pass `aria-label` on the rare section that should be a landmark. Hero and CallToAction build their own heading.
+- Action areas are composed with `ActionRow` (the row) and `ActionGroup` (the buttons, `layout` `row` or `stack`), so they take any children (buttons with icons, button rows, a button plus a text line with a link). Hero and CallToAction take their actions as `children`. `ProjectList` is a compound: `ProjectList.Items` and `ProjectList.Footer` sit inside it in the order the caller chooses. `QuoteBlock` is too: the quote goes in `QuoteBlock.Quote` after the header. No ReactNode slot props for actions or footers.
 - Templates show structure with placeholder content. Test them with real content extremes in stories (short and long text, empty and full lists).
 - Name by what a component is, not where it's used (`Card`, not `HomepageCard`).
 - Not sure which level? Pick the lower one. Promote it when it grows.
@@ -29,11 +31,11 @@ Components live in `src/components/_atoms`, `_molecules`, `_organisms`, `_templa
 
 `variant` sets colour only. Its option keys are camelCase and come from this list:
 
-| Kind              | Names                                                       | Use                                                                                                  |
-| ----------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Emphasis          | `primary`, `secondary`, `tertiary`                          | Decreasing emphasis. `primary` is the default look. `secondary` is the `bg-surface` (paper) version. |
-| Background        | `on<Token>`: `onInk`, `onPrimary`                           | The component sits on that token's background. Combine with emphasis when needed: `secondaryOnInk`.  |
-| Decorative colour | `accent<Colour>`: `accentPink`, `accentGreen`, `accentBlue` | Named after the theme token (`bg-accent-pink`).                                                      |
+| Kind              | Names                                                                       | Use                                                                                                  |
+| ----------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Emphasis          | `primary`, `secondary`, `tertiary`                                          | Decreasing emphasis. `primary` is the default look. `secondary` is the `bg-surface` (paper) version. |
+| Background        | `on<Token>`: `onInk`, `onPrimary`                                           | The component sits on that token's background. Combine with emphasis when needed: `secondaryOnInk`.  |
+| Decorative colour | `accent<Colour>`: `accentYellow`, `accentPink`, `accentGreen`, `accentBlue` | Named after the theme token (`bg-accent-pink`).                                                      |
 
 Anything that isn't colour gets its own axis, never `variant`:
 

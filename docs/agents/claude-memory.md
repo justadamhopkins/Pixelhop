@@ -21,6 +21,11 @@ Or by hand: create each file below in `~/.claude/projects/<project-folder>/memor
 - [Colours in primary variant](colours-in-primary-variant.md) — no colours in recipe `base`; they live in `primary` and every sibling option
 - [Size with padding](size-with-padding.md) — padding not min-height (rare cases only); never max-height or fixed width/height; buttons min-w-24
 - [Client wrapper pages](client-wrapper-pages.md) — compounds may use context + 'use client'; pages render them in per-page client wrappers
+- [Explicit props over spread](explicit-props-over-spread.md) — pass props by name; only spread `{...rest}` when more than 7 props
+- [Variant maps not ternaries](variant-maps-not-ternaries.md) — derive child variants with a module-level `as const satisfies Record<…>` map, not inline ternaries
+- [Inline static classes](inline-static-classes.md) — classes that never vary go inline in `className`, not a constant or recipe
+- [Componentise list items](componentise-list-items.md) — `ListRenderer` items are their own component: local if not reused, atomic folder if reused
+- [Named JSX conditions](named-jsx-conditions.md) — conditions on 2+ variables go in one `has`/`is` variable, not inline in JSX
 ```
 
 ## `variants-naming.md`
@@ -156,3 +161,102 @@ Compound components may use React context (via `@utilities/createContext`, copie
 **Why:** the user chose this over an `href`-prop API or CSS `data-layout` tricks when ProjectCard moved to context (2026-11-15).
 **How to apply:** don't avoid context in compound components just because of Server Components. Put the context at the top of the root component's file, and render usages from a client wrapper (e.g. `src/app/foundations/ProjectCardShowcase.tsx`).
 ```
+
+## `explicit-props-over-spread.md`
+
+```markdown
+---
+name: explicit-props-over-spread
+description: Pass props explicitly instead of spreading {...rest}; only spread when more than 7 props would be passed
+metadata:
+  type: feedback
+---
+
+Be explicit with props: destructure them and pass each one by name (`<SectionLayout variant={variant} size={size}>`) rather than forwarding `{...rest}`. Only spread `{...rest}` when more than 7 props would otherwise be passed.
+
+**Why:** the user's stated preference (2026-11-23), raised while reviewing organisms that forwarded `...rest` into `SectionLayout`. Explicit props show at a glance what a component actually passes down.
+**How to apply:** when writing or refactoring components (organisms forwarding to `SectionLayout`, molecules wrapping atoms), list the forwarded props by name. Count the props being passed; if it's 7 or fewer, no spread. More than 7 (e.g. forwarding all native element attributes), `{...rest}` is fine. Related: [[no-classname-prop]].
+```
+
+## `variant-maps-not-ternaries.md`
+
+````markdown
+---
+name: variant-maps-not-ternaries
+description: 'Map one variant to another with a module-level object map (as const satisfies Record<…>), never an inline ternary in JSX'
+metadata:
+  type: feedback
+---
+
+When a component derives a child's variant from its own (e.g. ProcessStep's `accentYellow` → Tile `secondary`), use an object map declared outside the component body, not an inline ternary like `variant={variant === 'accentYellow' ? 'secondary' : 'primary'}`.
+
+```ts
+const tileVariantMap = {
+  primary: 'primary',
+  accentYellow: 'secondary',
+} as const satisfies Record<
+  NonNullable<TProcessStepVariants['variant']>,
+  TTileProps['variant']
+>;
+// in the component: default the prop (`variant = 'primary'`), then `variant={tileVariantMap[variant]}`
+```
+
+**Why:** the user (2026-11-23) finds maps more scalable: adding a variant option is one line, and `satisfies Record<…>` makes TypeScript flag any option missing from the map.
+**How to apply:** any variant-to-variant mapping in components, showcases and organisms (e.g. section variant → heading `primary`/`onInk`). Name it `<target>VariantMap`, keep it at module level, and type it with `satisfies Record<source union, target type>`. Related: [[variant-option-naming]], [[explicit-props-over-spread]].
+````
+
+## `inline-static-classes.md`
+
+```markdown
+---
+name: inline-static-classes
+description: Class strings that never vary go inline in className, not in a module-level constant or a recipe
+metadata:
+  type: feedback
+---
+
+Write class strings that never vary directly in `className="..."`. Don't hoist them to a constant (`const LIST_CLASSES = '...'`) or wrap them in a recipe with a placeholder variant.
+
+**Why:** the user's stated preference (2026-11-24), on seeing `LIST_CLASSES` in `ProjectList.Items`. Reason not given.
+**How to apply:** any element whose classes don't depend on props. This overrides the class-recipe skill's "module-level constants" advice; `docs/agents/class-recipe.md` was updated to match. Variant-dependent classes still belong in a recipe. Related: [[colours-in-primary-variant]], [[variant-maps-not-ternaries]].
+```
+
+## `componentise-list-items.md`
+
+```markdown
+---
+name: componentise-list-items
+description: ListRenderer items are their own component — local to the list if not reused, in an atomic folder if reused
+metadata:
+  type: feedback
+---
+
+Make the item rendered by `ListRenderer` its own component, with its own variants, rather than writing the item markup inline in `render`.
+
+- Used by one component only: keep it local, in `<Component>/components/<Item>/` (e.g. `ProcessStepList/components/ProcessStepItem/`, `TileGrid/components/TileItem/`).
+- Going to be reused elsewhere: put it in the matching atomic folder (`_atoms`, `_molecules`, `_organisms`).
+
+**Why:** the user's stated preference (2026-11-24), after `ProcessStepItem` was extracted from `ProcessStepList`. Reason not given.
+**How to apply:** when writing or refactoring a `ListRenderer`, `render` should return the item component with props passed by name. The item recipe owns classes that depend on the item (e.g. `hasArrow`). Related: [[explicit-props-over-spread]], [[inline-static-classes]], [[variants-type-colocated]].
+```
+
+## `named-jsx-conditions.md`
+
+````markdown
+---
+name: named-jsx-conditions
+description: Conditions combining 2+ variables are stored in one has/is variable above the return, not written inline in JSX
+metadata:
+  type: feedback
+---
+
+When a JSX condition combines two or more variables, store it in a variable prefixed `has` or `is` before the return, and use that single variable in the JSX where possible.
+
+```tsx
+const hasActionRow = Boolean(intro || children);
+// {hasActionRow && (…)} instead of {(intro || children) && (…)}
+```
+
+**Why:** the user's stated preference (2026-11-25), on seeing `{(intro || children) && (` in `Hero`. Reason not given.
+**How to apply:** any `&&`, `||` or ternary condition in JSX using 2+ variables. A single-variable check (`{intro && …}`) can stay inline. Related: [[variant-maps-not-ternaries]].
+````

@@ -33,24 +33,32 @@ export const Testimonial = ({
       {...rest}
       as="figure"
       size="lg"
-      padding="lg"
+      isFullBleed={true}
     >
       {sticker && (
         <div className={classNames.sticker}>
           <Sticker tilt="right">{sticker}</Sticker>
         </div>
       )}
-      <Icon
-        name="quote"
-        size="lg"
-      />
-      <blockquote className={classNames.quote}>
-        <p>{children}</p>
-      </blockquote>
-      <figcaption className={classNames.caption}>
-        <b>{name}</b>
-        <span className={classNames.business}>{business}</span>
-      </figcaption>
+      <div className={classNames.body}>
+        <Icon
+          name="quote"
+          size="xl"
+        />
+        <blockquote className={classNames.quote}>
+          <p>{children}</p>
+        </blockquote>
+        <figcaption className={classNames.caption}>
+          <span
+            aria-hidden="true"
+            className={classNames.avatar}
+          />
+          <span className={classNames.author}>
+            <b>{name}</b>
+            <span className={classNames.business}>{business}</span>
+          </span>
+        </figcaption>
+      </div>
     </Card>
   );
 };

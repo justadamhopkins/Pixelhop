@@ -22,6 +22,14 @@
   text-transform: uppercase;
 }
 
+@utility type-tile {
+  font-family: var(--font-heading);
+  font-size: var(--text-tile);
+  line-height: var(--text-tile--line-height);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
 @utility type-body-lg {
   font-family: var(--font-body);
   font-size: var(--text-body-lg);

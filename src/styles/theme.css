@@ -12,6 +12,7 @@
   --color-on-ink: var(--palette-paper);
   --color-primary: var(--palette-yellow);
   --color-on-primary: var(--palette-ink);
+  --color-accent-yellow: var(--palette-yellow);
   --color-accent-pink: var(--palette-pink);
   --color-accent-blue: var(--palette-blue);
   --color-accent-green: var(--palette-green);
@@ -35,6 +36,8 @@
   --text-h2--line-height: 0.95;
   --text-h3: utopia.clamp(23.04, 35.54);
   --text-h3--line-height: 1.05;
+  --text-tile: utopia.clamp(19.2, 26.66);
+  --text-tile--line-height: 1.05;
   --text-body-lg: utopia.clamp(19.2, 26.66);
   --text-body-lg--line-height: 1.5;
   --text-body: utopia.clamp(16, 20);
