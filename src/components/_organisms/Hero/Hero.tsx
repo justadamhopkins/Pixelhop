@@ -23,6 +23,8 @@ export const Hero = ({
   children,
   ...rest
 }: IHeroProps) => {
+  const hasActionRow = Boolean(intro || children);
+
   return (
     <SectionLayout
       {...rest}
@@ -45,7 +47,7 @@ export const Hero = ({
             {title}
           </SectionLayout.Title>
         </div>
-        {(intro || children) && (
+        {hasActionRow && (
           <ActionRow>
             {intro && (
               <p className="grow basis-105 type-body-lg text-ink">{intro}</p>

@@ -25,6 +25,7 @@ Or by hand: create each file below in `~/.claude/projects/<project-folder>/memor
 - [Variant maps not ternaries](variant-maps-not-ternaries.md) — derive child variants with a module-level `as const satisfies Record<…>` map, not inline ternaries
 - [Inline static classes](inline-static-classes.md) — classes that never vary go inline in `className`, not a constant or recipe
 - [Componentise list items](componentise-list-items.md) — `ListRenderer` items are their own component: local if not reused, atomic folder if reused
+- [Named JSX conditions](named-jsx-conditions.md) — conditions on 2+ variables go in one `has`/`is` variable, not inline in JSX
 ```
 
 ## `variants-naming.md`
@@ -238,3 +239,24 @@ Make the item rendered by `ListRenderer` its own component, with its own variant
 **Why:** the user's stated preference (2026-11-24), after `ProcessStepItem` was extracted from `ProcessStepList`. Reason not given.
 **How to apply:** when writing or refactoring a `ListRenderer`, `render` should return the item component with props passed by name. The item recipe owns classes that depend on the item (e.g. `hasArrow`). Related: [[explicit-props-over-spread]], [[inline-static-classes]], [[variants-type-colocated]].
 ```
+
+## `named-jsx-conditions.md`
+
+````markdown
+---
+name: named-jsx-conditions
+description: Conditions combining 2+ variables are stored in one has/is variable above the return, not written inline in JSX
+metadata:
+  type: feedback
+---
+
+When a JSX condition combines two or more variables, store it in a variable prefixed `has` or `is` before the return, and use that single variable in the JSX where possible.
+
+```tsx
+const hasActionRow = Boolean(intro || children);
+// {hasActionRow && (…)} instead of {(intro || children) && (…)}
+```
+
+**Why:** the user's stated preference (2026-11-25), on seeing `{(intro || children) && (` in `Hero`. Reason not given.
+**How to apply:** any `&&`, `||` or ternary condition in JSX using 2+ variables. A single-variable check (`{intro && …}`) can stay inline. Related: [[variant-maps-not-ternaries]].
+````
