@@ -63,13 +63,14 @@ src/features/
     constants.ts                  MODULE_TYPE, TModuleType
     types.ts                      IModuleBase, TModule union, IPageDefinition
     ModuleRenderer/               switch on module.type, assertNever default
-    components/
-      Action/                     TActionData → Button or TextLink
-      SectionHeader/              eyebrow / title / intro / action → SectionLayout parts
     definitions/
       home/
         index.ts                  HOME_PAGE, module order
         modules/<module>.ts       create<Name>Module() factories
+  shared/
+    components/
+      Action/                     IActionData → Button or TextLink
+      SectionHeader/              eyebrow / title / intro / action → SectionLayout parts
   marketing/modules/   HeroModule, WhyPixelhopModule, ContactModule
   services/modules/    ServicesModule, HowWeWorkModule
   work/modules/        FeaturedWorkModule
@@ -99,7 +100,7 @@ export interface IPageDefinition {
 Actions:
 
 ```ts
-// features/page/components/Action
+// features/shared/components/Action
 interface IActionData {
   label: string;
   href: string;
@@ -108,7 +109,7 @@ interface IActionData {
 
 Actions carry no variant or kind. Each module decides how to render them (Button, TextLink, which variant, which icon). `Action` is a small server helper only if two or more modules render actions the same way; otherwise the module renders `Button`/`TextLink` directly (builder's call).
 
-`SectionHeader` (feature component, not an organism) takes `eyebrow?`, `title`, `intro?`, `variant` (`primary` | `onInk`) and `children` (the header action) and renders `SectionLayout.Header` > `HeadingGroup` > `Eyebrow` / `Title` / `Intro`. It removes the same 15 lines from every section module.
+`SectionHeader` (`features/shared/components`, a feature component, not an organism) takes `eyebrow?`, `title`, `intro?`, `variant` (`primary` | `onInk`) and `children` (the header action) and renders `SectionLayout.Header` > `HeadingGroup` > `Eyebrow` / `Title` / `Intro`. It removes the same 15 lines from every section module.
 
 ## Modules
 
@@ -175,7 +176,7 @@ For `ProjectCard` and `ServiceCard`:
 ## Config and docs
 
 - Add the `@features/*` alias to `tsconfig.json` and `vitest.config.ts`.
-- New `docs/agents/features.md`: the flow, folder layout, the serializable-data rule, "modules own colour", and how to add a module (data type, `MODULE_TYPE`, `TModule`, `ModuleRenderer` case, definition factory). Link it from `AGENTS.md`.
+- New `docs/agents/features.md`: the flow, folder layout (components shared across domains go in `features/shared/components`; `page/` holds only the page machinery), the serializable-data rule, "modules own colour", and how to add a module (data type, `MODULE_TYPE`, `TModule`, `ModuleRenderer` case, definition factory). Link it from `AGENTS.md`.
 - `docs/agents/project-structure.md`: add `src/features`.
 - `docs/agents/atomic-design.md`: pages are now route → template → page definition; templates may import `@features/page`.
 - `docs/agents/coding-standards.md`: compound context goes in `<Name>Provider.tsx` next to the root, not at the top of the root file.
