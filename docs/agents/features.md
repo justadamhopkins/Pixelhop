@@ -22,7 +22,7 @@ src/features/
     types.ts                     IModuleBase, TModule, IPageDefinition
     ModuleRenderer/
     definitions/<page>/          index.ts (module order), modules/<module>.ts (factories)
-  shared/components/             components used by more than one domain (Action, SectionHeader, TitleWithHighlight)
+  shared/components/             components used by more than one domain (Action, SectionHeader, HighlightTitle)
   <domain>/modules/<Name>Module/ <Name>Module.tsx (data type + component) and index.ts
 ```
 
@@ -33,7 +33,7 @@ Domains today: `marketing`, `services`, `work`, `testimonials`. A module that re
 - Page definitions are serialisable data: strings, numbers, booleans, arrays and plain objects. No JSX, functions, component types or variant names, so a CMS can replace them later. Each factory (`create<Name>Module()`) imports only its module's data type and `MODULE_TYPE`, and omits optional keys instead of setting them to `undefined`.
 - Modules own colour. Section `variant`, button, tile, step and tag variants are set in module code. Data holds content only.
 - Every module is a server component. No `'use client'` under `src/features`. Compound cards (`ProjectCard`, `ServiceCard`) keep their context in `<Name>Provider.tsx`, so modules can use their dot parts and pass `as={Link}`.
-- Emphasised title words are a `title` string plus an optional `highlight` string, rendered by `TitleWithHighlight`.
+- Emphasised title words are a `title` string plus an optional `highlight` string, rendered by `HighlightTitle`.
 - Optional content renders nothing when absent.
 - Exactly one `h1` per page, from the Hero. Other module headings are `h2`; card and step titles are `h3`.
 - A module destructures its data and passes props to the organism by name. `ModuleRenderer` is the one place that spreads `{...module}`.

@@ -1,7 +1,7 @@
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type IModuleBase } from '@features/page/types';
 import { Action, type IActionData } from '@features/shared/components/Action';
-import { TitleWithHighlight } from '@features/shared/components/TitleWithHighlight';
+import { HighlightTitle } from '@features/shared/components/HighlightTitle';
 import { type ITileGridItem } from '@molecules/TileGrid';
 import { Hero } from '@organisms/Hero';
 
@@ -45,7 +45,7 @@ export const HeroModule = ({
       id={anchorId}
       label={label}
       title={
-        <TitleWithHighlight
+        <HighlightTitle
           title={title}
           highlight={highlight}
         />

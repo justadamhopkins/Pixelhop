@@ -2,7 +2,7 @@ import { TextLink } from '@atoms/TextLink';
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type IModuleBase } from '@features/page/types';
 import { Action, type IActionData } from '@features/shared/components/Action';
-import { TitleWithHighlight } from '@features/shared/components/TitleWithHighlight';
+import { HighlightTitle } from '@features/shared/components/HighlightTitle';
 import { CallToAction } from '@organisms/CallToAction';
 
 export interface IContactModuleData extends IModuleBase {
@@ -28,7 +28,7 @@ export const ContactModule = ({
     id={anchorId}
     eyebrow={eyebrow}
     title={
-      <TitleWithHighlight
+      <HighlightTitle
         title={title}
         highlight={highlight}
       />
