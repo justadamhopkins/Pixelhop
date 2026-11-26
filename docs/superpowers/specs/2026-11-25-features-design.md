@@ -159,7 +159,7 @@ Each `modules/<module>.ts` (`hero.ts`, `why-pixelhop.ts`, `services.ts`, `featur
 | Testimonials  | "05 Testimonials", "What clients say". Sticker "Sample quote", quote "[A short quote from a real client goes here once collected.]", "[Client name]", "[Business name]".                                                                                                                                                                                                                                                 |
 | Contact       | `anchorId: 'contact'`. "06 Contact", title "Got a project?" highlight "Let's talk." Intro "Tell us about your business and what you need. You'll talk directly with the people who build your site." Action "Start your project" → `/contact`. Email "hello@pixelhop.example".                                                                                                                                           |
 
-The project image is a placeholder: copy `src/app/foundations/placeholder.svg` to `public/images/placeholder.svg` and reference it by path. SVGs aren't optimised by `next/image`, so the module passes `unoptimized` for `.svg` sources.
+The project image is a placeholder: copy `src/app/foundations/placeholder.svg` to `public/images/placeholder.svg` and reference it by path. `next/image` serves `.svg` sources unoptimised by itself (`dangerouslyAllowSVG` is off), so the module passes no `unoptimized` prop.
 
 ## Template and route
 

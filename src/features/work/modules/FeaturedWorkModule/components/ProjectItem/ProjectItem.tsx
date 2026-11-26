@@ -25,33 +25,28 @@ export const ProjectItem = ({
   href,
   ctaLabel,
   imageSrc,
-}: IProjectItem) => {
-  const isSvg = imageSrc.endsWith('.svg');
-
-  return (
-    <ProjectCard
-      as={Link}
-      href={href}
-    >
-      <ProjectCard.Media>
-        <Image
-          src={imageSrc}
-          alt=""
-          fill={true}
-          sizes="(min-width: 48rem) 60vw, 100vw"
-          unoptimized={isSvg}
-        />
-      </ProjectCard.Media>
-      <ProjectCard.Body>
-        <ProjectCard.Content>
-          <ProjectCard.Tag case="sentence">{tag}</ProjectCard.Tag>
-          <ProjectCard.Title>{title}</ProjectCard.Title>
-          <ProjectCard.Description>{description}</ProjectCard.Description>
-          {meta && <ProjectCard.Meta>{meta}</ProjectCard.Meta>}
-        </ProjectCard.Content>
-        <ProjectCard.Cta>{ctaLabel}</ProjectCard.Cta>
-      </ProjectCard.Body>
-      {sticker && <ProjectCard.Sticker>{sticker}</ProjectCard.Sticker>}
-    </ProjectCard>
-  );
-};
+}: IProjectItem) => (
+  <ProjectCard
+    as={Link}
+    href={href}
+  >
+    <ProjectCard.Media>
+      <Image
+        src={imageSrc}
+        alt=""
+        fill={true}
+        sizes="(min-width: 48rem) 60vw, 100vw"
+      />
+    </ProjectCard.Media>
+    <ProjectCard.Body>
+      <ProjectCard.Content>
+        <ProjectCard.Tag case="sentence">{tag}</ProjectCard.Tag>
+        <ProjectCard.Title>{title}</ProjectCard.Title>
+        <ProjectCard.Description>{description}</ProjectCard.Description>
+        {meta && <ProjectCard.Meta>{meta}</ProjectCard.Meta>}
+      </ProjectCard.Content>
+      <ProjectCard.Cta>{ctaLabel}</ProjectCard.Cta>
+    </ProjectCard.Body>
+    {sticker && <ProjectCard.Sticker>{sticker}</ProjectCard.Sticker>}
+  </ProjectCard>
+);
