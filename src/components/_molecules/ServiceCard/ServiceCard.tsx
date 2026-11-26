@@ -14,16 +14,16 @@ import {
 } from './ServiceCard.variants';
 import { ServiceCardProvider } from './ServiceCardProvider';
 
-export type TServiceCardProps<C extends ElementType = 'article'> =
+export type TServiceCardProps<C extends ElementType = 'div'> =
   TPolymorphicProps<C, TServiceCardVariants>;
 
-export const ServiceCard = <C extends ElementType = 'article'>({
+export const ServiceCard = <C extends ElementType = 'div'>({
   as,
   variant = 'primary',
   children,
   ...rest
 }: TServiceCardProps<C>) => {
-  const Component: ElementType = as ?? 'article';
+  const Component: ElementType = as ?? 'div';
   const variants = { variant };
   const classNames = serviceCardVariants(variants);
 
@@ -35,7 +35,7 @@ export const ServiceCard = <C extends ElementType = 'article'>({
         size="md"
         isInteractive={true}
       >
-        <div className={classNames.body}>{children}</div>
+        <article className={classNames.body}>{children}</article>
       </Card>
     </ServiceCardProvider>
   );

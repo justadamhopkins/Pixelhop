@@ -53,10 +53,10 @@ export const ProjectCardShowcase = () => (
         <ProjectCard.Content>
           <ProjectCard.Tag>Branding</ProjectCard.Tag>
           <ProjectCard.Title headingAs="h2">
-            An article-root card whose CTA is the link
+            A card whose CTA is the link
           </ProjectCard.Title>
           <ProjectCard.Description>
-            Article root with a Link as the CTA.
+            No root link. The CTA is a Link.
           </ProjectCard.Description>
         </ProjectCard.Content>
         <ProjectCard.Cta

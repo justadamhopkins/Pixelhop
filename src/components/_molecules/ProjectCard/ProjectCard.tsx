@@ -25,17 +25,17 @@ const cardSizeMap = {
   TCardProps['size']
 >;
 
-export type TProjectCardProps<C extends ElementType = 'article'> =
+export type TProjectCardProps<C extends ElementType = 'div'> =
   TPolymorphicProps<C, TProjectCardVariants>;
 
-export const ProjectCard = <C extends ElementType = 'article'>({
+export const ProjectCard = <C extends ElementType = 'div'>({
   as,
   variant = 'primary',
   layout = 'featured',
   children,
   ...rest
 }: TProjectCardProps<C>) => {
-  const Component: ElementType = as ?? 'article';
+  const Component: ElementType = as ?? 'div';
   const variants = { variant, layout };
   const classNames = projectCardVariants(variants);
 
@@ -48,7 +48,7 @@ export const ProjectCard = <C extends ElementType = 'article'>({
         isInteractive={true}
         isFullBleed={true}
       >
-        <div className={classNames.root}>{children}</div>
+        <article className={classNames.root}>{children}</article>
       </Card>
     </ProjectCardProvider>
   );
