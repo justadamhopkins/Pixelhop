@@ -19,22 +19,24 @@ export interface ITileGridProps
 
 export const TileGrid = ({ items, variant, ...rest }: ITileGridProps) => {
   return (
-    <ul
-      {...rest}
-      className={tileGridVariants({ variant })}
-    >
-      <ListRenderer
-        items={items}
-        getId={({ item }) => item.number}
-        render={({ item }) => (
-          <TileItem
-            href={item.href}
-            number={item.number}
-            title={item.title}
-            variant={item.variant}
-          />
-        )}
-      />
-    </ul>
+    <div className="@container">
+      <ul
+        {...rest}
+        className={tileGridVariants({ variant })}
+      >
+        <ListRenderer
+          items={items}
+          getId={({ item }) => item.number}
+          render={({ item }) => (
+            <TileItem
+              href={item.href}
+              number={item.number}
+              title={item.title}
+              variant={item.variant}
+            />
+          )}
+        />
+      </ul>
+    </div>
   );
 };
