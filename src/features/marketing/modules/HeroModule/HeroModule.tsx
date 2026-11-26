@@ -29,7 +29,7 @@ export type THeroModuleData = TModuleBase & {
   tiles: THeroTile[];
 };
 
-const adaptTiles = (tiles: THeroTile[]): ITileGridItem[] =>
+const transformTiles = (tiles: THeroTile[]): ITileGridItem[] =>
   tiles.map((tile, index) => ({
     number: tile.number,
     title: tile.title,
@@ -57,7 +57,7 @@ export const HeroModule = ({
       />
     }
     intro={intro}
-    tiles={adaptTiles(tiles)}
+    tiles={transformTiles(tiles)}
   >
     <Action
       action={primaryAction}

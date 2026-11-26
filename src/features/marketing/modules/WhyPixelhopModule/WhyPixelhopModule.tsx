@@ -27,7 +27,7 @@ export type TWhyPixelhopModuleData = TModuleBase & {
   reasons: TReason[];
 };
 
-const adaptReasons = (reasons: TReason[]): TReasonListItem[] =>
+const transformReasons = (reasons: TReason[]): TReasonListItem[] =>
   reasons.map(reason => ({
     icon: reasonIconMap[reason.icon],
     title: reason.title,
@@ -43,7 +43,7 @@ export const WhyPixelhopModule = ({
   <ReasonList
     id={anchorId}
     variant="onPrimary"
-    items={adaptReasons(reasons)}
+    items={transformReasons(reasons)}
   >
     <SectionHeader
       eyebrow={eyebrow}

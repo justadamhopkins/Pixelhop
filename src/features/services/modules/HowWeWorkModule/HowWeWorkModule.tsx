@@ -26,7 +26,7 @@ export type THowWeWorkModuleData = TModuleBase & {
   steps: TProcessStep[];
 };
 
-const adaptSteps = (steps: TProcessStep[]): TProcessStepListItem[] =>
+const transformSteps = (steps: TProcessStep[]): TProcessStepListItem[] =>
   steps.map((step, index) => {
     const isLast = index === steps.length - 1;
 
@@ -47,7 +47,7 @@ export const HowWeWorkModule = ({
 }: THowWeWorkModuleData) => (
   <ProcessStepList
     id={anchorId}
-    items={adaptSteps(steps)}
+    items={transformSteps(steps)}
   >
     <SectionHeader
       eyebrow={eyebrow}
