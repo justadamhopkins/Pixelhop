@@ -5,8 +5,8 @@ import { Tile } from '@atoms/Tile';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
-import { useProjectCardContext } from '../../ProjectCard';
 import { projectCardVariants } from '../../ProjectCard.variants';
+import { useProjectCardContext } from '../../ProjectCardProvider';
 
 export type TProjectCardCtaProps<C extends ElementType = 'span'> =
   TPolymorphicProps<C, object>;

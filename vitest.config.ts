@@ -18,6 +18,10 @@ const testConfig = defineConfig({
         replacement: path.resolve(__dirname, './src/components/_organisms'),
       },
       {
+        find: '@features',
+        replacement: path.resolve(__dirname, './src/features'),
+      },
+      {
         find: '@templates',
         replacement: path.resolve(__dirname, './src/components/_templates'),
       },

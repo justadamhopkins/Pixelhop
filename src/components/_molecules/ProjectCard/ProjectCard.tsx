@@ -1,10 +1,7 @@
-'use client';
-
 import { Card, type TCardProps } from '@atoms/Card';
 import { Tag } from '@atoms/Tag';
 import { type TPolymorphicProps } from '@typings/polymorphic';
-import { createContext } from '@utilities/createContext';
-import { type ElementType, useMemo } from 'react';
+import { type ElementType } from 'react';
 
 import { Body } from './components/Body';
 import { Content } from './components/Content';
@@ -18,6 +15,7 @@ import {
   type TProjectCardVariants,
   projectCardVariants,
 } from './ProjectCard.variants';
+import { ProjectCardProvider } from './ProjectCardProvider';
 
 const cardSizeMap = {
   featured: 'lg',
@@ -27,25 +25,18 @@ const cardSizeMap = {
   TCardProps['size']
 >;
 
-type TProjectCardContext = { variants: Required<TProjectCardVariants> };
-
-const [ProjectCardProvider, useProjectCardContext] =
-  createContext<TProjectCardContext>('ProjectCard');
-
-export { useProjectCardContext };
-
-export type TProjectCardProps<C extends ElementType = 'article'> =
+export type TProjectCardProps<C extends ElementType = 'div'> =
   TPolymorphicProps<C, TProjectCardVariants>;
 
-export const ProjectCard = <C extends ElementType = 'article'>({
+export const ProjectCard = <C extends ElementType = 'div'>({
   as,
   variant = 'primary',
   layout = 'featured',
   children,
   ...rest
 }: TProjectCardProps<C>) => {
-  const Component: ElementType = as ?? 'article';
-  const variants = useMemo(() => ({ variant, layout }), [variant, layout]);
+  const Component: ElementType = as ?? 'div';
+  const variants = { variant, layout };
   const classNames = projectCardVariants(variants);
 
   return (
@@ -57,7 +48,7 @@ export const ProjectCard = <C extends ElementType = 'article'>({
         isInteractive={true}
         isFullBleed={true}
       >
-        <div className={classNames.root}>{children}</div>
+        <article className={classNames.root}>{children}</article>
       </Card>
     </ProjectCardProvider>
   );

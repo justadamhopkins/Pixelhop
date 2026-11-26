@@ -1,10 +1,7 @@
-'use client';
-
 import { Card } from '@atoms/Card';
 import { Tag } from '@atoms/Tag';
 import { type TPolymorphicProps } from '@typings/polymorphic';
-import { createContext } from '@utilities/createContext';
-import { type ElementType, useMemo } from 'react';
+import { type ElementType } from 'react';
 
 import { Cta } from './components/Cta';
 import { Header } from './components/Header';
@@ -15,27 +12,19 @@ import {
   type TServiceCardVariants,
   serviceCardVariants,
 } from './ServiceCard.variants';
+import { ServiceCardProvider } from './ServiceCardProvider';
 
-type TServiceCardContext = {
-  variants: Required<Omit<TServiceCardVariants, 'isDecorative'>>;
-};
-
-const [ServiceCardProvider, useServiceCardContext] =
-  createContext<TServiceCardContext>('ServiceCard');
-
-export { useServiceCardContext };
-
-export type TServiceCardProps<C extends ElementType = 'article'> =
+export type TServiceCardProps<C extends ElementType = 'div'> =
   TPolymorphicProps<C, TServiceCardVariants>;
 
-export const ServiceCard = <C extends ElementType = 'article'>({
+export const ServiceCard = <C extends ElementType = 'div'>({
   as,
   variant = 'primary',
   children,
   ...rest
 }: TServiceCardProps<C>) => {
-  const Component: ElementType = as ?? 'article';
-  const variants = useMemo(() => ({ variant }), [variant]);
+  const Component: ElementType = as ?? 'div';
+  const variants = { variant };
   const classNames = serviceCardVariants(variants);
 
   return (
@@ -46,7 +35,7 @@ export const ServiceCard = <C extends ElementType = 'article'>({
         size="md"
         isInteractive={true}
       >
-        <div className={classNames.body}>{children}</div>
+        <article className={classNames.body}>{children}</article>
       </Card>
     </ServiceCardProvider>
   );

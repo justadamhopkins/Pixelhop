@@ -4,8 +4,8 @@ import { Icon } from '@atoms/Icon';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
-import { useServiceCardContext } from '../../ServiceCard';
 import { serviceCardVariants } from '../../ServiceCard.variants';
+import { useServiceCardContext } from '../../ServiceCardProvider';
 
 export type TServiceCardCtaProps<C extends ElementType = 'span'> =
   TPolymorphicProps<C, object>;

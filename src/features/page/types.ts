@@ -1,0 +1,26 @@
+import { type TContactModuleData } from '@features/marketing/modules/ContactModule';
+import { type THeroModuleData } from '@features/marketing/modules/HeroModule';
+import { type TWhyPixelhopModuleData } from '@features/marketing/modules/WhyPixelhopModule';
+import { type THowWeWorkModuleData } from '@features/services/modules/HowWeWorkModule';
+import { type TServicesModuleData } from '@features/services/modules/ServicesModule';
+import { type TTestimonialsModuleData } from '@features/testimonials/modules/TestimonialsModule';
+import { type TFeaturedWorkModuleData } from '@features/work/modules/FeaturedWorkModule';
+
+export type TModuleBase = {
+  _key: string;
+  /** Rendered as the section id. */
+  anchorId?: string;
+};
+
+export type TModule =
+  | THeroModuleData
+  | TWhyPixelhopModuleData
+  | TServicesModuleData
+  | TFeaturedWorkModuleData
+  | THowWeWorkModuleData
+  | TTestimonialsModuleData
+  | TContactModuleData;
+
+export type TPageDefinition = {
+  modules: TModule[];
+};

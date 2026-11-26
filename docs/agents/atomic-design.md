@@ -8,7 +8,7 @@ Components live in `src/components/_atoms`, `_molecules`, `_organisms`, `_templa
 - Molecule: a few atoms working together as one unit with one job. Search field (label + input + button), card meta.
 - Organism: a distinct section of the UI built from molecules, atoms or other organisms. Header, footer, product grid.
 - Template: places organisms in a layout. Defines content structure, not final content.
-- Page: a template with real content. Lives in `src/app`, not `src/components`.
+- Page: a template with real content. Lives in `src/app`, not `src/components`. A page is route → template → page definition: the route passes a definition from `src/features/page/definitions` to the template, which renders it through `ModuleRenderer`. See [Features](features.md).
 
 ## Rules
 
@@ -18,7 +18,7 @@ Components live in `src/components/_atoms`, `_molecules`, `_organisms`, `_templa
 - Components never accept `className`. `TPolymorphicProps` already drops it; non-polymorphic props wrap native props in `TWithoutClassName<…>` (`@typings/utils`). Don't hand-write `className?: never`.
 - Type `children` and other native props with React's prop types: `extends TWithoutClassName<ComponentPropsWithoutRef<'span'>>` (from `@typings/utils`) and spread `...rest` onto the element, or `PropsWithChildren` to require children. Never hand-write `children: ReactNode`.
 - Name variant options from the fixed list in [Variant naming](#variant-naming). Never invent a name.
-- Import only from the same level or lower. Atoms import no components. Exception: `SiteLogo` imports `Logo` (agreed 2026-11-15). Non-visual utilities in `src/components/utilities` (`@utilities/*`, e.g. `ListRenderer`) render no markup of their own, except `VisuallyHidden` (screen-reader-only text), so any level may import them. Molecules import atoms. Organisms import molecules, atoms or organisms.
+- Import only from the same level or lower. Atoms import no components. Exception: `SiteLogo` imports `Logo` (agreed 2026-11-15). Non-visual utilities in `src/components/utilities` (`@utilities/*`, e.g. `ListRenderer`) render no markup of their own, except `VisuallyHidden` (screen-reader-only text), so any level may import them. Molecules import atoms. Organisms import molecules, atoms or organisms. Exception: templates may import `@features/page` (`ModuleRenderer`, page types) to render page definitions (agreed 2026-11-25).
 - One job per molecule. If it does two things, split it.
 - Atoms and molecules take content as props, never hard-coded copy or data fetching. Organisms and templates may fetch data.
 - Organisms take their section header as `children`, composed by the caller from the `SectionLayout` parts (`SectionLayout.Header`, `HeadingGroup`, `Eyebrow`, `Title`, `Intro`, plus any action as a plain child of `Header`). Sections aren't labelled with `aria-labelledby` by default; pass `aria-label` on the rare section that should be a landmark. Hero and CallToAction build their own heading.
