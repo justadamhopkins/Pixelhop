@@ -1,6 +1,6 @@
 import { type MODULE_TYPE } from '@features/page/constants';
-import { type IModuleBase } from '@features/page/types';
-import { Action, type IActionData } from '@features/shared/components/Action';
+import { type TModuleBase } from '@features/page/types';
+import { Action, type TAction } from '@features/shared/components/Action';
 import { HighlightTitle } from '@features/shared/components/HighlightTitle';
 import { type ITileGridItem } from '@molecules/TileGrid';
 import { Hero } from '@organisms/Hero';
@@ -12,18 +12,24 @@ const tileVariantMap = [
   'secondary',
 ] as const satisfies NonNullable<ITileGridItem['variant']>[];
 
-export interface IHeroModuleData extends IModuleBase {
+export type THeroTile = {
+  number: string;
+  title: string;
+  href: string;
+};
+
+export type THeroModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.HERO;
   label: string;
   title: string;
   highlight?: string;
   intro: string;
-  primaryAction: IActionData;
-  secondaryAction?: IActionData;
-  tiles: { number: string; title: string; href: string }[];
-}
+  primaryAction: TAction;
+  secondaryAction?: TAction;
+  tiles: THeroTile[];
+};
 
-const adaptTiles = (tiles: IHeroModuleData['tiles']): ITileGridItem[] =>
+const adaptTiles = (tiles: THeroTile[]): ITileGridItem[] =>
   tiles.map((tile, index) => ({
     number: tile.number,
     title: tile.title,
@@ -40,7 +46,7 @@ export const HeroModule = ({
   primaryAction,
   secondaryAction,
   tiles,
-}: IHeroModuleData) => (
+}: THeroModuleData) => (
   <Hero
     id={anchorId}
     label={label}

@@ -1,6 +1,6 @@
 import { Sticker } from '@atoms/Sticker';
 import { type MODULE_TYPE } from '@features/page/constants';
-import { type IModuleBase } from '@features/page/types';
+import { type TModuleBase } from '@features/page/types';
 import { SectionHeader } from '@features/shared/components/SectionHeader';
 import {
   ProcessStepList,
@@ -12,17 +12,21 @@ const stepVariantMap = {
   true: 'accentYellow',
 } as const satisfies Record<`${boolean}`, TProcessStepListItem['variant']>;
 
-export interface IHowWeWorkModuleData extends IModuleBase {
+export type TProcessStep = {
+  number: string;
+  title: string;
+  text: string;
+};
+
+export type THowWeWorkModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.HOW_WE_WORK;
   eyebrow: string;
   title: string;
   note?: string;
-  steps: { number: string; title: string; text: string }[];
-}
+  steps: TProcessStep[];
+};
 
-const adaptSteps = (
-  steps: IHowWeWorkModuleData['steps'],
-): TProcessStepListItem[] =>
+const adaptSteps = (steps: TProcessStep[]): TProcessStepListItem[] =>
   steps.map((step, index) => {
     const isLast = index === steps.length - 1;
 
@@ -40,7 +44,7 @@ export const HowWeWorkModule = ({
   title,
   note,
   steps,
-}: IHowWeWorkModuleData) => (
+}: THowWeWorkModuleData) => (
   <ProcessStepList
     id={anchorId}
     items={adaptSteps(steps)}

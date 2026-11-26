@@ -1,1 +1,5 @@
-export { ContactModule, type IContactModuleData } from './ContactModule';
+export {
+  ContactModule,
+  type TContactModuleData,
+  type TEmailLink,
+} from './ContactModule';

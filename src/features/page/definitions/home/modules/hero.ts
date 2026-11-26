@@ -1,7 +1,7 @@
-import { type IHeroModuleData } from '@features/marketing/modules/HeroModule';
+import { type THeroModuleData } from '@features/marketing/modules/HeroModule';
 import { MODULE_TYPE } from '@features/page/constants';
 
-export const createHeroModule = (): IHeroModuleData => ({
+export const createHeroModule = (): THeroModuleData => ({
   type: MODULE_TYPE.HERO,
   _key: 'hero',
   label: 'AI-native web studio',

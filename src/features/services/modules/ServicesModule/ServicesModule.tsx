@@ -1,28 +1,30 @@
 import { Icon } from '@atoms/Icon';
 import { TextLink } from '@atoms/TextLink';
 import { type MODULE_TYPE } from '@features/page/constants';
-import { type IModuleBase } from '@features/page/types';
-import { type IActionData } from '@features/shared/components/Action';
+import { type TModuleBase } from '@features/page/types';
+import { type TAction } from '@features/shared/components/Action';
 import { SectionHeader } from '@features/shared/components/SectionHeader';
 import { ServiceGrid } from '@organisms/ServiceGrid';
 import Link from 'next/link';
 
 import { ServiceItem } from './components/ServiceItem';
 
-export interface IServicesModuleData extends IModuleBase {
+export type TService = {
+  number: string;
+  tag: string;
+  title: string;
+  text: string;
+  href: string;
+  ctaLabel: string;
+};
+
+export type TServicesModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.SERVICES;
   eyebrow: string;
   title: string;
-  action: IActionData;
-  services: {
-    number: string;
-    tag: string;
-    title: string;
-    text: string;
-    href: string;
-    ctaLabel: string;
-  }[];
-}
+  action: TAction;
+  services: TService[];
+};
 
 export const ServicesModule = ({
   anchorId,
@@ -30,7 +32,7 @@ export const ServicesModule = ({
   title,
   action,
   services,
-}: IServicesModuleData) => (
+}: TServicesModuleData) => (
   <ServiceGrid
     id={anchorId}
     items={services}

@@ -1,19 +1,24 @@
 import { TextLink } from '@atoms/TextLink';
 import { type MODULE_TYPE } from '@features/page/constants';
-import { type IModuleBase } from '@features/page/types';
-import { Action, type IActionData } from '@features/shared/components/Action';
+import { type TModuleBase } from '@features/page/types';
+import { Action, type TAction } from '@features/shared/components/Action';
 import { HighlightTitle } from '@features/shared/components/HighlightTitle';
 import { CallToAction } from '@organisms/CallToAction';
 
-export interface IContactModuleData extends IModuleBase {
+export type TEmailLink = {
+  label: string;
+  address: string;
+};
+
+export type TContactModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.CONTACT;
   eyebrow: string;
   title: string;
   highlight?: string;
   intro: string;
-  action: IActionData;
-  email: { label: string; address: string };
-}
+  action: TAction;
+  email: TEmailLink;
+};
 
 export const ContactModule = ({
   anchorId,
@@ -23,7 +28,7 @@ export const ContactModule = ({
   intro,
   action,
   email,
-}: IContactModuleData) => (
+}: TContactModuleData) => (
   <CallToAction
     id={anchorId}
     eyebrow={eyebrow}

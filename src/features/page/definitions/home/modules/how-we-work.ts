@@ -1,7 +1,7 @@
 import { MODULE_TYPE } from '@features/page/constants';
-import { type IHowWeWorkModuleData } from '@features/services/modules/HowWeWorkModule';
+import { type THowWeWorkModuleData } from '@features/services/modules/HowWeWorkModule';
 
-export const createHowWeWorkModule = (): IHowWeWorkModuleData => ({
+export const createHowWeWorkModule = (): THowWeWorkModuleData => ({
   type: MODULE_TYPE.HOW_WE_WORK,
   _key: 'how-we-work',
   eyebrow: '04 How we work',

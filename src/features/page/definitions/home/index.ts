@@ -1,4 +1,4 @@
-import { type IPageDefinition } from '@features/page/types';
+import { type TPageDefinition } from '@features/page/types';
 
 import { createContactModule } from './modules/contact';
 import { createFeaturedWorkModule } from './modules/featured-work';
@@ -8,7 +8,7 @@ import { createServicesModule } from './modules/services';
 import { createTestimonialsModule } from './modules/testimonials';
 import { createWhyPixelhopModule } from './modules/why-pixelhop';
 
-export const HOME_PAGE: IPageDefinition = {
+export const HOME_PAGE: TPageDefinition = {
   modules: [
     createHeroModule(),
     createWhyPixelhopModule(),

@@ -1,4 +1,6 @@
 export {
   FeaturedWorkModule,
-  type IFeaturedWorkModuleData,
+  type TFeaturedWorkModuleData,
+  type TProject,
+  type TProjectImage,
 } from './FeaturedWorkModule';

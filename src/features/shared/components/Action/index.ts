@@ -1,1 +1,1 @@
-export { Action, type IActionData, type IActionProps } from './Action';
+export { Action, type TAction, type IActionProps } from './Action';

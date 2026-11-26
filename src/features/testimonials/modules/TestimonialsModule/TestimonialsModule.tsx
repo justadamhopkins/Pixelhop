@@ -1,27 +1,29 @@
 import { type MODULE_TYPE } from '@features/page/constants';
-import { type IModuleBase } from '@features/page/types';
+import { type TModuleBase } from '@features/page/types';
 import { SectionHeader } from '@features/shared/components/SectionHeader';
 import { Testimonial } from '@molecules/Testimonial';
 import { QuoteBlock } from '@organisms/QuoteBlock';
 
-export interface ITestimonialsModuleData extends IModuleBase {
+export type TTestimonial = {
+  quote: string;
+  name: string;
+  business: string;
+  sticker?: string;
+};
+
+export type TTestimonialsModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.TESTIMONIALS;
   eyebrow: string;
   title: string;
-  testimonial: {
-    quote: string;
-    name: string;
-    business: string;
-    sticker?: string;
-  };
-}
+  testimonial: TTestimonial;
+};
 
 export const TestimonialsModule = ({
   anchorId,
   eyebrow,
   title,
   testimonial,
-}: ITestimonialsModuleData) => (
+}: TTestimonialsModuleData) => (
   <QuoteBlock
     id={anchorId}
     variant="accentPink"

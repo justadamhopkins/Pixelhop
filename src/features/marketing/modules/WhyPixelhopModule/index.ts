@@ -1,4 +1,5 @@
 export {
   WhyPixelhopModule,
-  type IWhyPixelhopModuleData,
+  type TReason,
+  type TWhyPixelhopModuleData,
 } from './WhyPixelhopModule';

@@ -1,7 +1,7 @@
 import { MODULE_TYPE } from '@features/page/constants';
-import { type IServicesModuleData } from '@features/services/modules/ServicesModule';
+import { type TServicesModuleData } from '@features/services/modules/ServicesModule';
 
-export const createServicesModule = (): IServicesModuleData => ({
+export const createServicesModule = (): TServicesModuleData => ({
   type: MODULE_TYPE.SERVICES,
   _key: 'services',
   eyebrow: '02 Services',

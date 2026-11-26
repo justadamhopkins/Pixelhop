@@ -1,7 +1,7 @@
-import { type IContactModuleData } from '@features/marketing/modules/ContactModule';
+import { type TContactModuleData } from '@features/marketing/modules/ContactModule';
 import { MODULE_TYPE } from '@features/page/constants';
 
-export const createContactModule = (): IContactModuleData => ({
+export const createContactModule = (): TContactModuleData => ({
   type: MODULE_TYPE.CONTACT,
   _key: 'contact',
   anchorId: 'contact',

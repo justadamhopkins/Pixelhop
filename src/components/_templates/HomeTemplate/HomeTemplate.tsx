@@ -1,9 +1,9 @@
 import { ModuleRenderer } from '@features/page/ModuleRenderer';
-import { type IPageDefinition } from '@features/page/types';
+import { type TPageDefinition } from '@features/page/types';
 import { ListRenderer } from '@utilities/ListRenderer';
 
 export interface IHomeTemplateProps {
-  pageData: IPageDefinition;
+  pageData: TPageDefinition;
 }
 
 export const HomeTemplate = ({ pageData }: IHomeTemplateProps) => (

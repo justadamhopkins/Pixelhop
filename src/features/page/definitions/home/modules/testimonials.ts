@@ -1,7 +1,7 @@
 import { MODULE_TYPE } from '@features/page/constants';
-import { type ITestimonialsModuleData } from '@features/testimonials/modules/TestimonialsModule';
+import { type TTestimonialsModuleData } from '@features/testimonials/modules/TestimonialsModule';
 
-export const createTestimonialsModule = (): ITestimonialsModuleData => ({
+export const createTestimonialsModule = (): TTestimonialsModuleData => ({
   type: MODULE_TYPE.TESTIMONIALS,
   _key: 'testimonials',
   eyebrow: '05 Testimonials',

@@ -19,7 +19,7 @@ src/app/page.tsx
 src/features/
   page/                          page machinery only
     constants.ts                 MODULE_TYPE, TModuleType
-    types.ts                     IModuleBase, TModule, IPageDefinition
+    types.ts                     TModuleBase, TModule, TPageDefinition
     ModuleRenderer/
     definitions/<page>/          index.ts (module order), modules/<module>.ts (factories)
   shared/components/             components used by more than one domain (Action, SectionHeader, HighlightTitle)
@@ -37,12 +37,13 @@ Domains today: `marketing`, `services`, `work`, `testimonials`. A module that re
 - Optional content renders nothing when absent.
 - Exactly one `h1` per page, from the Hero. Other module headings are `h2`; card and step titles are `h3`.
 - A module destructures its data and passes props to the organism by name. `ModuleRenderer` is the one place that spreads `{...module}`.
-- Mapping data to organism props (lists of tiles, reasons, steps) goes in an `adapt<Thing>` function above the component in the same file, typed from the data and organism types: `const adaptReasons = (reasons: IWhyPixelhopModuleData['reasons']): TReasonListItem[] => …`. The component body only renders.
+- Mapping data to organism props (lists of tiles, reasons, steps) goes in an `adapt<Thing>` function above the component in the same file, typed from the data and organism types: `const adaptReasons = (reasons: TReason[]): TReasonListItem[] => …`. The component body only renders.
+- Module data types are the client boundary: the shape a future query layer will emit. Write them as `type`, prefixed `T`, and never derive them from component or organism props. Give each list item or nested object its own named type above the module data type (`TProject`, `TService`, `TProjectImage`), named for what it is rather than suffixed `Item`, so the module type reads `projects: TProject[]`.
 - Link to real paths (`/work`, `/services`, `/contact`) even if the page isn't built yet.
 
 ## Add a module
 
-1. Write the data type `I<Name>ModuleData extends IModuleBase` in `<domain>/modules/<Name>Module/<Name>Module.tsx`, with `type: typeof MODULE_TYPE.<KEY>`, and export it from the folder's `index.ts` with the component.
+1. Write the data type `type T<Name>ModuleData = TModuleBase & { … }` in `<domain>/modules/<Name>Module/<Name>Module.tsx`, with `type: typeof MODULE_TYPE.<KEY>`, and export it from the folder's `index.ts` with the component.
 2. Add the key to `MODULE_TYPE` in `page/constants.ts`.
 3. Add the data type to the `TModule` union in `page/types.ts`.
 4. Add a `case` to `ModuleRenderer`. The `assertNever` default fails typecheck until you do.

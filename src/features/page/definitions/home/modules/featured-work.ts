@@ -1,7 +1,7 @@
 import { MODULE_TYPE } from '@features/page/constants';
-import { type IFeaturedWorkModuleData } from '@features/work/modules/FeaturedWorkModule';
+import { type TFeaturedWorkModuleData } from '@features/work/modules/FeaturedWorkModule';
 
-export const createFeaturedWorkModule = (): IFeaturedWorkModuleData => ({
+export const createFeaturedWorkModule = (): TFeaturedWorkModuleData => ({
   type: MODULE_TYPE.FEATURED_WORK,
   _key: 'featured-work',
   eyebrow: '03 Featured work',

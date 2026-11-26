@@ -1,4 +1,5 @@
 export {
   TestimonialsModule,
-  type ITestimonialsModuleData,
+  type TTestimonial,
+  type TTestimonialsModuleData,
 } from './TestimonialsModule';

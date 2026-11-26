@@ -1,1 +1,5 @@
-export { HowWeWorkModule, type IHowWeWorkModuleData } from './HowWeWorkModule';
+export {
+  HowWeWorkModule,
+  type THowWeWorkModuleData,
+  type TProcessStep,
+} from './HowWeWorkModule';

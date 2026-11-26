@@ -1,7 +1,7 @@
-import { type IWhyPixelhopModuleData } from '@features/marketing/modules/WhyPixelhopModule';
+import { type TWhyPixelhopModuleData } from '@features/marketing/modules/WhyPixelhopModule';
 import { MODULE_TYPE } from '@features/page/constants';
 
-export const createWhyPixelhopModule = (): IWhyPixelhopModuleData => ({
+export const createWhyPixelhopModule = (): TWhyPixelhopModuleData => ({
   type: MODULE_TYPE.WHY_PIXELHOP,
   _key: 'why-pixelhop',
   eyebrow: '01 Why Pixelhop',

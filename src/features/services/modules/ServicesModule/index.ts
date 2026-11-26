@@ -1,1 +1,5 @@
-export { ServicesModule, type IServicesModuleData } from './ServicesModule';
+export {
+  ServicesModule,
+  type TService,
+  type TServicesModuleData,
+} from './ServicesModule';
