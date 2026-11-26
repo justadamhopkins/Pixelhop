@@ -2,7 +2,7 @@ import { ProjectCard } from '@molecules/ProjectCard';
 import Image from 'next/image';
 import Link from 'next/link';
 
-export interface IProjectItemProps {
+export interface IProjectItem {
   tag: string;
   title: string;
   description: string;
@@ -25,7 +25,7 @@ export const ProjectItem = ({
   href,
   ctaLabel,
   imageSrc,
-}: IProjectItemProps) => {
+}: IProjectItem) => {
   const isSvg = imageSrc.endsWith('.svg');
 
   return (

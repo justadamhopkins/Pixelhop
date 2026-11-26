@@ -1,1 +1,1 @@
-export { ServiceItem, type IServiceItemProps } from './ServiceItem';
+export { ServiceItem, type IServiceItem } from './ServiceItem';

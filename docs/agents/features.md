@@ -38,6 +38,7 @@ Domains today: `marketing`, `services`, `work`, `testimonials`. A module that re
 - Exactly one `h1` per page, from the Hero. Other module headings are `h2`; card and step titles are `h3`.
 - A module destructures its data and passes props to the organism by name. `ModuleRenderer` is the one place that spreads `{...module}`.
 - Mapping data to organism props (lists of tiles, reasons, steps) goes in an `adapt<Thing>` function above the component in the same file, typed from the data and organism types: `const adaptReasons = (reasons: TReason[]): TReasonListItem[] => …`. The component body only renders.
+- Feature component props are `I<Name>` with no `Props` suffix (`IProjectItem`, `ISectionHeader`, `IAction`). The `Props` suffix belongs to the atomic layer (`IButtonProps`).
 - Module data types are the client boundary: the shape a future query layer will emit. Write them as `type`, prefixed `T`, and never derive them from component or organism props. Give each list item or nested object its own named type above the module data type (`TProject`, `TService`, `TProjectImage`), named for what it is rather than suffixed `Item`, so the module type reads `projects: TProject[]`.
 - Link to real paths (`/work`, `/services`, `/contact`) even if the page isn't built yet.
 

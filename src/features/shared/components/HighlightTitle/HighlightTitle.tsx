@@ -1,11 +1,11 @@
 import { Highlight } from '@atoms/Highlight';
 
-export interface IHighlightTitleProps {
+export interface IHighlightTitle {
   title: string;
   highlight?: string;
 }
 
-export const HighlightTitle = ({ title, highlight }: IHighlightTitleProps) => {
+export const HighlightTitle = ({ title, highlight }: IHighlightTitle) => {
   const hasHighlight = Boolean(highlight);
 
   return (

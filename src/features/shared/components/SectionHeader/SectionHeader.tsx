@@ -1,7 +1,7 @@
 import { SectionLayout } from '@organisms/SectionLayout';
 import { type ComponentPropsWithoutRef } from 'react';
 
-export interface ISectionHeaderProps extends Pick<
+export interface ISectionHeader extends Pick<
   ComponentPropsWithoutRef<'header'>,
   'children'
 > {
@@ -17,7 +17,7 @@ export const SectionHeader = ({
   intro,
   variant = 'primary',
   children,
-}: ISectionHeaderProps) => (
+}: ISectionHeader) => (
   <SectionLayout.Header>
     <SectionLayout.HeadingGroup>
       {eyebrow && (

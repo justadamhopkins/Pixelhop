@@ -10,11 +10,11 @@ import { assertNever } from 'ts-extras';
 import { MODULE_TYPE } from '../constants';
 import { type TModule } from '../types';
 
-export interface IModuleRendererProps {
+export interface IModuleRenderer {
   module: TModule;
 }
 
-export const ModuleRenderer = ({ module }: IModuleRendererProps) => {
+export const ModuleRenderer = ({ module }: IModuleRenderer) => {
   switch (module.type) {
     case MODULE_TYPE.HERO:
       return <HeroModule {...module} />;

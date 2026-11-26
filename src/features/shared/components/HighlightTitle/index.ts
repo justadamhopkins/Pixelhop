@@ -1,1 +1,1 @@
-export { HighlightTitle, type IHighlightTitleProps } from './HighlightTitle';
+export { HighlightTitle, type IHighlightTitle } from './HighlightTitle';

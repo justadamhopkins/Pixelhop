@@ -1,7 +1,7 @@
 import { ServiceCard } from '@molecules/ServiceCard';
 import Link from 'next/link';
 
-export interface IServiceItemProps {
+export interface IServiceItem {
   number: string;
   tag: string;
   title: string;
@@ -17,7 +17,7 @@ export const ServiceItem = ({
   text,
   href,
   ctaLabel,
-}: IServiceItemProps) => (
+}: IServiceItem) => (
   <ServiceCard
     as={Link}
     href={href}

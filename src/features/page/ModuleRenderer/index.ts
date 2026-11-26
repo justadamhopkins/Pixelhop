@@ -1,1 +1,1 @@
-export { ModuleRenderer, type IModuleRendererProps } from './ModuleRenderer';
+export { ModuleRenderer, type IModuleRenderer } from './ModuleRenderer';

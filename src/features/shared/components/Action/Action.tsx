@@ -7,7 +7,7 @@ export type TAction = {
   href: string;
 };
 
-export interface IActionProps {
+export interface IAction {
   action: TAction;
   variant?: TButtonVariants['variant'];
   size?: TButtonVariants['size'];
@@ -19,7 +19,7 @@ export const Action = ({
   variant,
   size,
   hasArrow = false,
-}: IActionProps) => (
+}: IAction) => (
   <Button
     as={Link}
     href={action.href}
