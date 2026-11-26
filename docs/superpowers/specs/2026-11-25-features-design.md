@@ -61,7 +61,7 @@ Known limit: `<ProjectCard.Cta as={Link}>` still needs a client caller, because 
 src/features/
   page/
     constants.ts                  MODULE_TYPE, TModuleType
-    types.ts                      IModuleBase, TModule union, IPageDefinition
+    types.ts                      TModuleBase, TModule union, TPageDefinition
     ModuleRenderer/               switch on module.type, assertNever default
     definitions/
       home/
@@ -69,7 +69,7 @@ src/features/
         modules/<module>.ts       create<Name>Module() factories
   shared/
     components/
-      Action/                     IActionData → Button or TextLink
+      Action/                     TAction → Button or TextLink
       SectionHeader/              eyebrow / title / intro / action → SectionLayout parts
   marketing/modules/   HeroModule, WhyPixelhopModule, ContactModule
   services/modules/    ServicesModule, HowWeWorkModule
@@ -83,16 +83,18 @@ Each module folder holds `<Name>Module.tsx` (data type `I<Name>ModuleData` and t
 
 ## Shared types
 
+Feature data types are the client boundary, the shape a future query layer will emit. They are `T`-prefixed `type` aliases, never derived from component or organism props, and each list item or nested object has its own named type (`TProject`, `TService`, `THeroTile`). See `docs/agents/features.md`.
+
 ```ts
 // features/page/types.ts
-export interface IModuleBase {
+export type TModuleBase = {
   _key: string;
   anchorId?: string; // rendered as the section id
-}
-export type TModule = IHeroModuleData | IWhyPixelhopModuleData | …;
-export interface IPageDefinition {
+};
+export type TModule = THeroModuleData | TWhyPixelhopModuleData | …;
+export type TPageDefinition = {
   modules: TModule[];
-}
+};
 ```
 
 `MODULE_TYPE` values: `HERO`, `WHY_PIXELHOP`, `SERVICES`, `FEATURED_WORK`, `HOW_WE_WORK`, `TESTIMONIALS`, `CONTACT`. `TModuleType = TValueOf<typeof MODULE_TYPE>`; add `TValueOf` to `src/types/utils.ts`.
@@ -101,10 +103,10 @@ Actions:
 
 ```ts
 // features/shared/components/Action
-interface IActionData {
+export type TAction = {
   label: string;
   href: string;
-}
+};
 ```
 
 Actions carry no variant or kind. Each module decides how to render them (Button, TextLink, which variant, which icon). `Action` is a small server helper only if two or more modules render actions the same way; otherwise the module renders `Button`/`TextLink` directly (builder's call).
@@ -115,15 +117,15 @@ Actions carry no variant or kind. Each module decides how to render them (Button
 
 Data fields are content only. "Module sets" lists what the module decides in code.
 
-| Module               | Organism          | Data                                                                                                                                                            | Module sets                                                                                                                                                         |
-| -------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `HeroModule`         | `Hero`            | `label`, `title`, `highlight?`, `intro`, `primaryAction`, `secondaryAction?`, `tiles: { number, title, href }[]`                                                | Primary Button with `arrow-right`, secondary Button `variant="secondary"`. Tile colours by position: `primary`, `accentBlue`, `accentPink`, `secondary`, repeating. |
-| `WhyPixelhopModule`  | `ReasonList`      | `eyebrow`, `title`, `reasons: { icon, title, text }[]`, where `icon` is a content key (`AI_NATIVE`, `FAST_TURNAROUND`, `DIRECT_TO_TEAM`, `ATTENTION_TO_DETAIL`) | Section `onPrimary`. A module-level map from icon key to `TReasonIcon`.                                                                                             |
-| `ServicesModule`     | `ServiceGrid`     | `eyebrow`, `title`, `action` (header link), `services: { number, tag, title, text, href, ctaLabel }[]`                                                          | Header TextLink with `arrow-right`. `ServiceCard as={Link}`, tag `accentGreen` `case="sentence"`.                                                                   |
-| `FeaturedWorkModule` | `ProjectList`     | `eyebrow`, `title`, `projects: { slug, tag, title, description, meta?, sticker?, href, ctaLabel, image: { src, alt, width, height } }[]`, `footerAction`        | Section `accentBlue`. `ProjectCard as={Link}` featured layout, tag `case="sentence"`. Footer TextLink with `arrow-right`.                                           |
-| `HowWeWorkModule`    | `ProcessStepList` | `eyebrow`, `title`, `note?` (the sticker text), `steps: { number, title, text }[]`                                                                              | Header Sticker `variant="primary"` `case="sentence"`. Last step `accentYellow`.                                                                                     |
-| `TestimonialsModule` | `QuoteBlock`      | `eyebrow`, `title`, `testimonial: { quote, name, business, sticker? }`                                                                                          | Section `accentPink`.                                                                                                                                               |
-| `ContactModule`      | `CallToAction`    | `eyebrow`, `title`, `highlight?`, `intro`, `action`, `email: { label, address }`                                                                                | Button `onInk` `xl` with `arrow-right`. "Prefer email?" line with a `mailto:` TextLink.                                                                             |
+| Module               | Organism          | Data                                                                                                                                                      | Module sets                                                                                                                                                         |
+| -------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `HeroModule`         | `Hero`            | `label`, `title`, `highlight?`, `intro`, `primaryAction`, `secondaryAction?`, `tiles: THeroTile[]`                                                        | Primary Button with `arrow-right`, secondary Button `variant="secondary"`. Tile colours by position: `primary`, `accentBlue`, `accentPink`, `secondary`, repeating. |
+| `WhyPixelhopModule`  | `ReasonList`      | `eyebrow`, `title`, `reasons: TReason[]`, where `TReason.icon` is a content key (`AI_NATIVE`, `FAST_TURNAROUND`, `DIRECT_TO_TEAM`, `ATTENTION_TO_DETAIL`) | Section `onPrimary`. A module-level map from icon key to `TReasonIcon`.                                                                                             |
+| `ServicesModule`     | `ServiceGrid`     | `eyebrow`, `title`, `action` (header link), `services: TService[]`                                                                                        | Header TextLink with `arrow-right`. `ServiceCard as={Link}`, tag `accentGreen` `case="sentence"`.                                                                   |
+| `FeaturedWorkModule` | `ProjectList`     | `eyebrow`, `title`, `projects: TProject[]` (`image: TProjectImage`), `footerAction`                                                                       | Section `accentBlue`. `ProjectCard as={Link}` featured layout, tag `case="sentence"`. Footer TextLink with `arrow-right`.                                           |
+| `HowWeWorkModule`    | `ProcessStepList` | `eyebrow`, `title`, `note?` (the sticker text), `steps: TProcessStep[]`                                                                                   | Header Sticker `variant="primary"` `case="sentence"`. Last step `accentYellow`.                                                                                     |
+| `TestimonialsModule` | `QuoteBlock`      | `eyebrow`, `title`, `testimonial: TTestimonial`                                                                                                           | Section `accentPink`.                                                                                                                                               |
+| `ContactModule`      | `CallToAction`    | `eyebrow`, `title`, `highlight?`, `intro`, `action`, `email: TEmailLink`                                                                                  | Button `onInk` `xl` with `arrow-right`. "Prefer email?" line with a `mailto:` TextLink.                                                                             |
 
 Every module passes `id={anchorId}` to its organism.
 
@@ -132,7 +134,7 @@ Every module passes `id={anchorId}` to its organism.
 `features/page/definitions/home/index.ts`:
 
 ```ts
-export const HOME_PAGE: IPageDefinition = {
+export const HOME_PAGE: TPageDefinition = {
   modules: [
     createHeroModule(),
     createWhyPixelhopModule(),
@@ -161,7 +163,7 @@ The project image is a placeholder: copy `src/app/foundations/placeholder.svg` t
 
 ## Template and route
 
-- `src/components/_templates/HomeTemplate/HomeTemplate.tsx`: takes `pageData: IPageDefinition` and renders `ListRenderer` over `pageData.modules` with `getId` = `_key` and `ModuleRenderer` per item, as Speech Hoppy does. Templates import `@features/page` for this; record it as an agreed exception in the atomic design import rules.
+- `src/components/_templates/HomeTemplate/HomeTemplate.tsx`: takes `pageData: TPageDefinition` and renders `ListRenderer` over `pageData.modules` with `getId` = `_key` and `ModuleRenderer` per item, as Speech Hoppy does. Templates import `@features/page` for this; record it as an agreed exception in the atomic design import rules.
 - `src/app/page.tsx`: `<HomeTemplate pageData={HOME_PAGE} />`. Replaces the current placeholder page. Add page `metadata` (title and description) using the hero copy.
 
 ## Card provider split
