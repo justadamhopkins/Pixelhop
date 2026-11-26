@@ -2,7 +2,7 @@ import { type MODULE_TYPE } from '@features/page/constants';
 import { type IModuleBase } from '@features/page/types';
 import { SectionHeader } from '@features/shared/components/SectionHeader';
 import { type TReasonIcon } from '@molecules/ReasonItem';
-import { ReasonList } from '@organisms/ReasonList';
+import { ReasonList, type TReasonListItem } from '@organisms/ReasonList';
 
 type TReasonIconKey =
   'AI_NATIVE' | 'FAST_TURNAROUND' | 'DIRECT_TO_TEAM' | 'ATTENTION_TO_DETAIL';
@@ -21,28 +21,29 @@ export interface IWhyPixelhopModuleData extends IModuleBase {
   reasons: { icon: TReasonIconKey; title: string; text: string }[];
 }
 
-export const WhyPixelhopModule = ({
-  anchorId,
-  eyebrow,
-  title,
-  reasons,
-}: IWhyPixelhopModuleData) => {
-  const items = reasons.map(reason => ({
+const adaptReasons = (
+  reasons: IWhyPixelhopModuleData['reasons'],
+): TReasonListItem[] =>
+  reasons.map(reason => ({
     icon: reasonIconMap[reason.icon],
     title: reason.title,
     children: reason.text,
   }));
 
-  return (
-    <ReasonList
-      id={anchorId}
-      variant="onPrimary"
-      items={items}
-    >
-      <SectionHeader
-        eyebrow={eyebrow}
-        title={title}
-      />
-    </ReasonList>
-  );
-};
+export const WhyPixelhopModule = ({
+  anchorId,
+  eyebrow,
+  title,
+  reasons,
+}: IWhyPixelhopModuleData) => (
+  <ReasonList
+    id={anchorId}
+    variant="onPrimary"
+    items={adaptReasons(reasons)}
+  >
+    <SectionHeader
+      eyebrow={eyebrow}
+      title={title}
+    />
+  </ReasonList>
+);

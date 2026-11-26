@@ -20,14 +20,10 @@ export interface IHowWeWorkModuleData extends IModuleBase {
   steps: { number: string; title: string; text: string }[];
 }
 
-export const HowWeWorkModule = ({
-  anchorId,
-  eyebrow,
-  title,
-  note,
-  steps,
-}: IHowWeWorkModuleData) => {
-  const items = steps.map((step, index) => {
+const adaptSteps = (
+  steps: IHowWeWorkModuleData['steps'],
+): TProcessStepListItem[] =>
+  steps.map((step, index) => {
     const isLast = index === steps.length - 1;
 
     return {
@@ -38,24 +34,29 @@ export const HowWeWorkModule = ({
     };
   });
 
-  return (
-    <ProcessStepList
-      id={anchorId}
-      items={items}
+export const HowWeWorkModule = ({
+  anchorId,
+  eyebrow,
+  title,
+  note,
+  steps,
+}: IHowWeWorkModuleData) => (
+  <ProcessStepList
+    id={anchorId}
+    items={adaptSteps(steps)}
+  >
+    <SectionHeader
+      eyebrow={eyebrow}
+      title={title}
     >
-      <SectionHeader
-        eyebrow={eyebrow}
-        title={title}
-      >
-        {note && (
-          <Sticker
-            variant="primary"
-            case="sentence"
-          >
-            {note}
-          </Sticker>
-        )}
-      </SectionHeader>
-    </ProcessStepList>
-  );
-};
+      {note && (
+        <Sticker
+          variant="primary"
+          case="sentence"
+        >
+          {note}
+        </Sticker>
+      )}
+    </SectionHeader>
+  </ProcessStepList>
+);

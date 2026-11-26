@@ -37,6 +37,7 @@ Domains today: `marketing`, `services`, `work`, `testimonials`. A module that re
 - Optional content renders nothing when absent.
 - Exactly one `h1` per page, from the Hero. Other module headings are `h2`; card and step titles are `h3`.
 - A module destructures its data and passes props to the organism by name. `ModuleRenderer` is the one place that spreads `{...module}`.
+- Mapping data to organism props (lists of tiles, reasons, steps) goes in an `adapt<Thing>` function above the component in the same file, typed from the data and organism types: `const adaptReasons = (reasons: IWhyPixelhopModuleData['reasons']): TReasonListItem[] => …`. The component body only renders.
 - Link to real paths (`/work`, `/services`, `/contact`) even if the page isn't built yet.
 
 ## Add a module

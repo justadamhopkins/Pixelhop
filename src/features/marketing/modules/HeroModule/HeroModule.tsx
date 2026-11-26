@@ -23,6 +23,14 @@ export interface IHeroModuleData extends IModuleBase {
   tiles: { number: string; title: string; href: string }[];
 }
 
+const adaptTiles = (tiles: IHeroModuleData['tiles']): ITileGridItem[] =>
+  tiles.map((tile, index) => ({
+    number: tile.number,
+    title: tile.title,
+    href: tile.href,
+    variant: tileVariantMap[index % tileVariantMap.length],
+  }));
+
 export const HeroModule = ({
   anchorId,
   label,
@@ -32,37 +40,28 @@ export const HeroModule = ({
   primaryAction,
   secondaryAction,
   tiles,
-}: IHeroModuleData) => {
-  const tileItems = tiles.map((tile, index) => ({
-    number: tile.number,
-    title: tile.title,
-    href: tile.href,
-    variant: tileVariantMap[index % tileVariantMap.length],
-  }));
-
-  return (
-    <Hero
-      id={anchorId}
-      label={label}
-      title={
-        <HighlightTitle
-          title={title}
-          highlight={highlight}
-        />
-      }
-      intro={intro}
-      tiles={tileItems}
-    >
-      <Action
-        action={primaryAction}
-        hasArrow={true}
+}: IHeroModuleData) => (
+  <Hero
+    id={anchorId}
+    label={label}
+    title={
+      <HighlightTitle
+        title={title}
+        highlight={highlight}
       />
-      {secondaryAction && (
-        <Action
-          action={secondaryAction}
-          variant="secondary"
-        />
-      )}
-    </Hero>
-  );
-};
+    }
+    intro={intro}
+    tiles={adaptTiles(tiles)}
+  >
+    <Action
+      action={primaryAction}
+      hasArrow={true}
+    />
+    {secondaryAction && (
+      <Action
+        action={secondaryAction}
+        variant="secondary"
+      />
+    )}
+  </Hero>
+);
