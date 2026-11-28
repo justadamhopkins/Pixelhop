@@ -66,7 +66,7 @@ All colours are theme tokens: Paper `surface`, Ink `ink`, yellow `primary`.
 - Panel: fixed to the right, full height, 80% wide, `bg-surface`, `border-l-4 border-ink`, a hard shadow of -10px 0 0 Ink (add a `shadow-panel` theme token or use an arbitrary value; builder's call). It's a flex column and scrolls if it's too tall. It slides in from the right and the backdrop fades.
 - Panel header: min height 80px, `border-b-4 border-ink`, padding 0 16px 0 20px, row with space between. Full `SiteLogo` and a close `IconButton` `primary`, icon `close`, label "Close menu".
 - Links: `NavList` `lg` "Main". It already does capitals, 3px dividers and the trailing arrow.
-- Footer: pushed to the bottom by giving the nav `flex-1` (not `mt-auto` on the footer, which would be external spacing), padding 32px 20px 28px, a column with gap 12px. The "Get in touch" `Button` `lg` (6px shadow), aligned to the start, not full width. No email (Adam, 2026-11-28).
+- Footer: sits directly below the last nav item (Adam, 2026-11-28), padding 32px 20px 28px, a column with gap 12px. A full-width "Get in touch" `Button` `lg` (6px shadow). No email.
 - A visually hidden `Dialog.Title` "Menu".
 - Only the links go in the `nav`, as the molecules spec says. The design wraps the whole panel in one, and we drop that.
 

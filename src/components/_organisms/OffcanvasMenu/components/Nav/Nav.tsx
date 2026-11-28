@@ -6,5 +6,5 @@ export type TOffcanvasMenuNavProps = TWithoutClassName<
 >;
 
 export const Nav = ({ children }: TOffcanvasMenuNavProps) => (
-  <div className="flex-1">{children}</div>
+  <div>{children}</div>
 );

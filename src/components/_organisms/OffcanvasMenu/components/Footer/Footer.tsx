@@ -6,7 +6,5 @@ export type TOffcanvasMenuFooterProps = TWithoutClassName<
 >;
 
 export const Footer = ({ children }: TOffcanvasMenuFooterProps) => (
-  <div className="flex flex-col items-start gap-3 px-5 pt-8 pb-7">
-    {children}
-  </div>
+  <div className="flex flex-col gap-3 px-5 pt-8 pb-7">{children}</div>
 );
