@@ -57,7 +57,7 @@ All colours are theme tokens: Paper `surface`, Ink `ink`, yellow `primary`.
 **Header.** Sticky at the top, `bg-surface`, `border-b-4 border-ink`. The content sits in `Container` and is a row with space between, vertical padding 14px, gap 16px.
 
 - Left: `SiteLogo`. `layout` `full` from `lg` up, `mark` below.
-- Right, gap about 12–32px: the `NavList` `md` "Main" (desktop only), the "Get in touch" `Button` (always), and the menu `IconButton` `secondary`, icon `menu`, 48px (below `md` only).
+- Right, gap about 12–32px: the `NavList` `md` "Main" (desktop only), the "Get in touch" `Button` (from `md` up; below that it lives only in the menu, Adam 2026-11-28), and the menu `IconButton` `secondary`, icon `menu`, 48px (below `md` only).
 - The header button has a 4px shadow and 9px vertical padding. `Button` has no size with `shadow-sm` today (`md` and `lg` use `shadow-md`). Add a `sm` size: `py-2.25`, horizontal padding about `px-3.5`–`px-5`, `type-body`, `shadow-sm`.
 
 **Menu.** Opens below `md` only.
@@ -113,7 +113,7 @@ All colours are theme tokens: Paper `surface`, Ink `ink`, yellow `primary`.
 ### Features (new): `src/features/navigation/`
 
 - `types.ts`: `TNavigationLink = { label: string; href: string }`, `TNavigation = { links: TNavigationLink[]; action: TNavigationLink; email: string }`.
-- `definitions/main.ts`: `MAIN_NAVIGATION`. Links: Work `/work`, Services `/services`, About `/about`, Contact `/contact`. Action: "Get in touch" → `/contact` (my call: the design points the header button at `#enquiry` and the menu button at `/contact`. `/contact` works on every page and matches the hero and contact definitions). Email: `hello@pixelhop.example` from the design; Adam should swap in the real address.
+- `definitions/main.ts`: `MAIN_NAVIGATION`. Links: Work `/work`, Services `/services`, About `/about`. No Contact link: the "Get in touch" action already goes to `/contact` (Adam, 2026-11-28). Action: "Get in touch" → `/contact` (my call: the design points the header button at `#enquiry` and the menu button at `/contact`. `/contact` works on every page and matches the hero and contact definitions). Email: `hello@pixelhop.example` from the design; Adam should swap in the real address.
 - `components/SiteHeader/SiteHeader.tsx`: server component. Renders `SiteHeaderOrganism`, then `SiteLogo` (label "Pixelhop home"; full layout wrapped in `hidden lg:flex`, mark in `lg:hidden`), the desktop `NavList` `md` in `hidden md:block`, the `Button` `sm` `as={Link}`, and `<OffcanvasMenu navigation={navigation} />`. It turns `links` into `NavList` items in a `transformLinks(links, pathname?)` function. It's a server component and doesn't know the path, so it doesn't set `isCurrent` (see "Left to the builder").
 - `components/OffcanvasMenu/OffcanvasMenu.tsx`: `'use client'`. Uses `useOffcanvasMenu()`. Renders `OffcanvasMenuOrganism` with the trigger (`IconButton` `secondary` `menu`, label "Open menu", in `lg:hidden`) and the panel (header with the full `SiteLogo`, `NavList` `lg`, footer with `Button` `lg` and the email `TextLink` `mailto:`). Sets `isCurrent` from `usePathname()`.
 - `components/OffcanvasMenu/hooks/useOffcanvasMenu`: `useState(false)`. Closes when `usePathname()` changes. Links don't close it themselves: tapping the current page's link leaves it open (Adam's decision, 2026-11-28). Closes when `matchMedia('(min-width: 64rem)')` matches. Returns `{ open, setOpen }`.

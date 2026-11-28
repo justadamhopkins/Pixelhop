@@ -39,13 +39,15 @@ export const SiteHeader = ({ navigation }: ISiteHeader) => {
             items={transformLinks(links)}
           />
         </div>
-        <Button
-          as={Link}
-          href={action.href}
-          size="sm"
-        >
-          {action.label}
-        </Button>
+        <div className="hidden md:flex">
+          <Button
+            as={Link}
+            href={action.href}
+            size="sm"
+          >
+            {action.label}
+          </Button>
+        </div>
         <OffcanvasMenu navigation={navigation} />
       </div>
     </SiteHeaderOrganism>
