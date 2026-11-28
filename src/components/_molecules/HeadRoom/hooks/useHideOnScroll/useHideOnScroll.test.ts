@@ -57,6 +57,17 @@ describe('useHideOnScroll', () => {
     expect(result.current.isHidden).toBe(true);
   });
 
+  it('ignores downward movement within the threshold while shown', () => {
+    const { result } = setup();
+
+    scrollTo(100);
+    scrollTo(200);
+    scrollTo(150);
+    scrollTo(155);
+
+    expect(result.current.isHidden).toBe(false);
+  });
+
   it('shows after scrolling up past the threshold', () => {
     const { result } = setup();
 
