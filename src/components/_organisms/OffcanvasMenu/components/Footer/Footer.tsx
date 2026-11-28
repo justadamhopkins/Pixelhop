@@ -1,12 +1,10 @@
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
-import { offcanvasMenuVariants } from '../../OffcanvasMenu.variants';
-
 export type TOffcanvasMenuFooterProps = TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'div'>, 'children'>
 >;
 
 export const Footer = ({ children }: TOffcanvasMenuFooterProps) => (
-  <div className={offcanvasMenuVariants().footer}>{children}</div>
+  <div className="flex flex-col gap-3 px-5 pt-8 pb-7">{children}</div>
 );

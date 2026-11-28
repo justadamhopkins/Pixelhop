@@ -5,7 +5,7 @@ import { IconButton } from '@molecules/IconButton';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
-import { offcanvasMenuVariants } from '../../OffcanvasMenu.variants';
+import { offcanvasMenuHeaderVariants } from '../../OffcanvasMenu.variants';
 
 export interface IOffcanvasMenuHeaderProps extends TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'div'>, 'children'>
@@ -13,21 +13,17 @@ export interface IOffcanvasMenuHeaderProps extends TWithoutClassName<
   closeLabel: string;
 }
 
-export const Header = ({ closeLabel, children }: IOffcanvasMenuHeaderProps) => {
-  const classNames = offcanvasMenuVariants();
-
-  return (
-    <div className={classNames.header}>
-      {children}
-      <Dialog.Close
-        render={
-          <IconButton
-            icon="close"
-            variant="primary"
-            label={closeLabel}
-          />
-        }
-      />
-    </div>
-  );
-};
+export const Header = ({ closeLabel, children }: IOffcanvasMenuHeaderProps) => (
+  <div className={offcanvasMenuHeaderVariants()}>
+    {children}
+    <Dialog.Close
+      render={
+        <IconButton
+          icon="close"
+          variant="primary"
+          label={closeLabel}
+        />
+      }
+    />
+  </div>
+);

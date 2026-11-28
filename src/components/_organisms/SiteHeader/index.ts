@@ -1,2 +1,1 @@
-export { SiteHeader, type ISiteHeaderProps } from './SiteHeader';
-export { type TSiteHeaderVariants } from './SiteHeader.variants';
+export { SiteHeader, type TSiteHeaderProps } from './SiteHeader';
