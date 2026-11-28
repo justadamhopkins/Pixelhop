@@ -6,5 +6,4 @@ export type TNavigationLink = {
 export type TNavigation = {
   links: TNavigationLink[];
   action: TNavigationLink;
-  email: string;
 };

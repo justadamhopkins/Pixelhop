@@ -12,7 +12,7 @@ The site needs its header: the main desktop menu and a mobile off-canvas menu. I
 
 - A sticky header that hides on scroll, on every page.
 - Desktop: logo, four flat links, a "Get in touch" button.
-- Mobile: logo mark, the same button, a menu button that opens a right-hand panel with the logo, a close button, the links, the button again and the email.
+- Mobile: full logo and a menu button that opens a right-hand panel with the logo, a close button, the links and the button.
 - Generic atoms, molecules and organisms with no content. Content lives in a `navigation` feature definition.
 
 ## Non-goals
@@ -56,7 +56,7 @@ All colours are theme tokens: Paper `surface`, Ink `ink`, yellow `primary`.
 
 **Header.** Sticky at the top, `bg-surface`, `border-b-4 border-ink`. The content sits in `Container` and is a row with space between, vertical padding 14px, gap 16px.
 
-- Left: `SiteLogo`. `layout` `full` from `lg` up, `mark` below.
+- Left: `SiteLogo` `layout` `full` at every width.
 - Right, gap about 12–32px: the `NavList` `md` "Main" (desktop only), the "Get in touch" `Button` (from `md` up; below that it lives only in the menu, Adam 2026-11-28), and the menu `IconButton` `secondary`, icon `menu`, 48px (below `md` only).
 - The header button has a 4px shadow and 9px vertical padding. `Button` has no size with `shadow-sm` today (`md` and `lg` use `shadow-md`). Add a `sm` size: `py-2.25`, horizontal padding about `px-3.5`–`px-5`, `type-body`, `shadow-sm`.
 
@@ -66,11 +66,11 @@ All colours are theme tokens: Paper `surface`, Ink `ink`, yellow `primary`.
 - Panel: fixed to the right, full height, 80% wide, `bg-surface`, `border-l-4 border-ink`, a hard shadow of -10px 0 0 Ink (add a `shadow-panel` theme token or use an arbitrary value; builder's call). It's a flex column and scrolls if it's too tall. It slides in from the right and the backdrop fades.
 - Panel header: min height 80px, `border-b-4 border-ink`, padding 0 16px 0 20px, row with space between. Full `SiteLogo` and a close `IconButton` `primary`, icon `close`, label "Close menu".
 - Links: `NavList` `lg` "Main". It already does capitals, 3px dividers and the trailing arrow.
-- Footer: pushed to the bottom by giving the nav `flex-1` (not `mt-auto` on the footer, which would be external spacing), padding 32px 20px 28px, a column with gap 12px. A full-width "Get in touch" `Button` `lg` (6px shadow, which matches the design), then the email as a `TextLink`.
+- Footer: pushed to the bottom by giving the nav `flex-1` (not `mt-auto` on the footer, which would be external spacing), padding 32px 20px 28px, a column with gap 12px. The "Get in touch" `Button` `lg` (6px shadow), aligned to the start, not full width. No email (Adam, 2026-11-28).
 - A visually hidden `Dialog.Title` "Menu".
 - Only the links go in the `nav`, as the molecules spec says. The design wraps the whole panel in one, and we drop that.
 
-**Breakpoint.** `md` (768px) for the nav and the menu button (Adam, 2026-11-28: few nav items). The logo stays the mark until `lg` (1024px), so four links, the button and the logo fit between 768 and 1024px.
+**Breakpoint.** `md` (768px) for the nav and the menu button (Adam, 2026-11-28: few nav items). The full logo shows at every width (Adam, 2026-11-28).
 
 ## Parts
 
@@ -112,10 +112,10 @@ All colours are theme tokens: Paper `surface`, Ink `ink`, yellow `primary`.
 
 ### Features (new): `src/features/navigation/`
 
-- `types.ts`: `TNavigationLink = { label: string; href: string }`, `TNavigation = { links: TNavigationLink[]; action: TNavigationLink; email: string }`.
-- `definitions/main.ts`: `MAIN_NAVIGATION`. Links: Work `/work`, Services `/services`, About `/about`. No Contact link: the "Get in touch" action already goes to `/contact` (Adam, 2026-11-28). Action: "Get in touch" → `/contact` (my call: the design points the header button at `#enquiry` and the menu button at `/contact`. `/contact` works on every page and matches the hero and contact definitions). Email: `hello@pixelhop.example` from the design; Adam should swap in the real address.
-- `components/SiteHeader/SiteHeader.tsx`: server component. Renders `SiteHeaderOrganism`, then `SiteLogo` (label "Pixelhop home"; full layout wrapped in `hidden lg:flex`, mark in `lg:hidden`), the desktop `NavList` `md` in `hidden md:block`, the `Button` `sm` `as={Link}`, and `<OffcanvasMenu navigation={navigation} />`. It turns `links` into `NavList` items in a `transformLinks(links, pathname?)` function. It's a server component and doesn't know the path, so it doesn't set `isCurrent` (see "Left to the builder").
-- `components/OffcanvasMenu/OffcanvasMenu.tsx`: `'use client'`. Uses `useOffcanvasMenu()`. Renders `OffcanvasMenuOrganism` with the trigger (`IconButton` `secondary` `menu`, label "Open menu", in `lg:hidden`) and the panel (header with the full `SiteLogo`, `NavList` `lg`, footer with `Button` `lg` and the email `TextLink` `mailto:`). Sets `isCurrent` from `usePathname()`.
+- `types.ts`: `TNavigationLink = { label: string; href: string }`, `TNavigation = { links: TNavigationLink[]; action: TNavigationLink }`.
+- `definitions/main.ts`: `MAIN_NAVIGATION`. Links: Work `/work`, Services `/services`, About `/about`. No Contact link: the "Get in touch" action already goes to `/contact` (Adam, 2026-11-28). Action: "Get in touch" → `/contact` (my call: the design points the header button at `#enquiry` and the menu button at `/contact`. `/contact` works on every page and matches the hero and contact definitions).
+- `components/SiteHeader/SiteHeader.tsx`: server component. Renders `SiteHeaderOrganism`, then `SiteLogo` (label "Pixelhop home", `layout` `full`), the desktop `NavList` `md` in `hidden md:block`, the `Button` `sm` `as={Link}`, and `<OffcanvasMenu navigation={navigation} />`. It turns `links` into `NavList` items in a `transformLinks(links, pathname?)` function. It's a server component and doesn't know the path, so it doesn't set `isCurrent` (see "Left to the builder").
+- `components/OffcanvasMenu/OffcanvasMenu.tsx`: `'use client'`. Uses `useOffcanvasMenu()`. Renders `OffcanvasMenuOrganism` with the trigger (`IconButton` `secondary` `menu`, label "Open menu", in `md:hidden`) and the panel (header with the full `SiteLogo`, `NavList` `lg`, footer with `Button` `lg`). Sets `isCurrent` from `usePathname()`.
 - `components/OffcanvasMenu/hooks/useOffcanvasMenu`: `useState(false)`. Closes when `usePathname()` changes. Links don't close it themselves: tapping the current page's link leaves it open (Adam's decision, 2026-11-28). Closes when `matchMedia('(min-width: 64rem)')` matches. Returns `{ open, setOpen }`.
 - `src/app/layout.tsx`: renders `<SiteHeader navigation={MAIN_NAVIGATION} />` after `SkipLink`, before `PageWrapper` (or inside it, before `main`, if `PageWrapper`'s layout needs that).
 - `docs/agents/features.md`: add a section on layout-level features in `<domain>/components/`, and the one allowed `'use client'` exception (`navigation/components/OffcanvasMenu`, for menu state) with the reason.

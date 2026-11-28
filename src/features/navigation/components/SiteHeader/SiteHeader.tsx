@@ -19,18 +19,10 @@ export const SiteHeader = ({ navigation }: ISiteHeader) => {
 
   return (
     <SiteHeaderOrganism>
-      <div className="hidden lg:flex">
-        <SiteLogo
-          label="Pixelhop home"
-          layout="full"
-        />
-      </div>
-      <div className="lg:hidden">
-        <SiteLogo
-          label="Pixelhop home"
-          layout="mark"
-        />
-      </div>
+      <SiteLogo
+        label="Pixelhop home"
+        layout="full"
+      />
       <div className="flex items-center gap-3 md:gap-6 lg:gap-8">
         <div className="hidden md:block">
           <NavList

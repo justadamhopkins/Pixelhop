@@ -2,7 +2,6 @@
 
 import { Button } from '@atoms/Button';
 import { SiteLogo } from '@atoms/SiteLogo';
-import { TextLink } from '@atoms/TextLink';
 import { IconButton } from '@molecules/IconButton';
 import { NavList, type INavListItem } from '@molecules/NavList';
 import { OffcanvasMenu as OffcanvasMenuOrganism } from '@organisms/OffcanvasMenu';
@@ -28,7 +27,7 @@ const transformLinks = (
   }));
 
 export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
-  const { links, action, email } = navigation;
+  const { links, action } = navigation;
   const pathname = usePathname();
   const { isOpen, setIsOpen } = useOffcanvasMenu();
 
@@ -70,7 +69,6 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
           >
             {action.label}
           </Button>
-          <TextLink href={`mailto:${email}`}>{email}</TextLink>
         </OffcanvasMenuOrganism.Footer>
       </OffcanvasMenuOrganism.Panel>
     </OffcanvasMenuOrganism>

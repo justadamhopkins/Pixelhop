@@ -7,5 +7,4 @@ export const MAIN_NAVIGATION: TNavigation = {
     { label: 'About', href: '/about' },
   ],
   action: { label: 'Get in touch', href: '/contact' },
-  email: 'hello@pixelhop.example',
 };
