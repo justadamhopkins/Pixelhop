@@ -116,7 +116,7 @@ All colours are theme tokens: Paper `surface`, Ink `ink`, yellow `primary`.
 - `definitions/main.ts`: `MAIN_NAVIGATION`. Links: Work `/work`, Services `/services`, About `/about`, Contact `/contact`. Action: "Start your project" → `/contact` (my call: the design points the header button at `#enquiry` and the menu button at `/contact`. `/contact` works on every page and matches the hero and contact definitions). Email: `hello@pixelhop.example` from the design; Adam should swap in the real address.
 - `components/SiteHeader/SiteHeader.tsx`: server component. Renders `SiteHeaderOrganism`, then `SiteLogo` (label "Pixelhop home"; full layout wrapped in `hidden lg:flex`, mark in `lg:hidden`), the desktop `NavList` `md` in `hidden lg:block`, the `Button` `sm` `as={Link}`, and `<OffcanvasMenu navigation={navigation} />`. It turns `links` into `NavList` items in a `transformLinks(links, pathname?)` function. It's a server component and doesn't know the path, so it doesn't set `isCurrent` (see "Left to the builder").
 - `components/OffcanvasMenu/OffcanvasMenu.tsx`: `'use client'`. Uses `useOffcanvasMenu()`. Renders `OffcanvasMenuOrganism` with the trigger (`IconButton` `secondary` `menu`, label "Open menu", in `lg:hidden`) and the panel (header with the full `SiteLogo`, `NavList` `lg`, footer with `Button` `lg` and the email `TextLink` `mailto:`). Sets `isCurrent` from `usePathname()`.
-- `components/OffcanvasMenu/hooks/useOffcanvasMenu`: `useState(false)`. Closes when `usePathname()` changes. Also returns a `close` that every link in the panel (nav links, button, email) calls `onClick`, because tapping a link to the current page doesn't change the path. Closes when `matchMedia('(min-width: 64rem)')` matches. Returns `{ open, setOpen }`.
+- `components/OffcanvasMenu/hooks/useOffcanvasMenu`: `useState(false)`. Closes when `usePathname()` changes. Links don't close it themselves: tapping the current page's link leaves it open (Adam's decision, 2026-11-28). Closes when `matchMedia('(min-width: 64rem)')` matches. Returns `{ open, setOpen }`.
 - `src/app/layout.tsx`: renders `<SiteHeader navigation={MAIN_NAVIGATION} />` after `SkipLink`, before `PageWrapper` (or inside it, before `main`, if `PageWrapper`'s layout needs that).
 - `docs/agents/features.md`: add a section on layout-level features in `<domain>/components/`, and the one allowed `'use client'` exception (`navigation/components/OffcanvasMenu`, for menu state) with the reason.
 
@@ -138,5 +138,5 @@ Storybook stories for `Dialog`, `HeadRoom` (in a tall scroll area), `SiteHeader`
 
 - The header hides on scroll down and shows on scroll up.
 - It stays shown while it has focus or the menu is open.
-- The menu opens, traps focus, and closes on Escape, the backdrop, the close button, a link, and resizing to desktop.
+- The menu opens, traps focus, and closes on Escape, the backdrop, the close button, following a link to another page, and resizing to desktop.
 - Reduced motion turns off the slides.

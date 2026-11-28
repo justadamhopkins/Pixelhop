@@ -24,7 +24,7 @@
 
 ## Review Focus
 
-1. Tapping a menu link to the page you're already on (`/contact` on `/contact`) must close the menu. The path doesn't change. Task 6 wires `close` through `NavList`'s `onItemClick` and checks it in the browser.
+1. Links don't close the menu themselves. It closes on a path change, a click outside (the backdrop), Escape, the close button and resizing to desktop. Tapping the current page's link leaves it open, which is expected (Adam's decision, 2026-11-28). No link gets an `onClick`, and `NavList` stays unchanged.
 2. The header must not hide while the menu is open or something inside it has keyboard focus. Task 3 tests `[data-popup-open]`, and Task 7 checks focus in the browser (jsdom can't do `:focus-visible` reliably).
 3. Resizing from phone to desktop with the menu open closes it. Task 6's hook test fires the media query.
 4. Short scroll jitter (≤ 8px) and the top of the page (scroll < header height) never hide the header. Task 3 tests both.
@@ -159,7 +159,6 @@
 - Create: `src/features/navigation/components/OffcanvasMenu/{index.ts,OffcanvasMenu.tsx}`
 - Create: `src/features/navigation/components/OffcanvasMenu/hooks/useOffcanvasMenu/{index.ts,useOffcanvasMenu.ts,useOffcanvasMenu.test.ts}`
 - Create: `src/features/navigation/components/SiteHeader/{index.ts,SiteHeader.tsx}`
-- Modify: `src/components/_molecules/NavList/NavList.tsx`, `src/components/_molecules/NavList/components/NavListItem/NavListItem.tsx` (add `onItemClick`)
 - Modify: `src/app/layout.tsx`
 - Modify: `docs/agents/features.md`
 
@@ -170,9 +169,8 @@
   - `type TNavigationLink = { label: string; href: string }`.
   - `type TNavigation = { links: TNavigationLink[]; action: TNavigationLink; email: string }`.
   - `MAIN_NAVIGATION: TNavigation`.
-  - `useOffcanvasMenu(): { isOpen: boolean; setIsOpen: (open: boolean) => void; close: () => void }`.
+  - `useOffcanvasMenu(): { isOpen: boolean; setIsOpen: (open: boolean) => void }`.
   - `SiteHeader({ navigation }: ISiteHeader)` and `OffcanvasMenu({ navigation }: IOffcanvasMenu)`, both `navigation: TNavigation`.
-  - `NavList` gains `onItemClick?: () => void`, passed to each `NavLink` as `onClick`.
 
 - [ ] **Step 1: Write the failing tests** in `useOffcanvasMenu.test.ts`.
   - Mock `usePathname` per test with `vi.mocked(usePathname).mockReturnValue('/')`. The global mock in `setupTests.ts` returns an object, so override it.
@@ -181,37 +179,35 @@
   - `it('closes when the path changes')`: `setIsOpen(true)`, then the mock returns `'/work'` and you `rerender()`, so `isOpen` is `false`.
   - `it('stays open when the path is unchanged')`: `setIsOpen(true)`, then `rerender()`, so `true`.
   - `it('closes when the screen reaches desktop width')`: open, then call the captured listener with `{ matches: true }`, so `false`. Assert `matchMedia` was called with `'(min-width: 64rem)'`.
-  - `it('close() closes it')`.
 - [ ] **Step 2:** Run `pnpm test --run src/features/navigation`. Expected: FAIL, module not found.
 - [ ] **Step 3:** Write `useOffcanvasMenu`.
   - `useState(false)`.
   - A ref holding the previous `usePathname()`. When it changes, close.
   - `matchMedia(DESKTOP_MEDIA_QUERY)` in `useEffect` with a `change` listener that closes when `matches`.
-- [ ] **Step 4:** Run the tests again. Expected: 5 passed.
-- [ ] **Step 5:** Add `onItemClick` to `NavList` and `NavListItem`.
-- [ ] **Step 6:** Write `types.ts` and `definitions/main.ts`.
+- [ ] **Step 4:** Run the tests again. Expected: 4 passed.
+- [ ] **Step 5:** Write `types.ts` and `definitions/main.ts`.
   - Links: Work `/work`, Services `/services`, About `/about`, Contact `/contact`.
   - Action: `{ label: 'Start your project', href: '/contact' }`.
   - Email: `'hello@pixelhop.example'`.
-- [ ] **Step 7:** Write the feature `OffcanvasMenu`. It's `'use client'` and imports the organism as `OffcanvasMenuOrganism`.
+- [ ] **Step 6:** Write the feature `OffcanvasMenu`. It's `'use client'` and imports the organism as `OffcanvasMenuOrganism`.
   - Wrap the trigger in `<div className="lg:hidden">`. It renders `IconButton` `secondary`, icon `menu`, label "Open menu".
   - `.Panel title="Menu"`.
-  - `.Header closeLabel="Close menu"` holds `SiteLogo label="Pixelhop home" layout="full"` with `onClick={close}`.
-  - `.Nav` holds `NavList label="Main" size="lg" onItemClick={close}`. Items come from `transformLinks(links, pathname)` above the component, with `isCurrent: link.href === pathname`.
-  - `.Footer` holds `Button as={Link} size="lg" onClick={close}` with the action, then `TextLink href={`mailto:${email}`} onClick={close}`.
-- [ ] **Step 8:** Write the feature `SiteHeader`. It's a server component and imports the organism as `SiteHeaderOrganism`. Children, in order:
+  - `.Header closeLabel="Close menu"` holds `SiteLogo label="Pixelhop home" layout="full"`.
+  - `.Nav` holds `NavList label="Main" size="lg"`. Items come from `transformLinks(links, pathname)` above the component, with `isCurrent: link.href === pathname`.
+  - `.Footer` holds `Button as={Link} size="lg"` with the action, then `TextLink href={`mailto:${email}`}`.
+- [ ] **Step 7:** Write the feature `SiteHeader`. It's a server component and imports the organism as `SiteHeaderOrganism`. Children, in order:
   - The logo: `<div className="hidden lg:flex"><SiteLogo layout="full" …/></div>` and `<div className="lg:hidden"><SiteLogo layout="mark" …/></div>`.
   - A right-hand group, `<div className="flex items-center gap-3 lg:gap-8">`, containing:
     - `<div className="hidden lg:block"><NavList label="Main" size="md" items={transformLinks(links)} /></div>`
     - `Button as={Link} size="sm"` with the action
     - `<OffcanvasMenu navigation={navigation} />`
   - Inline static classes are fine here (memory rule).
-- [ ] **Step 9:** In `src/app/layout.tsx`, render `<SiteHeader navigation={MAIN_NAVIGATION} />` inside `PageWrapper`, before `AppContainer`.
-- [ ] **Step 10:** In `docs/agents/features.md`, add two things:
+- [ ] **Step 8:** In `src/app/layout.tsx`, render `<SiteHeader navigation={MAIN_NAVIGATION} />` inside `PageWrapper`, before `AppContainer`.
+- [ ] **Step 9:** In `docs/agents/features.md`, add two things:
   - Layout-level features live in `<domain>/components/` and the layout renders them, not `ModuleRenderer`.
   - The one `'use client'` exception: `navigation/components/OffcanvasMenu`, for menu state (agreed 2026-11-28).
-- [ ] **Step 11:** Run `pnpm typecheck && pnpm lint && pnpm test --run`. Expected: all pass.
-- [ ] **Step 12:** Commit `feat(features): add the site header and off-canvas menu`.
+- [ ] **Step 10:** Run `pnpm typecheck && pnpm lint && pnpm test --run`. Expected: all pass.
+- [ ] **Step 11:** Commit `feat(features): add the site header and off-canvas menu`.
 
 ### Task 7: Verify in the browser
 
@@ -225,7 +221,7 @@
 - [ ] **Step 3:** At 390px, check:
   - The logo mark, the button and the menu button show.
   - The menu slides in from the right over a blurred Paper backdrop. Focus goes into it, and the header stays shown.
-  - It closes on Escape, on the backdrop, on the close button, on each link, and on "Start your project" while you're on `/contact`.
+  - It closes on Escape, on the backdrop, on the close button, and on following a link to another page. Tapping the current page's link leaves it open.
   - Opening it and widening to 1100px closes it.
 - [ ] **Step 4:** With reduced motion emulated in DevTools, check that the header, the panel and the backdrop change without animating.
 - [ ] **Step 5:** Fix anything that failed in the task that owns it, and commit with `fix(<scope>): …`.
