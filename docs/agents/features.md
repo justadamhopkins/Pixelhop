@@ -32,7 +32,7 @@ Domains today: `marketing`, `services`, `work`, `testimonials`. A module that re
 
 - Page definitions are serialisable data: strings, numbers, booleans, arrays and plain objects. No JSX, functions, component types or variant names, so a CMS can replace them later. Each factory (`create<Name>Module()`) imports only its module's data type and `MODULE_TYPE`, and omits optional keys instead of setting them to `undefined`.
 - Modules own colour. Section `variant`, button, tile, step and tag variants are set in module code. Data holds content only.
-- Every module is a server component. No `'use client'` under `src/features`. Compound cards (`ProjectCard`, `ServiceCard`) keep their context in `<Name>Provider.tsx`, so modules can use their dot parts and pass `as={Link}`.
+- Every module is a server component. No `'use client'` under `src/features`, with two exceptions (see [Layout-level features](#layout-level-features)). Compound cards (`ProjectCard`, `ServiceCard`) keep their context in `<Name>Provider.tsx`, so modules can use their dot parts and pass `as={Link}`.
 - Emphasised title words are a `title` string plus an optional `highlight` string, rendered by `HighlightTitle`.
 - Optional content renders nothing when absent.
 - Exactly one `h1` per page, from the Hero. Other module headings are `h2`; card and step titles are `h3`.
@@ -41,6 +41,17 @@ Domains today: `marketing`, `services`, `work`, `testimonials`. A module that re
 - Feature component props are `I<Name>` with no `Props` suffix (`IProjectItem`, `ISectionHeader`, `IAction`). The `Props` suffix belongs to the atomic layer (`IButtonProps`).
 - Module data types are the client boundary: the shape a future query layer will emit. Write them as `type`, prefixed `T`, and never derive them from component or organism props. Give each list item or nested object its own named type above the module data type (`TProject`, `TService`, `TProjectImage`), named for what it is rather than suffixed `Item`, so the module type reads `projects: TProject[]`.
 - Link to real paths (`/work`, `/services`, `/contact`) even if the page isn't built yet.
+
+## Layout-level features
+
+Some features belong to the layout, not a page, such as the site header. They live in `<domain>/components/<Name>/` (`navigation/components/SiteHeader`) and the root layout renders them. `ModuleRenderer` doesn't. Their data lives in `<domain>/definitions/` and their types in `<domain>/types.ts`. They follow the same rules as modules (server components, `I<Name>` props, `transform<Thing>` functions). The site header composes `HeadRoom` and `Container` directly; there is no site header organism (agreed 2026-11-28).
+
+The two `'use client'` exceptions are both in `navigation/components`, because they read the current path (agreed 2026-11-28):
+
+- `OffcanvasMenu` holds the open state of the mobile menu through `useOffcanvasMenu`. It composes the `Dialog` molecule directly; there is no off-canvas organism.
+- `DesktopNav` renders the desktop links and the action, so its links can carry `aria-current="page"`.
+
+Both read the pathname with `usePathname` and map links through `transformNavigationLinks` in `@helpers/adapters/navigation`, which sets `isCurrent`. The navigation data reaches the client bundle with them, which is three links and the action.
 
 ## Add a module
 

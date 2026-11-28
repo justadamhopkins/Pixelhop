@@ -14,6 +14,7 @@ export const buttonVariants = cva({
       xl: 'px-7 py-3.75 type-body-lg shadow-lg',
       lg: 'px-6 py-3.25 type-body shadow-md',
       md: 'px-5 py-2.25 type-body shadow-md',
+      sm: 'px-4 py-2.25 type-body shadow-sm',
     },
   },
   defaultVariants: { variant: 'primary', size: 'lg' },
