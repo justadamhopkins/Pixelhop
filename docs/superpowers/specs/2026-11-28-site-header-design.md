@@ -94,7 +94,7 @@ All colours are theme tokens: Paper `surface`, Ink `ink`, yellow `primary`.
 
 ### Organisms (new)
 
-**`SiteHeader`** (`src/components/_organisms/SiteHeader`). `HeadRoom` > `Container` > a row with space between (`py` 14px, `gap-4`). Children are composed by the caller. `variant` `primary` maps to `HeadRoom`'s variant with a module-level map.
+**`SiteHeader`** (`src/components/_organisms/SiteHeader`). _Removed 2026-11-28: the feature composes `HeadRoom` and `Container` directly._ `HeadRoom` > `Container` > a row with space between (`py` 14px, `gap-4`). Children are composed by the caller. `variant` `primary` maps to `HeadRoom`'s variant with a module-level map.
 
 **`OffcanvasMenu`** (`src/components/_organisms/OffcanvasMenu`). _Removed 2026-11-28 (Adam): the feature composes `Dialog` directly, with the panel header, nav and footer as plain markup._ Original design: Built on `Dialog`:
 

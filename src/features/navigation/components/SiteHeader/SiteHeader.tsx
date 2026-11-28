@@ -1,5 +1,6 @@
+import { Container } from '@atoms/Container';
 import { SiteLogo } from '@atoms/SiteLogo';
-import { SiteHeader as SiteHeaderOrganism } from '@organisms/SiteHeader';
+import { HeadRoom } from '@molecules/HeadRoom';
 
 import { type TNavigation } from '../../types';
 import { DesktopNav } from '../DesktopNav';
@@ -10,12 +11,16 @@ export interface ISiteHeader {
 }
 
 export const SiteHeader = ({ navigation }: ISiteHeader) => (
-  <SiteHeaderOrganism>
-    <SiteLogo
-      label="Pixelhop home"
-      layout="full"
-    />
-    <DesktopNav navigation={navigation} />
-    <OffcanvasMenu navigation={navigation} />
-  </SiteHeaderOrganism>
+  <HeadRoom>
+    <Container>
+      <div className="flex items-center justify-between gap-4 py-3.5">
+        <SiteLogo
+          label="Pixelhop home"
+          layout="full"
+        />
+        <DesktopNav navigation={navigation} />
+        <OffcanvasMenu navigation={navigation} />
+      </div>
+    </Container>
+  </HeadRoom>
 );

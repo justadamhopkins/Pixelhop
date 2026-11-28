@@ -44,7 +44,7 @@ Domains today: `marketing`, `services`, `work`, `testimonials`. A module that re
 
 ## Layout-level features
 
-Some features belong to the layout, not a page, such as the site header. They live in `<domain>/components/<Name>/` (`navigation/components/SiteHeader`) and the root layout renders them. `ModuleRenderer` doesn't. Their data lives in `<domain>/definitions/` and their types in `<domain>/types.ts`. They follow the same rules as modules (server components, `I<Name>` props, `transform<Thing>` functions), and share names with their organisms, so import the organism aliased (`SiteHeader as SiteHeaderOrganism`).
+Some features belong to the layout, not a page, such as the site header. They live in `<domain>/components/<Name>/` (`navigation/components/SiteHeader`) and the root layout renders them. `ModuleRenderer` doesn't. Their data lives in `<domain>/definitions/` and their types in `<domain>/types.ts`. They follow the same rules as modules (server components, `I<Name>` props, `transform<Thing>` functions). The site header composes `HeadRoom` and `Container` directly; there is no site header organism (agreed 2026-11-28).
 
 The two `'use client'` exceptions are both in `navigation/components`, because they read the current path (agreed 2026-11-28):
 
