@@ -58,7 +58,7 @@ describe('useOffcanvasMenu', () => {
     act(() => result.current.setIsOpen(true));
     act(() => changeListener?.({ matches: true }));
 
-    expect(matchMedia).toHaveBeenCalledWith('(min-width: 64rem)');
+    expect(matchMedia).toHaveBeenCalledWith('(min-width: 48rem)');
     expect(result.current.isOpen).toBe(false);
   });
 });

@@ -31,8 +31,8 @@ export const SiteHeader = ({ navigation }: ISiteHeader) => {
           layout="mark"
         />
       </div>
-      <div className="flex items-center gap-3 lg:gap-8">
-        <div className="hidden lg:block">
+      <div className="flex items-center gap-3 md:gap-6 lg:gap-8">
+        <div className="hidden md:block">
           <NavList
             label="Main"
             size="md"

@@ -37,7 +37,7 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
       open={isOpen}
       onOpenChange={setIsOpen}
     >
-      <div className="lg:hidden">
+      <div className="md:hidden">
         <OffcanvasMenuOrganism.Trigger
           render={
             <IconButton

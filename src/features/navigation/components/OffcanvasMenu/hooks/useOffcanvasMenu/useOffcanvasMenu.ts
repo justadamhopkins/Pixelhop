@@ -1,7 +1,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-const DESKTOP_MEDIA_QUERY = '(min-width: 64rem)';
+const DESKTOP_MEDIA_QUERY = '(min-width: 48rem)';
 
 export const useOffcanvasMenu = () => {
   const pathname = usePathname();
