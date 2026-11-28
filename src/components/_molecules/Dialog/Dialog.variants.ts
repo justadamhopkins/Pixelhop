@@ -5,9 +5,9 @@ export const dialogVariants = sva({
   slots: ['backdrop', 'popup'],
   base: {
     backdrop:
-      'fixed inset-0 z-50 transition-opacity duration-280 ease-out data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 motion-reduce:transition-none',
+      'fixed inset-0 z-50 transition-opacity duration-280 ease-out data-[ending-style]:opacity-0 data-[starting-style]:opacity-0',
     popup:
-      'fixed z-50 flex flex-col overflow-y-auto transition-[translate] duration-280 ease-out outline-none motion-reduce:transition-none',
+      'fixed z-50 flex flex-col overflow-y-auto outline-none motion-safe:transition-[translate] motion-safe:duration-280 motion-safe:ease-out',
   },
   variants: {
     side: {
