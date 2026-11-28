@@ -83,7 +83,7 @@ All colours are theme tokens: Paper `surface`, Ink `ink`, yellow `primary`.
 - `Dialog.Popup`: Portal + Backdrop + Popup with the slot recipe below. Variants: `side` `right` (the only option for now, default) and `variant` `primary`.
 - `Dialog.Title`: takes children. Can be hidden with `VisuallyHidden`.
 - `Dialog.Close`: `render` (ReactElement), passed to `BaseDialog.Close`, the same as `Dialog.Trigger`. The molecule doesn't import `IconButton`, because molecules import atoms only (Adam's decision, 2026-11-28).
-- `Dialog.variants.ts`: an `sva` with slots `backdrop` and `popup`. Structure (fixed, inset, z-index, flex column, overflow) goes in `base`. The 80% width and the slide transforms go under `side.right`. Colours, border and shadow go under `variant.primary`. Transitions use `data-[starting-style]` / `data-[ending-style]` and `motion-reduce:transition-none`.
+- `Dialog.variants.ts`: an `sva` with slots `backdrop` and `popup`. Structure (fixed, inset, z-index, flex column, overflow) goes in `base`. The 80% width and the slide transforms go under `side.right`. Colours, border and shadow go under `variant.primary`: `backdrop` gets `bg-surface/78 backdrop-blur-[2px]`, and `popup` gets `bg-surface border-l-4 border-ink` plus the panel shadow. Transitions use `data-[starting-style]` / `data-[ending-style]` and `motion-reduce:transition-none`.
 
 **`HeadRoom`** (`src/components/_molecules/HeadRoom`). `'use client'`. Renders `<header>`, sticky top, z-index above content and below the dialog.
 
