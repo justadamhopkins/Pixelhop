@@ -26,7 +26,7 @@ The site needs its header: the main desktop menu and a mobile off-canvas menu. I
 - The header hides while focus is inside it or while the menu is open.
 - The menu stays open after a navigation, or after the screen widens to desktop.
 - Motion ignores `prefers-reduced-motion`.
-- New dependencies. No `motion` and no `@uidotdev/usehooks`.
+- New dependencies beyond `motion` (added 2026-11-28 for the scroll hook, as in Speech Hoppy). No `@uidotdev/usehooks`.
 
 ## Constraints
 
@@ -42,7 +42,7 @@ The open state of the menu needs client code. `features.md` says no `'use client
 2. **Chosen.** A client feature component, as in Speech Hoppy. `OffcanvasMenu` in `src/features/navigation` is `'use client'` and holds the state through a `useOffcanvasMenu` hook. Adam picked this to match Speech Hoppy. The cost: it's an exception to the features rule, and the navigation data ends up in the client bundle (four links, which is fine).
 3. Uncontrolled Base UI dialog, with each link wrapped in `Dialog.Close`. Rejected because the menu stays open when the screen widens to desktop.
 
-For animation, Base UI's `data-starting-style` / `data-ending-style` with CSS transitions do the job, instead of `motion` as in Speech Hoppy. This avoids a dependency, and the attributes are already there. `HeadRoom` sets a `data-hidden` attribute from a scroll hook, and CSS does the translate.
+For animation, Base UI's `data-starting-style` / `data-ending-style` with CSS transitions do the job, instead of `motion` as in Speech Hoppy. This avoids a dependency, and the attributes are already there. `HeadRoom` sets a `data-hidden` attribute from `useHideOnScroll`, which reads scroll with `motion`'s `useScroll` and `useMotionValueEvent` like Speech Hoppy (Adam, 2026-11-28), and CSS does the translate.
 
 ## Naming
 
