@@ -1,10 +1,11 @@
 'use client';
 
 import { Button } from '@atoms/Button';
+import { transformNavigationLinks } from '@helpers/adapters/navigation';
 import { NavList } from '@molecules/NavList';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-import { useNavigationLinks } from '../../hooks/useNavigationLinks';
 import { type TNavigation } from '../../types';
 
 export interface IDesktopNav {
@@ -13,14 +14,14 @@ export interface IDesktopNav {
 
 export const DesktopNav = ({ navigation }: IDesktopNav) => {
   const { links, action } = navigation;
-  const items = useNavigationLinks(links);
+  const pathname = usePathname();
 
   return (
     <div className="hidden items-center gap-6 md:flex lg:gap-8">
       <NavList
         label="Main"
         size="md"
-        items={items}
+        items={transformNavigationLinks(links, pathname)}
       />
       <Button
         as={Link}

@@ -51,7 +51,7 @@ The two `'use client'` exceptions are both in `navigation/components`, because t
 - `OffcanvasMenu` holds the open state of the mobile menu through `useOffcanvasMenu`. It composes the `Dialog` molecule directly; there is no off-canvas organism.
 - `DesktopNav` renders the desktop links and the action, so its links can carry `aria-current="page"`.
 
-Both map links through `navigation/hooks/useNavigationLinks`, which sets `isCurrent` from the pathname. The navigation data reaches the client bundle with them, which is three links and the action.
+Both read the pathname with `usePathname` and map links through `transformNavigationLinks` in `@helpers/adapters/navigation`, which sets `isCurrent`. The navigation data reaches the client bundle with them, which is three links and the action.
 
 ## Add a module
 

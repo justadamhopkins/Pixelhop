@@ -2,13 +2,14 @@
 
 import { Button } from '@atoms/Button';
 import { SiteLogo } from '@atoms/SiteLogo';
+import { transformNavigationLinks } from '@helpers/adapters/navigation';
 import { Dialog } from '@molecules/Dialog';
 import { IconButton } from '@molecules/IconButton';
 import { NavList } from '@molecules/NavList';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-import { useNavigationLinks } from '../../hooks/useNavigationLinks';
 import { type TNavigation } from '../../types';
 
 import { useOffcanvasMenu } from './hooks/useOffcanvasMenu';
@@ -19,7 +20,7 @@ export interface IOffcanvasMenu {
 
 export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
   const { links, action } = navigation;
-  const items = useNavigationLinks(links);
+  const pathname = usePathname();
   const { isOpen, setIsOpen } = useOffcanvasMenu();
 
   return (
@@ -60,7 +61,7 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
         <NavList
           label="Main"
           size="lg"
-          items={items}
+          items={transformNavigationLinks(links, pathname)}
         />
         <div className="flex flex-col px-5 pt-8 pb-7">
           <Button
