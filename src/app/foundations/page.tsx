@@ -321,6 +321,7 @@ const FoundationsPage = () => {
             <Button size="xl">Primary xl</Button>
             <Button>Primary lg</Button>
             <Button size="md">Primary md</Button>
+            <Button size="sm">Primary sm</Button>
             <Button variant="secondary">Secondary lg</Button>
             <Button
               variant="secondary"
