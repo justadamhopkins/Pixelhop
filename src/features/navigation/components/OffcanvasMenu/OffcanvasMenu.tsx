@@ -2,9 +2,10 @@
 
 import { Button } from '@atoms/Button';
 import { SiteLogo } from '@atoms/SiteLogo';
+import { Dialog } from '@molecules/Dialog';
 import { IconButton } from '@molecules/IconButton';
 import { NavList, type INavListItem } from '@molecules/NavList';
-import { OffcanvasMenu as OffcanvasMenuOrganism } from '@organisms/OffcanvasMenu';
+import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -32,12 +33,12 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
   const { isOpen, setIsOpen } = useOffcanvasMenu();
 
   return (
-    <OffcanvasMenuOrganism
+    <Dialog
       open={isOpen}
       onOpenChange={setIsOpen}
     >
       <div className="md:hidden">
-        <OffcanvasMenuOrganism.Trigger
+        <Dialog.Trigger
           render={
             <IconButton
               variant="secondary"
@@ -47,21 +48,31 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
           }
         />
       </div>
-      <OffcanvasMenuOrganism.Panel title="Menu">
-        <OffcanvasMenuOrganism.Header closeLabel="Close menu">
+      <Dialog.Popup>
+        <Dialog.Title>
+          <VisuallyHidden>Menu</VisuallyHidden>
+        </Dialog.Title>
+        <div className="flex min-h-20 items-center justify-between gap-3 border-b-4 border-ink py-0 pr-4 pl-5">
           <SiteLogo
             label="Pixelhop home"
             layout="full"
           />
-        </OffcanvasMenuOrganism.Header>
-        <OffcanvasMenuOrganism.Nav>
-          <NavList
-            label="Main"
-            size="lg"
-            items={transformLinks(links, pathname)}
+          <Dialog.Close
+            render={
+              <IconButton
+                icon="close"
+                variant="primary"
+                label="Close menu"
+              />
+            }
           />
-        </OffcanvasMenuOrganism.Nav>
-        <OffcanvasMenuOrganism.Footer>
+        </div>
+        <NavList
+          label="Main"
+          size="lg"
+          items={transformLinks(links, pathname)}
+        />
+        <div className="flex flex-col gap-3 px-5 pt-8 pb-7">
           <Button
             as={Link}
             href={action.href}
@@ -69,8 +80,8 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
           >
             {action.label}
           </Button>
-        </OffcanvasMenuOrganism.Footer>
-      </OffcanvasMenuOrganism.Panel>
-    </OffcanvasMenuOrganism>
+        </div>
+      </Dialog.Popup>
+    </Dialog>
   );
 };

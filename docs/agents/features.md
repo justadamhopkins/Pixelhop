@@ -46,7 +46,7 @@ Domains today: `marketing`, `services`, `work`, `testimonials`. A module that re
 
 Some features belong to the layout, not a page, such as the site header. They live in `<domain>/components/<Name>/` (`navigation/components/SiteHeader`) and the root layout renders them. `ModuleRenderer` doesn't. Their data lives in `<domain>/definitions/` and their types in `<domain>/types.ts`. They follow the same rules as modules (server components, `I<Name>` props, `transform<Thing>` functions), and share names with their organisms, so import the organism aliased (`SiteHeader as SiteHeaderOrganism`).
 
-The one `'use client'` exception is `navigation/components/OffcanvasMenu`. It holds the open state of the mobile menu through `useOffcanvasMenu` (agreed 2026-11-28). The navigation data reaches the client bundle with it, which is four links and an email address.
+The one `'use client'` exception is `navigation/components/OffcanvasMenu`. It holds the open state of the mobile menu through `useOffcanvasMenu` (agreed 2026-11-28). The navigation data reaches the client bundle with it, which is three links and the action. It composes the `Dialog` molecule directly; there is no off-canvas organism (agreed 2026-11-28).
 
 ## Add a module
 
