@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { useNavigationLinks } from '../../hooks/useNavigationLinks';
 import { type TNavigation } from '../../types';
 
+import { CloseOnDesktop } from './components/CloseOnDesktop';
 import { useOffcanvasMenu } from './hooks/useOffcanvasMenu';
 
 export interface IOffcanvasMenu {
@@ -20,7 +21,7 @@ export interface IOffcanvasMenu {
 export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
   const { links, action } = navigation;
   const items = useNavigationLinks(links);
-  const { isOpen, setIsOpen } = useOffcanvasMenu();
+  const { isOpen, setIsOpen, close } = useOffcanvasMenu();
 
   return (
     <Dialog
@@ -39,6 +40,7 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
         />
       </div>
       <Dialog.Popup>
+        <CloseOnDesktop onDesktop={close} />
         <Dialog.Title>
           <VisuallyHidden>Menu</VisuallyHidden>
         </Dialog.Title>

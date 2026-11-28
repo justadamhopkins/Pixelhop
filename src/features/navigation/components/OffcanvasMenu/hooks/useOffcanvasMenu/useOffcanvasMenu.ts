@@ -1,7 +1,5 @@
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
-
-const DESKTOP_MEDIA_QUERY = '(min-width: 48rem)';
+import { useCallback, useState } from 'react';
 
 export const useOffcanvasMenu = () => {
   const pathname = usePathname();
@@ -13,18 +11,7 @@ export const useOffcanvasMenu = () => {
     setIsOpen(false);
   }
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
-    const closeOnDesktop = (event: { matches: boolean }) => {
-      if (event.matches) {
-        setIsOpen(false);
-      }
-    };
+  const close = useCallback(() => setIsOpen(false), []);
 
-    mediaQuery.addEventListener('change', closeOnDesktop);
-
-    return () => mediaQuery.removeEventListener('change', closeOnDesktop);
-  }, []);
-
-  return { isOpen, setIsOpen };
+  return { isOpen, setIsOpen, close };
 };
