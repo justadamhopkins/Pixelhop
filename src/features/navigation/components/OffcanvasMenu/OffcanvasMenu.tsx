@@ -19,7 +19,7 @@ export interface IOffcanvasMenu {
 }
 
 export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
-  const { links, action } = navigation;
+  const { label, links, action } = navigation;
   const pathname = usePathname();
   const { isOpen, setIsOpen } = useOffcanvasMenu();
 
@@ -59,7 +59,7 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
           />
         </div>
         <NavList
-          label="Main"
+          label={label}
           size="lg"
           items={transformNavigationLinks(links, pathname)}
         />

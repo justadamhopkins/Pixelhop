@@ -13,13 +13,13 @@ export interface IDesktopNav {
 }
 
 export const DesktopNav = ({ navigation }: IDesktopNav) => {
-  const { links, action } = navigation;
+  const { label, links, action } = navigation;
   const pathname = usePathname();
 
   return (
     <div className="hidden items-center gap-6 md:flex lg:gap-8">
       <NavList
-        label="Main"
+        label={label}
         size="md"
         items={transformNavigationLinks(links, pathname)}
       />
