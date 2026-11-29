@@ -2,6 +2,7 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const navLinkVariants = cva({
+  base: 'transition-colors',
   variants: {
     variant: {
       primary:
