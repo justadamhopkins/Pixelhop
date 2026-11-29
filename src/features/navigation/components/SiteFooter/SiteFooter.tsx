@@ -40,7 +40,7 @@ export const SiteFooter = ({ footer }: ISiteFooter) => {
           </SiteFooter.Top>
           <SiteFooter.Bottom>
             <p>
-              <small>{`© ${new Date().getFullYear()} ${copyright}`}</small>
+              <small className="text-[1em]">{`© ${new Date().getFullYear()} ${copyright}`}</small>
             </p>
             <TextLink href="#top">{backToTop}</TextLink>
           </SiteFooter.Bottom>
