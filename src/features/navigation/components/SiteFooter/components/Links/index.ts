@@ -1,1 +1,1 @@
-export { Links, type TSiteFooterLinksProps } from './Links';
+export { Links } from './Links';

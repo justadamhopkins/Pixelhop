@@ -1,1 +1,1 @@
-export { Bottom, type TSiteFooterBottomProps } from './Bottom';
+export { Bottom } from './Bottom';

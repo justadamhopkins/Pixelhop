@@ -1,1 +1,1 @@
-export { Top, type TSiteFooterTopProps } from './Top';
+export { Top } from './Top';

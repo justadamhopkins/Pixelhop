@@ -1,10 +1,5 @@
-import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
+import { type PropsWithChildren } from 'react';
 
-export type TSiteFooterLinksProps = TWithoutClassName<
-  Pick<ComponentPropsWithoutRef<'div'>, 'children'>
->;
-
-export const Links = ({ children }: TSiteFooterLinksProps) => (
+export const Links = ({ children }: PropsWithChildren) => (
   <div className="flex">{children}</div>
 );

@@ -1,11 +1,6 @@
-import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
+import { type PropsWithChildren } from 'react';
 
-export type TSiteFooterTopProps = TWithoutClassName<
-  Pick<ComponentPropsWithoutRef<'div'>, 'children'>
->;
-
-export const Top = ({ children }: TSiteFooterTopProps) => (
+export const Top = ({ children }: PropsWithChildren) => (
   <div className="flex flex-wrap items-start justify-between gap-x-space-2xl gap-y-space-l">
     {children}
   </div>

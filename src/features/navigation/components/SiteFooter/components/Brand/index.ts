@@ -1,1 +1,1 @@
-export { Brand, type TSiteFooterBrandProps } from './Brand';
+export { Brand } from './Brand';

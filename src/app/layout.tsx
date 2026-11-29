@@ -18,7 +18,7 @@ const RootLayout = ({ children }: PropsWithChildren) => {
       lang="en"
       className={`${FONT_ARCHIVO_BLACK.variable} ${FONT_SPACE_GROTESK.variable}`}
     >
-      <body>
+      <body id="top">
         <Providers>
           <SkipLink />
           <PageWrapper>

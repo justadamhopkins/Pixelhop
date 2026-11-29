@@ -104,9 +104,9 @@ type TFooter = {
 
 ## Calls I made (correct me)
 
-- "Back to top" goes to `#top`. HTML scrolls to the top of the document for that fragment without a matching element, so it works on every route. The design's `#hero-h` only exists on Home.
+- "Back to top" goes to `#top`, and `<body id="top">` in the root layout is its target, so it works on every route. A real target also moves the keyboard focus starting point, so the next Tab reaches the skip link (review, 2026-11-29). The design's `#hero-h` only exists on Home.
 - It's a plain `TextLink` (`a`), not `next/link`, because it's an in-page fragment.
-- The year comes from `new Date().getFullYear()` at render. `cacheComponents` is off, so Next 16 allows it.
+- The year comes from `new Date().getFullYear()` at render. `cacheComponents` is off, so Next 16 allows it. The layout is prerendered, so the year is fixed at build time and only changes on the next deploy.
 - The footer and its parts have no `.variants.ts`. Their classes never vary, so they go inline in `className` (the inline-static-classes rule, like `SiteHeader`'s row and `ProjectList.Footer`).
 - Work happens on a new `feat/site-footer` branch cut from `feat/site-header`, since the navigation feature folder and adapters exist there.
 - Update `docs/agents/features.md` (Layout-level features) to say the footer is a layout-level feature with feature-local compound parts and no organism.
