@@ -7,7 +7,6 @@ import { type TFooter, type TNavigationLink } from '../../types';
 
 import { Bottom } from './components/Bottom';
 import { Brand } from './components/Brand';
-import { Links } from './components/Links';
 import { Top } from './components/Top';
 
 export interface ISiteFooter {
@@ -21,9 +20,9 @@ export const SiteFooter = ({ footer }: ISiteFooter) => {
   const { tagline, navigation, copyright, backToTop } = footer;
 
   return (
-    <footer className="border-t-4 border-ink bg-surface text-ink">
+    <footer className="border-t-4 border-ink bg-surface pt-space-xl pb-space-m text-ink">
       <Container>
-        <div className="flex flex-col gap-space-xl pt-space-xl pb-space-m">
+        <div className="flex flex-col gap-space-xl">
           <SiteFooter.Top>
             <SiteFooter.Brand>
               <SiteLogo
@@ -32,17 +31,17 @@ export const SiteFooter = ({ footer }: ISiteFooter) => {
               />
               <p className="type-body">{tagline}</p>
             </SiteFooter.Brand>
-            <SiteFooter.Links>
-              <LinkGroup
-                as="nav"
-                aria-label={navigation.label}
-                label={navigation.title}
-                items={transformFooterLinks(navigation.links)}
-              />
-            </SiteFooter.Links>
+            <LinkGroup
+              as="nav"
+              aria-label={navigation.label}
+              label={navigation.title}
+              items={transformFooterLinks(navigation.links)}
+            />
           </SiteFooter.Top>
           <SiteFooter.Bottom>
-            <span>{`© ${new Date().getFullYear()} ${copyright}`}</span>
+            <p>
+              <small>{`© ${new Date().getFullYear()} ${copyright}`}</small>
+            </p>
             <TextLink href="#top">{backToTop}</TextLink>
           </SiteFooter.Bottom>
         </div>
@@ -53,5 +52,4 @@ export const SiteFooter = ({ footer }: ISiteFooter) => {
 
 SiteFooter.Top = Top;
 SiteFooter.Brand = Brand;
-SiteFooter.Links = Links;
 SiteFooter.Bottom = Bottom;

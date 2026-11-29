@@ -48,26 +48,24 @@ src/features/navigation/
   definitions/footer.ts          FOOTER: TFooter
   components/SiteFooter/
     index.ts
-    SiteFooter.tsx               ISiteFooter { footer: TFooter }; statics Top, Brand, Links, Bottom
-    components/{Top,Brand,Links,Bottom}/   each <Name>.tsx, index.ts
+    SiteFooter.tsx               ISiteFooter { footer: TFooter }; statics Top, Brand, Bottom
+    components/{Top,Brand,Bottom}/   each <Name>.tsx, index.ts
 ```
 
 Composition:
 
 ```tsx
-<footer className="border-t-4 border-ink bg-surface text-ink">
-  <Container>  {/* vertical padding + flex-col gap-12 inside */}
+<footer className="border-t-4 border-ink bg-surface pt-space-xl pb-space-m text-ink">
+  <Container>  {/* flex-col gap inside */}
     <SiteFooter.Top>
       <SiteFooter.Brand>
         <SiteLogo label="Pixelhop home" layout="full" />
         <p>{tagline}</p>
       </SiteFooter.Brand>
-      <SiteFooter.Links>
-        <LinkGroup as="nav" aria-label={navigation.label} label={navigation.title} items={…} />
-      </SiteFooter.Links>
+      <LinkGroup as="nav" aria-label={navigation.label} label={navigation.title} items={…} />
     </SiteFooter.Top>
     <SiteFooter.Bottom>
-      <span>© {year} {copyright}</span>
+      <p><small>© {year} {copyright}</small></p>
       <TextLink href="#top">{backToTop}</TextLink>
     </SiteFooter.Bottom>
   </Container>
@@ -98,7 +96,7 @@ type TFooter = {
 - Footer: `bg-surface`, `border-t-4 border-ink`. Padding top 72px / bottom 32px on desktop, 48px / 24px on mobile. Horizontal padding comes from `Container`. Column gap 48px between Top and Bottom.
 - Top: flex row, wraps, space-between, items at start, gap 40px row / 64px column.
 - Brand: column, gap 18px, grows from 280px and stops at about 380px. Tagline is `type-body`.
-- Links: holds the Pages column. With one column, a grid isn't needed; it sits at the end of the Top row. Keep it a part so columns can come back later. Column headings are `LinkGroup`'s `type-label` (capitals, wide tracking). Links are `TextLink`, which already has the 10px vertical padding, bold weight and thick underline.
+- Pages: a single `LinkGroup` (`as="nav"`) sits directly in Top, at the end of the row. Column headings are `LinkGroup`'s `type-label` (capitals, wide tracking). Links are `TextLink`, which already has the 10px vertical padding, bold weight and thick underline.
 - Bottom: `border-t-3 border-ink`, padding-top 16px, flex row, wraps, space-between, gap 12px, `type-small`. Copyright is medium weight. "Back to top" is a bold `TextLink`.
 - Map px to the nearest spacing tokens (`gap-space-*`, `py-space-*`). Builder's call where a token is close enough.
 
@@ -109,10 +107,11 @@ type TFooter = {
 - The year comes from `new Date().getFullYear()` at render. `cacheComponents` is off, so Next 16 allows it. The layout is prerendered, so the year is fixed at build time and only changes on the next deploy.
 - The footer and its parts have no `.variants.ts`. Their classes never vary, so they go inline in `className` (the inline-static-classes rule, like `SiteHeader`'s row and `ProjectList.Footer`).
 - Work happens on a new `feat/site-footer` branch cut from `feat/site-header`, since the navigation feature folder and adapters exist there.
+- The Links slot was dropped after an HTML review (2026-11-29). The Pages `LinkGroup` sits directly in `Top`, and the copyright is `<p><small>`.
 - Update `docs/agents/features.md` (Layout-level features) to say the footer is a layout-level feature with feature-local compound parts and no organism.
 
 ## Left to the builder
 
-- Exact token choices for spacing and the Brand/Links flex bases.
-- Whether the Brand and Links max widths sit on the parts or come from the Top grid.
+- Exact token choices for spacing and the Brand flex base.
+- Whether the Brand max width sits on the part or come from the Top grid.
 - Short pages already push the footer down: `PageWrapper` is a `min-h-dvh` flex column and `AppContainer` is `flex-1`.
