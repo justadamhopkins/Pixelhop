@@ -95,7 +95,7 @@ type TFooter = {
 
 - Footer: `bg-surface`, `border-t-4 border-ink`. Padding top 72px / bottom 32px on desktop, 48px / 24px on mobile. Horizontal padding comes from `Container`. Column gap 48px between Top and Bottom.
 - Top: flex row, wraps, space-between, items at start, gap 40px row / 64px column.
-- Brand: column, gap 18px, grows from 280px and stops at about 380px. Tagline is `type-body`.
+- Brand: column, gap 18px, grows from 280px and stops at about 380px. Brand uses `grow basis-70 max-w-sm` (384px, within 4px of the design's 380px). Tagline is `type-body`.
 - Pages: a single `LinkGroup` (`as="nav"`) sits directly in Top, at the end of the row. Column headings are `LinkGroup`'s `type-label` (capitals, wide tracking). Links are `TextLink`, which already has the 10px vertical padding, bold weight and thick underline.
 - Bottom: `border-t-3 border-ink`, padding-top 16px, flex row, wraps, space-between, gap 12px, `type-small`. Copyright is medium weight. "Back to top" is a bold `TextLink`.
 - Map px to the nearest spacing tokens (`gap-space-*`, `py-space-*`). Builder's call where a token is close enough.
