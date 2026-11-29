@@ -4,8 +4,20 @@ export type TNavigationLink = {
 };
 
 export type TNavigation = {
-  /** Accessible name of the nav landmark, e.g. "Main" (read as "Main navigation"). */
   label: string;
   links: TNavigationLink[];
   action: TNavigationLink;
+};
+
+export type TFooterNavigation = {
+  label: string;
+  title: string;
+  links: TNavigationLink[];
+};
+
+export type TFooter = {
+  tagline: string;
+  navigation: TFooterNavigation;
+  copyright: string;
+  backToTop: string;
 };
