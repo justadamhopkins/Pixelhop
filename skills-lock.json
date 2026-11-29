@@ -19,6 +19,11 @@
       "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
       "computedHash": "c807f0c9619e8c389879f55846c2e395956f1073ab6d01a93fbb30b340015ab1"
     },
+    "traits": {
+      "source": "./node_modules/traits",
+      "sourceType": "local",
+      "computedHash": "0feea79a8dfeebf24fd991f608d0ae468d7edc1733d1688157164496121e9d27"
+    },
     "varlock": {
       "source": "dmno-dev/varlock",
       "sourceType": "github",
