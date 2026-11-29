@@ -20,7 +20,7 @@ export const dialogVariants = sva({
       primary: {
         backdrop: 'bg-surface/78 backdrop-blur-[2px]',
         popup:
-          'border-l-4 border-ink bg-surface shadow-[-10px_0_0_var(--color-ink)]',
+          'border-l-3 border-ink bg-surface shadow-[-6px_0_0_var(--color-ink)]',
       },
     },
   },
