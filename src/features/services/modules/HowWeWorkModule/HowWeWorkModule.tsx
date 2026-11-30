@@ -1,16 +1,42 @@
-import { Sticker } from '@atoms/Sticker';
+import { type IStickerProps, Sticker } from '@atoms/Sticker';
 import { type MODULE_TYPE } from '@features/page/constants';
-import { type TModuleBase } from '@features/page/types';
+import { type TAccent, type TModuleBase } from '@features/page/types';
 import { SectionHeader } from '@features/shared/components/SectionHeader';
 import {
+  type IProcessStepListProps,
   ProcessStepList,
   type TProcessStepListItem,
 } from '@organisms/ProcessStepList';
 
-const stepVariantMap = {
-  false: 'primary',
-  true: 'accentYellow',
-} as const satisfies Record<`${boolean}`, TProcessStepListItem['variant']>;
+const accentLookMap = {
+  none: {
+    section: 'primary',
+    note: 'primary',
+    lastStep: 'accentYellow',
+  },
+  yellow: {
+    section: 'onPrimary',
+    note: 'secondary',
+    lastStep: 'accentInk',
+  },
+  pink: {
+    section: 'accentPink',
+    note: 'secondary',
+    lastStep: 'accentInk',
+  },
+  blue: {
+    section: 'accentBlue',
+    note: 'secondary',
+    lastStep: 'accentInk',
+  },
+} as const satisfies Record<
+  TAccent | 'none',
+  {
+    section: IProcessStepListProps['variant'];
+    note: IStickerProps['variant'];
+    lastStep: TProcessStepListItem['variant'];
+  }
+>;
 
 export type TProcessStep = {
   number: string;
@@ -26,8 +52,16 @@ export type THowWeWorkModuleData = TModuleBase & {
   steps: TProcessStep[];
 };
 
-const transformSteps = (steps: TProcessStep[]): TProcessStepListItem[] =>
-  steps.map((step, index) => {
+const transformSteps = (
+  steps: TProcessStep[],
+  lastStepVariant: TProcessStepListItem['variant'],
+): TProcessStepListItem[] => {
+  const stepVariantMap = {
+    false: 'primary',
+    true: lastStepVariant,
+  } as const satisfies Record<`${boolean}`, TProcessStepListItem['variant']>;
+
+  return steps.map((step, index) => {
     const isLast = index === steps.length - 1;
 
     return {
@@ -37,30 +71,37 @@ const transformSteps = (steps: TProcessStep[]): TProcessStepListItem[] =>
       variant: stepVariantMap[`${isLast}`],
     };
   });
+};
 
 export const HowWeWorkModule = ({
   anchorId,
+  appearance,
   eyebrow,
   title,
   note,
   steps,
-}: THowWeWorkModuleData) => (
-  <ProcessStepList
-    id={anchorId}
-    items={transformSteps(steps)}
-  >
-    <SectionHeader
-      eyebrow={eyebrow}
-      title={title}
+}: THowWeWorkModuleData) => {
+  const look = accentLookMap[appearance?.accent ?? 'none'];
+
+  return (
+    <ProcessStepList
+      id={anchorId}
+      variant={look.section}
+      items={transformSteps(steps, look.lastStep)}
     >
-      {note && (
-        <Sticker
-          variant="primary"
-          case="sentence"
-        >
-          {note}
-        </Sticker>
-      )}
-    </SectionHeader>
-  </ProcessStepList>
-);
+      <SectionHeader
+        eyebrow={eyebrow}
+        title={title}
+      >
+        {note && (
+          <Sticker
+            variant={look.note}
+            case="sentence"
+          >
+            {note}
+          </Sticker>
+        )}
+      </SectionHeader>
+    </ProcessStepList>
+  );
+};
