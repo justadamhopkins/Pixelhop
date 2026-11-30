@@ -6,9 +6,15 @@ import { type TWithoutClassName } from '@typings/utils';
 import { ListRenderer, type TListRendererProps } from '@utilities/ListRenderer';
 import { type ComponentPropsWithoutRef } from 'react';
 
+import {
+  type TServiceGridVariants,
+  serviceGridVariants,
+} from './ServiceGrid.variants';
+
 export interface IServiceGridProps<T>
   extends
     TSectionLayoutVariants,
+    TServiceGridVariants,
     TWithoutClassName<ComponentPropsWithoutRef<'section'>>,
     Pick<TListRendererProps<T>, 'items' | 'render' | 'getId'> {}
 
@@ -18,6 +24,7 @@ export const ServiceGrid = <T,>({
   getId,
   variant,
   size,
+  layout,
   children,
   ...rest
 }: IServiceGridProps<T>) => {
@@ -28,7 +35,7 @@ export const ServiceGrid = <T,>({
       size={size}
     >
       {children}
-      <ul className="grid grid-cols-1 gap-space-m pr-1.5 pb-1.5 sm:grid-cols-2">
+      <ul className={serviceGridVariants({ layout })}>
         <ListRenderer
           items={items}
           getId={getId}

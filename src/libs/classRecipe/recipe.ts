@@ -18,7 +18,7 @@ const twMerge = extendTailwindMerge({
         'space-2xl-3xl',
         'space-s-xl',
       ],
-      shadow: ['xs', 'sm', 'md', 'lg'],
+      shadow: ['xs', 'sm', 'md', 'lg', 'divider'],
       tracking: ['label', 'tag'],
       font: ['heading', 'body'],
       container: ['site', 'content'],

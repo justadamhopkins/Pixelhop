@@ -3,9 +3,12 @@
 import { Icon } from '@atoms/Icon';
 import { TextLink } from '@atoms/TextLink';
 import { ServiceCard } from '@molecules/ServiceCard';
+import { ServiceDetail } from '@molecules/ServiceDetail';
 import { SectionLayout } from '@organisms/SectionLayout';
 import { ServiceGrid } from '@organisms/ServiceGrid';
 import Link from 'next/link';
+
+import { SERVICE_DETAILS } from './ServiceDetailShowcase';
 
 const SERVICES = [
   {
@@ -86,6 +89,20 @@ export const ServiceGridShowcase = () => (
       <SectionLayout.Header>
         <SectionLayout.HeadingGroup>
           <SectionLayout.Title>A grid with three items</SectionLayout.Title>
+        </SectionLayout.HeadingGroup>
+      </SectionLayout.Header>
+    </ServiceGrid>
+    <ServiceGrid
+      layout="stack"
+      items={SERVICE_DETAILS}
+      getId={({ item }) => item.id}
+      render={({ item }) => (
+        <ServiceDetail title={item.title}>{item.text}</ServiceDetail>
+      )}
+    >
+      <SectionLayout.Header>
+        <SectionLayout.HeadingGroup>
+          <SectionLayout.Title>A stacked list</SectionLayout.Title>
         </SectionLayout.HeadingGroup>
       </SectionLayout.Header>
     </ServiceGrid>

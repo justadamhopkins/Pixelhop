@@ -74,6 +74,8 @@
   --shadow-sm: 4px 4px 0 var(--color-ink);
   --shadow-md: 6px 6px 0 var(--color-ink);
   --shadow-lg: 10px 10px 0 var(--color-ink);
+  /* Panel divider: a shadow, not a border, so it works whether panels sit side by side or wrap. The edge that isn't between panels lands on the card border and disappears. */
+  --shadow-divider: -3px 0 0 var(--color-ink), 0 -3px 0 var(--color-ink);
 
   --default-transition-duration: 120ms;
 }

@@ -1,5 +1,5 @@
 import { Card } from '@atoms/Card';
-import { Heading } from '@atoms/Heading';
+import { Heading, type THeadingVariants } from '@atoms/Heading';
 import { Tile, type TTileProps } from '@atoms/Tile';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
@@ -12,9 +12,19 @@ import {
 const tileVariantMap = {
   primary: 'primary',
   accentYellow: 'secondary',
+  accentInk: 'primary',
 } as const satisfies Record<
   NonNullable<TProcessStepVariants['variant']>,
   TTileProps['variant']
+>;
+
+const headingVariantMap = {
+  primary: 'primary',
+  accentYellow: 'primary',
+  accentInk: 'onInk',
+} as const satisfies Record<
+  NonNullable<TProcessStepVariants['variant']>,
+  THeadingVariants['variant']
 >;
 
 export interface IProcessStepProps
@@ -52,6 +62,7 @@ export const ProcessStep = ({
         <Heading
           as="h3"
           size="h3"
+          variant={headingVariantMap[variant]}
         >
           {title}
         </Heading>

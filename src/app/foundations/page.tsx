@@ -41,6 +41,7 @@ import {
 } from './ProjectCardShowcase';
 import { SectionLayoutShowcase } from './SectionLayoutShowcase';
 import { ServiceCardShowcase } from './ServiceCardShowcase';
+import { ServiceDetailShowcase } from './ServiceDetailShowcase';
 import { ServiceGridShowcase } from './ServiceGridShowcase';
 
 const COLOURS = [
@@ -798,6 +799,25 @@ const FoundationsPage = () => {
                 We go live and hand it over.
               </ProcessStep>
             </li>
+            <li>
+              <ProcessStep
+                number="04"
+                title="Launch"
+                variant="accentInk"
+              >
+                Your new site goes live.
+              </ProcessStep>
+            </li>
+            <li>
+              <ProcessStep
+                number="04"
+                title="Launch"
+                variant="accentInk"
+                detail="Usually within a week."
+              >
+                Your new site goes live.
+              </ProcessStep>
+            </li>
           </ol>
         </section>
 
@@ -806,6 +826,8 @@ const FoundationsPage = () => {
         <ProjectCardShowcase />
 
         <CaseStudyShowcase />
+
+        <ServiceDetailShowcase />
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Testimonial</h2>
@@ -1044,6 +1066,40 @@ const FoundationsPage = () => {
           >
             Fast turnaround: chat to launch in [X] weeks
           </Sticker>
+        </SectionLayout.Header>
+      </ProcessStepList>
+      <ProcessStepList
+        variant="accentBlue"
+        items={[
+          {
+            number: '01',
+            title: 'Chat',
+            children: 'Tell us about your business and what you need.',
+          },
+          {
+            number: '02',
+            title: 'Design',
+            children: 'We design it and share it for feedback.',
+          },
+          {
+            number: '03',
+            title: 'Build',
+            children: 'We build it fast and keep you in the loop.',
+          },
+          {
+            number: '04',
+            title: 'Launch',
+            children: 'Your new site goes live.',
+            variant: 'accentInk',
+          },
+        ]}
+      >
+        <SectionLayout.Header>
+          <SectionLayout.HeadingGroup>
+            <SectionLayout.Title>
+              A list with an ink last step
+            </SectionLayout.Title>
+          </SectionLayout.HeadingGroup>
         </SectionLayout.Header>
       </ProcessStepList>
       <ProcessStepList

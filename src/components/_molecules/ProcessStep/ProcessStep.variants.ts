@@ -5,7 +5,7 @@ export const processStepVariants = sva({
   slots: ['body', 'number', 'text', 'detail'],
   base: {
     body: 'flex flex-col items-start gap-space-xs',
-    number: 'type-number',
+    number: 'type-number text-ink',
     text: 'type-body',
     detail: 'self-stretch border-t-2 pt-space-xs type-small',
   },
@@ -13,6 +13,10 @@ export const processStepVariants = sva({
     variant: {
       primary: { text: 'text-ink', detail: 'border-ink text-ink' },
       accentYellow: { text: 'text-ink', detail: 'border-ink text-ink' },
+      accentInk: {
+        text: 'text-surface',
+        detail: 'border-surface text-surface',
+      },
     },
   },
   defaultVariants: { variant: 'primary' },
