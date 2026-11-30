@@ -50,17 +50,19 @@ No tests, so each risk is pinned by an example on `/foundations` in the task tha
 
   ```ts
   export interface ITextHeroProps
-    extends Pick<TSectionLayoutVariants, 'variant'>,
-      TWithoutClassName<Omit<ComponentPropsWithoutRef<'section'>, 'title' | 'children'>> {
+    extends
+      Pick<TSectionLayoutVariants, 'variant'>,
+      TWithoutClassName<
+        Omit<ComponentPropsWithoutRef<'section'>, 'title' | 'children'>
+      > {
     eyebrow?: string;
     title: ReactNode;
     intro?: string;
   }
   export const TextHero: (props: ITextHeroProps) => JSX.Element;
-  export const textHeroVariants; export type TTextHeroVariants;
   ```
 
-- [ ] **Step 1: Write `textHeroVariants`** (`sva`). Slots: `root` (the bottom-aligned wrapping row: `flex flex-wrap items-end justify-between gap-space-l`), `heading` (`flex min-w-0 grow basis-140 flex-col items-start gap-space-m wrap-break-word`), `intro` (`grow-0 basis-105`). `variant: { primary: {} }`, the same no-colour pattern as `Container`. Colour comes from `SectionLayout`.
+- [ ] **Step 1: Write `textHeroVariants`** (`sva`). Slots: `root` (the bottom-aligned wrapping row: `flex flex-wrap items-end justify-between gap-space-l`), `heading` (`flex min-w-0 grow basis-140 flex-col items-start gap-space-m wrap-break-word`), `intro` (`grow-0 basis-105`). No `variant` axis: colour comes from `SectionLayout`, and the prop is typed from `TSectionLayoutVariants` like the other `SectionLayout` organisms.
 
 - [ ] **Step 2: Write `TextHero`.** Render `<SectionLayout {...rest} variant={variant} size={…}>`. Inside: `heading` holds `{eyebrow && <SectionLayout.Eyebrow>}` and `<SectionLayout.Title as="h1" size="display">{title}</SectionLayout.Title>`; then `{intro && <div className={intro}><SectionLayout.Intro>{intro}</SectionLayout.Intro></div>}`. Use `size="sm"` unless the browser check shows it is off from the board (104/96px desktop, 48/56px mobile) by more than one spacing step. If it is, add a `SectionLayout` `size` option named `lg` with the board's padding as spacing tokens, and use that.
 

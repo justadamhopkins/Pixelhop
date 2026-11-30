@@ -51,7 +51,7 @@ Plan and build the atoms, molecules and organisms the `/work` page needs, so a l
 - Like `Hero` and `CallToAction`, it builds its own heading. It takes no `children`.
 - Layout: a row that wraps and is aligned to the bottom (`flex flex-wrap items-end justify-between`). The eyebrow and title stack on the left (grow, basis ≈ 560px, `min-w-0`) and the intro sits on the right (basis ≈ 420px, no grow). On mobile the intro wraps below the title.
 - Padding: the board uses 104px top and 96px bottom on desktop, 48px top and 56px bottom on mobile. Use the closest `SectionLayout` `size`. If none is close enough, add a new `size` option rather than overriding padding.
-- The recipe file has a `variant` with only `primary`, to meet the rule that every component has one.
+- The recipe holds layout slots only, with no `variant` axis. Colour comes from `SectionLayout`, and the `variant` prop is typed from `TSectionLayoutVariants` (without `onInk`), like `ProjectList` and the other `SectionLayout` organisms.
 
 ## New molecule: `CaseStudy`
 
