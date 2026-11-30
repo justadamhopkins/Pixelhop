@@ -39,9 +39,7 @@ export const ServiceDetail = ({
             {title}
           </Heading>
         </div>
-        <div className={classNames.body}>
-          <p className={classNames.text}>{children}</p>
-        </div>
+        <p className={classNames.body}>{children}</p>
       </div>
     </Card>
   );
