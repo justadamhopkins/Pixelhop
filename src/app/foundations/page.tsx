@@ -33,6 +33,7 @@ import { TextHero } from '@organisms/TextHero';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { CaseStudyShowcase } from './CaseStudyShowcase';
 import placeholder from './placeholder.svg';
 import {
   ProjectCardShowcase,
@@ -803,6 +804,8 @@ const FoundationsPage = () => {
         <ServiceCardShowcase />
 
         <ProjectCardShowcase />
+
+        <CaseStudyShowcase />
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Testimonial</h2>
