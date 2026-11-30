@@ -7,7 +7,7 @@ export const textHeroVariants = sva({
     root: 'flex flex-wrap items-end justify-between gap-space-l',
     heading:
       'flex min-w-0 grow basis-140 flex-col items-start gap-space-m wrap-break-word',
-    intro: 'grow-0 basis-105',
+    intro: 'min-w-0 grow-0 basis-105 wrap-break-word',
   },
   variants: {
     variant: { primary: {} },

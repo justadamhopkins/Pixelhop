@@ -104,11 +104,11 @@ No tests, so each risk is pinned by an example on `/foundations` in the task tha
   ```
 
 - [ ] **Step 1: Write `caseStudyVariants`** (`sva`). Slots and base:
-  - `root`: `grid grow md:grid-cols-[1.7fr_1fr]`
+  - `root`: `flex grow flex-wrap` (built as a `md` grid first; changed to the board's flex layout, see spec)
   - `media`: `flex min-w-0 items-center justify-center p-space-m md:p-space-l`
   - `frame`: `min-w-0 grow shadow-lg`
   - `screen`: `relative aspect-16/10 overflow-hidden`
-  - `body`: `flex min-w-0 flex-col gap-space-l border-t-3 p-space-m md:border-t-0 md:border-l-3 md:p-space-l`
+  - `body`: `flex min-w-0 grow basis-90 flex-col gap-space-l p-space-m wrap-anywhere md:p-space-l`, edges as an ink `box-shadow` in each `variant` option
   - `content`: `flex min-w-0 flex-col items-start gap-space-s wrap-break-word`
   - `description`: `type-body-lg`
   - `detail`: `flex flex-col gap-space-2xs border-t-3 pt-space-s`

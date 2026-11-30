@@ -7,12 +7,12 @@ import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
 import { textHeroVariants } from './TextHero.variants';
 
-export interface ITextHeroProps
-  extends
-    Pick<TSectionLayoutVariants, 'variant'>,
-    TWithoutClassName<
-      Omit<ComponentPropsWithoutRef<'section'>, 'title' | 'children'>
-    > {
+type TTextHeroVariant = Exclude<TSectionLayoutVariants['variant'], 'onInk'>;
+
+export interface ITextHeroProps extends TWithoutClassName<
+  Omit<ComponentPropsWithoutRef<'section'>, 'title' | 'children'>
+> {
+  variant?: TTextHeroVariant;
   eyebrow?: string;
   title: ReactNode;
   intro?: string;

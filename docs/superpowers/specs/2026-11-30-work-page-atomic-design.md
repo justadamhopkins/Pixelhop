@@ -57,23 +57,23 @@ Plan and build the atoms, molecules and organisms the `/work` page needs, so a l
 
 `src/components/_molecules/CaseStudy/`. Its context goes in `CaseStudyProvider.tsx` (`'use client'`) and its parts in `components/`, the same pattern as `ProjectCard`.
 
-**Root.** Polymorphic, default `div`. It renders `Card` with `size="lg"`, `isFullBleed`, and `isInteractive` off (no hover lift), wrapping an `article`. Grid: one column on mobile, `md:grid-cols-[1.7fr_1fr]` (board flex ratio 1.7 : 1).
+**Root.** Polymorphic, default `div`. It renders `Card` with `size="lg"`, `isFullBleed`, and `isInteractive` off (no hover lift), wrapping an `article`. Flex row that wraps, as on the board: media `grow-[1.7] basis-130` (520px), body `grow basis-90` (360px), so it stacks when the card is narrower than about 880px. (Changed from a `md` grid during the build: the grid let long titles overflow.)
 
 **Recipe** (`sva`) axes:
 
 - `variant`: the media panel colour, with `primary` (ink, the same as `ProjectCard` primary) and `accentPink` (the board). Body colours repeat in both options.
 - No `layout` for now. Add one when a second layout is designed.
 
-| Part                    | Details                                                                                                                                                                                                               |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CaseStudy.Media`       | Coloured panel, padded `p-space-m md:p-space-l`, holding `BrowserFrame hasUrlBar` with an ink `shadow-lg`. The screen area is `relative aspect-16/10`, so `<Image fill sizes>` works. `children` is the image.        |
-| `CaseStudy.Sticker`     | The `Sticker` atom, positioned absolutely top-left over the card (as in `ProjectCard.Sticker`). The caller sets its variant (yellow `primary` on the board).                                                          |
-| `CaseStudy.Body`        | The right column: `border-t-3` on mobile, `md:border-t-0 md:border-l-3`, padded, flex column, `gap-space-l`.                                                                                                          |
-| `CaseStudy.Content`     | The top group: flex column, `items-start`, `gap-space-s`.                                                                                                                                                             |
-| `CaseStudy.Tag`         | The `Tag` atom, re-exported (as in `ProjectCard.Tag`).                                                                                                                                                                |
-| `CaseStudy.Title`       | `Heading`, `size="h2"`, `headingAs` `'h2' \| 'h3'`, default `h2` (on `/work` it is the section's heading).                                                                                                            |
-| `CaseStudy.Description` | `p`, `type-body-lg`.                                                                                                                                                                                                  |
-| `CaseStudy.Detail`      | One labelled block: `title: string` rendered as `Heading as="h3" size="h3"`, `children` as `type-body` text. `border-t-3 pt-space-s`, flex column, `gap-space-2xs`. Used once per block ("The brief", "What we did"). |
+| Part                    | Details                                                                                                                                                                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CaseStudy.Media`       | Coloured panel, padded `p-space-m md:p-space-l`, holding `BrowserFrame hasUrlBar` with an ink `shadow-lg`. The screen area is `relative aspect-16/10`, so `<Image fill sizes>` works. `children` is the image.                                              |
+| `CaseStudy.Sticker`     | The `Sticker` atom, positioned absolutely top-left over the card (as in `ProjectCard.Sticker`). The caller sets its variant (yellow `primary` on the board).                                                                                                |
+| `CaseStudy.Body`        | The right column: its left and top edges are a 3px ink `box-shadow` that sits on the card border (as on the board), so the edge is right whether stacked or side by side. Padded, flex column, `gap-space-l`, `wrap-anywhere` so long words never overflow. |
+| `CaseStudy.Content`     | The top group: flex column, `items-start`, `gap-space-s`.                                                                                                                                                                                                   |
+| `CaseStudy.Tag`         | The `Tag` atom, re-exported (as in `ProjectCard.Tag`).                                                                                                                                                                                                      |
+| `CaseStudy.Title`       | `Heading`, `size="h2"`, `headingAs` `'h2' \| 'h3'`, default `h2` (on `/work` it is the section's heading).                                                                                                                                                  |
+| `CaseStudy.Description` | `p`, `type-body-lg`.                                                                                                                                                                                                                                        |
+| `CaseStudy.Detail`      | One labelled block: `title: string` rendered as `Heading as="h3" size="h3"`, `children` as `type-body` text. `border-t-3 pt-space-s`, flex column, `gap-space-2xs`. Used once per block ("The brief", "What we did").                                       |
 
 - Atoms only: `Card`, `BrowserFrame`, `Heading`, `Tag`, `Sticker`. No molecule imports.
 - `/foundations` examples (the repo has no component stories): one project with both details, long title, no sticker, a single detail, and `primary` vs `accentPink`.
