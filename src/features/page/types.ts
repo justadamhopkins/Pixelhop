@@ -1,3 +1,4 @@
+import { type TCallToActionModuleData } from '@features/marketing/modules/CallToActionModule';
 import { type TContactModuleData } from '@features/marketing/modules/ContactModule';
 import { type THeroModuleData } from '@features/marketing/modules/HeroModule';
 import { type TTextHeroModuleData } from '@features/marketing/modules/TextHeroModule';
@@ -23,7 +24,8 @@ export type TModule =
   | TTestimonialsModuleData
   | TContactModuleData
   | TTextHeroModuleData
-  | TCaseStudiesModuleData;
+  | TCaseStudiesModuleData
+  | TCallToActionModuleData;
 
 export type TPageDefinition = {
   modules: TModule[];

@@ -1,3 +1,4 @@
+import { CallToActionModule } from '@features/marketing/modules/CallToActionModule';
 import { ContactModule } from '@features/marketing/modules/ContactModule';
 import { HeroModule } from '@features/marketing/modules/HeroModule';
 import { TextHeroModule } from '@features/marketing/modules/TextHeroModule';
@@ -36,6 +37,8 @@ export const ModuleRenderer = ({ module }: IModuleRenderer) => {
       return <TextHeroModule {...module} />;
     case MODULE_TYPE.CASE_STUDIES:
       return <CaseStudiesModule {...module} />;
+    case MODULE_TYPE.CALL_TO_ACTION:
+      return <CallToActionModule {...module} />;
     default:
       return assertNever(module);
   }
