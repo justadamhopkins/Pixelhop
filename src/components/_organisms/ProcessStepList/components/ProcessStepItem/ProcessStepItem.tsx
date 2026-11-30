@@ -20,29 +20,34 @@ export const ProcessStepItem = ({
   detail,
   variant,
   hasArrow,
+  isRowEnd,
   children,
-}: IProcessStepItemProps) => (
-  <li className={processStepItemVariants({ hasArrow })}>
-    <div className="grid min-w-0 flex-1">
-      <ProcessStep
-        number={number}
-        title={title}
-        detail={detail}
-        variant={variant}
-      >
-        {children}
-      </ProcessStep>
-    </div>
-    {hasArrow && (
-      <span
-        aria-hidden="true"
-        className="flex shrink-0 items-center justify-center max-md:rotate-90 max-md:self-center max-md:py-3.5 md:px-3"
-      >
-        <Icon
-          name="process-arrow"
-          size="xl"
-        />
-      </span>
-    )}
-  </li>
-);
+}: IProcessStepItemProps) => {
+  const classNames = processStepItemVariants({ hasArrow, isRowEnd });
+
+  return (
+    <li className={classNames.root}>
+      <div className="grid min-w-0 flex-1">
+        <ProcessStep
+          number={number}
+          title={title}
+          detail={detail}
+          variant={variant}
+        >
+          {children}
+        </ProcessStep>
+      </div>
+      {hasArrow && (
+        <span
+          aria-hidden="true"
+          className={classNames.arrow}
+        >
+          <Icon
+            name="process-arrow"
+            size="xl"
+          />
+        </span>
+      )}
+    </li>
+  );
+};
