@@ -17,17 +17,17 @@ Plan and build the atoms, molecules and organisms the `/work` page needs, so a l
 
 ## The page, top to bottom
 
-| #   | Section                                                                            | Built with                                   |
-| --- | ---------------------------------------------------------------------------------- | -------------------------------------------- |
-| 1   | Page intro, pink: eyebrow, display `h1` with a paper highlight, intro on the right | **New** `PageIntro` organism                 |
-| 2   | Case study list, paper background: one card per project                            | Existing `ProjectList` + **new** `CaseStudy` |
-| 3   | CTA, ink: "Next launch: yours." + button                                           | Existing `CallToAction`                      |
+| #   | Section                                                                           | Built with                                   |
+| --- | --------------------------------------------------------------------------------- | -------------------------------------------- |
+| 1   | Page hero, pink: eyebrow, display `h1` with a paper highlight, intro on the right | **New** `PageHero` organism                  |
+| 2   | Case study list, paper background: one card per project                           | Existing `ProjectList` + **new** `CaseStudy` |
+| 3   | CTA, ink: "Next launch: yours." + button                                          | Existing `CallToAction`                      |
 
 ## Approaches
 
-### Page intro
+### Page hero
 
-- **Chosen: a new `PageIntro` organism.** Services, About and Contact open with the same intro, and only the background colour changes. One shared organism covers all four pages.
+- **Chosen: a new `PageHero` organism.** Services, About and Contact open with the same intro, and only the background colour changes. One shared organism covers all four pages.
 - Rejected: a `layout` option on `Hero`. `Hero` has a sticker label, tiles and actions, and the intro uses none of them, so `Hero` would gain props that are never used together.
 
 ### Case study card
@@ -36,9 +36,9 @@ Plan and build the atoms, molecules and organisms the `/work` page needs, so a l
 - Rejected: B, a `caseStudy` layout on `ProjectCard`. One card would do two jobs (a link teaser and a full write-up), with parts that only make sense in one mode. That breaks "one job per molecule". Keeping them apart also leaves `ProjectCard` as the teaser for any future `/work/[slug]` pages.
 - No new list organism. `ProjectList.Items` already renders `ul > li` with a gap and room for the card shadow.
 
-## New organism: `PageIntro`
+## New organism: `PageHero`
 
-`src/components/_organisms/PageIntro/` with `PageIntro.tsx`, `PageIntro.variants.ts` and `index.ts`.
+`src/components/_organisms/PageHero/` with `PageHero.tsx`, `PageHero.variants.ts` and `index.ts`.
 
 | Prop      | Details                                                                                                                    |
 | --------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -81,18 +81,18 @@ Plan and build the atoms, molecules and organisms the `/work` page needs, so a l
 ## Changes to existing code
 
 - None to `ProjectList`, `ProjectCard`, `Hero` or `CallToAction`.
-- `docs/agents/features.md`: "Exactly one `h1` per page, from the Hero" becomes "from `Hero` or `PageIntro`".
-- `docs/agents/atomic-design.md`: add `PageIntro` to the line "Hero and CallToAction build their own heading", and add `CaseStudy` to the compound list next to `ProjectList` and `QuoteBlock`.
+- `docs/agents/features.md`: "Exactly one `h1` per page, from the Hero" becomes "from `Hero` or `PageHero`".
+- `docs/agents/atomic-design.md`: add `PageHero` to the line "Hero and CallToAction build their own heading", and add `CaseStudy` to the compound list next to `ProjectList` and `QuoteBlock`.
 
 ## For the module round (noted, not built now)
 
-- A `PageIntroModule` (`eyebrow`, `title`, `highlight`, `intro`) passes `HighlightTitle` with the paper highlight. Check whether `HighlightTitle` can choose the `Highlight` `secondary` option; on pink it must be paper, not yellow.
+- A `PageHeroModule` (`eyebrow`, `title`, `highlight`, `intro`) passes `HighlightTitle` with the paper highlight. Check whether `HighlightTitle` can choose the `Highlight` `secondary` option; on pink it must be paper, not yellow.
 - A `CaseStudiesModule` uses `ProjectList` (paper, no header) and `ProjectList.Items` to render a `CaseStudy` per project, with `variant="accentPink"`.
 - `CallToAction` with "Next launch:" + "yours." and the Start your project button.
 
 ## Left to the builder
 
-- The exact `SectionLayout` `size` for `PageIntro`.
+- The exact `SectionLayout` `size` for `PageHero`.
 - Fluid basis values that match the board (560 / 420px) with the existing spacing scale.
 - Whether `CaseStudy.Media` shares any helper with `ProjectCard.Media`. Default: no, keep them separate.
 

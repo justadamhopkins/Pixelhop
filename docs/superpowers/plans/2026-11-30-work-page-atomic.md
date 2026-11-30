@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build the `PageIntro` organism and the `CaseStudy` molecule that the `/work` page needs. Show both on `/foundations`.
+**Goal:** Build the `PageHero` organism and the `CaseStudy` molecule that the `/work` page needs. Show both on `/foundations`.
 
-**Architecture:** `PageIntro` wraps `SectionLayout` and builds its own heading from the `SectionLayout` parts. `CaseStudy` is a compound molecule shaped like `ProjectCard`: a server root, context in `CaseStudyProvider.tsx` (`'use client'`), and parts in `components/`. The list is the existing `ProjectList` + `ProjectList.Items`. No modules, route or page definition.
+**Architecture:** `PageHero` wraps `SectionLayout` and builds its own heading from the `SectionLayout` parts. `CaseStudy` is a compound molecule shaped like `ProjectCard`: a server root, context in `CaseStudyProvider.tsx` (`'use client'`), and parts in `components/`. The list is the existing `ProjectList` + `ProjectList.Items`. No modules, route or page definition.
 
 **Tech Stack:** Next.js 16, React, TypeScript, Tailwind 4, `@lynstack/class-recipe` (`cva`/`sva` from `@libs/classRecipe/recipe`).
 
@@ -28,19 +28,19 @@
 No tests, so each risk is pinned by an example on `/foundations` in the task that owns it.
 
 1. A long title or long single word at 390px must wrap inside the card or intro, with no horizontal page scroll (`min-w-0`, `wrap-break-word`). Pinned in tasks 1 and 2.
-2. `PageIntro` without `eyebrow` or `intro` must render no empty element and no gap. Pinned in task 1.
+2. `PageHero` without `eyebrow` or `intro` must render no empty element and no gap. Pinned in task 1.
 3. `CaseStudy` without a sticker, or with only one `Detail`, must keep its spacing (no leftover gap or rule). Pinned in task 2.
 4. The `CaseStudy` card shadow (`shadow-lg`) must not be clipped inside `ProjectList.Items`. Pinned in task 2.
 5. Focus ring on the pink background must be visible. `SectionLayout` `accentPink` already sets `--color-focus` to ink; check it by tabbing to a link inside the pink media or intro. Pinned in tasks 1 and 2.
 
 ---
 
-### Task 1: `PageIntro` organism
+### Task 1: `PageHero` organism
 
 **Files:**
 
-- Create: `src/components/_organisms/PageIntro/PageIntro.tsx`, `PageIntro.variants.ts`, `index.ts`
-- Modify: `src/app/foundations/page.tsx` (add a "Page intro" block after the Hero examples, around line 918)
+- Create: `src/components/_organisms/PageHero/PageHero.tsx`, `PageHero.variants.ts`, `index.ts`
+- Modify: `src/app/foundations/page.tsx` (add a "Page hero" block after the Hero examples, around line 918)
 - Modify: `docs/agents/features.md`, `docs/agents/atomic-design.md`
 
 **Interfaces:**
@@ -49,20 +49,20 @@ No tests, so each risk is pinned by an example on `/foundations` in the task tha
 - Produces:
 
   ```ts
-  export interface IPageIntroProps
+  export interface IPageHeroProps
     extends Pick<TSectionLayoutVariants, 'variant'>,
       TWithoutClassName<Omit<ComponentPropsWithoutRef<'section'>, 'title' | 'children'>> {
     eyebrow?: string;
     title: ReactNode;
     intro?: string;
   }
-  export const PageIntro: (props: IPageIntroProps) => JSX.Element;
-  export const pageIntroVariants; export type TPageIntroVariants;
+  export const PageHero: (props: IPageHeroProps) => JSX.Element;
+  export const pageHeroVariants; export type TPageHeroVariants;
   ```
 
-- [ ] **Step 1: Write `pageIntroVariants`** (`sva`). Slots: `root` (the bottom-aligned wrapping row: `flex flex-wrap items-end justify-between gap-space-l`), `heading` (`flex min-w-0 grow basis-140 flex-col items-start gap-space-m wrap-break-word`), `intro` (`grow-0 basis-105`). `variant: { primary: {} }`, the same no-colour pattern as `Container`. Colour comes from `SectionLayout`.
+- [ ] **Step 1: Write `pageHeroVariants`** (`sva`). Slots: `root` (the bottom-aligned wrapping row: `flex flex-wrap items-end justify-between gap-space-l`), `heading` (`flex min-w-0 grow basis-140 flex-col items-start gap-space-m wrap-break-word`), `intro` (`grow-0 basis-105`). `variant: { primary: {} }`, the same no-colour pattern as `Container`. Colour comes from `SectionLayout`.
 
-- [ ] **Step 2: Write `PageIntro`.** Render `<SectionLayout {...rest} variant={variant} size={…}>`. Inside: `heading` holds `{eyebrow && <SectionLayout.Eyebrow>}` and `<SectionLayout.Title as="h1" size="display">{title}</SectionLayout.Title>`; then `{intro && <div className={intro}><SectionLayout.Intro>{intro}</SectionLayout.Intro></div>}`. Use `size="sm"` unless the browser check shows it is off from the board (104/96px desktop, 48/56px mobile) by more than one spacing step. If it is, add a `SectionLayout` `size` option named `lg` with the board's padding as spacing tokens, and use that.
+- [ ] **Step 2: Write `PageHero`.** Render `<SectionLayout {...rest} variant={variant} size={…}>`. Inside: `heading` holds `{eyebrow && <SectionLayout.Eyebrow>}` and `<SectionLayout.Title as="h1" size="display">{title}</SectionLayout.Title>`; then `{intro && <div className={intro}><SectionLayout.Intro>{intro}</SectionLayout.Intro></div>}`. Use `size="sm"` unless the browser check shows it is off from the board (104/96px desktop, 48/56px mobile) by more than one spacing step. If it is, add a `SectionLayout` `size` option named `lg` with the board's padding as spacing tokens, and use that.
 
 - [ ] **Step 3: Add `/foundations` examples:**
   - `variant="accentPink"`, eyebrow "Work", title `<>Our <Highlight variant="secondary">work</Highlight></>`, intro "Websites for business owners launching their first site, rebranding, or replacing a dated one."
@@ -70,12 +70,12 @@ No tests, so each risk is pinned by an example on `/foundations` in the task tha
   - `variant="onPrimary"`, eyebrow "About", title `<>No middlemen. <Highlight variant="secondary">No hand-offs.</Highlight></>`, intro of 2 sentences (Review Focus 1, highlight wraps across lines with `box-decoration-clone`).
 
 - [ ] **Step 4: Update the docs.**
-  - `features.md`: "Exactly one `h1` per page, from the Hero" → "from `Hero` or `PageIntro`".
-  - `atomic-design.md`: "Hero and CallToAction build their own heading" → "Hero, PageIntro and CallToAction build their own heading".
+  - `features.md`: "Exactly one `h1` per page, from the Hero" → "from `Hero` or `PageHero`".
+  - `atomic-design.md`: "Hero and CallToAction build their own heading" → "Hero, PageHero and CallToAction build their own heading".
 
 - [ ] **Step 5: Verify.** Run `pnpm typecheck && pnpm lint`; expect no errors. Check `/foundations` at 1440px: intro sits bottom-right of the title. At 390px: the intro wraps below, there's no horizontal scroll, and the "Only a title" example has no empty gap. Tab focus is visible on pink.
 
-- [ ] **Step 6: Commit** `feat(organisms): add PageIntro`.
+- [ ] **Step 6: Commit** `feat(organisms): add PageHero`.
 
 ---
 
