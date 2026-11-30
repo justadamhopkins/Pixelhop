@@ -41,6 +41,7 @@ import {
 } from './ProjectCardShowcase';
 import { SectionLayoutShowcase } from './SectionLayoutShowcase';
 import { ServiceCardShowcase } from './ServiceCardShowcase';
+import { ServiceDetailShowcase } from './ServiceDetailShowcase';
 import { ServiceGridShowcase } from './ServiceGridShowcase';
 
 const COLOURS = [
@@ -825,6 +826,8 @@ const FoundationsPage = () => {
         <ProjectCardShowcase />
 
         <CaseStudyShowcase />
+
+        <ServiceDetailShowcase />
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Testimonial</h2>
