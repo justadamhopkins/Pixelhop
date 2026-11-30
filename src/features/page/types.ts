@@ -20,7 +20,6 @@ export type TModuleBase = {
   _key: string;
   /** Rendered as the section id. */
   anchorId?: string;
-  /** Presentation only. Values are theme colour names, never variant keys. */
   appearance?: TAppearance;
 };
 
