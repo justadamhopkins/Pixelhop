@@ -29,6 +29,7 @@ import { ProcessStepList } from '@organisms/ProcessStepList';
 import { QuoteBlock } from '@organisms/QuoteBlock';
 import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
+import { TextHero } from '@organisms/TextHero';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -916,6 +917,35 @@ const FoundationsPage = () => {
         </Button>
       </Hero>
       <Hero title="Only a title" />
+
+      <Container>
+        <h3 className="py-space-m type-label">Text hero</h3>
+      </Container>
+      <TextHero
+        variant="accentPink"
+        eyebrow="Work"
+        title={
+          <>
+            Our <Highlight variant="secondary">work</Highlight>
+          </>
+        }
+        intro="Websites for business owners launching their first site, rebranding, or replacing a dated one."
+      />
+      <TextHero
+        variant="accentBlue"
+        title="Only a title"
+      />
+      <TextHero
+        variant="onPrimary"
+        eyebrow="About"
+        title={
+          <>
+            No middlemen.{' '}
+            <Highlight variant="secondary">No hand-offs.</Highlight>
+          </>
+        }
+        intro="One small team designs, builds and launches your site. You talk to the people doing the work, from the first call to launch day."
+      />
 
       <Container>
         <h3 className="py-space-m type-label">Reason list</h3>
