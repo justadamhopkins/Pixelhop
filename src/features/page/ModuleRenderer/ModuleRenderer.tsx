@@ -1,9 +1,12 @@
+import { CallToActionModule } from '@features/marketing/modules/CallToActionModule';
 import { ContactModule } from '@features/marketing/modules/ContactModule';
 import { HeroModule } from '@features/marketing/modules/HeroModule';
+import { TextHeroModule } from '@features/marketing/modules/TextHeroModule';
 import { WhyPixelhopModule } from '@features/marketing/modules/WhyPixelhopModule';
 import { HowWeWorkModule } from '@features/services/modules/HowWeWorkModule';
 import { ServicesModule } from '@features/services/modules/ServicesModule';
 import { TestimonialsModule } from '@features/testimonials/modules/TestimonialsModule';
+import { CaseStudiesModule } from '@features/work/modules/CaseStudiesModule';
 import { FeaturedWorkModule } from '@features/work/modules/FeaturedWorkModule';
 import { assertNever } from 'ts-extras';
 
@@ -30,6 +33,12 @@ export const ModuleRenderer = ({ module }: IModuleRenderer) => {
       return <TestimonialsModule {...module} />;
     case MODULE_TYPE.CONTACT:
       return <ContactModule {...module} />;
+    case MODULE_TYPE.TEXT_HERO:
+      return <TextHeroModule {...module} />;
+    case MODULE_TYPE.CASE_STUDIES:
+      return <CaseStudiesModule {...module} />;
+    case MODULE_TYPE.CALL_TO_ACTION:
+      return <CallToActionModule {...module} />;
     default:
       return assertNever(module);
   }

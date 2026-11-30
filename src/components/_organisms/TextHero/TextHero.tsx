@@ -38,7 +38,7 @@ export const TextHero = ({
           {eyebrow && <SectionLayout.Eyebrow>{eyebrow}</SectionLayout.Eyebrow>}
           <SectionLayout.Title
             as="h1"
-            size="display"
+            size="displayXl"
           >
             {title}
           </SectionLayout.Title>

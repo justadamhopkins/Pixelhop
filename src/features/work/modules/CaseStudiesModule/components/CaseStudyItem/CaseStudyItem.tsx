@@ -1,0 +1,45 @@
+import { CaseStudy } from '@molecules/CaseStudy';
+import Image from 'next/image';
+
+export interface ICaseStudyItem {
+  tag: string;
+  title: string;
+  description: string;
+  brief: string;
+  whatWeDid: string;
+  sticker?: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
+export const CaseStudyItem = ({
+  tag,
+  title,
+  description,
+  brief,
+  whatWeDid,
+  sticker,
+  imageSrc,
+  imageAlt,
+}: ICaseStudyItem) => (
+  <CaseStudy variant="accentPink">
+    <CaseStudy.Media>
+      <Image
+        src={imageSrc}
+        alt={imageAlt}
+        fill={true}
+        sizes="(min-width: 48rem) 63vw, 100vw"
+      />
+    </CaseStudy.Media>
+    {sticker && <CaseStudy.Sticker>{sticker}</CaseStudy.Sticker>}
+    <CaseStudy.Body>
+      <CaseStudy.Content>
+        <CaseStudy.Tag case="sentence">{tag}</CaseStudy.Tag>
+        <CaseStudy.Title>{title}</CaseStudy.Title>
+        <CaseStudy.Description>{description}</CaseStudy.Description>
+      </CaseStudy.Content>
+      <CaseStudy.Detail title="The brief">{brief}</CaseStudy.Detail>
+      <CaseStudy.Detail title="What we did">{whatWeDid}</CaseStudy.Detail>
+    </CaseStudy.Body>
+  </CaseStudy>
+);

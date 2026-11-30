@@ -32,6 +32,8 @@
   --text-*: initial;
   --text-display: utopia.clamp(47.78, 112.2);
   --text-display--line-height: 0.92;
+  --text-display-xl: utopia.clamp(44, 176);
+  --text-display-xl--line-height: 0.9;
   --text-h2: utopia.clamp(39.81, 84.17);
   --text-h2--line-height: 0.95;
   --text-h3: utopia.clamp(23.04, 35.54);

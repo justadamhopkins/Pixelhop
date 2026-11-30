@@ -6,7 +6,10 @@ export interface ISectionLayoutTitleProps extends TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'h2'>, 'id' | 'children'>
 > {
   as?: 'h1' | 'h2';
-  size?: Extract<NonNullable<THeadingVariants['size']>, 'display' | 'h2'>;
+  size?: Extract<
+    NonNullable<THeadingVariants['size']>,
+    'displayXl' | 'display' | 'h2'
+  >;
   variant?: THeadingVariants['variant'];
 }
 

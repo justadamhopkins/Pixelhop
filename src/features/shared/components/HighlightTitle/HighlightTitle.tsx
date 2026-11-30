@@ -1,11 +1,16 @@
-import { Highlight } from '@atoms/Highlight';
+import { Highlight, type THighlightVariants } from '@atoms/Highlight';
 
 export interface IHighlightTitle {
   title: string;
   highlight?: string;
+  variant?: THighlightVariants['variant'];
 }
 
-export const HighlightTitle = ({ title, highlight }: IHighlightTitle) => {
+export const HighlightTitle = ({
+  title,
+  highlight,
+  variant,
+}: IHighlightTitle) => {
   const hasHighlight = Boolean(highlight);
 
   return (
@@ -14,7 +19,7 @@ export const HighlightTitle = ({ title, highlight }: IHighlightTitle) => {
       {hasHighlight && (
         <>
           {' '}
-          <Highlight>{highlight}</Highlight>
+          <Highlight variant={variant}>{highlight}</Highlight>
         </>
       )}
     </>
