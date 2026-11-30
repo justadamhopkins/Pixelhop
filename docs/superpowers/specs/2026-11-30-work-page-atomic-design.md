@@ -76,7 +76,7 @@ Plan and build the atoms, molecules and organisms the `/work` page needs, so a l
 | `CaseStudy.Detail`      | One labelled block: `title: string` rendered as `Heading as="h3" size="h3"`, `children` as `type-body` text. `border-t-3 pt-space-s`, flex column, `gap-space-2xs`. Used once per block ("The brief", "What we did"). |
 
 - Atoms only: `Card`, `BrowserFrame`, `Heading`, `Tag`, `Sticker`. No molecule imports.
-- Storybook stories: one project with both details, long title, no sticker, a single detail, and `primary` vs `accentPink`.
+- `/foundations` examples (the repo has no component stories): one project with both details, long title, no sticker, a single detail, and `primary` vs `accentPink`.
 
 ## Changes to existing code
 
@@ -98,4 +98,4 @@ Plan and build the atoms, molecules and organisms the `/work` page needs, so a l
 
 ## Checks
 
-`pnpm typecheck`, `pnpm lint`, Storybook and a browser check at 390px and 1440px against the board. No test files.
+`pnpm typecheck`, `pnpm lint` and a browser check of `/foundations` at 390px and 1440px against the board. No test files.
