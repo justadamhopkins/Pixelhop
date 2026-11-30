@@ -30,8 +30,8 @@ Domains today: `marketing`, `services`, `work`, `testimonials`. A module that re
 
 ## Rules
 
-- Page definitions are serialisable data: strings, numbers, booleans, arrays and plain objects. No JSX, functions, component types or variant names, so a CMS can replace them later. Each factory (`create<Name>Module()`) imports only its module's data type and `MODULE_TYPE`, and omits optional keys instead of setting them to `undefined`.
-- Modules own colour. Section `variant`, button, tile, step and tag variants are set in module code. Data holds content only.
+- Page definitions are serialisable data: strings, numbers, booleans, arrays and plain objects. No JSX, functions, component types or variant names (the optional `appearance` object is the one presentation field, and holds colour names, not variants), so a CMS can replace them later. Each factory (`create<Name>Module()`) imports only its module's data type and `MODULE_TYPE`, and omits optional keys instead of setting them to `undefined`.
+- Modules own colour. Section `variant`, button, tile, step and tag variants are set in module code. Data may carry presentation only in the optional `appearance` object on `TModuleBase`, sparingly. Its values are theme colour names (`accent: 'blue'`), never variant keys; the module maps them to variants. Absent `appearance` means the module's default look.
 - Every module is a server component. No `'use client'` under `src/features`, with two exceptions (see [Layout-level features](#layout-level-features)). Compound cards (`ProjectCard`, `ServiceCard`) keep their context in `<Name>Provider.tsx`, so modules can use their dot parts and pass `as={Link}`.
 - Emphasised title words are a `title` string plus an optional `highlight` string, rendered by `HighlightTitle`. It takes an optional `variant` that the module sets, for example `secondary` (paper) on a pink hero.
 - Optional content renders nothing when absent.

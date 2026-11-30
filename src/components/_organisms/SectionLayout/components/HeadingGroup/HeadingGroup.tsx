@@ -1,10 +1,16 @@
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
+import { Children, type ComponentPropsWithoutRef } from 'react';
 
 export type TSectionLayoutHeadingGroupProps = TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'hgroup'>, 'children'>
 >;
 
-export const HeadingGroup = ({ children }: TSectionLayoutHeadingGroupProps) => (
-  <hgroup className="flex flex-col gap-space-s">{children}</hgroup>
-);
+export const HeadingGroup = ({ children }: TSectionLayoutHeadingGroupProps) => {
+  const hasSeveralParts = Children.toArray(children).length > 1;
+
+  if (!hasSeveralParts) {
+    return children;
+  }
+
+  return <hgroup className="flex flex-col gap-space-s">{children}</hgroup>;
+};

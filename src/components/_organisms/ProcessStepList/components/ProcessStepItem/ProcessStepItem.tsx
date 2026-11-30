@@ -38,10 +38,7 @@ export const ProcessStepItem = ({
         </ProcessStep>
       </div>
       {hasArrow && (
-        <span
-          aria-hidden="true"
-          className={classNames.arrow}
-        >
+        <span className={classNames.arrow}>
           <Icon
             name="process-arrow"
             size="xl"
