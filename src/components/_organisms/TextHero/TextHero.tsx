@@ -34,7 +34,7 @@ export const TextHero = ({
       size="sm"
     >
       <div className={classNames.root}>
-        <div className={classNames.heading}>
+        <hgroup className={classNames.heading}>
           {eyebrow && <SectionLayout.Eyebrow>{eyebrow}</SectionLayout.Eyebrow>}
           <SectionLayout.Title
             as="h1"
@@ -42,7 +42,7 @@ export const TextHero = ({
           >
             {title}
           </SectionLayout.Title>
-        </div>
+        </hgroup>
         {intro && (
           <div className={classNames.intro}>
             <SectionLayout.Intro>{intro}</SectionLayout.Intro>
