@@ -10,6 +10,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-display-xl);
   line-height: var(--text-display-xl--line-height);
+  letter-spacing: -0.02em;
   font-weight: 400;
   text-transform: uppercase;
 }

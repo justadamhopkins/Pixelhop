@@ -5,7 +5,6 @@ import { TextHero } from '@organisms/TextHero';
 
 export type TTextHeroModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.TEXT_HERO;
-  eyebrow?: string;
   title: string;
   highlight?: string;
   intro?: string;
@@ -13,7 +12,6 @@ export type TTextHeroModuleData = TModuleBase & {
 
 export const TextHeroModule = ({
   anchorId,
-  eyebrow,
   title,
   highlight,
   intro,
@@ -21,13 +19,13 @@ export const TextHeroModule = ({
   <TextHero
     id={anchorId}
     variant="accentPink"
-    eyebrow={eyebrow}
     intro={intro}
     title={
       <HighlightTitle
         title={title}
         highlight={highlight}
         variant="secondary"
+        layout="block"
       />
     }
   />

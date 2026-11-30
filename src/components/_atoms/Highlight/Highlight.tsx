@@ -19,6 +19,7 @@ export type THighlightProps<C extends ElementType = 'span'> = TPolymorphicProps<
 export const Highlight = <C extends ElementType = 'span'>({
   as,
   variant,
+  layout,
   children,
   ...rest
 }: THighlightProps<C>) => {
@@ -27,7 +28,7 @@ export const Highlight = <C extends ElementType = 'span'>({
   return (
     <Component
       {...rest}
-      className={highlightVariants({ variant })}
+      className={highlightVariants({ variant, layout })}
     >
       {children}
     </Component>

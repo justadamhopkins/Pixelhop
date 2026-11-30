@@ -4,12 +4,14 @@ export interface IHighlightTitle {
   title: string;
   highlight?: string;
   variant?: THighlightVariants['variant'];
+  layout?: THighlightVariants['layout'];
 }
 
 export const HighlightTitle = ({
   title,
   highlight,
   variant,
+  layout,
 }: IHighlightTitle) => {
   const hasHighlight = Boolean(highlight);
 
@@ -19,7 +21,12 @@ export const HighlightTitle = ({
       {hasHighlight && (
         <>
           {' '}
-          <Highlight variant={variant}>{highlight}</Highlight>
+          <Highlight
+            variant={variant}
+            layout={layout}
+          >
+            {highlight}
+          </Highlight>
         </>
       )}
     </>
