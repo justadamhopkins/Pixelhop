@@ -7,5 +7,5 @@ export const createTextHeroModule = (): TTextHeroModuleData => ({
   title: 'Our',
   highlight: 'work',
   intro:
-    'Websites for business owners launching their first site, rebranding, or replacing a dated one.',
+    'Websites for business owners launching their first site, rebranding, or replacing a dated one. We design and build each one with current AI tools, so projects move fast, and you deal directly with the people doing the work from the first call to launch day.',
 });
