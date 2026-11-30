@@ -57,7 +57,7 @@ Plan and build the atoms, molecules and organisms the `/work` page needs, so a l
 
 `src/components/_molecules/CaseStudy/`. Its context goes in `CaseStudyProvider.tsx` (`'use client'`) and its parts in `components/`, the same pattern as `ProjectCard`.
 
-**Root.** Polymorphic, default `div`. It renders `Card` with `size="lg"`, `isFullBleed`, and `isInteractive` off (no hover lift), wrapping an `article`. Flex row that wraps, as on the board: media `grow-[1.7] basis-130` (520px), body `grow basis-90` (360px), so it stacks when the card is narrower than about 880px. (Changed from a `md` grid during the build: the grid let long titles overflow.)
+**Root.** Polymorphic, default `div`. It renders `Card` with `size="lg"`, `isFullBleed`, and `isInteractive` off (no hover lift), wrapping an `article`. Flex row that wraps, as on the board: media `grow-17 basis-130` (520px), body `grow-10 basis-90` (360px), a 1.7 : 1 split, so it stacks when the card is narrower than about 880px. (Changed from a `md` grid during the build: the grid let long titles overflow.)
 
 **Recipe** (`sva`) axes:
 

@@ -17,10 +17,10 @@ export const caseStudyVariants = sva({
   base: {
     root: 'flex grow flex-wrap',
     media:
-      'flex min-w-0 grow-[1.7] basis-130 items-center justify-center p-space-m md:p-space-l',
+      'flex min-w-0 grow-17 basis-130 items-center justify-center p-space-m md:p-space-l',
     frame: 'min-w-0 grow shadow-lg',
     screen: 'relative aspect-16/10 overflow-hidden',
-    body: 'flex min-w-0 grow basis-90 flex-col gap-space-l p-space-m wrap-anywhere md:p-space-l',
+    body: 'flex min-w-0 grow-10 basis-90 flex-col gap-space-l p-space-m wrap-anywhere md:p-space-l',
     content: 'flex min-w-0 flex-col items-start gap-space-s',
     description: 'type-body-lg',
     detail: 'flex flex-col gap-space-2xs border-t-3 pt-space-s',
