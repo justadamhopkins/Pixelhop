@@ -1,5 +1,4 @@
 import { type TWithoutClassName } from '@typings/utils';
-import { hasArrayGotValues } from '@utils/primitives/boolean';
 import { Children, type ComponentPropsWithoutRef } from 'react';
 
 export type TSectionLayoutHeadingGroupProps = TWithoutClassName<
@@ -11,8 +10,7 @@ export type TSectionLayoutHeadingGroupProps = TWithoutClassName<
  * the `hgroup`, which only means something when there is more than one part.
  */
 export const HeadingGroup = ({ children }: TSectionLayoutHeadingGroupProps) => {
-  const [, ...extraParts] = Children.toArray(children);
-  const hasSeveralParts = hasArrayGotValues(extraParts);
+  const hasSeveralParts = Children.toArray(children).length > 1;
 
   if (!hasSeveralParts) {
     return children;
