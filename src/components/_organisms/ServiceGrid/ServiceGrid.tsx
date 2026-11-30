@@ -28,7 +28,7 @@ export const ServiceGrid = <T,>({
       size={size}
     >
       {children}
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,27.5rem),1fr))] gap-space-m pr-1.5 pb-1.5">
+      <ul className="grid grid-cols-1 gap-space-m pr-1.5 pb-1.5 sm:grid-cols-2">
         <ListRenderer
           items={items}
           getId={getId}

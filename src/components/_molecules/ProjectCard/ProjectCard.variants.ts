@@ -49,8 +49,8 @@ export const projectCardVariants = sva({
     },
     layout: {
       featured: {
-        root: 'md:grid-cols-[1.7fr_1fr]',
-        media: 'p-space-m md:p-space-xl',
+        root: 'md:grid-cols-[1.4fr_1fr]',
+        media: 'p-space-m md:p-space-l',
         frame: 'shadow-lg',
         body: 'flex-col justify-between border-t-3 p-space-m md:border-t-0 md:border-l-3 md:p-space-l',
         content: 'gap-space-s',

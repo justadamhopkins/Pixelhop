@@ -4,7 +4,7 @@ import { type THowWeWorkModuleData } from '@features/services/modules/HowWeWorkM
 export const createHowWeWorkModule = (): THowWeWorkModuleData => ({
   type: MODULE_TYPE.HOW_WE_WORK,
   _key: 'how-we-work',
-  eyebrow: '04 How we work',
+  eyebrow: 'How we work',
   title: 'Four steps to launch',
   note: 'Fast turnaround: chat to launch in [X] weeks',
   steps: [

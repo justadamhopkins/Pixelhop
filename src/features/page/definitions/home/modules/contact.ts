@@ -5,7 +5,7 @@ export const createContactModule = (): TContactModuleData => ({
   type: MODULE_TYPE.CONTACT,
   _key: 'contact',
   anchorId: 'contact',
-  eyebrow: '06 Contact',
+  eyebrow: 'Contact',
   title: 'Got a project?',
   highlight: "Let's talk.",
   intro:

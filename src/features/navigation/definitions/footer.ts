@@ -1,7 +1,7 @@
 import { type TFooter } from '../types';
 
 export const FOOTER: TFooter = {
-  tagline: 'Web design and development for small businesses.',
+  tagline: 'An AI-native web studio. Design, build, branding and care.',
   navigation: {
     label: 'Footer',
     title: 'Pages',

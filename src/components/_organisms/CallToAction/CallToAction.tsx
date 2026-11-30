@@ -30,28 +30,30 @@ export const CallToAction = ({
       variant="onInk"
       size={size}
     >
-      <ActionRow>
-        <div className="grow basis-105">
-          <SectionLayout.HeadingGroup>
-            {eyebrow && (
-              <SectionLayout.Eyebrow variant="onInk">
-                {eyebrow}
-              </SectionLayout.Eyebrow>
-            )}
-            <SectionLayout.Title
-              as="h2"
-              size="display"
-              variant="onInk"
-            >
-              {title}
-            </SectionLayout.Title>
-            {intro && (
+      <div className="flex flex-col gap-space-m">
+        <SectionLayout.HeadingGroup>
+          {eyebrow && (
+            <SectionLayout.Eyebrow variant="onInk">
+              {eyebrow}
+            </SectionLayout.Eyebrow>
+          )}
+          <SectionLayout.Title
+            as="h2"
+            size="display"
+            variant="onInk"
+          >
+            {title}
+          </SectionLayout.Title>
+        </SectionLayout.HeadingGroup>
+        <ActionRow>
+          {intro && (
+            <div className="grow basis-105">
               <SectionLayout.Intro variant="onInk">{intro}</SectionLayout.Intro>
-            )}
-          </SectionLayout.HeadingGroup>
-        </div>
-        <ActionGroup layout="stack">{children}</ActionGroup>
-      </ActionRow>
+            </div>
+          )}
+          <ActionGroup layout="stack">{children}</ActionGroup>
+        </ActionRow>
+      </div>
     </SectionLayout>
   );
 };

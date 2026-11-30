@@ -11,7 +11,13 @@ export const serviceCardVariants = sva({
     cta: 'inline-flex items-center gap-2 font-bold underline decoration-3 underline-offset-6',
   },
   variants: {
-    variant: { primary: { text: 'text-ink', cta: 'text-ink' } },
+    variant: {
+      primary: { text: 'text-ink', cta: 'text-ink' },
+      accentYellow: { text: 'text-ink', cta: 'text-ink' },
+      accentPink: { text: 'text-ink', cta: 'text-ink' },
+      accentBlue: { text: 'text-ink', cta: 'text-ink' },
+      accentGreen: { text: 'text-ink', cta: 'text-ink' },
+    },
     isDecorative: { true: { cta: 'max-md:hidden' } },
   },
   defaultVariants: { variant: 'primary' },

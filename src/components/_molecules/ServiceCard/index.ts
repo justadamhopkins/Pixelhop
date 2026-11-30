@@ -1,4 +1,5 @@
 export { ServiceCard, type TServiceCardProps } from './ServiceCard';
+export { type TServiceCardVariants } from './ServiceCard.variants';
 export { type TServiceCardHeaderProps } from './components/Header';
 export { type TServiceCardNumberProps } from './components/Number';
 export { type TServiceCardTextProps } from './components/Text';

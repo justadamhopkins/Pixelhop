@@ -4,7 +4,7 @@ import { type TFeaturedWorkModuleData } from '@features/work/modules/FeaturedWor
 export const createFeaturedWorkModule = (): TFeaturedWorkModuleData => ({
   type: MODULE_TYPE.FEATURED_WORK,
   _key: 'featured-work',
-  eyebrow: '03 Featured work',
+  eyebrow: 'Featured work',
   title: 'Our latest project',
   projects: [
     {

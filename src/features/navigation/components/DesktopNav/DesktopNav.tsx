@@ -17,7 +17,7 @@ export const DesktopNav = ({ navigation }: IDesktopNav) => {
   const pathname = usePathname();
 
   return (
-    <div className="hidden items-center gap-6 md:flex lg:gap-8">
+    <div className="hidden items-center gap-8 lg:flex">
       <NavList
         label={label}
         size="md"
@@ -26,6 +26,7 @@ export const DesktopNav = ({ navigation }: IDesktopNav) => {
       <Button
         as={Link}
         href={action.href}
+        variant="secondary"
         size="sm"
       >
         {action.label}

@@ -10,9 +10,15 @@ export const sectionLayoutVariants = sva({
   variants: {
     variant: {
       primary: { root: 'border-ink bg-surface text-ink' },
-      onPrimary: { root: 'border-ink bg-primary text-ink' },
-      accentBlue: { root: 'border-ink bg-accent-blue text-ink' },
-      accentPink: { root: 'border-ink bg-accent-pink text-ink' },
+      onPrimary: {
+        root: 'border-ink bg-primary text-ink [--color-focus:var(--color-ink)]',
+      },
+      accentBlue: {
+        root: 'border-ink bg-accent-blue text-ink [--color-focus:var(--color-ink)]',
+      },
+      accentPink: {
+        root: 'border-ink bg-accent-pink text-ink [--color-focus:var(--color-ink)]',
+      },
       onInk: { root: 'border-ink bg-ink text-surface' },
     },
     size: {
