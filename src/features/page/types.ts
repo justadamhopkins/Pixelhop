@@ -9,10 +9,18 @@ import { type TTestimonialsModuleData } from '@features/testimonials/modules/Tes
 import { type TCaseStudiesModuleData } from '@features/work/modules/CaseStudiesModule';
 import { type TFeaturedWorkModuleData } from '@features/work/modules/FeaturedWorkModule';
 
+export type TAccent = 'yellow' | 'pink' | 'blue';
+
+export type TAppearance = {
+  accent?: TAccent;
+};
+
 export type TModuleBase = {
   _key: string;
   /** Rendered as the section id. */
   anchorId?: string;
+  /** Presentation only. Values are theme colour names, never variant keys. */
+  appearance?: TAppearance;
 };
 
 export type TModule =
