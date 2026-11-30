@@ -4,7 +4,7 @@ import { type TTestimonialsModuleData } from '@features/testimonials/modules/Tes
 export const createTestimonialsModule = (): TTestimonialsModuleData => ({
   type: MODULE_TYPE.TESTIMONIALS,
   _key: 'testimonials',
-  eyebrow: '05 Testimonials',
+  eyebrow: 'Testimonials',
   title: 'What clients say',
   testimonial: {
     quote: '[A short quote from a real client goes here once collected.]',

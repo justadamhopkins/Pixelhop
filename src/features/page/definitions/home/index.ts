@@ -11,9 +11,9 @@ import { createWhyPixelhopModule } from './modules/why-pixelhop';
 export const HOME_PAGE: TPageDefinition = {
   modules: [
     createHeroModule(),
-    createWhyPixelhopModule(),
-    createServicesModule(),
     createFeaturedWorkModule(),
+    createServicesModule(),
+    createWhyPixelhopModule(),
     createHowWeWorkModule(),
     createTestimonialsModule(),
     createContactModule(),

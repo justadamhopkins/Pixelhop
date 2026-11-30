@@ -4,7 +4,7 @@ import { MODULE_TYPE } from '@features/page/constants';
 export const createWhyPixelhopModule = (): TWhyPixelhopModuleData => ({
   type: MODULE_TYPE.WHY_PIXELHOP,
   _key: 'why-pixelhop',
-  eyebrow: '01 Why Pixelhop',
+  eyebrow: 'Why Pixelhop',
   title: "Four ways we're different",
   reasons: [
     {
