@@ -5,11 +5,11 @@ export const cardVariants = cva({
   base: 'relative flex flex-col border-3 transition',
   variants: {
     variant: {
-      primary: 'border-ink bg-surface shadow-ink',
-      accentYellow: 'border-ink bg-accent-yellow shadow-ink',
-      accentPink: 'border-ink bg-accent-pink shadow-ink',
-      accentBlue: 'border-ink bg-accent-blue shadow-ink',
-      accentGreen: 'border-ink bg-accent-green shadow-ink',
+      primary: 'border-ink bg-surface text-ink shadow-ink',
+      accentYellow: 'border-ink bg-accent-yellow text-ink shadow-ink',
+      accentPink: 'border-ink bg-accent-pink text-ink shadow-ink',
+      accentBlue: 'border-ink bg-accent-blue text-ink shadow-ink',
+      accentGreen: 'border-ink bg-accent-green text-ink shadow-ink',
       accentInk: 'border-ink bg-ink text-surface shadow-ink',
     },
     size: { md: 'p-space-m shadow-md', lg: 'p-space-l shadow-lg' },

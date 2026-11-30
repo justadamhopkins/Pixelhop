@@ -5,8 +5,7 @@ export const serviceDetailVariants = sva({
   slots: ['root', 'title', 'body'],
   base: {
     root: 'flex grow flex-wrap',
-    title:
-      'flex min-w-0 grow-10 basis-85 flex-col p-space-m wrap-anywhere md:p-space-l',
+    title: 'min-w-0 grow-10 basis-85 p-space-m wrap-anywhere md:p-space-l',
     body: 'min-w-0 grow-16 basis-105 p-space-m type-body-lg wrap-anywhere md:p-space-l',
   },
   variants: {
