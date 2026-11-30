@@ -8,7 +8,7 @@ export const createHeroModule = (): THeroModuleData => ({
   title: 'Your first proper website.',
   highlight: 'Built right.',
   intro:
-    'An AI-native studio helping small businesses launch and rebrand, working directly with you, no layers in between.',
+    'An AI-native studio helping businesses launch and rebrand, working directly with you, no layers in between.',
   primaryAction: { label: 'Start your project', href: '/contact' },
   secondaryAction: { label: 'See our work', href: '/work' },
 });
