@@ -4,6 +4,7 @@ import { HeroModule } from '@features/marketing/modules/HeroModule';
 import { TextHeroModule } from '@features/marketing/modules/TextHeroModule';
 import { WhyPixelhopModule } from '@features/marketing/modules/WhyPixelhopModule';
 import { HowWeWorkModule } from '@features/services/modules/HowWeWorkModule';
+import { ServiceDetailsModule } from '@features/services/modules/ServiceDetailsModule';
 import { ServicesModule } from '@features/services/modules/ServicesModule';
 import { TestimonialsModule } from '@features/testimonials/modules/TestimonialsModule';
 import { CaseStudiesModule } from '@features/work/modules/CaseStudiesModule';
@@ -25,6 +26,8 @@ export const ModuleRenderer = ({ module }: IModuleRenderer) => {
       return <WhyPixelhopModule {...module} />;
     case MODULE_TYPE.SERVICES:
       return <ServicesModule {...module} />;
+    case MODULE_TYPE.SERVICE_DETAILS:
+      return <ServiceDetailsModule {...module} />;
     case MODULE_TYPE.FEATURED_WORK:
       return <FeaturedWorkModule {...module} />;
     case MODULE_TYPE.HOW_WE_WORK:
