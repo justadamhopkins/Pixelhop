@@ -203,7 +203,8 @@ Four flat process inks and a black key plate, printed on warm cream stock. All v
 
 ### Hierarchy
 
-- **Display** (400, 47.78px→112.2px, 0.92, uppercase): the hero `h1` only.
+- **Display XL** (400, 44px→176px, 0.9, uppercase): the `TextHero` `h1`, so a short page title spans the band on desktop.
+- **Display** (400, 47.78px→112.2px, 0.92, uppercase): the home `Hero` `h1`.
 - **Headline** (400, 39.81px→84.17px, 0.95, uppercase): section `h2`s.
 - **Title** (400, 23.04px→35.54px, 1.05, uppercase): card and step `h3`s, mobile nav links.
 - **Tile** (400, 19.2px→26.66px, 1.05, uppercase): numbered link tiles (`TileGrid`); not used on the home page.

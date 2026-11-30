@@ -6,6 +6,14 @@
   text-transform: uppercase;
 }
 
+@utility type-display-xl {
+  font-family: var(--font-heading);
+  font-size: var(--text-display-xl);
+  line-height: var(--text-display-xl--line-height);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
 @utility type-h2 {
   font-family: var(--font-heading);
   font-size: var(--text-h2);
