@@ -32,6 +32,7 @@ export const ServiceCard = <C extends ElementType = 'div'>({
       <Card
         {...rest}
         as={Component}
+        variant={variant}
         size="md"
         isInteractive={true}
       >

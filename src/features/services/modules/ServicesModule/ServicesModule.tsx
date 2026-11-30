@@ -4,18 +4,24 @@ import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
 import { type TAction } from '@features/shared/components/Action';
 import { SectionHeader } from '@features/shared/components/SectionHeader';
+import { type TServiceCardVariants } from '@molecules/ServiceCard';
 import { ServiceGrid } from '@organisms/ServiceGrid';
 import Link from 'next/link';
 
 import { ServiceItem } from './components/ServiceItem';
 
+// Each card takes the next print ink in turn, like a run of test sheets.
+const serviceInks = [
+  'accentYellow',
+  'accentPink',
+  'accentBlue',
+  'accentGreen',
+] as const satisfies NonNullable<TServiceCardVariants['variant']>[];
+
 export type TService = {
-  number: string;
-  tag: string;
   title: string;
   text: string;
   href: string;
-  ctaLabel: string;
 };
 
 export type TServicesModuleData = TModuleBase & {
@@ -36,15 +42,13 @@ export const ServicesModule = ({
   <ServiceGrid
     id={anchorId}
     items={services}
-    getId={({ item }) => item.number}
-    render={({ item }) => (
+    getId={({ item }) => item.title}
+    render={({ item, index }) => (
       <ServiceItem
-        number={item.number}
-        tag={item.tag}
+        variant={serviceInks[index % serviceInks.length]}
         title={item.title}
         text={item.text}
         href={item.href}
-        ctaLabel={item.ctaLabel}
       />
     )}
   >
