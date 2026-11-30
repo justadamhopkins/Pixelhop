@@ -23,8 +23,6 @@ export const DesktopNav = ({ navigation }: IDesktopNav) => {
         size="md"
         items={transformNavigationLinks(links, pathname)}
       />
-      {/* Secondary, so the page's own primary action (the hero's XL button
-          on the home page) is the only yellow button on screen. */}
       <Button
         as={Link}
         href={action.href}

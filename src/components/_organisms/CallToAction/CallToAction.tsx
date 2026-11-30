@@ -30,8 +30,6 @@ export const CallToAction = ({
       variant="onInk"
       size={size}
     >
-      {/* The headline takes the full width so it stays on as few lines as
-          possible. The intro and the actions share the row beneath it. */}
       <div className="flex flex-col gap-space-m">
         <SectionLayout.HeadingGroup>
           {eyebrow && (

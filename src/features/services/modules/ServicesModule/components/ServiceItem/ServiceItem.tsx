@@ -8,8 +8,6 @@ export interface IServiceItem extends TServiceCardVariants {
   href: string;
 }
 
-// The whole card is the link. Name it by the title and describe it by the
-// text, so screen readers announce "Website design" rather than the full card.
 export const ServiceItem = ({ title, text, href, variant }: IServiceItem) => {
   const titleId = useId();
   const textId = useId();

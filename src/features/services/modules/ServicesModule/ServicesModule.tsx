@@ -10,7 +10,6 @@ import Link from 'next/link';
 
 import { ServiceItem } from './components/ServiceItem';
 
-// Each card takes the next print ink in turn, like a run of test sheets.
 const serviceInks = [
   'accentYellow',
   'accentPink',

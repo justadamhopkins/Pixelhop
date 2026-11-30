@@ -37,8 +37,6 @@ export const ProcessStepList = ({
       size={size}
     >
       {children}
-      {/* Phone: one column joined by arrows. Tablet: a 2×2 grid, with an
-          arrow in the column gap of each row. Wide screens: one row of arrows. */}
       <ol className="grid grid-cols-1 md:grid-cols-2 md:gap-x-18 md:gap-y-space-l xl:flex xl:flex-row xl:gap-0">
         <ListRenderer
           items={items}
