@@ -32,7 +32,7 @@ export const caseStudyVariants = sva({
       primary: {
         media: 'bg-ink',
         frame: 'shadow-primary',
-        body: 'shadow-[-3px_0_0_var(--color-ink),0_-3px_0_var(--color-ink)]',
+        body: 'shadow-divider',
         description: 'text-ink',
         detail: 'border-ink',
         detailText: 'text-ink',
@@ -40,7 +40,7 @@ export const caseStudyVariants = sva({
       accentPink: {
         media: 'bg-accent-pink',
         frame: 'shadow-ink',
-        body: 'shadow-[-3px_0_0_var(--color-ink),0_-3px_0_var(--color-ink)]',
+        body: 'shadow-divider',
         description: 'text-ink',
         detail: 'border-ink',
         detailText: 'text-ink',

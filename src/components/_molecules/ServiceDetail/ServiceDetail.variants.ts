@@ -11,8 +11,7 @@ export const serviceDetailVariants = sva({
   variants: {
     variant: {
       primary: {
-        // Shadow, not border: panels wrap on card width, and the hidden edge merges with the card border.
-        body: 'text-ink shadow-[-3px_0_0_var(--color-ink),0_-3px_0_var(--color-ink)]',
+        body: 'text-ink shadow-divider',
       },
     },
   },
