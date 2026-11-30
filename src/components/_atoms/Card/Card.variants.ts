@@ -10,6 +10,7 @@ export const cardVariants = cva({
       accentPink: 'border-ink bg-accent-pink shadow-ink',
       accentBlue: 'border-ink bg-accent-blue shadow-ink',
       accentGreen: 'border-ink bg-accent-green shadow-ink',
+      accentInk: 'border-ink bg-ink text-surface shadow-ink',
     },
     size: { md: 'p-space-m shadow-md', lg: 'p-space-l shadow-lg' },
     isFullBleed: { true: 'p-0' },
