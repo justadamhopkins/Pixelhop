@@ -1,1 +1,1 @@
-export { HeroModule, type THeroModuleData, type THeroTile } from './HeroModule';
+export { HeroModule, type THeroModuleData } from './HeroModule';
