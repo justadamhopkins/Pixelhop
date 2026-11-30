@@ -15,12 +15,13 @@ export const caseStudyVariants = sva({
     'sticker',
   ],
   base: {
-    root: 'grid grow md:grid-cols-[1.7fr_1fr]',
-    media: 'flex min-w-0 items-center justify-center p-space-m md:p-space-l',
+    root: 'flex grow flex-wrap',
+    media:
+      'flex min-w-0 grow-[1.7] basis-130 items-center justify-center p-space-m md:p-space-l',
     frame: 'min-w-0 grow shadow-lg',
     screen: 'relative aspect-16/10 overflow-hidden',
-    body: 'flex min-w-0 flex-col gap-space-l border-t-3 p-space-m md:border-t-0 md:border-l-3 md:p-space-l',
-    content: 'flex min-w-0 flex-col items-start gap-space-s wrap-break-word',
+    body: 'flex min-w-0 grow basis-90 flex-col gap-space-l p-space-m wrap-anywhere md:p-space-l',
+    content: 'flex min-w-0 flex-col items-start gap-space-s',
     description: 'type-body-lg',
     detail: 'flex flex-col gap-space-2xs border-t-3 pt-space-s',
     detailText: 'type-body',
@@ -31,7 +32,7 @@ export const caseStudyVariants = sva({
       primary: {
         media: 'bg-ink',
         frame: 'shadow-primary',
-        body: 'border-ink',
+        body: 'shadow-[-3px_0_0_var(--color-ink),0_-3px_0_var(--color-ink)]',
         description: 'text-ink',
         detail: 'border-ink',
         detailText: 'text-ink',
@@ -39,7 +40,7 @@ export const caseStudyVariants = sva({
       accentPink: {
         media: 'bg-accent-pink',
         frame: 'shadow-ink',
-        body: 'border-ink',
+        body: 'shadow-[-3px_0_0_var(--color-ink),0_-3px_0_var(--color-ink)]',
         description: 'text-ink',
         detail: 'border-ink',
         detailText: 'text-ink',
