@@ -35,7 +35,7 @@ Domains today: `marketing`, `services`, `work`, `testimonials`. A module that re
 - Every module is a server component. No `'use client'` under `src/features`, with two exceptions (see [Layout-level features](#layout-level-features)). Compound cards (`ProjectCard`, `ServiceCard`) keep their context in `<Name>Provider.tsx`, so modules can use their dot parts and pass `as={Link}`.
 - Emphasised title words are a `title` string plus an optional `highlight` string, rendered by `HighlightTitle`.
 - Optional content renders nothing when absent.
-- Exactly one `h1` per page, from the Hero. Other module headings are `h2`; card and step titles are `h3`.
+- Exactly one `h1` per page, from `Hero` or `TextHero`. Other module headings are `h2`; card and step titles are `h3`.
 - A module destructures its data and passes props to the organism by name. `ModuleRenderer` is the one place that spreads `{...module}`.
 - Mapping data to organism props (lists of tiles, reasons, steps) goes in an `transform<Thing>` function above the component in the same file, typed from the data and organism types: `const transformReasons = (reasons: TReason[]): TReasonListItem[] => …`. The component body only renders.
 - Feature component props are `I<Name>` with no `Props` suffix (`IProjectItem`, `ISectionHeader`, `IAction`). The `Props` suffix belongs to the atomic layer (`IButtonProps`).
