@@ -1,5 +1,6 @@
 import { ContactModule } from '@features/marketing/modules/ContactModule';
 import { HeroModule } from '@features/marketing/modules/HeroModule';
+import { TextHeroModule } from '@features/marketing/modules/TextHeroModule';
 import { WhyPixelhopModule } from '@features/marketing/modules/WhyPixelhopModule';
 import { HowWeWorkModule } from '@features/services/modules/HowWeWorkModule';
 import { ServicesModule } from '@features/services/modules/ServicesModule';
@@ -30,6 +31,8 @@ export const ModuleRenderer = ({ module }: IModuleRenderer) => {
       return <TestimonialsModule {...module} />;
     case MODULE_TYPE.CONTACT:
       return <ContactModule {...module} />;
+    case MODULE_TYPE.TEXT_HERO:
+      return <TextHeroModule {...module} />;
     default:
       return assertNever(module);
   }

@@ -1,5 +1,6 @@
 import { type TContactModuleData } from '@features/marketing/modules/ContactModule';
 import { type THeroModuleData } from '@features/marketing/modules/HeroModule';
+import { type TTextHeroModuleData } from '@features/marketing/modules/TextHeroModule';
 import { type TWhyPixelhopModuleData } from '@features/marketing/modules/WhyPixelhopModule';
 import { type THowWeWorkModuleData } from '@features/services/modules/HowWeWorkModule';
 import { type TServicesModuleData } from '@features/services/modules/ServicesModule';
@@ -19,7 +20,8 @@ export type TModule =
   | TFeaturedWorkModuleData
   | THowWeWorkModuleData
   | TTestimonialsModuleData
-  | TContactModuleData;
+  | TContactModuleData
+  | TTextHeroModuleData;
 
 export type TPageDefinition = {
   modules: TModule[];
