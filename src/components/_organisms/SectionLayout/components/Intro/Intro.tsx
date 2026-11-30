@@ -8,6 +8,10 @@ export interface ISectionLayoutIntroProps
     TIntroVariants,
     TWithoutClassName<Pick<ComponentPropsWithoutRef<'p'>, 'children'>> {}
 
-export const Intro = ({ variant, children }: ISectionLayoutIntroProps) => (
-  <p className={introVariants({ variant })}>{children}</p>
+export const Intro = ({
+  variant,
+  size,
+  children,
+}: ISectionLayoutIntroProps) => (
+  <p className={introVariants({ variant, size })}>{children}</p>
 );

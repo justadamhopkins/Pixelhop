@@ -926,10 +926,15 @@ const FoundationsPage = () => {
       </Container>
       <TextHero
         variant="accentPink"
-        eyebrow="Work"
         title={
           <>
-            Our <Highlight variant="secondary">work</Highlight>
+            Our{' '}
+            <Highlight
+              variant="secondary"
+              layout="block"
+            >
+              work
+            </Highlight>
           </>
         }
         intro="Websites for business owners launching their first site, rebranding, or replacing a dated one."
@@ -940,11 +945,15 @@ const FoundationsPage = () => {
       />
       <TextHero
         variant="onPrimary"
-        eyebrow="About"
         title={
           <>
             No middlemen.{' '}
-            <Highlight variant="secondary">No hand-offs.</Highlight>
+            <Highlight
+              variant="secondary"
+              layout="block"
+            >
+              No hand-offs.
+            </Highlight>
           </>
         }
         intro="One small team designs, builds and launches your site. You talk to the people doing the work, from the first call to launch day."
