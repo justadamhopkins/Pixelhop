@@ -43,7 +43,7 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
         <Dialog.Title>
           <VisuallyHidden>Menu</VisuallyHidden>
         </Dialog.Title>
-        <div className="flex min-h-20 items-center justify-between gap-3 border-b-4 border-ink pr-4 pl-5">
+        <div className="flex min-h-20 items-center justify-between gap-3 border-b-3 border-ink pr-4 pl-5">
           <SiteLogo
             label="Pixelhop home"
             layout="full"
