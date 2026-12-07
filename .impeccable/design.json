@@ -1,189 +1,206 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T21:57:05.139254+00:00",
+  "generatedAt": "2026-12-07T22:30:00Z",
   "title": "Design System: Pixelhop",
   "extensions": {
     "colorMeta": {
-      "process-yellow": {
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#F2E3C6",
+        "tonalRamp": [
+          "oklch(0.25 0.02 85)",
+          "oklch(0.36 0.03 85)",
+          "oklch(0.48 0.04 85)",
+          "oklch(0.6 0.045 85)",
+          "oklch(0.72 0.045 85)",
+          "oklch(0.84 0.04 85)",
+          "oklch(0.92 0.035 85)",
+          "oklch(0.97 0.015 85)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.2 0 0)",
+          "oklch(0.3 0 0)",
+          "oklch(0.42 0 0)",
+          "oklch(0.55 0 0)",
+          "oklch(0.68 0 0)",
+          "oklch(0.82 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "yellow": {
         "role": "primary",
-        "displayName": "Process Yellow",
-        "canonical": "oklch(0.8789 0.1617 90.94)",
+        "displayName": "Yellow",
+        "canonical": "#F3C24B",
         "tonalRamp": [
-          "oklch(0.15 0.024 90.94)",
-          "oklch(0.27 0.055 90.94)",
-          "oklch(0.39 0.094 90.94)",
-          "oklch(0.51 0.133 90.94)",
-          "oklch(0.63 0.152 90.94)",
-          "oklch(0.75 0.113 90.94)",
-          "oklch(0.86 0.078 90.94)",
-          "oklch(0.95 0.049 90.94)"
+          "oklch(0.25 0.05 85)",
+          "oklch(0.36 0.08 85)",
+          "oklch(0.48 0.11 85)",
+          "oklch(0.62 0.13 85)",
+          "oklch(0.74 0.14 85)",
+          "oklch(0.83 0.14 85)",
+          "oklch(0.91 0.09 85)",
+          "oklch(0.96 0.04 85)"
         ]
       },
-      "fluoro-pink": {
+      "pink": {
         "role": "secondary",
-        "displayName": "Fluoro Pink",
-        "canonical": "oklch(0.7237 0.1857 1.36)",
+        "displayName": "Pink",
+        "canonical": "#EE8FAE",
         "tonalRamp": [
-          "oklch(0.15 0.028 1.36)",
-          "oklch(0.27 0.063 1.36)",
-          "oklch(0.39 0.108 1.36)",
-          "oklch(0.51 0.152 1.36)",
-          "oklch(0.63 0.175 1.36)",
-          "oklch(0.75 0.130 1.36)",
-          "oklch(0.86 0.089 1.36)",
-          "oklch(0.95 0.056 1.36)"
+          "oklch(0.25 0.05 0)",
+          "oklch(0.36 0.08 0)",
+          "oklch(0.48 0.1 0)",
+          "oklch(0.6 0.12 0)",
+          "oklch(0.7 0.12 0)",
+          "oklch(0.76 0.12 0)",
+          "oklch(0.86 0.07 0)",
+          "oklch(0.95 0.03 0)"
         ]
       },
-      "riso-blue": {
+      "green": {
         "role": "secondary",
-        "displayName": "Riso Blue",
-        "canonical": "oklch(0.6371 0.1953 259.51)",
+        "displayName": "Green",
+        "canonical": "#5BA897",
         "tonalRamp": [
-          "oklch(0.15 0.029 259.51)",
-          "oklch(0.27 0.066 259.51)",
-          "oklch(0.39 0.113 259.51)",
-          "oklch(0.51 0.160 259.51)",
-          "oklch(0.63 0.184 259.51)",
-          "oklch(0.75 0.137 259.51)",
-          "oklch(0.86 0.094 259.51)",
-          "oklch(0.95 0.059 259.51)"
+          "oklch(0.25 0.03 175)",
+          "oklch(0.36 0.05 175)",
+          "oklch(0.48 0.07 175)",
+          "oklch(0.58 0.08 175)",
+          "oklch(0.66 0.08 175)",
+          "oklch(0.76 0.07 175)",
+          "oklch(0.86 0.05 175)",
+          "oklch(0.95 0.02 175)"
         ]
       },
-      "mint-green": {
+      "blue": {
+        "role": "secondary",
+        "displayName": "Blue",
+        "canonical": "#7C8FD6",
+        "tonalRamp": [
+          "oklch(0.25 0.05 275)",
+          "oklch(0.36 0.08 275)",
+          "oklch(0.48 0.1 275)",
+          "oklch(0.58 0.11 275)",
+          "oklch(0.66 0.11 275)",
+          "oklch(0.76 0.08 275)",
+          "oklch(0.86 0.05 275)",
+          "oklch(0.95 0.02 275)"
+        ]
+      },
+      "orange": {
         "role": "tertiary",
-        "displayName": "Mint Green",
-        "canonical": "oklch(0.7968 0.1636 159.69)",
+        "displayName": "Orange",
+        "canonical": "#EB7A33",
         "tonalRamp": [
-          "oklch(0.15 0.025 159.69)",
-          "oklch(0.27 0.056 159.69)",
-          "oklch(0.39 0.095 159.69)",
-          "oklch(0.51 0.134 159.69)",
-          "oklch(0.63 0.154 159.69)",
-          "oklch(0.75 0.115 159.69)",
-          "oklch(0.86 0.079 159.69)",
-          "oklch(0.95 0.049 159.69)"
-        ]
-      },
-      "press-black": {
-        "role": "neutral",
-        "displayName": "Press Black",
-        "canonical": "oklch(0.1776 0 0)",
-        "tonalRamp": [
-          "oklch(0.15 0.000 0)",
-          "oklch(0.27 0.000 0)",
-          "oklch(0.39 0.000 0)",
-          "oklch(0.51 0.000 0)",
-          "oklch(0.63 0.000 0)",
-          "oklch(0.75 0.000 0)",
-          "oklch(0.86 0.000 0)",
-          "oklch(0.95 0.000 0)"
-        ]
-      },
-      "newsprint-cream": {
-        "role": "neutral",
-        "displayName": "Newsprint Cream",
-        "canonical": "oklch(0.9879 0.0163 91.55)",
-        "tonalRamp": [
-          "oklch(0.15 0.002 91.55)",
-          "oklch(0.27 0.006 91.55)",
-          "oklch(0.39 0.009 91.55)",
-          "oklch(0.51 0.013 91.55)",
-          "oklch(0.63 0.015 91.55)",
-          "oklch(0.75 0.011 91.55)",
-          "oklch(0.86 0.008 91.55)",
-          "oklch(0.95 0.005 91.55)"
+          "oklch(0.25 0.06 50)",
+          "oklch(0.36 0.09 50)",
+          "oklch(0.48 0.12 50)",
+          "oklch(0.6 0.15 50)",
+          "oklch(0.69 0.16 50)",
+          "oklch(0.78 0.12 50)",
+          "oklch(0.87 0.07 50)",
+          "oklch(0.95 0.03 50)"
         ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Hero h1 only."
+      "display-xl": {
+        "displayName": "Display XL",
+        "purpose": "Footer wordmark."
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Section h2s."
+      "display-l": {
+        "displayName": "Display L",
+        "purpose": "Step bands, CTA heading."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Card and step h3s; mobile nav links."
+      "display-m": {
+        "displayName": "Display M",
+        "purpose": "Section headings."
       },
-      "tile": {
-        "displayName": "Tile",
-        "purpose": "Numbered link tiles (TileGrid); not used on the home page."
+      "display-s": {
+        "displayName": "Display S",
+        "purpose": "Hero h1, project title, quote heading."
       },
-      "body-lg": {
-        "displayName": "Body Lg",
-        "purpose": "Intros and XL button labels."
+      "title-l": {
+        "displayName": "Title L",
+        "purpose": "Feature service tile."
       },
+      "title-m": {
+        "displayName": "Title M",
+        "purpose": "Why items, board headings."
+      },
+      "title-s": { "displayName": "Title S", "purpose": "Service tiles." },
+      "body-xl": { "displayName": "Body XL", "purpose": "Client quotes." },
+      "body-l": { "displayName": "Body L", "purpose": "Hero and CTA intro." },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text and default button labels."
+        "purpose": "Default text, tile copy at 600."
       },
       "small": {
         "displayName": "Small",
-        "purpose": "Secondary copy and sentence-case tags."
+        "purpose": "Captions, quote credit, notes."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Numbered eyebrows led by a 12px square."
+      "label-m": {
+        "displayName": "Label M",
+        "purpose": "Large buttons. Uppercase."
+      },
+      "label-s": {
+        "displayName": "Label S",
+        "purpose": "Nav links, small buttons, footer. Uppercase."
       },
       "tag": {
         "displayName": "Tag",
-        "purpose": "Tags and stickers."
-      },
-      "quote": {
-        "displayName": "Quote",
-        "purpose": "Testimonial quotes."
+        "purpose": "Tags and stickers. Uppercase."
       }
     },
-    "shadows": [
-      {
-        "name": "xs",
-        "value": "3px 3px 0 var(--color-ink)",
-        "purpose": "Button hover: partly pressed."
-      },
-      {
-        "name": "sm",
-        "value": "4px 4px 0 var(--color-ink)",
-        "purpose": "Small buttons, stickers, shadowed tiles."
-      },
-      {
-        "name": "md",
-        "value": "6px 6px 0 var(--color-ink)",
-        "purpose": "Default buttons, medium cards, browser frames."
-      },
-      {
-        "name": "lg",
-        "value": "10px 10px 0 var(--color-ink)",
-        "purpose": "XL buttons, large cards, interactive card hover."
-      }
-    ],
+    "shadows": [],
     "motion": [
       {
-        "name": "default-transition",
-        "value": "120ms",
-        "purpose": "Press and hover transitions; 1ms under reduced motion."
+        "name": "ease-spring",
+        "value": "cubic-bezier(.2, .9, .3, 1.4)",
+        "purpose": "Overshoots a touch, then settles. All hover motion."
       },
       {
-        "name": "dialog",
-        "value": "280ms ease-out",
-        "purpose": "Off-canvas menu slide and backdrop fade."
+        "name": "dur-fast",
+        "value": "150ms",
+        "purpose": "Pill tilt on buttons and pills."
+      },
+      {
+        "name": "dur-base",
+        "value": "200ms",
+        "purpose": "Tile lean, row nudge."
+      },
+      {
+        "name": "dur-slow",
+        "value": "250ms",
+        "purpose": "Big images, like the project frame straightening."
+      },
+      {
+        "name": "pill-tilt",
+        "value": "rotate(-2deg) scale(1.03)",
+        "purpose": "Buttons, pills on hover."
+      },
+      {
+        "name": "lean",
+        "value": "rotate(-0.6deg)",
+        "purpose": "Tiles, panels on hover."
+      },
+      {
+        "name": "nudge",
+        "value": "translateX(8px) or +12px padding",
+        "purpose": "Rows, step bands on hover."
       }
     ],
     "breakpoints": [
-      {
-        "name": "fluid-min",
-        "value": "320px"
-      },
-      {
-        "name": "md",
-        "value": "768px"
-      },
-      {
-        "name": "fluid-max",
-        "value": "1440px"
-      }
+      { "name": "phone", "value": "640px" },
+      { "name": "tablet", "value": "980px" },
+      { "name": "container", "value": "1280px" }
     ]
   },
   "components": [
@@ -191,133 +208,143 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Main call to action; presses into its hard shadow.",
-      "html": "<button class=\"ds-btn-primary\">Start your project</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:96px;padding:13px 24px;border:3px solid var(--color-ink);border-radius:0;font-family:var(--font-body);font-weight:700;font-size:var(--text-body);line-height:1.5;color:var(--color-ink);box-shadow:6px 6px 0 var(--color-ink);cursor:pointer;transition:translate 120ms,box-shadow 120ms;background:var(--color-primary);} .ds-btn-primary:hover{translate:3px 3px;box-shadow:3px 3px 0 var(--color-ink);} .ds-btn-primary:active{translate:6px 6px;box-shadow:none;} .ds-btn-primary:focus-visible{outline:3px solid var(--color-focus);outline-offset:4px;}"
+      "description": "Main action. Yellow pill, ink stroke, uppercase label, arrow right.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Start your project <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#141414\" stroke-width=\"3\" stroke-linecap=\"square\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;border:3px solid #141414;border-radius:999px;padding:14px 24px;font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;line-height:1;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#141414;transition:transform 150ms cubic-bezier(.2,.9,.3,1.4)}.ds-btn:hover{transform:rotate(-2deg) scale(1.03)}.ds-btn:focus-visible{outline:3px solid #141414;outline-offset:3px}.ds-btn-primary{background:#F3C24B}@media (prefers-reduced-motion:reduce){.ds-btn{transition:none}}"
     },
     {
-      "name": "Secondary Button",
+      "name": "Outline Button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Second action beside a primary.",
-      "html": "<button class=\"ds-btn-secondary\">See our work</button>",
-      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:96px;padding:13px 24px;border:3px solid var(--color-ink);border-radius:0;font-family:var(--font-body);font-weight:700;font-size:var(--text-body);line-height:1.5;color:var(--color-ink);box-shadow:6px 6px 0 var(--color-ink);cursor:pointer;transition:translate 120ms,box-shadow 120ms;background:var(--color-surface);} .ds-btn-secondary:hover{translate:3px 3px;box-shadow:3px 3px 0 var(--color-ink);} .ds-btn-secondary:active{translate:6px 6px;box-shadow:none;} .ds-btn-secondary:focus-visible{outline:3px solid var(--color-focus);outline-offset:4px;}"
+      "refersTo": "button-outline",
+      "description": "Second action beside a filled button. Arrow up-right for another page.",
+      "html": "<a class=\"ds-btn-o\" href=\"#\">See our work <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#141414\" stroke-width=\"3\" stroke-linecap=\"square\"><path d=\"M7 17L17 7M8 7h9v9\"/></svg></a>",
+      "css": ".ds-btn-o{display:inline-flex;align-items:center;gap:10px;border:3px solid #141414;border-radius:999px;padding:14px 24px;background:transparent;font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;line-height:1;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#141414;transition:transform 150ms cubic-bezier(.2,.9,.3,1.4)}.ds-btn-o:hover{transform:rotate(-2deg) scale(1.03)}.ds-btn-o:focus-visible{outline:3px solid #141414;outline-offset:3px}"
     },
     {
-      "name": "On Ink Button",
+      "name": "Ink Button",
       "kind": "button",
-      "refersTo": "button-on-ink",
-      "description": "Primary action on Press Black sections.",
-      "html": "<div style=\"background:var(--color-ink);padding:24px\"><button class=\"ds-btn-on-ink\">Start your project</button></div>",
-      "css": ".ds-btn-on-ink{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:96px;padding:13px 24px;border:3px solid var(--color-ink);border-radius:0;font-family:var(--font-body);font-weight:700;font-size:var(--text-body);line-height:1.5;color:var(--color-ink);box-shadow:6px 6px 0 var(--color-ink);cursor:pointer;transition:translate 120ms,box-shadow 120ms;background:var(--color-primary);border-color:var(--color-surface);box-shadow:6px 6px 0 var(--color-primary);} .ds-btn-on-ink:hover{translate:3px 3px;box-shadow:3px 3px 0 var(--color-primary);} .ds-btn-on-ink:active{translate:6px 6px;box-shadow:none;} .ds-btn-on-ink:focus-visible{outline:3px solid var(--color-focus);outline-offset:4px;}"
+      "refersTo": "button-ink",
+      "description": "Ink fill with a cream label; on the yellow CTA band the label turns yellow.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\">Start your project</a>",
+      "css": ".ds-btn-ink{display:inline-flex;align-items:center;gap:10px;border:3px solid #141414;border-radius:999px;padding:14px 24px;background:#141414;color:#F2E3C6;font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;line-height:1;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:transform 150ms cubic-bezier(.2,.9,.3,1.4)}.ds-btn-ink:hover{transform:rotate(-2deg) scale(1.03)}.ds-btn-ink:focus-visible{outline:3px solid #141414;outline-offset:3px}"
     },
     {
-      "name": "Interactive Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Cream block with a hard shadow that lifts on hover.",
-      "html": "<a class=\"ds-card\" href=\"#\"><h3 class=\"ds-card-title\">Website design</h3><p class=\"ds-card-text\">A custom design shaped around your business.</p></a>",
-      "css": ".ds-card{display:flex;flex-direction:column;gap:12px;max-width:320px;padding:24px;background:var(--color-accent-yellow);color:var(--color-ink);border:3px solid var(--color-ink);box-shadow:6px 6px 0 var(--color-ink);text-decoration:none;transition:translate 120ms,box-shadow 120ms;} .ds-card:hover{translate:-2px -2px;box-shadow:10px 10px 0 var(--color-ink);} .ds-card:focus-visible{outline:3px solid var(--color-focus);outline-offset:4px;} .ds-card-title{margin:0;font-family:var(--font-heading);font-weight:400;font-size:var(--text-h3);line-height:1.05;text-transform:uppercase;} .ds-card-text{margin:0;font-family:var(--font-body);font-size:var(--text-body);line-height:1.5;}"
+      "name": "Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Logo, links and Contact in one outlined pill that fills the container.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-logo\" href=\"#\"><span class=\"ds-nav-dot\"></span>Pixelhop</a><a class=\"ds-nav-l\" href=\"#\">Work</a><a class=\"ds-nav-l\" href=\"#\">Services</a><a class=\"ds-nav-l\" href=\"#\">About</a><a class=\"ds-nav-c\" href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;border:3px solid #141414;border-radius:999px;padding:6px 8px 6px 6px;background:#F2E3C6;font-family:'Archivo',sans-serif;color:#141414}.ds-nav-logo{display:inline-flex;align-items:center;gap:10px;padding:0 20px 0 14px;border-right:3px solid #141414;font-weight:900;font-stretch:125%;font-size:18px;text-transform:uppercase;text-decoration:none;color:#141414}.ds-nav-dot{width:14px;height:14px;background:#F3C24B;border:3px solid #141414;border-radius:50%}.ds-nav-l{font-weight:700;font-size:14px;text-transform:uppercase;text-decoration:none;padding:10px 0;color:#141414}.ds-nav-l:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}.ds-nav-l:focus-visible,.ds-nav-c:focus-visible{outline:3px solid #141414;outline-offset:3px}.ds-nav-c{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border:3px solid #141414;border-radius:999px;padding:10px 20px;background:#F3C24B;font-weight:800;font-size:14px;text-transform:uppercase;text-decoration:none;color:#141414;transition:transform 150ms cubic-bezier(.2,.9,.3,1.4)}.ds-nav-c:hover{transform:rotate(-2deg) scale(1.03)}"
     },
     {
-      "name": "Tags",
+      "name": "Tag and Highlight",
       "kind": "chip",
       "refersTo": "tag",
-      "description": "Flat outlined labels in transparent, pink, blue or green.",
-      "html": "<div class=\"ds-tags\"><span class=\"ds-tag\">Web design</span><span class=\"ds-tag ds-tag-pink\">Brand</span><span class=\"ds-tag ds-tag-blue\">Build</span><span class=\"ds-tag ds-tag-green\">Support</span></div>",
-      "css": ".ds-tags{display:flex;gap:8px;flex-wrap:wrap;} .ds-tag{display:inline-block;border:3px solid var(--color-ink);padding:5px 10px;color:var(--color-ink);font-family:var(--font-body);font-weight:700;font-size:var(--text-small);line-height:1.5;text-transform:uppercase;letter-spacing:0.08em;} .ds-tag-pink{background:var(--color-accent-pink);} .ds-tag-blue{background:var(--color-accent-blue);} .ds-tag-green{background:var(--color-accent-green);}"
+      "description": "Tag labels a type of work; highlight marks one phrase in a display heading.",
+      "html": "<div class=\"ds-th\"><span class=\"ds-tag\">Web design</span><h2 class=\"ds-hl-h\">Built <span class=\"ds-hl\">right.</span></h2></div>",
+      "css": ".ds-th{display:flex;flex-direction:column;align-items:flex-start;gap:20px;font-family:'Archivo',sans-serif;color:#141414}.ds-tag{display:inline-block;border:3px solid #141414;border-radius:999px;padding:4px 14px;background:#F2E3C6;font-weight:800;font-size:13px;line-height:1.5;text-transform:uppercase}.ds-hl-h{margin:0;font-weight:900;font-stretch:125%;font-size:56px;line-height:.9;letter-spacing:-.035em;text-transform:uppercase}.ds-hl{display:inline-block;background:#EE8FAE;border:3px solid #141414;border-radius:999px;padding:.04em .3em .1em;transform:rotate(-2deg)}"
     },
     {
-      "name": "Sticker",
+      "name": "Service Tile",
+      "kind": "card",
+      "refersTo": "service-tile",
+      "description": "A whole colour field: name at the top, a line and the go button at the bottom. The whole tile is the link.",
+      "html": "<a class=\"ds-tile\" href=\"#\"><h3>Website development</h3><div class=\"ds-tile-f\"><p>Fast, accessible sites built to last.</p><span class=\"ds-go\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#141414\" stroke-width=\"3\" stroke-linecap=\"square\"><path d=\"M7 17L17 7M8 7h9v9\"/></svg></span></div></a>",
+      "css": ".ds-tile{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:260px;max-width:420px;border:3px solid #141414;border-radius:28px;padding:32px;background:#7C8FD6;color:#141414;font-family:'Archivo',sans-serif;text-decoration:none;transition:transform 200ms cubic-bezier(.2,.9,.3,1.4)}.ds-tile:hover{transform:rotate(-.6deg)}.ds-tile:focus-visible{outline:3px solid #141414;outline-offset:3px}.ds-tile h3{margin:0;font-weight:900;font-stretch:125%;font-size:26px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase}.ds-tile-f{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.ds-tile p{margin:0;font-weight:600;font-size:17px;line-height:1.5;max-width:34ch}.ds-go{display:grid;place-items:center;width:52px;height:52px;flex:none;border:3px solid #141414;border-radius:50%;background:#F2E3C6}"
+    },
+    {
+      "name": "Step Bands",
       "kind": "custom",
-      "refersTo": "sticker",
-      "description": "A tilted, shadowed status label slapped onto cards.",
-      "html": "<span class=\"ds-sticker\">Launching soon</span>",
-      "css": ".ds-sticker{display:inline-block;rotate:-3deg;border:3px solid var(--color-ink);padding:8px 14px;background:var(--color-primary);color:var(--color-ink);box-shadow:4px 4px 0 var(--color-ink);font-family:var(--font-body);font-weight:700;font-size:var(--text-small);line-height:1.5;text-transform:uppercase;letter-spacing:0.08em;}"
+      "refersTo": "step-band",
+      "description": "Full-width rows stacked inside one 28px outline. Hover nudges the name 12px right.",
+      "html": "<ol class=\"ds-bands\"><li class=\"ds-band\"><h3>Chat</h3><p>Tell us about your business and what you need.</p></li><li class=\"ds-band\"><h3>Design</h3><p>We design your site and shape it with you.</p></li></ol>",
+      "css": ".ds-bands{list-style:none;margin:0;padding:0;border:3px solid #141414;border-radius:28px;overflow:hidden;font-family:'Archivo',sans-serif;color:#141414;background:#F2E3C6}.ds-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:28px 40px;transition:padding 200ms cubic-bezier(.2,.9,.3,1.4)}.ds-band+.ds-band{border-top:3px solid #141414}.ds-band:hover{padding-left:52px}.ds-band h3{margin:0;font-weight:900;font-stretch:125%;font-size:72px;line-height:.85;letter-spacing:-.035em;text-transform:uppercase}.ds-band p{margin:0;font-weight:700;font-size:18px;max-width:24ch;text-align:right}"
     },
     {
-      "name": "Desktop Nav",
-      "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Bold links that fill yellow on hover; current page gets a border and yellow fill.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\">Work</a><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Services</a><a class=\"ds-nav-link\" href=\"#\">About</a></nav>",
-      "css": ".ds-nav{display:flex;gap:8px;} .ds-nav-link{display:inline-flex;align-items:center;border:3px solid transparent;padding:7px 12px;color:var(--color-ink);font-family:var(--font-body);font-weight:700;font-size:var(--text-body);text-decoration:none;transition:background-color 120ms;} .ds-nav-link:hover{background:var(--color-primary);} .ds-nav-link[aria-current=page]{border-color:var(--color-ink);background:var(--color-primary);} .ds-nav-link:focus-visible{outline:3px solid var(--color-focus);outline-offset:4px;}"
-    },
-    {
-      "name": "Section Header",
+      "name": "Browser Frame",
       "kind": "custom",
-      "description": "Numbered eyebrow over an uppercase headline with a yellow highlight block.",
-      "html": "<header class=\"ds-section-head\"><p class=\"ds-eyebrow\">Contact</p><h2 class=\"ds-h2\">Got a project? <mark class=\"ds-highlight\">Let's talk.</mark></h2></header>",
-      "css": ".ds-section-head{display:flex;flex-direction:column;gap:16px;color:var(--color-ink);} .ds-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0;font-family:var(--font-body);font-weight:700;font-size:var(--text-small);text-transform:uppercase;letter-spacing:0.14em;} .ds-eyebrow::before{content:'';width:12px;height:12px;background:currentColor;} .ds-h2{margin:0;font-family:var(--font-heading);font-weight:400;font-size:var(--text-h2);line-height:0.95;text-transform:uppercase;} .ds-highlight{background:var(--color-primary);color:var(--color-ink);padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}"
+      "refersTo": "browser-frame",
+      "description": "Yellow bar, three 2px-stroked dots, 14px radius, 3:2 image. Tilted 2deg on its stage.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-browser\"><div class=\"ds-bar\"><span></span><span></span><span></span></div><div class=\"ds-shot\"></div></div></div>",
+      "css": ".ds-stage{display:grid;place-items:center;padding:48px;background:#EE8FAE;border:3px solid #141414;border-radius:28px;max-width:520px}.ds-browser{width:100%;border:3px solid #141414;border-radius:14px;overflow:hidden;background:#F2E3C6;transform:rotate(2deg);transition:transform 250ms cubic-bezier(.2,.9,.3,1.4)}.ds-stage:hover .ds-browser{transform:rotate(0) scale(1.02)}.ds-bar{display:flex;gap:6px;padding:9px 12px;border-bottom:3px solid #141414;background:#F3C24B}.ds-bar span{width:11px;height:11px;border-radius:50%;border:2px solid #141414}.ds-shot{aspect-ratio:3/2;background:#F2E3C6}"
     }
   ],
   "narrative": {
-    "northStar": "The Print Shop Poster",
-    "overview": "Pixelhop looks like something pulled off a screen-print bed: flat inks laid down in solid blocks, heavy black outlines, chunky uppercase type and stickers slapped on at an angle. Nothing is glossy or simulated. Every surface is a flat sheet of colour with a hard black edge, and depth comes from a second ink pass offset behind it, not from light.\n\nThe mood is loud, warm and confident. Colour arrives in whole sections (a yellow band, a pink band, a blue band) rather than in timid accents, and display type is set big enough to read across a room. The warmth comes from the cream stock underneath and the friendly, plain copy. Loud never means corporate: this is a print shop, not a SaaS dashboard.\n\nControls are physical. Buttons and interactive cards sit on a hard ink shadow and press down into it when touched, like a block being pushed into the page. That press is the system's signature interaction.\n\nRejected outright: rounded corners anywhere, and the generic SaaS look (glassy panels, purple gradients, stock 3D illustration, soft floating cards).",
+    "northStar": "The Flat Comic Print",
+    "overview": "Pixelhop is flat comic print: thick ink lines, soft round corners, no shadows. Every surface sits on the same plane, like ink on paper. Depth comes from tilt and overlap, not light. A fixed grain layer over the whole page makes the cream read as paper.\n\nColour arrives as whole fields: a section, a tile, a band, a sticker. Each ink has a job, so the page never reads as a random rainbow. One family, Archivo, does everything: a stretched black display voice that shouts, and a plain text voice that talks.\n\nThings move like a sticker being nudged. Hover gives small springy wobbles: pills tilt, tiles lean, rows nudge sideways. Stickers are slapped on at an angle, overlapping an edge.",
     "keyCharacteristics": [
-      "Square corners on everything: the radius scale is reset to zero.",
-      "3px Press Black borders on every block, tag, tile and section edge.",
-      "Hard offset ink shadows (3/4/6/10px, no blur) instead of light-based elevation.",
-      "Whole-section colour bands in four flat inks on Newsprint Cream stock.",
-      "Uppercase Archivo Black for headings, Space Grotesk for everything read.",
-      "Fluid type and spacing (Utopia clamps from 320px to 1440px), no fixed breakpoint jumps for size."
+      "One 3px ink stroke on everything: borders, dividers, icon strokes.",
+      "Round, never sharp: pills for controls, 28px panels for blocks.",
+      "Flat: no box shadows, no blur, no gradients.",
+      "Cream paper, ink, and five flat inks used as whole fields.",
+      "Archivo only: display at width 125% / weight 900 uppercase, text at width 100%.",
+      "Springy hover motion, off under reduced motion.",
+      "Content in a 1280px container."
     ],
     "rules": [
       {
-        "name": "The Black Key Rule",
-        "body": "Every ink block gets a 3px Press Black edge. Colour never sits on the page without its outline.",
+        "name": "The Ink-On-Everything Rule",
+        "body": "Text is ink on every colour, cream only on ink. Never white, never grey. Ink passes AA on every field (cream 14.5, yellow 11.1, pink 8.0, orange 6.5, green 6.6, blue 5.9). Cream text fails on every ink field.",
         "section": "colors"
       },
       {
-        "name": "The Black-On-Ink Rule",
-        "body": "Text on yellow, pink, blue and green is always Press Black, never white. Cream text appears only on Press Black.",
+        "name": "The One Orange Rule",
+        "body": "Orange is the rare one: one field per page at most.",
         "section": "colors"
       },
       {
         "name": "The Whole-Field Rule",
-        "body": "Secondary inks are used as complete fields (a section, a tag, a sticker), not as hairlines, gradients or tints.",
+        "body": "Inks are used as complete fields (a section, a tile, a band, a sticker), each with its own job.",
         "section": "colors"
       },
       {
-        "name": "The Shout-And-Talk Rule",
-        "body": "Archivo Black is for headings, tiles and numbers only, always uppercase. Anything a visitor reads as a sentence is Space Grotesk.",
+        "name": "The Display Shouts Rule",
+        "body": "Display is for headings, tile names, stickers and the wordmark only. Always uppercase, always tight leading, never for a sentence of body copy.",
         "section": "typography"
       },
       {
-        "name": "The Square Bullet Rule",
-        "body": "Lists use a 10px solid square in the current text colour (`list-square`), never a round bullet.",
+        "name": "The Text Talks Rule",
+        "body": "Sentence case, plain words. Bold 700 for intros and short lines that sit beside a heading.",
         "section": "typography"
       },
       {
-        "name": "The Press-In Rule",
-        "body": "A button's shadow is the depth it can travel. On hover it translates 3px down-right and drops to the Pressed shadow; on active it translates 6px and the shadow disappears. Disabled buttons sit flat with a dashed border.",
+        "name": "The Short Measure Rule",
+        "body": "Body at 42 to 46 characters, tile copy at 34, side notes at 24 to 26. Headings and short lines balance.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Plane Rule",
+        "body": "No offset or soft shadows on anything. If a block needs to stand out, give it a colour field or a tilt.",
         "section": "elevation"
       },
       {
-        "name": "The Lift Rule",
-        "body": "Interactive cards move the other way: on hover they lift 2px up-left and grow to the Large shadow.",
-        "section": "elevation"
-      },
-      {
-        "name": "The Square Corner Rule",
-        "body": "No border radius, ever. Not on buttons, avatars, images or focus rings.",
+        "name": "The Nested Radius Rule",
+        "body": "A panel nested in a 28px box takes 25px so its edge follows the inside of the stroke.",
         "section": "shapes"
+      },
+      {
+        "name": "The One Filled Button Rule",
+        "body": "Never two filled buttons side by side. One filled, then an outline or a text link.",
+        "section": "components"
       }
     ],
     "dos": [
-      "Do outline every coloured block, tag, tile and section with a 3px Press Black border.",
-      "Do use hard, unblurred Press Black offset shadows (3/4/6/10px) for depth.",
-      "Do make buttons press into their shadow on hover (3px) and active (6px).",
-      "Do set headings in uppercase Archivo Black and anything read as a sentence in Space Grotesk.",
-      "Do use Press Black text on every ink colour, and Cream text only on Press Black.",
-      "Do lay colour down as whole section bands, not thin accents."
+      "Do use one 3px ink stroke for every border, divider and icon.",
+      "Do round everything: pills for controls, 28px for panels, 25px for a panel nested inside one.",
+      "Do set text in ink on every colour, and cream only on ink.",
+      "Do give each ink its job, and use orange for one field per page at most.",
+      "Do keep display type uppercase, width 125%, weight 900, tight leading.",
+      "Do pair one filled button with an outline or a text link.",
+      "Do use springy hover motion and turn it off for reduced motion.",
+      "Do keep stickers to one or two per section, hidden from screen readers unless the words matter."
     ],
     "donts": [
-      "Don't round any corner: buttons, cards, images, avatars, dialogs or focus rings.",
-      "Don't drift into the generic SaaS look: glassy panels, purple gradients, stock 3D illustration, soft floating cards.",
-      "Don't set body copy or quotes in Archivo Black, or set Archivo Black in sentence case.",
-      "Don't use Riso Blue on small interactive elements where it would hide the focus ring.",
-      "Don't reach for the `--palette-*` primitives in components; use the semantic tokens."
+      "Don't use box shadows, offset shadows, blur or gradients.",
+      "Don't use sharp corners.",
+      "Don't set text in white or grey, or cream on any colour field.",
+      "Don't set a sentence of body copy in the display voice.",
+      "Don't put two filled buttons side by side.",
+      "Don't apply grain per component; it is page level only."
     ]
   }
 }
