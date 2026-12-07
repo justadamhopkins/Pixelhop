@@ -1,319 +1,462 @@
 ---
 name: Pixelhop
-description: AI-native web studio. Flat print inks, square blocks, hard ink shadows.
+description: AI-native web studio. Flat comic print - thick ink lines, round corners, flat colour fields, no shadows.
 colors:
-  process-yellow: 'oklch(0.8789 0.1617 90.94)'
-  fluoro-pink: 'oklch(0.7237 0.1857 1.36)'
-  riso-blue: 'oklch(0.6371 0.1953 259.51)'
-  mint-green: 'oklch(0.7968 0.1636 159.69)'
-  press-black: 'oklch(0.1776 0 0)'
-  newsprint-cream: 'oklch(0.9879 0.0163 91.55)'
+  cream: '#F2E3C6'
+  ink: '#141414'
+  yellow: '#F3C24B'
+  pink: '#EE8FAE'
+  green: '#5BA897'
+  blue: '#7C8FD6'
+  orange: '#EB7A33'
 typography:
-  display:
-    fontFamily: 'Archivo Black, sans-serif'
-    fontSize: 'clamp(2.986rem, 1.836rem + 5.752vw, 7.013rem)'
-    fontWeight: 400
-    lineHeight: 0.92
-  headline:
-    fontFamily: 'Archivo Black, sans-serif'
-    fontSize: 'clamp(2.488rem, 1.696rem + 3.961vw, 5.261rem)'
-    fontWeight: 400
+  display-xl:
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: 'clamp(48px, 9vw, 128px)'
+    fontWeight: 900
+    lineHeight: 0.8
+    letterSpacing: '-0.04em'
+    fontVariation: "'wdth' 125"
+  display-l:
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: 'clamp(48px, 7vw, 104px)'
+    fontWeight: 900
+    lineHeight: 0.85
+    letterSpacing: '-0.035em'
+    fontVariation: "'wdth' 125"
+  display-m:
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: 'clamp(40px, 6vw, 88px)'
+    fontWeight: 900
+    lineHeight: 0.88
+    letterSpacing: '-0.03em'
+    fontVariation: "'wdth' 125"
+  display-s:
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: 'clamp(40px, 5.2vw, 72px)'
+    fontWeight: 900
+    lineHeight: 0.9
+    letterSpacing: '-0.035em'
+    fontVariation: "'wdth' 125"
+  title-l:
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: 'clamp(34px, 3.4vw, 48px)'
+    fontWeight: 900
+    lineHeight: 0.9
+    letterSpacing: '-0.02em'
+    fontVariation: "'wdth' 125"
+  title-m:
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: 'clamp(24px, 2.4vw, 34px)'
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: '-0.01em'
+    fontVariation: "'wdth' 125"
+  title-s:
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: 'clamp(22px, 2vw, 28px)'
+    fontWeight: 900
     lineHeight: 0.95
-  title:
-    fontFamily: 'Archivo Black, sans-serif'
-    fontSize: 'clamp(1.44rem, 1.217rem + 1.116vw, 2.221rem)'
+    letterSpacing: '-0.02em'
+    fontVariation: "'wdth' 125"
+  body-xl:
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: 'clamp(22px, 2.2vw, 30px)'
+    fontWeight: 700
+    lineHeight: 1.3
+  body-l:
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: 'clamp(18px, 1.5vw, 21px)'
     fontWeight: 400
-    lineHeight: 1.05
-  tile:
-    fontFamily: 'Archivo Black, sans-serif'
-    fontSize: 'clamp(1.2rem, 1.067rem + 0.6661vw, 1.666rem)'
-    fontWeight: 400
-    lineHeight: 1.05
-  body-lg:
-    fontFamily: 'Space Grotesk, sans-serif'
-    fontSize: 'clamp(1.2rem, 1.067rem + 0.6661vw, 1.666rem)'
-    fontWeight: 500
-    lineHeight: 1.5
+    lineHeight: 1.45
   body:
-    fontFamily: 'Space Grotesk, sans-serif'
-    fontSize: 'clamp(1rem, 0.9286rem + 0.3571vw, 1.25rem)'
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: '17px'
     fontWeight: 400
     lineHeight: 1.5
   small:
-    fontFamily: 'Space Grotesk, sans-serif'
-    fontSize: 'clamp(0.8331rem, 0.8033rem + 0.1491vw, 0.9375rem)'
-    fontWeight: 400
-    lineHeight: 1.5
-  label:
-    fontFamily: 'Space Grotesk, sans-serif'
-    fontSize: 'clamp(0.8331rem, 0.8033rem + 0.1491vw, 0.9375rem)'
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: '15px'
+    fontWeight: 600
+    lineHeight: 1.45
+  label-m:
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: '15px'
+    fontWeight: 800
+    lineHeight: 1
+  label-s:
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: '14px'
     fontWeight: 700
-    lineHeight: 1.5
-    letterSpacing: '0.14em'
+    lineHeight: 1
   tag:
-    fontFamily: 'Space Grotesk, sans-serif'
-    fontSize: 'clamp(0.8331rem, 0.8033rem + 0.1491vw, 0.9375rem)'
-    fontWeight: 700
+    fontFamily: 'Archivo, sans-serif'
+    fontSize: '13px'
+    fontWeight: 800
     lineHeight: 1.5
-    letterSpacing: '0.08em'
-  quote:
-    fontFamily: 'Space Grotesk, sans-serif'
-    fontSize: 'clamp(1.44rem, 1.217rem + 1.116vw, 2.221rem)'
-    fontWeight: 700
-    lineHeight: 1.25
 rounded:
-  none: '0px'
+  pill: '999px'
+  panel: '28px'
+  panel-inner: '25px'
+  card: '18px'
+  frame: '14px'
+  round: '50%'
 spacing:
-  space-3xs: 'clamp(0.25rem, 0.2321rem + 0.08929vw, 0.3125rem)'
-  space-2xs: 'clamp(0.5rem, 0.4643rem + 0.1786vw, 0.625rem)'
-  space-xs: 'clamp(0.75rem, 0.6964rem + 0.2679vw, 0.9375rem)'
-  space-s: 'clamp(1rem, 0.9286rem + 0.3571vw, 1.25rem)'
-  space-m: 'clamp(1.5rem, 1.393rem + 0.5357vw, 1.875rem)'
-  space-l: 'clamp(2rem, 1.857rem + 0.7143vw, 2.5rem)'
-  space-xl: 'clamp(3rem, 2.786rem + 1.071vw, 3.75rem)'
-  space-2xl: 'clamp(4rem, 3.714rem + 1.429vw, 5rem)'
-  space-3xl: 'clamp(6rem, 5.571rem + 2.143vw, 7.5rem)'
-  space-2xl-3xl: 'clamp(4rem, 3rem + 5vw, 7.5rem)'
-  space-s-xl: 'clamp(1rem, 0.2143rem + 3.929vw, 3.75rem)'
+  3xs: '4px'
+  2xs: '8px'
+  xs: '12px'
+  s: '16px'
+  m: '20px'
+  l: '24px'
+  xl: '32px'
+  2xl: '40px'
+  3xl: '56px'
+  section: 'clamp(72px, 9vw, 128px)'
+  head: 'clamp(32px, 4vw, 56px)'
+  gutter: 'clamp(20px, 4vw, 56px)'
 components:
   button-primary:
-    backgroundColor: '{colors.process-yellow}'
-    textColor: '{colors.press-black}'
-    rounded: '{rounded.none}'
-    padding: '13px 24px'
-  button-secondary:
-    backgroundColor: '{colors.newsprint-cream}'
-    textColor: '{colors.press-black}'
-    rounded: '{rounded.none}'
-    padding: '13px 24px'
-  button-on-ink:
-    backgroundColor: '{colors.process-yellow}'
-    textColor: '{colors.press-black}'
-    rounded: '{rounded.none}'
-    padding: '13px 24px'
-  card:
-    backgroundColor: '{colors.newsprint-cream}'
-    textColor: '{colors.press-black}'
-    rounded: '{rounded.none}'
-    padding: '{spacing.space-m}'
-  card-yellow:
-    backgroundColor: '{colors.process-yellow}'
-    textColor: '{colors.press-black}'
-    rounded: '{rounded.none}'
-    padding: '{spacing.space-m}'
-  card-pink:
-    backgroundColor: '{colors.fluoro-pink}'
-    textColor: '{colors.press-black}'
-    rounded: '{rounded.none}'
-    padding: '{spacing.space-m}'
-  card-blue:
-    backgroundColor: '{colors.riso-blue}'
-    textColor: '{colors.press-black}'
-    rounded: '{rounded.none}'
-    padding: '{spacing.space-m}'
-  card-green:
-    backgroundColor: '{colors.mint-green}'
-    textColor: '{colors.press-black}'
-    rounded: '{rounded.none}'
-    padding: '{spacing.space-m}'
+    backgroundColor: '{colors.yellow}'
+    textColor: '{colors.ink}'
+    typography: '{typography.label-m}'
+    rounded: '{rounded.pill}'
+    padding: '14px 24px'
+  button-outline:
+    backgroundColor: 'transparent'
+    textColor: '{colors.ink}'
+    typography: '{typography.label-m}'
+    rounded: '{rounded.pill}'
+    padding: '14px 24px'
+  button-ink:
+    backgroundColor: '{colors.ink}'
+    textColor: '{colors.cream}'
+    typography: '{typography.label-m}'
+    rounded: '{rounded.pill}'
+    padding: '14px 24px'
+  button-ink-on-yellow:
+    backgroundColor: '{colors.ink}'
+    textColor: '{colors.yellow}'
+    typography: '{typography.label-m}'
+    rounded: '{rounded.pill}'
+    padding: '14px 24px'
+  button-small:
+    backgroundColor: 'transparent'
+    textColor: '{colors.ink}'
+    typography: '{typography.label-s}'
+    rounded: '{rounded.pill}'
+    padding: '10px 20px'
+  button-go:
+    backgroundColor: '{colors.cream}'
+    textColor: '{colors.ink}'
+    rounded: '{rounded.round}'
+    size: '52px'
   tag:
-    backgroundColor: 'transparent'
-    textColor: '{colors.press-black}'
+    backgroundColor: '{colors.cream}'
+    textColor: '{colors.ink}'
     typography: '{typography.tag}'
-    rounded: '{rounded.none}'
-    padding: '5px 10px'
-  sticker:
-    backgroundColor: '{colors.process-yellow}'
-    textColor: '{colors.press-black}'
-    typography: '{typography.tag}'
-    rounded: '{rounded.none}'
-    padding: '8px 14px'
-  nav-link:
+    rounded: '{rounded.pill}'
+    padding: '4px 14px'
+  highlight:
+    backgroundColor: '{colors.pink}'
+    textColor: '{colors.ink}'
+    rounded: '{rounded.pill}'
+    padding: '0.04em 0.3em 0.1em'
+  nav-pill:
+    backgroundColor: '{colors.cream}'
+    textColor: '{colors.ink}'
+    typography: '{typography.label-s}'
+    rounded: '{rounded.pill}'
+    padding: '6px 8px 6px 6px'
+  service-tile:
+    textColor: '{colors.ink}'
+    typography: '{typography.title-s}'
+    rounded: '{rounded.panel}'
+    padding: 'clamp(24px, 2.6vw, 36px)'
+  project-card:
+    backgroundColor: '{colors.yellow}'
+    textColor: '{colors.ink}'
+    rounded: '{rounded.panel}'
+    padding: 'clamp(28px, 3.4vw, 48px)'
+  browser-frame:
+    backgroundColor: '{colors.cream}'
+    rounded: '{rounded.frame}'
+  why-field:
+    backgroundColor: '{colors.green}'
+    textColor: '{colors.ink}'
+    rounded: '{rounded.panel}'
+    padding: '0 32px 8px'
+  step-band:
     backgroundColor: 'transparent'
-    textColor: '{colors.press-black}'
-    rounded: '{rounded.none}'
-    padding: '7px 12px'
-  nav-link-current:
-    backgroundColor: '{colors.process-yellow}'
-    textColor: '{colors.press-black}'
-    rounded: '{rounded.none}'
-    padding: '7px 12px'
+    textColor: '{colors.ink}'
+    typography: '{typography.display-l}'
+    padding: 'clamp(20px, 2.4vw, 32px) clamp(24px, 3.4vw, 48px)'
+  quote-panel:
+    backgroundColor: '{colors.yellow}'
+    textColor: '{colors.ink}'
+    typography: '{typography.body-xl}'
+    rounded: '{rounded.panel}'
+  cta-band:
+    backgroundColor: '{colors.yellow}'
+    textColor: '{colors.ink}'
+    typography: '{typography.display-l}'
+  footer:
+    backgroundColor: '{colors.ink}'
+    textColor: '{colors.cream}'
+    typography: '{typography.label-s}'
 ---
 
 # Design System: Pixelhop
 
 ## Overview
 
-**Creative North Star: "The Print Shop Poster"**
+**Creative North Star: "The Flat Comic Print"**
 
-Pixelhop looks like something pulled off a screen-print bed: flat inks laid down in solid blocks, heavy black outlines, chunky uppercase type and stickers slapped on at an angle. Nothing is glossy or simulated. Every surface is a flat sheet of colour with a hard black edge, and depth comes from a second ink pass offset behind it, not from light.
+Pixelhop is flat comic print: thick ink lines, soft round corners, no shadows. Every surface sits on the same plane, like ink on paper. Depth comes from tilt and overlap, not light. A fixed grain layer over the whole page makes the cream read as paper.
 
-The mood is loud, warm and confident. Colour arrives in whole sections (a yellow band, a pink band, a blue band) rather than in timid accents, and display type is set big enough to read across a room. The warmth comes from the cream stock underneath and the friendly, plain copy. Loud never means corporate: this is a print shop, not a SaaS dashboard.
+Colour arrives as whole fields: a section, a tile, a band, a sticker. Each ink has a job, so the page never reads as a random rainbow. One family, Archivo, does everything: a stretched black display voice that shouts, and a plain text voice that talks.
 
-Controls are physical. Buttons and interactive cards sit on a hard ink shadow and press down into it when touched, like a block being pushed into the page. That press is the system's signature interaction.
-
-Rejected outright: rounded corners anywhere, and the generic SaaS look (glassy panels, purple gradients, stock 3D illustration, soft floating cards).
+Things move like a sticker being nudged. Hover gives small springy wobbles: pills tilt, tiles lean, rows nudge sideways. Stickers are slapped on at an angle, overlapping an edge.
 
 **Key Characteristics:**
 
-- Square corners on everything: the radius scale is reset to zero.
-- 3px Press Black borders on every block, tag, tile and section edge.
-- Hard offset ink shadows (3/4/6/10px, no blur) instead of light-based elevation.
-- Whole-section colour bands in four flat inks on Newsprint Cream stock.
-- Uppercase Archivo Black for headings, Space Grotesk for everything read.
-- Fluid type and spacing (Utopia clamps from 320px to 1440px), no fixed breakpoint jumps for size.
+- One 3px ink stroke on everything: borders, dividers, icon strokes.
+- Round, never sharp: pills for controls, 28px panels for blocks.
+- Flat: no box shadows, no blur, no gradients.
+- Cream paper, ink, and five flat inks used as whole fields.
+- Archivo only: display at width 125% / weight 900 uppercase, text at width 100%.
+- Springy hover motion, off under reduced motion.
+- Content in a 1280px container.
 
 ## Colors
 
-Four flat process inks and a black key plate, printed on warm cream stock. All values are stored as OKLCH primitives (`src/styles/primitives.css`) and reached only through semantic tokens (`src/styles/theme.css`).
+Cream paper and ink, plus five flat inks used as whole fields.
 
 ### Primary
 
-- **Process Yellow** (#FFD23F): the brand ink. Primary buttons, the current nav link, nav hover, the `Highlight` mark behind emphasised title words, stickers, yellow section bands and text selection. Text on it is always Press Black.
+- **Yellow** (`--color-yellow`): main action, CTA band, browser bars, logo dot, project card info block, quote panel.
 
 ### Secondary
 
-- **Fluoro Pink** (#FF6B9E): a full-section band colour, pink tags and pink stickers. Used as a whole field, never as a thin accent line.
-- **Riso Blue** (#3A86FF): a full-section band colour and blue tags. It is also the focus ring colour (`--color-focus`), on Cream and Press Black. Yellow, blue and pink section bands switch `--color-focus` to Press Black, because a blue ring vanishes on blue and fails 3:1 on yellow and pink.
+- **Pink** (`--color-pink`): highlight pill, text selection, project stage, quote sticker.
+- **Green** (`--color-green`): hero stage, why section field.
+- **Blue** (`--color-blue`): starburst stickers, a service tile.
 
 ### Tertiary
 
-- **Mint Green** (#3DDC97): green tags and the fourth service card. The rarest ink; there is no green section band.
+- **Orange** (`--color-orange`): accent. The feature service tile. The rare one.
 
 ### Neutral
 
-- **Press Black** (#111111): the key plate. All borders, all hard shadows, body text, and the dark `onInk` section band.
-- **Newsprint Cream** (#FFFBEF): the paper. Page background, card and secondary button fill, text on Press Black.
-- **Placeholder** (Press Black mixed 60% into Newsprint Cream): input placeholder text only.
+- **Cream** (`--color-cream`): the page. Page background, light text on ink, panels inside colour fields.
+- **Ink** (`--color-ink`): text, strokes, icons, dark buttons, footer.
+
+Rough share on a page: cream 52, ink 18, yellow 10, pink 7, green 6, blue 5, orange 3.
 
 ### Named Rules
 
-**The Black Key Rule.** Every ink block gets a 3px Press Black edge. Colour never sits on the page without its outline.
+**The Ink-On-Everything Rule.** Text is ink on every colour, cream only on ink. Never white, never grey. Ink passes AA on every field (cream 14.5, yellow 11.1, pink 8.0, orange 6.5, green 6.6, blue 5.9). Cream text fails on every ink field.
 
-**The Black-On-Ink Rule.** Text on yellow, pink, blue and green is always Press Black, never white. Cream text appears only on Press Black.
+**The One Orange Rule.** Orange is the rare one: one field per page at most.
 
-**The Whole-Field Rule.** Secondary inks are used as complete fields (a section, a tag, a sticker), not as hairlines, gradients or tints.
+**The Whole-Field Rule.** Inks are used as complete fields (a section, a tile, a band, a sticker), each with its own job.
 
 ## Typography
 
-**Display Font:** Archivo Black (with sans-serif)
-**Body Font:** Space Grotesk 400/500/700 (with sans-serif)
+**Display Font:** Archivo variable, width 125%, weight 900, uppercase (with sans-serif)
+**Body Font:** Archivo variable, width 100%, weights 400 / 600 / 700 / 800 (with sans-serif)
 
-**Character:** A heavy poster grotesque shouting in capitals, paired with a slightly quirky geometric sans that stays readable at body sizes. Headings are set tight (line-height under 1) so stacked lines read as one printed block.
+**Character:** One family used two ways. Display is stretched wide and black, set with tight leading and negative tracking so stacked lines read as one block. Text is plain and sentence case.
 
 ### Hierarchy
 
-- **Display XL** (400, 44px→184px, 0.86, -0.02em, uppercase): the `TextHero` `h1`, so a short page title spans the band on desktop. Its highlighted word is a block `Highlight`: 3px border, Large shadow, tilted -2°.
-- **Display** (400, 47.78px→112.2px, 0.92, uppercase): the home `Hero` `h1`.
-- **Headline** (400, 39.81px→84.17px, 0.95, uppercase): section `h2`s.
-- **Title** (400, 23.04px→35.54px, 1.05, uppercase): card and step `h3`s, mobile nav links.
-- **Tile** (400, 19.2px→26.66px, 1.05, uppercase): numbered link tiles (`TileGrid`); not used on the home page.
-- **Body Large** (Space Grotesk 500, 19.2px→26.66px, 1.5): intros and XL button labels.
-- **Body** (400, 16px→20px, 1.5): running text, default button labels (bold).
-- **Small** (400, 13.33px→15px, 1.5): secondary copy, sentence-case tags.
-- **Label** (700, small size, 0.14em tracking, uppercase): eyebrows such as "Why Pixelhop", led by a 12px square. Eyebrows carry no section numbers.
-- **Tag** (700, small size, 0.08em tracking, uppercase): tags and stickers.
-- **Quote** (700, title size, 1.25): testimonial quotes, in Space Grotesk rather than the display face.
-- **Number** (Archivo Black 400, body size): index numbers like "01".
+Fluid sizes run from a 390px phone to the 1280px container.
+
+- **Display XL** (900, 48→128px, 0.8, -0.04em): footer wordmark.
+- **Display L** (900, 48→104px, 0.85, -0.035em): step bands, CTA heading.
+- **Display M** (900, 40→88px, 0.88, -0.03em): section headings.
+- **Display S** (900, 40→72px, 0.9, -0.035em): hero h1, project title, quote heading.
+- **Title L** (900, 34→48px, 0.9, -0.02em): feature service tile.
+- **Title M** (900, 24→34px, 1, -0.01em): why items, board headings.
+- **Title S** (900, 22→28px, 0.95, -0.02em): service tiles.
+- **Body XL** (700, 22→30px, 1.3): client quotes.
+- **Body L** (400, 18→21px, 1.45): hero and CTA intro.
+- **Body** (400 or 600, 17px, 1.5): default text, tile copy at 600.
+- **Small** (600, 15px, 1.45): captions, quote credit, notes.
+- **Label M** (800, 15px, 1, uppercase): large buttons.
+- **Label S** (700-800, 14px, 1, uppercase): nav links, small buttons, footer.
+- **Tag** (800, 13px, 1.5, uppercase): tags and stickers.
 
 ### Named Rules
 
-**The Shout-And-Talk Rule.** Archivo Black is for headings, tiles and numbers only, always uppercase. Anything a visitor reads as a sentence is Space Grotesk.
+**The Display Shouts Rule.** Display is for headings, tile names, stickers and the wordmark only. Always uppercase, always tight leading, never for a sentence of body copy.
 
-**The Square Bullet Rule.** Lists use a 10px solid square in the current text colour (`list-square`), never a round bullet.
+**The Text Talks Rule.** Sentence case, plain words. Bold 700 for intros and short lines that sit beside a heading.
+
+**The Short Measure Rule.** Body at 42 to 46 characters, tile copy at 34, side notes at 24 to 26. Headings and short lines balance.
 
 ## Layout
 
-Two containers: `site` (90rem / 1440px) for full-width structure such as the header and footer, and `content` (82.5rem / 1320px) for section content. Sections are full-bleed colour bands stacked vertically, each closed by a 3px Press Black bottom border, so the page reads as a stack of printed strips.
+Content stays in a 1280px container with fluid side gutters. Three fluid values set the page rhythm; a fixed scale handles spacing inside components.
 
-Spacing is a fluid Utopia scale (`space-3xs` to `space-3xl`, plus the `space-2xl-3xl` and `space-s-xl` pairs) that interpolates between 320px and 1440px viewports. Section padding is `space-2xl-3xl` top and bottom (64px→120px); the gap between a section's header and its content is `space-xl`. Card padding is `space-m` (medium) or `space-l` (large).
+- **Section** (`--space-section`): above and below every section. Sections are divided by a 3px ink rule.
+- **Head** (`--space-head`): from a section heading to its content.
+- **Gutter** (`--space-gutter`): side padding on the container.
 
-Size changes come from fluid clamps, not breakpoint jumps. Breakpoints change structure only: grids collapse to one column on small screens, and the desktop nav gives way to a right-hand off-canvas menu at 80% width.
+The fixed scale is mostly steps of 4 and 8: tight inside a group, generous between groups.
+
+- **3xs** (4px): tag padding, optical nudges.
+- **2xs** (8px): icon to label in buttons.
+- **xs** (12px): button groups, heading to text in an item.
+- **s** (16px): tile footer, small gaps.
+- **m** (20px): bento gap, footer nav, card stacks.
+- **l** (24px): button padding, inside tiles and bands, nav gap.
+- **xl** (32px): hero stack, item tops.
+- **2xl** (40px): item bottoms, panel padding.
+- **3xl** (56px): large panel padding.
+
+### Breakpoints
+
+- **Phone** (≤ 640px): single-column bento, why list and step bands stack; band copy left-aligns.
+- **Tablet** (641-980px): nav links hide (Contact stays), hero and project card stack with the stage on top, bento drops to two columns.
+- **Desktop** (981px+): max 1280.
 
 ## Elevation & Depth
 
-Depth is a second ink pass, not light. Shadows are hard, unblurred Press Black offsets down and to the right, so a raised block looks like it was printed slightly off-register over its own black shape. There are no blurred or ambient shadows in the incumbent system. The one translucent effect is the off-canvas menu backdrop (cream at 78% with a 2px blur).
+Flat. No box shadows, no blur, no gradients. Every surface sits on the same plane, like ink on paper. Depth comes from tilt and overlap: stickers rotated 5-12° over an edge, the browser frame tilted 2° on its stage, the highlight tilted -2°.
 
-### Shadow Vocabulary
+### Grain
 
-- **Pressed** (`box-shadow: 3px 3px 0 var(--color-ink)`): the hover state of a button, when it has pushed partway down.
-- **Small** (`box-shadow: 4px 4px 0 var(--color-ink)`): small buttons, stickers, tiles with a shadow.
-- **Medium** (`box-shadow: 6px 6px 0 var(--color-ink)`): large and medium buttons, medium cards, browser frames. The off-canvas menu uses the same 6px offset leftwards.
-- **Large** (`box-shadow: 10px 10px 0 var(--color-ink)`): XL buttons, large cards, and the hover state of interactive cards.
+A fixed noise layer over the whole page at 22% multiply, so the cream reads as paper. Page level only, never per component.
 
 ### Named Rules
 
-**The Press-In Rule.** A button's shadow is the depth it can travel. On hover it translates 3px down-right and drops to the Pressed shadow; on active it translates 6px and the shadow disappears. Disabled buttons sit flat with a dashed border.
-
-**The Lift Rule.** Interactive cards move the other way: on hover they lift 2px up-left and grow to the Large shadow.
+**The Flat Plane Rule.** No offset or soft shadows on anything. If a block needs to stand out, give it a colour field or a tilt.
 
 ## Shapes
 
-Strictly rectilinear. The radius scale is reset to zero, so every button, card, tag, tile, dialog and frame has square corners. Form comes from 3px borders, and the only non-orthogonal gesture is the sticker's ±3° tilt. The `BrowserFrame` (a bar with square "dots" and a URL field, all outlined) frames project imagery as a printed screen rather than a device mockup.
+Round, never sharp. One 3px solid ink stroke (`--stroke`) for borders, dividers and icon strokes. A 2px fine stroke (`--stroke-fine`) only for tiny details under 16px, like browser dots. 3px dashed only for placeholders.
+
+- **Pill** (`--radius-pill`, 999px): buttons, nav, tags, highlight.
+- **Panel** (`--radius-panel`, 28px): cards, tiles, bands, stages.
+- **Card** (`--radius-card`, 18px): inner boxes, swatches, placeholders.
+- **Frame** (`--radius-frame`, 14px): browser frames.
+- **Round** (`--radius-round`, 50%): go buttons, ovals, dots.
+
+### Icons
+
+Drawn on a 24px grid with a 3px ink stroke and square ends. Pixel shapes use solid squares. Set: arrow, arrow-up-right, pixel-stair, pixel-quote, go, window-dots.
 
 ### Named Rules
 
-**The Square Corner Rule.** No border radius, ever. Not on buttons, avatars, images or focus rings.
+**The Nested Radius Rule.** A panel nested in a 28px box takes 25px so its edge follows the inside of the stroke.
 
 ## Components
 
 ### Buttons
 
-Pressable ink blocks: every button sits on its shadow and pushes into it.
+- **Shape:** always a pill with a 3px ink stroke and an uppercase label.
+- **Arrow:** points where it goes: right for an action, up-right for another page.
+- **Primary:** yellow fill, ink label.
+- **Outline:** transparent fill, ink label.
+- **Ink:** ink fill, cream label. **Ink on yellow:** ink fill, yellow label, for the CTA band.
+- **Sizes:** large (14/24 padding, Label M), medium (12/22), small (10/20, Label S, min-height 44px). All clear a 44px touch target.
+- **Go:** 52px round button with the go icon; leans with its tile.
+- **Hover:** pill tilt, `rotate(-2deg) scale(1.03)` over 150ms spring. **Focus:** 3px ink outline, 3px offset.
 
-- **Shape:** square corners, 3px border, minimum width 96px.
-- **Primary:** Process Yellow fill, Press Black border and text, bold label.
-- **Secondary:** Newsprint Cream fill, Press Black border and text.
-- **On Ink:** for Press Black sections: Process Yellow fill with a Newsprint Cream border and a Process Yellow shadow.
-- **Sizes:** XL (28px × 15px padding, Body Large, Large shadow), LG (24px × 13px, Medium shadow), MD (20px × 9px, Medium shadow), SM (16px × 9px, Small shadow).
-- **Hover / Active / Disabled:** see the Press-In Rule. Transitions run at 120ms; reduced motion cuts them to 1ms.
-- **Focus:** 3px outline offset 4px: Riso Blue on Cream and Press Black sections, Press Black on yellow, blue and pink sections.
+**The One Filled Button Rule.** Never two filled buttons side by side. One filled, then an outline or a text link.
 
-### Cards / Containers
+### Links
 
-- **Corner Style:** square.
-- **Background:** Newsprint Cream (default), or a flat ink: Process Yellow, Fluoro Pink, Riso Blue or Mint Green. Text stays Press Black on every ink.
-- **The Ink Run Rule.** A set of sibling cards on a Cream section can each take the next ink in a fixed order (yellow, pink, blue, mint), like a run of test sheets. The home page service cards do this. Use it only on Cream sections, never on a section band of the same ink, and keep single cards Cream.
-- **Shadow Strategy:** Medium or Large hard shadow at rest; interactive cards lift on hover (see the Lift Rule).
-- **Border:** 3px Press Black.
-- **Internal Padding:** `space-m` or `space-l`; full-bleed cards drop padding for edge-to-edge imagery.
-- `ProjectCard` and `ServiceCard` are compound cards built on this base.
+- **Nav link:** Label S, no underline until hover.
+- **Text link:** Body bold, always underlined.
+- **Footer link:** Label S in cream, underlined.
+- The underline is always 3px thick with a 5px offset.
 
-### Tags and Stickers
+### Tag and highlight
 
-- **Tag:** a flat outlined label: 3px border, transparent or a Fluoro Pink / Riso Blue / Mint Green fill, uppercase Tag type or sentence-case Small bold. No shadow.
-- **Sticker:** a tag that has been slapped on. It has a Small shadow and a ±3° tilt, in Process Yellow, Fluoro Pink or Cream. It carries status notes such as "Launching soon" or "Sample quote".
+- **Tag:** labels a type of work. Pill, 3px stroke, Tag type, 4px 14px padding.
+- **Highlight:** marks one phrase in a display heading. Pink pill, tilted -2°.
+
+### Stickers
+
+Slapped on at an angle, overlapping an edge. One or two per section at most. Decoration only: hidden from screen readers unless the words matter.
+
+- **Oval:** display text in an ellipse, tilted 5-6°.
+- **Starburst:** blue, tilted ~12°.
+
+### Browser frame
+
+Yellow bar with three 2px-stroked dots, 14px radius, 3:2 image.
+
+### Placeholder
+
+Dashed 3px stroke, 18px radius, names the missing asset (for example "[Illustration: Pixelhop character]").
 
 ### Navigation
 
-- **Desktop:** bold Body links with a transparent 3px border. Hover fills them with Process Yellow; the current page (`aria-current="page"`) gets a Press Black border and a Yellow fill.
-- **Mobile:** a right-hand off-canvas dialog (80% width, cream, 3px left border, 6px leftward hard shadow) with large Title-size links, sliding in over 280ms.
-- The header hides on scroll down and returns on scroll up (`HeadRoom`).
+- **Nav pill:** logo, links and Contact in one outlined pill that fills the container. Logo is divided from the links by a 3px rule. Contact is a small button.
+- **Mobile:** under 980px the links hide and Contact stays.
 
-### Eyebrows and Highlights
+### Section head
 
-- **Eyebrow:** an uppercase Label ("Services") led by a 12px solid square in the current colour; it turns Process Yellow on Press Black sections.
-- **Highlight:** emphasised title words sit on a Process Yellow (or Cream) block that wraps line by line (`box-decoration-break: clone`), like a marker pass over the print.
+Display M heading on the left. On the right, either a small button or a short bold line, aligned to the baseline.
 
-### Section Bands
+### Service tile
 
-A section is a full-width band in Cream, Process Yellow, Riso Blue, Fluoro Pink or Press Black, padded `space-2xl-3xl`, closed by a 3px Press Black bottom border. The module that renders a section chooses its colour; page data never does.
+A whole colour field: name at the top, a line and the go button at the bottom. The whole tile is the link. Three shapes in a bento: feature (with art, spans two rows, Title L), regular, and wide (spans two columns). Hover leans `rotate(-0.6deg)`.
+
+### Project card
+
+Info block on yellow, the site in a 2°-tilted browser frame on a pink stage, a burst sticker over the seam. Hover straightens the frame. Below 980px the stage stacks on top.
+
+### Why item
+
+Title M and one short paragraph under a 3px rule. Sits in a two-column list on the green field.
+
+### Step band
+
+A full-width row: Display L name on the left, one bold line on the right. Bands stack inside one 28px outline, split by 3px rules. Hover nudges the name 12px right.
+
+### Quote
+
+Pixel quote marks on a yellow panel, Body XL quote, a Small credit, and a pink oval sticker.
+
+### CTA band
+
+Yellow field, Display L heading, ink-on-yellow button and an email text link.
+
+### Footer
+
+On ink. Display XL wordmark, Label S cream links, then the copyright.
+
+### Motion
+
+- **Pill tilt** (`rotate(-2deg) scale(1.03)`, 150ms): buttons, pills.
+- **Lean** (`rotate(-0.6deg)`, 200ms): tiles, panels.
+- **Nudge** (`translateX(8px)` or +12px padding, 200ms): rows, step bands.
+- **Underline** (3px, offset 5px, instant): nav and text links.
+- **Spring ease** (`--ease-spring`, `cubic-bezier(.2, .9, .3, 1.4)`): overshoots a touch, then settles.
+- **Durations:** `--dur-fast` 150ms, `--dur-base` 200ms, `--dur-slow` 250ms (big images, like the project frame straightening).
+- Off when the visitor asks for reduced motion.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** outline every coloured block, tag, tile and section with a 3px Press Black border.
-- **Do** use hard, unblurred Press Black offset shadows (3/4/6/10px) for depth.
-- **Do** make buttons press into their shadow on hover (3px) and active (6px).
-- **Do** set headings in uppercase Archivo Black and anything read as a sentence in Space Grotesk.
-- **Do** use Press Black text on every ink colour, and Cream text only on Press Black.
-- **Do** lay colour down as whole section bands, not thin accents.
+- **Do** use one 3px ink stroke for every border, divider and icon.
+- **Do** round everything: pills for controls, 28px for panels, 25px for a panel nested inside one.
+- **Do** set text in ink on every colour, and cream only on ink.
+- **Do** give each ink its job, and use orange for one field per page at most.
+- **Do** keep display type uppercase, width 125%, weight 900, tight leading.
+- **Do** pair one filled button with an outline or a text link.
+- **Do** use springy hover motion and turn it off for reduced motion.
+- **Do** keep stickers to one or two per section, hidden from screen readers unless the words matter.
 
 ### Don't:
 
-- **Don't** round any corner: buttons, cards, images, avatars, dialogs or focus rings.
-- **Don't** drift into the generic SaaS look: glassy panels, purple gradients, stock 3D illustration, soft floating cards.
-- **Don't** set body copy or quotes in Archivo Black, or set Archivo Black in sentence case.
-- **Don't** use Riso Blue on small interactive elements where it would hide the focus ring.
-- **Don't** reach for the `--palette-*` primitives in components; use the semantic tokens.
+- **Don't** use box shadows, offset shadows, blur or gradients.
+- **Don't** use sharp corners.
+- **Don't** set text in white or grey, or cream on any colour field.
+- **Don't** set a sentence of body copy in the display voice.
+- **Don't** put two filled buttons side by side.
+- **Don't** apply grain per component; it is page level only.
