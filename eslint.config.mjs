@@ -39,6 +39,7 @@ export default [
       '**/.next/*',
       'next-env.d.ts',
       'env.d.ts',
+      '.claude/**',
     ],
   },
   {
