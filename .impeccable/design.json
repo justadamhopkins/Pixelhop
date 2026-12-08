@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T22:30:00Z",
+  "generatedAt": "2026-12-08T23:17:36.144894+00:00",
   "title": "Design System: Pixelhop",
   "extensions": {
     "colorMeta": {
@@ -117,11 +117,11 @@
       },
       "display-l": {
         "displayName": "Display L",
-        "purpose": "Step bands, CTA heading."
+        "purpose": "Step bands, CTA heading, Next launch."
       },
       "display-m": {
         "displayName": "Display M",
-        "purpose": "Section headings."
+        "purpose": "Section headings, case study name."
       },
       "display-s": {
         "displayName": "Display S",
@@ -135,9 +135,18 @@
         "displayName": "Title M",
         "purpose": "Why items, board headings."
       },
-      "title-s": { "displayName": "Title S", "purpose": "Service tiles." },
-      "body-xl": { "displayName": "Body XL", "purpose": "Client quotes." },
-      "body-l": { "displayName": "Body L", "purpose": "Hero and CTA intro." },
+      "title-s": {
+        "displayName": "Title S",
+        "purpose": "Service tiles."
+      },
+      "body-xl": {
+        "displayName": "Body XL",
+        "purpose": "Client quotes."
+      },
+      "body-l": {
+        "displayName": "Body L",
+        "purpose": "Hero and CTA intro."
+      },
       "body": {
         "displayName": "Body",
         "purpose": "Default text, tile copy at 600."
@@ -195,12 +204,57 @@
         "name": "nudge",
         "value": "translateX(8px) or +12px padding",
         "purpose": "Rows, step bands on hover."
+      },
+      {
+        "name": "letter-wipe",
+        "value": "width 100 → 62 → 100%, 4s loop, 0.12s stagger",
+        "purpose": "Letter tile page heads. Still: full width."
+      },
+      {
+        "name": "bunny-hop",
+        "value": "translateY(-12%) and back, 1.8s loop",
+        "purpose": "Bunny tile and hero bunny. Still: sits on the line."
+      },
+      {
+        "name": "image-pan",
+        "value": "background-position 30% → 80%, 14s",
+        "purpose": "Photo inside page head letters. Still: framed at 30%."
+      },
+      {
+        "name": "reel-spin",
+        "value": "3.4s, spins once then lands",
+        "purpose": "404 and 500 reels. Still: shows the code."
       }
     ],
     "breakpoints": [
-      { "name": "phone", "value": "640px" },
-      { "name": "tablet", "value": "980px" },
-      { "name": "container", "value": "1280px" }
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "tablet",
+        "value": "980px"
+      },
+      {
+        "name": "container",
+        "value": "1440px"
+      }
+    ],
+    "scrim": {
+      "value": "rgba(20, 20, 20, .6)",
+      "purpose": "Behind the mobile menu only. The only see-through value allowed."
+    },
+    "focus": [
+      {
+        "name": "focus",
+        "value": "3px solid #141414, offset 3px",
+        "purpose": "Every focusable element."
+      },
+      {
+        "name": "focus-on-ink",
+        "value": "3px solid #F2E3C6, offset 3px",
+        "purpose": "Focus on ink fields."
+      }
     ]
   },
   "components": [
@@ -267,11 +321,35 @@
       "description": "Yellow bar, three 2px-stroked dots, 14px radius, 3:2 image. Tilted 2deg on its stage.",
       "html": "<div class=\"ds-stage\"><div class=\"ds-browser\"><div class=\"ds-bar\"><span></span><span></span><span></span></div><div class=\"ds-shot\"></div></div></div>",
       "css": ".ds-stage{display:grid;place-items:center;padding:48px;background:#EE8FAE;border:3px solid #141414;border-radius:28px;max-width:520px}.ds-browser{width:100%;border:3px solid #141414;border-radius:14px;overflow:hidden;background:#F2E3C6;transform:rotate(2deg);transition:transform 250ms cubic-bezier(.2,.9,.3,1.4)}.ds-stage:hover .ds-browser{transform:rotate(0) scale(1.02)}.ds-bar{display:flex;gap:6px;padding:9px 12px;border-bottom:3px solid #141414;background:#F3C24B}.ds-bar span{width:11px;height:11px;border-radius:50%;border:2px solid #141414}.ds-shot{aspect-ratio:3/2;background:#F2E3C6}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "44px round yellow button with one 20px icon. Opens and closes the phone menu.",
+      "html": "<button type=\"button\" class=\"ds-icon-btn\" aria-label=\"Open menu\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#141414\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M3 8h18M3 16h18\"/></svg></button>",
+      "css": ".ds-icon-btn{display:grid;place-items:center;width:44px;height:44px;padding:0;border:3px solid #141414;border-radius:50%;background:#F3C24B;cursor:pointer;transition:transform 150ms cubic-bezier(.2,.9,.3,1.4)}.ds-icon-btn:hover{transform:rotate(-2deg) scale(1.03)}.ds-icon-btn:focus-visible{outline:3px solid #141414;outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-icon-btn{transition:none}}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label above, hint below. Focus fills yellow, error fills orange.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-lbl\" for=\"ds-n\">Name</label><input id=\"ds-n\" class=\"ds-in\" placeholder=\"Sam Taylor\"><p class=\"ds-hint\">Enter your name.</p></div>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font-family:'Archivo',sans-serif;color:#141414}.ds-lbl{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.02em}.ds-in{box-sizing:border-box;width:100%;min-height:56px;padding:0 16px;font:inherit;font-size:17px;font-weight:600;color:#141414;background:#F2E3C6;border:3px solid #141414;border-radius:14px}.ds-in::placeholder{color:#141414;opacity:.55}.ds-in:focus-visible{outline:3px solid #141414;outline-offset:3px;background:#F3C24B}.ds-in[aria-invalid=true]{background:#EB7A33}.ds-hint{margin:0;font-size:15px;font-weight:600}"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Radio in a pill, 48 tall. Checked turns pink.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-c\" checked>New site</label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-c\">Rebrand</label></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:10px;font-family:'Archivo',sans-serif}.ds-chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:3px solid #141414;border-radius:999px;font-weight:800;font-size:14px;text-transform:uppercase;color:#141414;cursor:pointer}.ds-chip input{width:18px;height:18px;margin:0;accent-color:#141414}.ds-chip:has(input:checked){background:#EE8FAE}.ds-chip:has(input:focus-visible){outline:3px solid #141414;outline-offset:3px}"
     }
   ],
   "narrative": {
     "northStar": "The Flat Comic Print",
-    "overview": "Pixelhop is flat comic print: thick ink lines, soft round corners, no shadows. Every surface sits on the same plane, like ink on paper. Depth comes from tilt and overlap, not light. A fixed grain layer over the whole page makes the cream read as paper.\n\nColour arrives as whole fields: a section, a tile, a band, a sticker. Each ink has a job, so the page never reads as a random rainbow. One family, Archivo, does everything: a stretched black display voice that shouts, and a plain text voice that talks.\n\nThings move like a sticker being nudged. Hover gives small springy wobbles: pills tilt, tiles lean, rows nudge sideways. Stickers are slapped on at an angle, overlapping an edge.",
+    "overview": "Pixelhop is flat comic print: thick ink lines, soft round corners, no shadows. Every surface sits on the same plane, like ink on paper. Depth comes from tilt and overlap, not light. A fixed grain layer over the whole page makes the cream read as paper.\n\nColour arrives as whole fields: a section, a tile, a band, a sticker. Each ink has a job, so the page never reads as a random rainbow. One family, Archivo, does everything: a stretched black display voice that shouts, and a plain text voice that talks.\n\nThings move like a sticker being nudged. Hover gives small springy wobbles: pills tilt, tiles lean, rows nudge sideways. Stickers are slapped on at an angle, overlapping an edge. Each page head gets one moment of its own.",
     "keyCharacteristics": [
       "One 3px ink stroke on everything: borders, dividers, icon strokes.",
       "Round, never sharp: pills for controls, 28px panels for blocks.",
@@ -279,7 +357,7 @@
       "Cream paper, ink, and five flat inks used as whole fields.",
       "Archivo only: display at width 125% / weight 900 uppercase, text at width 100%.",
       "Springy hover motion, off under reduced motion.",
-      "Content in a 1280px container."
+      "Content in a 1440px container."
     ],
     "rules": [
       {
@@ -289,12 +367,17 @@
       },
       {
         "name": "The One Orange Rule",
-        "body": "Orange is the rare one: one field per page at most.",
+        "body": "Orange is the rare one: one field per page at most. Error states are the one exception.",
         "section": "colors"
       },
       {
         "name": "The Whole-Field Rule",
         "body": "Inks are used as complete fields (a section, a tile, a band, a sticker), each with its own job.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Scrim Rule",
+        "body": "The scrim is the only see-through value allowed.",
         "section": "colors"
       },
       {
@@ -332,16 +415,21 @@
       "Do use one 3px ink stroke for every border, divider and icon.",
       "Do round everything: pills for controls, 28px for panels, 25px for a panel nested inside one.",
       "Do set text in ink on every colour, and cream only on ink.",
-      "Do give each ink its job, and use orange for one field per page at most.",
+      "Do give each ink its job, and use orange for one field per page at most, except for error states.",
+      "Do show state by swapping the fill: yellow for focus, pink for selected, orange for error.",
       "Do keep display type uppercase, width 125%, weight 900, tight leading.",
       "Do pair one filled button with an outline or a text link.",
       "Do use springy hover motion and turn it off for reduced motion.",
-      "Do keep stickers to one or two per section, hidden from screen readers unless the words matter."
+      "Do give each page head one moment, with a still state.",
+      "Do keep stickers to one or two per section, hidden from screen readers unless the words matter.",
+      "Do keep every control at 44 × 44 or larger."
     ],
     "donts": [
       "Don't use box shadows, offset shadows, blur or gradients.",
       "Don't use sharp corners.",
       "Don't set text in white or grey, or cream on any colour field.",
+      "Don't grey out a disabled control; use a dashed stroke.",
+      "Don't use any see-through value except the 60% scrim.",
       "Don't set a sentence of body copy in the display voice.",
       "Don't put two filled buttons side by side.",
       "Don't apply grain per component; it is page level only."
