@@ -3,7 +3,7 @@
   --font-retro-display: var(--retro-family-archivo);
   --font-retro-text: var(--retro-family-archivo);
 
-  --text-retro-display-xl: utopia.clamp(48, 128);
+  --text-retro-display-xl: utopia.clamp(48, 120);
   --text-retro-display-l: utopia.clamp(48, 104);
   --text-retro-display-m: utopia.clamp(40, 88);
   --text-retro-display-s: utopia.clamp(40, 72);

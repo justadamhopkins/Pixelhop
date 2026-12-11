@@ -32,7 +32,7 @@ The v2 retro design is final (canvas `dabb42b3`, boards Colours, Typography, Spa
 ### Files
 
 - New: `src/styles/retro/`, split by layer and category. `retro/index.css` imports every file and is imported in `index.css` after the v1 files.
-  - `primitives/`: `colour`, `typography`, `spacing`, `border`, `motion`. Raw values as plain custom properties, no utilities. Colours keep `--palette-retro-*`. The rest are named by value: `--retro-family-archivo`, `--retro-size-13|14|15|17`, `--retro-space-4` to `-56`, `--retro-width-2|3`, `--retro-radius-10|14|18|25|28|full|circle`, `--retro-duration-150|200|250`, `--retro-curve-spring`.
+  - `primitives/`: `colour`, `typography`, `spacing`, `border`, `motion`. Raw values as plain custom properties, no utilities. Colours keep `--palette-retro-*`. The rest are named by value: `--retro-family-archivo`, `--retro-size-13|14|15|17`, `--retro-space-4` to `-56`, `--retro-width-2|3`, `--retro-radius-10|14|18|25|28|full|circle`, `--retro-duration-150|200|250`, `--retro-curve-spring|out`.
   - `semantic/`: the same five categories. `@theme` tokens and the plain `--retro-*` properties, pointing at primitives. Fluid values (Utopia text, section, head, gutter) live only here. `semantic/typography.css` also holds the `type-retro-*` utilities.
 - v1 `primitives.css`, `theme.css`, `type.css` get a deprecation comment at the top. Nothing else changes in them.
 - Removing v1 later: delete the three v1 files, drop the `retro-` token prefix.
@@ -49,7 +49,9 @@ The v2 retro design is final (canvas `dabb42b3`, boards Colours, Typography, Spa
 - `highlight` pink, `selection` pink, `on-selection` ink
 - `error` orange
 - `focus` ink, `focus-on-ink` cream
-- `scrim` ink at 60%, as `color-mix(in oklch, var(--palette-retro-ink) 60%, transparent)` like v1's placeholder (the canvas's `rgba(20, 20, 20, .6)`)
+- `scrim` ink at 60%, as `color-mix(in oklab, var(--palette-retro-ink) 60%, transparent)` like v1's placeholder (the canvas's `rgba(20, 20, 20, .6)`)
+- `on-error` ink: accents fail contrast as text on cream (1.3 to 2.5:1), so they are fills under ink text
+- `:root` sets `color-scheme: light`; under `forced-colors: active` focus and selection map to `Highlight`/`HighlightText` and scrim to `Canvas`
 
 ### Fonts
 
@@ -62,7 +64,7 @@ Fluid steps keep the canvas min and max, Utopia (320 to 1440) interpolates:
 
 | Role       | Size                  | lh   | Tracking | Weight    |
 | ---------- | --------------------- | ---- | -------- | --------- |
-| display-xl | utopia.clamp(48, 128) | 0.8  | -0.04em  | 900 upper |
+| display-xl | utopia.clamp(48, 120) | 0.8  | -0.04em  | 900 upper |
 | display-l  | utopia.clamp(48, 104) | 0.85 | -0.035em | 900 upper |
 | display-m  | utopia.clamp(40, 88)  | 0.88 | -0.03em  | 900 upper |
 | display-s  | utopia.clamp(40, 72)  | 0.9  | -0.035em | 900 upper |
@@ -86,7 +88,7 @@ pill 999px, panel 28px, panel-inner 25px, card 18px, frame 14px, inner 10px, rou
 ### Stroke, motion
 
 - Stroke 3px, fine 2px; focus ring 3px, offset 3px.
-- Ease spring `cubic-bezier(.2, .9, .3, 1.4)`; durations fast 150ms, base 200ms, slow 250ms.
+- Ease spring `cubic-bezier(.2, .9, .3, 1.4)`; durations fast 150ms, base 200ms, slow 250ms. Under reduced motion the spring swaps to `cubic-bezier(.2, .9, .3, 1)` (no overshoot); durations stay so colour transitions keep working.
 - Each lands in a Tailwind 4 theme namespace if one exists (for example `--ease-retro-spring`), otherwise as a plain `--retro-*` custom property. Builder verifies against Tailwind 4 docs.
 
 ### Shadows

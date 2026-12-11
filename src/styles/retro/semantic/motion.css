@@ -9,14 +9,11 @@
     --retro-duration-base: var(--retro-duration-200);
     --retro-duration-slow: var(--retro-duration-250);
   }
-}
 
-@layer theme {
+  /* Keep colour transitions; drop the overshoot. Components dampen their own movement. */
   @media (prefers-reduced-motion: reduce) {
     :root {
-      --retro-duration-fast: 1ms;
-      --retro-duration-base: 1ms;
-      --retro-duration-slow: 1ms;
+      --ease-retro-spring: var(--retro-curve-out);
     }
   }
 }

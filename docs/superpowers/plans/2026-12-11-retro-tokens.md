@@ -136,9 +136,9 @@ Same shape as `primitives.css` (`@layer theme { :root { ... } }`, short header c
 
 One `@theme` block, no `initial` resets (v1 already cleared the namespaces). Values from the spec:
 
-- Colours `--color-retro-*`: `surface` cream, `ink` ink, `on-ink` cream, `primary` yellow, `accent-yellow|pink|green|blue|orange`, `highlight` pink, `selection` pink, `on-selection` ink, `error` orange, `focus` ink, `focus-on-ink` cream, `scrim` `color-mix(in oklch, var(--palette-retro-ink) 60%, transparent)`. All via `var(--palette-retro-*)`.
+- Colours `--color-retro-*`: `surface` cream, `ink` ink, `on-ink` cream, `primary` yellow, `accent-yellow|pink|green|blue|orange`, `highlight` pink, `selection` pink, `on-selection` ink, `error` orange, `on-error` ink, `focus` ink, `focus-on-ink` cream, `scrim` `color-mix(in oklab, var(--palette-retro-ink) 60%, transparent)`. All via `var(--palette-retro-*)`.
 - Fonts: `--font-retro-display` and `--font-retro-text`, both `var(--font-archivo), sans-serif`.
-- Text sizes `--text-retro-*` (sizes only; line height, tracking, weight live in `retro-type.css`): display-xl `utopia.clamp(48, 128)`, display-l `(48, 104)`, display-m `(40, 88)`, display-s `(40, 72)`, title-l `(34, 48)`, title-m `(24, 34)`, title-s `(22, 28)`, body-xl `(22, 30)`, body-l `(18, 21)`; body `1.0625rem`, small `0.9375rem`, label-m `0.9375rem`, label-s `0.875rem`, tag `0.8125rem`.
+- Text sizes `--text-retro-*` (sizes only; line height, tracking, weight live in `retro-type.css`): display-xl `utopia.clamp(48, 120)`, display-l `(48, 104)`, display-m `(40, 88)`, display-s `(40, 72)`, title-l `(34, 48)`, title-m `(24, 34)`, title-s `(22, 28)`, body-xl `(22, 30)`, body-l `(18, 21)`; body `1.0625rem`, small `0.9375rem`, label-m `0.9375rem`, label-s `0.875rem`, tag `0.8125rem`.
 - Spacing `--spacing-retro-*`: 3xs `0.25rem`, 2xs `0.5rem`, xs `0.75rem`, s `1rem`, m `1.25rem`, l `1.5rem`, xl `2rem`, 2xl `2.5rem`, 3xl `3.5rem`; section `utopia.clamp(72, 128)`, head `utopia.clamp(32, 56)`, gutter `utopia.clamp(20, 56)`.
 - Radius `--radius-retro-*`: pill `999px`, panel `28px`, panel-inner `25px`, card `18px`, frame `14px`, inner `10px`, round `50%`.
 - `--ease-retro-spring: cubic-bezier(0.2, 0.9, 0.3, 1.4)`.

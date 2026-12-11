@@ -6,5 +6,6 @@
     --retro-duration-250: 250ms;
 
     --retro-curve-spring: cubic-bezier(0.2, 0.9, 0.3, 1.4);
+    --retro-curve-out: cubic-bezier(0.2, 0.9, 0.3, 1);
   }
 }
