@@ -5,7 +5,11 @@ import { SiteFooter } from '@features/navigation/components/SiteFooter';
 import { SiteHeader } from '@features/navigation/components/SiteHeader';
 import { FOOTER } from '@features/navigation/definitions/footer';
 import { MAIN_NAVIGATION } from '@features/navigation/definitions/main';
-import { FONT_ARCHIVO_BLACK, FONT_SPACE_GROTESK } from '@styles/fonts';
+import {
+  FONT_ARCHIVO,
+  FONT_ARCHIVO_BLACK,
+  FONT_SPACE_GROTESK,
+} from '@styles/fonts';
 import { type PropsWithChildren } from 'react';
 
 import '@styles/index.css';
@@ -16,7 +20,7 @@ const RootLayout = ({ children }: PropsWithChildren) => {
   return (
     <html
       lang="en"
-      className={`${FONT_ARCHIVO_BLACK.variable} ${FONT_SPACE_GROTESK.variable}`}
+      className={`${FONT_ARCHIVO_BLACK.variable} ${FONT_SPACE_GROTESK.variable} ${FONT_ARCHIVO.variable}`}
     >
       <body id="top">
         <Providers>
