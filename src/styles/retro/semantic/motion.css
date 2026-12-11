@@ -17,3 +17,15 @@
     }
   }
 }
+
+@utility duration-retro-fast {
+  transition-duration: var(--retro-duration-fast);
+}
+
+@utility duration-retro-base {
+  transition-duration: var(--retro-duration-base);
+}
+
+@utility duration-retro-slow {
+  transition-duration: var(--retro-duration-slow);
+}

@@ -105,6 +105,6 @@ None. v2 is flat.
 ## Left to the builder
 
 - Exact oklch conversions.
-- Tailwind 4 namespace check for stroke, duration, focus offset.
+- Tailwind 4 namespace check for stroke, duration, focus offset. Those values stay plain custom properties, exposed through `@utility` classes (`border-retro`, `border-retro-fine`, `focus-ring-retro`, `focus-ring-retro-on-ink`, `duration-retro-fast|base|slow`). Components use classes, never inline `(--var)` values.
 - Wiring the new font variable on `<html>` alongside the v1 ones.
 - Verify with `pnpm typecheck`, `pnpm lint`, `pnpm test`, and a build that the generated CSS contains the retro utilities and v1 output is unchanged.

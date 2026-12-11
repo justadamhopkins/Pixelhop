@@ -17,3 +17,21 @@
     --retro-focus-offset: var(--retro-width-3);
   }
 }
+
+@utility border-retro {
+  border-width: var(--retro-stroke);
+}
+
+@utility border-retro-fine {
+  border-width: var(--retro-stroke-fine);
+}
+
+@utility focus-ring-retro {
+  outline: var(--retro-focus-width) solid var(--color-retro-focus);
+  outline-offset: var(--retro-focus-offset);
+}
+
+@utility focus-ring-retro-on-ink {
+  outline: var(--retro-focus-width) solid var(--color-retro-focus-on-ink);
+  outline-offset: var(--retro-focus-offset);
+}
