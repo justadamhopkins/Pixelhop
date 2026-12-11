@@ -31,9 +31,11 @@ The v2 retro design is final (canvas `dabb42b3`, boards Colours, Typography, Spa
 
 ### Files
 
-- New: `src/styles/retro-primitives.css`, `retro-theme.css`, `retro-type.css`, imported in `index.css` after the v1 files.
+- New: `src/styles/retro/`, split by layer and category. `retro/index.css` imports every file and is imported in `index.css` after the v1 files.
+  - `primitives/`: `colour`, `typography`, `spacing`, `border`, `motion`. Raw values as plain custom properties, no utilities. Colours keep `--palette-retro-*`. The rest are named by value: `--retro-family-archivo`, `--retro-size-13|14|15|17`, `--retro-space-4` to `-56`, `--retro-width-2|3`, `--retro-radius-10|14|18|25|28|full|circle`, `--retro-duration-150|200|250`, `--retro-curve-spring`.
+  - `semantic/`: the same five categories. `@theme` tokens and the plain `--retro-*` properties, pointing at primitives. Fluid values (Utopia text, section, head, gutter) live only here. `semantic/typography.css` also holds the `type-retro-*` utilities.
 - v1 `primitives.css`, `theme.css`, `type.css` get a deprecation comment at the top. Nothing else changes in them.
-- Removing v1 later: delete the three v1 files, rename `retro-` files and tokens.
+- Removing v1 later: delete the three v1 files, drop the `retro-` token prefix.
 
 ### Primitives (plain custom properties, no utilities)
 

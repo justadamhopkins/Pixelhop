@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-11-retro-tokens-design.md`
 
+**Update:** after tasks 1 to 3, the three retro files were split into `src/styles/retro/primitives/` and `src/styles/retro/semantic/` (colour, typography, spacing, border, motion), with non-colour primitives added for the semantic tokens to reference. The spec's Files section has the layout. Token and utility names are unchanged. Task 2 below records the original three-file build.
+
 ## Global constraints
 
 - Every retro token name contains `retro-`. No v1 token, utility or value changes.
