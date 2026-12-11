@@ -1,31 +1,16 @@
 @theme {
   --ease-retro-spring: var(--retro-curve-spring);
+
+  --transition-duration-retro-fast: var(--retro-duration-150);
+  --transition-duration-retro-base: var(--retro-duration-200);
+  --transition-duration-retro-slow: var(--retro-duration-250);
 }
 
-/* Tailwind has no duration namespace, so these are plain custom properties. */
+/* Keep colour transitions; drop the overshoot. Components dampen their own movement. */
 @layer theme {
-  :root {
-    --retro-duration-fast: var(--retro-duration-150);
-    --retro-duration-base: var(--retro-duration-200);
-    --retro-duration-slow: var(--retro-duration-250);
-  }
-
-  /* Keep colour transitions; drop the overshoot. Components dampen their own movement. */
   @media (prefers-reduced-motion: reduce) {
     :root {
       --ease-retro-spring: var(--retro-curve-out);
     }
   }
-}
-
-@utility duration-retro-fast {
-  transition-duration: var(--retro-duration-fast);
-}
-
-@utility duration-retro-base {
-  transition-duration: var(--retro-duration-base);
-}
-
-@utility duration-retro-slow {
-  transition-duration: var(--retro-duration-slow);
 }
