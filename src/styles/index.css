@@ -2,4 +2,7 @@
 @import './primitives.css';
 @import './theme.css';
 @import './type.css';
+@import './retro-primitives.css';
+@import './retro-theme.css';
+@import './retro-type.css';
 @import './base.css';

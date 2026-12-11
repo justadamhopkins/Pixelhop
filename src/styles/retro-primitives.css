@@ -1,0 +1,17 @@
+/*
+ * Retro v2 primitive layer: raw values from the retro canvas, stored as oklch()
+ * with the original hex alongside.
+ * Plain custom properties, not @theme tokens, so they generate no utilities.
+ * Only retro-theme.css should reference them.
+ */
+@layer theme {
+  :root {
+    --palette-retro-cream: oklch(0.9203 0.0416 83.87); /* #F2E3C6 */
+    --palette-retro-ink: oklch(0.1913 0 0); /* #141414 */
+    --palette-retro-yellow: oklch(0.8368 0.1438 85.98); /* #F3C24B */
+    --palette-retro-pink: oklch(0.7577 0.12 359.37); /* #EE8FAE */
+    --palette-retro-green: oklch(0.677 0.0812 177.69); /* #5BA897 */
+    --palette-retro-blue: oklch(0.6643 0.1081 271.78); /* #7C8FD6 */
+    --palette-retro-orange: oklch(0.6972 0.1615 49.09); /* #EB7A33 */
+  }
+}
