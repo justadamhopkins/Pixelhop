@@ -1,0 +1,14 @@
+/* Raw space scale, named by px value. Plain custom properties: no utilities. */
+@layer theme {
+  :root {
+    --retro-space-4: 0.25rem;
+    --retro-space-8: 0.5rem;
+    --retro-space-12: 0.75rem;
+    --retro-space-16: 1rem;
+    --retro-space-20: 1.25rem;
+    --retro-space-24: 1.5rem;
+    --retro-space-32: 2rem;
+    --retro-space-40: 2.5rem;
+    --retro-space-56: 3.5rem;
+  }
+}

@@ -1,3 +1,24 @@
+/* Fluid values use utopia.clamp(min, max) across 320px to 1440px. */
+@theme {
+  --font-retro-display: var(--retro-family-archivo);
+  --font-retro-text: var(--retro-family-archivo);
+
+  --text-retro-display-xl: utopia.clamp(48, 128);
+  --text-retro-display-l: utopia.clamp(48, 104);
+  --text-retro-display-m: utopia.clamp(40, 88);
+  --text-retro-display-s: utopia.clamp(40, 72);
+  --text-retro-title-l: utopia.clamp(34, 48);
+  --text-retro-title-m: utopia.clamp(24, 34);
+  --text-retro-title-s: utopia.clamp(22, 28);
+  --text-retro-body-xl: utopia.clamp(22, 30);
+  --text-retro-body-l: utopia.clamp(18, 21);
+  --text-retro-body: var(--retro-size-17);
+  --text-retro-small: var(--retro-size-15);
+  --text-retro-label-m: var(--retro-size-15);
+  --text-retro-label-s: var(--retro-size-14);
+  --text-retro-tag: var(--retro-size-13);
+}
+
 @utility type-retro-display-xl {
   font-family: var(--font-retro-display);
   font-size: var(--text-retro-display-xl);

@@ -1,0 +1,11 @@
+/* Raw type values. Plain custom properties: no utilities. */
+@layer theme {
+  :root {
+    --retro-family-archivo: var(--font-archivo), sans-serif;
+
+    --retro-size-13: 0.8125rem;
+    --retro-size-14: 0.875rem;
+    --retro-size-15: 0.9375rem;
+    --retro-size-17: 1.0625rem;
+  }
+}

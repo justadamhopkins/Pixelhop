@@ -1,0 +1,19 @@
+@theme {
+  --radius-retro-pill: var(--retro-radius-full);
+  --radius-retro-panel: var(--retro-radius-28);
+  --radius-retro-panel-inner: var(--retro-radius-25);
+  --radius-retro-card: var(--retro-radius-18);
+  --radius-retro-frame: var(--retro-radius-14);
+  --radius-retro-inner: var(--retro-radius-10);
+  --radius-retro-round: var(--retro-radius-circle);
+}
+
+/* Tailwind has no border-width namespace, so these are plain custom properties. */
+@layer theme {
+  :root {
+    --retro-stroke: var(--retro-width-3);
+    --retro-stroke-fine: var(--retro-width-2);
+    --retro-focus-width: var(--retro-width-3);
+    --retro-focus-offset: var(--retro-width-3);
+  }
+}

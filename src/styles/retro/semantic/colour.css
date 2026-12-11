@@ -1,0 +1,22 @@
+@theme {
+  --color-retro-surface: var(--palette-retro-cream);
+  --color-retro-ink: var(--palette-retro-ink);
+  --color-retro-on-ink: var(--palette-retro-cream);
+  --color-retro-primary: var(--palette-retro-yellow);
+  --color-retro-accent-yellow: var(--palette-retro-yellow);
+  --color-retro-accent-pink: var(--palette-retro-pink);
+  --color-retro-accent-green: var(--palette-retro-green);
+  --color-retro-accent-blue: var(--palette-retro-blue);
+  --color-retro-accent-orange: var(--palette-retro-orange);
+  --color-retro-highlight: var(--palette-retro-pink);
+  --color-retro-selection: var(--palette-retro-pink);
+  --color-retro-on-selection: var(--palette-retro-ink);
+  --color-retro-error: var(--palette-retro-orange);
+  --color-retro-focus: var(--palette-retro-ink);
+  --color-retro-focus-on-ink: var(--palette-retro-cream);
+  --color-retro-scrim: color-mix(
+    in oklch,
+    var(--palette-retro-ink) 60%,
+    transparent
+  );
+}

@@ -2,7 +2,7 @@
  * Retro v2 primitive layer: raw values from the retro canvas, stored as oklch()
  * with the original hex alongside.
  * Plain custom properties, not @theme tokens, so they generate no utilities.
- * Only retro-theme.css should reference them.
+ * Only the retro semantic files should reference them.
  */
 @layer theme {
   :root {

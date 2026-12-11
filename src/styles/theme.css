@@ -1,4 +1,4 @@
-/* @deprecated v1 tokens. Use the retro-* files; delete this file once components move to retro tokens. */
+/* @deprecated v1 tokens. Use src/styles/retro; delete this file once components move to retro tokens. */
 /*
  * Semantic layer. Every token here generates Tailwind utilities.
  * Colour tokens point at the --palette-* primitives in primitives.css.
