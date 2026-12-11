@@ -6,14 +6,25 @@
   --radius-retro-frame: var(--retro-radius-14);
   --radius-retro-inner: var(--retro-radius-10);
   --radius-retro-round: var(--retro-radius-circle);
+
+  --border-width-retro: var(--retro-width-3);
+  --border-width-retro-fine: var(--retro-width-2);
 }
 
-/* Tailwind has no border-width namespace, so these are plain custom properties. */
+/* Read only by the focus-ring utilities, so no classes of their own. */
 @layer theme {
   :root {
-    --retro-stroke: var(--retro-width-3);
-    --retro-stroke-fine: var(--retro-width-2);
     --retro-focus-width: var(--retro-width-3);
     --retro-focus-offset: var(--retro-width-3);
   }
+}
+
+@utility focus-ring-retro {
+  outline: var(--retro-focus-width) solid var(--color-retro-focus);
+  outline-offset: var(--retro-focus-offset);
+}
+
+@utility focus-ring-retro-on-ink {
+  outline: var(--retro-focus-width) solid var(--color-retro-focus-on-ink);
+  outline-offset: var(--retro-focus-offset);
 }

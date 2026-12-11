@@ -72,7 +72,7 @@ git commit -m "feat: load archivo variable font for retro tokens"
 **Interfaces:**
 
 - Consumes: `--font-archivo` (Task 1).
-- Produces: utilities `bg-retro-*`, `text-retro-*`, `p-retro-*`, `rounded-retro-*`, `ease-retro-spring`, `font-retro-display`, `font-retro-text`, `type-retro-*`; plain properties `--retro-stroke`, `--retro-stroke-fine`, `--retro-focus-width`, `--retro-focus-offset`, `--retro-duration-fast|base|slow`.
+- Produces: utilities `bg-retro-*`, `text-retro-*`, `p-retro-*`, `rounded-retro-*`, `ease-retro-spring`, `font-retro-display`, `font-retro-text`, `type-retro-*`, `border-retro`, `border-retro-fine`, `focus-ring-retro`, `focus-ring-retro-on-ink`, `duration-retro-fast|base|slow`; plain properties `--retro-focus-width`, `--retro-focus-offset` back the focus-ring utilities.
 
 - [ ] **Step 1: Write the verification script**
 
@@ -143,7 +143,7 @@ One `@theme` block, no `initial` resets (v1 already cleared the namespaces). Val
 - Radius `--radius-retro-*`: pill `999px`, panel `28px`, panel-inner `25px`, card `18px`, frame `14px`, inner `10px`, round `50%`.
 - `--ease-retro-spring: cubic-bezier(0.2, 0.9, 0.3, 1.4)`.
 
-After the `@theme` block, `@layer theme { :root { ... } }` for values Tailwind 4 has no namespace for: `--retro-stroke: 3px`, `--retro-stroke-fine: 2px`, `--retro-focus-width: 3px`, `--retro-focus-offset: 3px`, `--retro-duration-fast: 150ms`, `--retro-duration-base: 200ms`, `--retro-duration-slow: 250ms`.
+Stroke and durations go in `@theme` as `--border-width-retro: 3px`, `--border-width-retro-fine: 2px`, `--transition-duration-retro-fast: 150ms`, `--transition-duration-retro-base: 200ms`, `--transition-duration-retro-slow: 250ms`. `--retro-focus-width: 3px` and `--retro-focus-offset: 3px` stay plain properties in `@layer theme { :root { ... } }`, read only by the `focus-ring-retro` and `focus-ring-retro-on-ink` combination utilities.
 
 - [ ] **Step 5: `src/styles/retro-type.css`**
 
