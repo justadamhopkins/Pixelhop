@@ -10,3 +10,13 @@
     --retro-duration-slow: var(--retro-duration-250);
   }
 }
+
+@layer theme {
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --retro-duration-fast: 1ms;
+      --retro-duration-base: 1ms;
+      --retro-duration-slow: 1ms;
+    }
+  }
+}
