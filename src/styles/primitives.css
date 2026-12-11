@@ -1,3 +1,4 @@
+/* @deprecated v1 tokens. Use src/styles/retro; delete this file once components move to retro tokens. */
 /*
  * Primitive layer: raw values from the Claude Design canvas, stored as oklch()
  * with the original hex alongside.

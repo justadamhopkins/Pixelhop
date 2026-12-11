@@ -1,0 +1,15 @@
+/* Raw stroke widths and radii, named by px value. Plain custom properties: no utilities. */
+@layer theme {
+  :root {
+    --retro-width-2: 2px;
+    --retro-width-3: 3px;
+
+    --retro-radius-10: 10px;
+    --retro-radius-14: 14px;
+    --retro-radius-18: 18px;
+    --retro-radius-25: 25px;
+    --retro-radius-28: 28px;
+    --retro-radius-full: 999px;
+    --retro-radius-circle: 50%;
+  }
+}

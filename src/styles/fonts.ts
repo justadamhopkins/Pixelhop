@@ -1,4 +1,4 @@
-import { Archivo_Black, Space_Grotesk } from 'next/font/google';
+import { Archivo, Archivo_Black, Space_Grotesk } from 'next/font/google';
 
 export const FONT_ARCHIVO_BLACK = Archivo_Black({
   display: 'swap',
@@ -14,4 +14,11 @@ export const FONT_SPACE_GROTESK = Space_Grotesk({
   variable: '--font-space-grotesk',
   subsets: ['latin'],
   weight: ['400', '500', '700'],
+});
+
+export const FONT_ARCHIVO = Archivo({
+  display: 'swap',
+  preload: true,
+  variable: '--font-archivo',
+  subsets: ['latin'],
 });

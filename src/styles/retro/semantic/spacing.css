@@ -1,0 +1,15 @@
+/* Fluid values use utopia.clamp(min, max) across 320px to 1440px. */
+@theme {
+  --spacing-retro-3xs: var(--retro-space-4);
+  --spacing-retro-2xs: var(--retro-space-8);
+  --spacing-retro-xs: var(--retro-space-12);
+  --spacing-retro-s: var(--retro-space-16);
+  --spacing-retro-m: var(--retro-space-20);
+  --spacing-retro-l: var(--retro-space-24);
+  --spacing-retro-xl: var(--retro-space-32);
+  --spacing-retro-2xl: var(--retro-space-40);
+  --spacing-retro-3xl: var(--retro-space-56);
+  --spacing-retro-section: utopia.clamp(72, 128);
+  --spacing-retro-head: utopia.clamp(32, 56);
+  --spacing-retro-gutter: utopia.clamp(20, 56);
+}

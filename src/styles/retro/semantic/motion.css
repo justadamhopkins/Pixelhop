@@ -1,0 +1,19 @@
+@theme {
+  --ease-retro-spring: var(--retro-curve-spring);
+}
+
+/* Tailwind has no duration namespace, so these are plain custom properties. */
+@layer theme {
+  :root {
+    --retro-duration-fast: var(--retro-duration-150);
+    --retro-duration-base: var(--retro-duration-200);
+    --retro-duration-slow: var(--retro-duration-250);
+  }
+
+  /* Keep colour transitions; drop the overshoot. Components dampen their own movement. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --ease-retro-spring: var(--retro-curve-out);
+    }
+  }
+}

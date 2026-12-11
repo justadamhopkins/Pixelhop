@@ -1,0 +1,135 @@
+/* Fluid values use utopia.clamp(min, max) across 320px to 1440px. */
+@theme {
+  --font-retro-display: var(--retro-family-archivo);
+  --font-retro-text: var(--retro-family-archivo);
+
+  --text-retro-display-xl: utopia.clamp(48, 120);
+  --text-retro-display-l: utopia.clamp(48, 104);
+  --text-retro-display-m: utopia.clamp(40, 88);
+  --text-retro-display-s: utopia.clamp(40, 72);
+  --text-retro-title-l: utopia.clamp(34, 48);
+  --text-retro-title-m: utopia.clamp(24, 34);
+  --text-retro-title-s: utopia.clamp(22, 28);
+  --text-retro-body-xl: utopia.clamp(22, 30);
+  --text-retro-body-l: utopia.clamp(18, 21);
+  --text-retro-body: var(--retro-size-17);
+  --text-retro-small: var(--retro-size-15);
+  --text-retro-label-m: var(--retro-size-15);
+  --text-retro-label-s: var(--retro-size-14);
+  --text-retro-tag: var(--retro-size-13);
+}
+
+@utility type-retro-display-xl {
+  font-family: var(--font-retro-display);
+  font-size: var(--text-retro-display-xl);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@utility type-retro-display-l {
+  font-family: var(--font-retro-display);
+  font-size: var(--text-retro-display-l);
+  line-height: 0.85;
+  letter-spacing: -0.035em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@utility type-retro-display-m {
+  font-family: var(--font-retro-display);
+  font-size: var(--text-retro-display-m);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@utility type-retro-display-s {
+  font-family: var(--font-retro-display);
+  font-size: var(--text-retro-display-s);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@utility type-retro-title-l {
+  font-family: var(--font-retro-display);
+  font-size: var(--text-retro-title-l);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@utility type-retro-title-m {
+  font-family: var(--font-retro-display);
+  font-size: var(--text-retro-title-m);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@utility type-retro-title-s {
+  font-family: var(--font-retro-display);
+  font-size: var(--text-retro-title-s);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@utility type-retro-body-xl {
+  font-family: var(--font-retro-text);
+  font-size: var(--text-retro-body-xl);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+@utility type-retro-body-l {
+  font-family: var(--font-retro-text);
+  font-size: var(--text-retro-body-l);
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+@utility type-retro-body {
+  font-family: var(--font-retro-text);
+  font-size: var(--text-retro-body);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+@utility type-retro-small {
+  font-family: var(--font-retro-text);
+  font-size: var(--text-retro-small);
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+@utility type-retro-label-m {
+  font-family: var(--font-retro-text);
+  font-size: var(--text-retro-label-m);
+  line-height: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+@utility type-retro-label-s {
+  font-family: var(--font-retro-text);
+  font-size: var(--text-retro-label-s);
+  line-height: 1;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@utility type-retro-tag {
+  font-family: var(--font-retro-text);
+  font-size: var(--text-retro-tag);
+  line-height: 1.5;
+  font-weight: 800;
+  text-transform: uppercase;
+}
