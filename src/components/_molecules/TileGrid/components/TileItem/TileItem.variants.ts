@@ -4,16 +4,16 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 export const tileItemVariants = sva({
   slots: ['link', 'number', 'title'],
   base: {
-    link: 'flex min-w-0 grow flex-col justify-between gap-space-m px-space-s py-space-l transition focus-visible:relative focus-visible:z-10 motion-safe:hover:-translate-y-0.5',
-    number: 'type-small font-bold',
-    title: 'type-tile wrap-break-word hyphens-auto',
+    link: 'flex min-w-0 grow flex-col justify-between gap-retro-m px-retro-s py-retro-l transition focus-visible:relative focus-visible:z-10 motion-safe:hover:-translate-y-0.5',
+    number: 'type-retro-small font-bold',
+    title: 'type-retro-title-l wrap-break-word hyphens-auto',
   },
   variants: {
     variant: {
-      primary: { link: 'bg-primary text-ink' },
-      secondary: { link: 'bg-surface text-ink' },
-      accentBlue: { link: 'bg-accent-blue text-ink' },
-      accentPink: { link: 'bg-accent-pink text-ink' },
+      primary: { link: 'bg-retro-primary text-retro-ink' },
+      secondary: { link: 'bg-retro-surface text-retro-ink' },
+      accentBlue: { link: 'bg-retro-accent-blue text-retro-ink' },
+      accentPink: { link: 'bg-retro-accent-pink text-retro-ink' },
     },
   },
   defaultVariants: { variant: 'primary' },
