@@ -32,6 +32,7 @@ import { NextStep } from '@molecules/NextStep';
 import { ProcessStep } from '@molecules/ProcessStep';
 import { ReasonItem } from '@molecules/ReasonItem';
 import { CallToAction } from '@organisms/CallToAction';
+import { Confirmation } from '@organisms/Confirmation';
 import { Hero } from '@organisms/Hero';
 import { OutlineHero } from '@organisms/OutlineHero';
 import { ProcessStepList } from '@organisms/ProcessStepList';
@@ -1443,6 +1444,55 @@ const FoundationsPage = () => {
         </CallToAction.Copy>
         <BrowserSlot>Your site here</BrowserSlot>
       </CallToAction>
+
+      <Container>
+        <h3 className="py-space-m type-label">Confirmation</h3>
+      </Container>
+      <Container>
+        <Confirmation
+          title="Thanks."
+          lede="We'll reply by email within a day. Here's what happens next."
+        >
+          <Confirmation.Steps>
+            <NextStep
+              as="li"
+              number="1"
+              lead="Chat."
+            >
+              We have a chat about your business and what you need.
+            </NextStep>
+            <NextStep
+              as="li"
+              number="2"
+              lead="Design."
+            >
+              We design your site and shape it with you.
+            </NextStep>
+            <NextStep
+              as="li"
+              number="3"
+              lead="Build."
+            >
+              We build it. You see it as it goes.
+            </NextStep>
+          </Confirmation.Steps>
+          <Confirmation.Actions>
+            <Button
+              as={Link}
+              href="/"
+            >
+              See our latest project
+            </Button>
+            <Button
+              as={Link}
+              href="/"
+              variant="secondary"
+            >
+              See how we work
+            </Button>
+          </Confirmation.Actions>
+        </Confirmation>
+      </Container>
     </>
   );
 };
