@@ -15,6 +15,10 @@
 - No ReactNode slot props for actions or footers (`actions`, `footer`). Compose them as children: `ActionRow` around the content and an `ActionGroup`; Hero and CallToAction take their actions as `children`; `ProjectList.Footer` goes inside `ProjectList`.
 - Be explicit with props: destructure and pass props by name instead of spreading `{...rest}`. Spread only when more than 7 props would otherwise be passed.
 
+## Constants
+
+- Constant objects use SCREAMING_SNAKE_CASE for the name and the keys, e.g. `MODULE_TYPE = { HERO: 'HERO' }`, `STICKER_LAYOUTS = { OVAL: Oval }`.
+
 ## Styling
 
 - Fluid spacing tokens are prefixed `space-`: `p-space-s`, `gap-space-m`, `py-space-2xl-3xl`. The prefix keeps them apart from Tailwind's sizing scales, so `max-w-xs` stays Tailwind's 20rem container.

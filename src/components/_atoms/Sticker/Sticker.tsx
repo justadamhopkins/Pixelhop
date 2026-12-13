@@ -7,11 +7,11 @@ import { type IStickerLayoutProps } from './components/types';
 import { type TStickerVariants, stickerVariants } from './Sticker.variants';
 
 const STICKER_LAYOUTS = {
-  oval: Oval,
-  stamp: Ring,
-  ring: Ring,
+  OVAL: Oval,
+  STAMP: Ring,
+  RING: Ring,
 } satisfies Record<
-  NonNullable<TStickerVariants['layout']>,
+  Uppercase<NonNullable<TStickerVariants['layout']>>,
   (props: IStickerLayoutProps) => ReactNode
 >;
 
@@ -32,7 +32,8 @@ export const Sticker = ({
   ...rest
 }: IStickerProps) => {
   const classNames = stickerVariants({ variant, layout });
-  const Layout = STICKER_LAYOUTS[layout];
+  const Layout =
+    STICKER_LAYOUTS[layout.toUpperCase() as keyof typeof STICKER_LAYOUTS];
 
   return (
     <span
