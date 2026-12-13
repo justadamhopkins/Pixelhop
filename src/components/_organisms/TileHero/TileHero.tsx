@@ -58,6 +58,7 @@ export const TileHero = ({ variant, word, intro, ...rest }: ITileHeroProps) => {
                   <span className={classNames.bunny}>
                     <Logo
                       layout="mark"
+                      size="inherit"
                       variant="onInk"
                       label=""
                     />

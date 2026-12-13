@@ -1,44 +1,59 @@
 'use client';
 
 import { Button } from '@atoms/Button';
+import { Icon } from '@atoms/Icon';
 import { SiteLogo } from '@atoms/SiteLogo';
 import { transformNavigationLinks } from '@helpers/adapters/navigation';
 import { Drawer } from '@molecules/Drawer';
 import { IconButton } from '@molecules/IconButton';
-import { NavList } from '@molecules/NavList';
+import { type INavListItem, NavList } from '@molecules/NavList';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { type TNavigation } from '../../types';
+import { type TNavigation, type TNavigationLink } from '../../types';
 
 import { useOffcanvasMenu } from './hooks/useOffcanvasMenu';
+
+const MENU_ROW_VARIANTS = [
+  'accentYellow',
+  'accentPink',
+  'accentGreen',
+] as const;
+
+const transformMenuLinks = (
+  links: TNavigationLink[],
+  pathname: string,
+): INavListItem[] =>
+  transformNavigationLinks(links, pathname).map((link, index) => ({
+    ...link,
+    variant: MENU_ROW_VARIANTS[index % MENU_ROW_VARIANTS.length],
+  }));
 
 export interface IOffcanvasMenu {
   navigation: TNavigation;
 }
 
 export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
-  const { label, links, action } = navigation;
+  const { label, links, menuAction } = navigation;
   const pathname = usePathname();
   const { isOpen, setIsOpen } = useOffcanvasMenu();
+  const isMenuActionCurrent = pathname === menuAction.href;
 
   return (
     <Drawer
       open={isOpen}
       onOpenChange={setIsOpen}
     >
-      <div className="lg:hidden">
-        <Drawer.Trigger
-          render={
-            <IconButton
-              variant="secondary"
-              icon="menu"
-              label="Open menu"
-            />
-          }
-        />
-      </div>
+      <Drawer.Trigger
+        render={
+          <IconButton
+            variant="secondary"
+            icon="menu"
+            label="Open menu"
+          />
+        }
+      />
       <Drawer.Popup>
         <Drawer.Title>
           <VisuallyHidden>Menu</VisuallyHidden>
@@ -61,15 +76,20 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
         <NavList
           label={label}
           size="lg"
-          items={transformNavigationLinks(links, pathname)}
+          items={transformMenuLinks(links, pathname)}
         />
         <div className="flex flex-col px-5 pt-8 pb-7">
           <Button
             as={Link}
-            href={action.href}
+            href={menuAction.href}
             size="lg"
+            aria-current={isMenuActionCurrent ? 'page' : undefined}
           >
-            {action.label}
+            {menuAction.label}
+            <Icon
+              name="arrow-right"
+              size="inherit"
+            />
           </Button>
         </div>
       </Drawer.Popup>

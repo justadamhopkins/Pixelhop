@@ -7,5 +7,6 @@ export const MAIN_NAVIGATION: TNavigation = {
     { label: 'Services', href: '/services' },
     { label: 'About', href: '/about' },
   ],
-  action: { label: 'Start your project', href: '/contact' },
+  action: { label: 'Contact', href: '/contact' },
+  menuAction: { label: 'Start your project', href: '/contact' },
 };

@@ -1,8 +1,10 @@
 'use client';
 
 import { Button } from '@atoms/Button';
+import { Icon } from '@atoms/Icon';
 import { transformNavigationLinks } from '@helpers/adapters/navigation';
 import { NavList } from '@molecules/NavList';
+import { NavPill } from '@molecules/NavPill';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -15,22 +17,32 @@ export interface IDesktopNav {
 export const DesktopNav = ({ navigation }: IDesktopNav) => {
   const { label, links, action } = navigation;
   const pathname = usePathname();
+  const isActionCurrent = pathname === action.href;
 
   return (
-    <div className="hidden items-center gap-8 lg:flex">
-      <NavList
-        label={label}
-        size="md"
-        items={transformNavigationLinks(links, pathname)}
-      />
-      <Button
-        as={Link}
-        href={action.href}
-        variant="secondary"
-        size="sm"
-      >
-        {action.label}
-      </Button>
-    </div>
+    <>
+      <NavPill.Links>
+        <NavList
+          label={label}
+          size="md"
+          items={transformNavigationLinks(links, pathname)}
+        />
+      </NavPill.Links>
+      <NavPill.Action>
+        <Button
+          as={Link}
+          href={action.href}
+          variant="primary"
+          size="sm"
+          aria-current={isActionCurrent ? 'page' : undefined}
+        >
+          {action.label}
+          <Icon
+            name="arrow-up-right"
+            size="inherit"
+          />
+        </Button>
+      </NavPill.Action>
+    </>
   );
 };

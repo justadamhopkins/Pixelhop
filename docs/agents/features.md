@@ -44,14 +44,14 @@ Domains today: `marketing`, `services`, `work`. A module that renders a list own
 
 ## Layout-level features
 
-Some features belong to the layout, not a page, such as the site header. They live in `<domain>/components/<Name>/` (`navigation/components/SiteHeader`) and the root layout renders them. `ModuleRenderer` doesn't. Their data lives in `<domain>/definitions/` and their types in `<domain>/types.ts`. They follow the same rules as modules (server components, `I<Name>` props, `transform<Thing>` functions). The site header composes `HeadRoom` and `Container` directly; there is no site header organism (agreed 2026-11-28). The site footer is the same: `SiteFooter` takes `TFooter` and composes its own compound parts (`Top`, `Brand`, `Bottom`) from `SiteFooter/components/`, filled with atoms and molecules. There is no site footer organism (agreed 2026-11-29).
+Some features belong to the layout, not a page, such as the site header. They live in `<domain>/components/<Name>/` (`navigation/components/SiteHeader`) and the root layout renders them. `ModuleRenderer` doesn't. Their data lives in `<domain>/definitions/` and their types in `<domain>/types.ts`. They follow the same rules as modules (server components, `I<Name>` props, `transform<Thing>` functions). The site header composes `HeadRoom`, `Container` and the `NavPill` molecule directly; there is no site header organism (agreed 2026-11-28). `TNavigation` carries the pill `action` (Contact) and the `menuAction` (Start your project) for the menu foot. The site footer is the same: `SiteFooter` takes `TFooter` and composes its own compound parts (`Top`, `Brand`) from `SiteFooter/components/` on an ink background. `Brand` is the tiled wordmark (`Tile`s with a `Logo` bunny cell). There is no `Bottom`: the copyright sits beside the links in `Top`. There is no site footer organism (agreed 2026-11-29).
 
 The two `'use client'` exceptions are both in `navigation/components`, because they read the current path (agreed 2026-11-28):
 
-- `OffcanvasMenu` holds the open state of the mobile menu through `useOffcanvasMenu`. It composes the `Drawer` molecule directly; there is no off-canvas organism.
-- `DesktopNav` renders the desktop links and the action, so its links can carry `aria-current="page"`.
+- `OffcanvasMenu` holds the open state of the mobile menu through `useOffcanvasMenu`. It sits in `NavPill.Menu` and composes the `Drawer` molecule directly; there is no off-canvas organism. `transformMenuLinks` colours the rows by index from `MENU_ROW_VARIANTS` (yellow, pink, green, cycling).
+- `DesktopNav` fills `NavPill.Links` and `NavPill.Action`, so its links and action can carry `aria-current="page"`.
 
-Both read the pathname with `usePathname` and map links through `transformNavigationLinks` in `@helpers/adapters/navigation`, which sets `isCurrent`. The navigation data reaches the client bundle with them, which is three links and the action.
+Both read the pathname with `usePathname` and map links through `transformNavigationLinks` in `@helpers/adapters/navigation`, which sets `isCurrent`. The navigation data reaches the client bundle with them, which is three links and two actions.
 
 ## Add a module
 

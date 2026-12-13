@@ -3,7 +3,13 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const navListItemVariants = cva({
   variants: {
-    variant: { primary: 'border-retro-ink' },
+    variant: {
+      primary: 'border-retro-ink',
+      onInk: 'border-retro-on-ink',
+      accentYellow: 'border-retro-ink bg-retro-accent-yellow',
+      accentPink: 'border-retro-ink bg-retro-accent-pink',
+      accentGreen: 'border-retro-ink bg-retro-accent-green',
+    },
     size: { md: '', lg: 'border-b-retro' },
   },
   defaultVariants: { variant: 'primary', size: 'md' },

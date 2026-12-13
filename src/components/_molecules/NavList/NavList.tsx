@@ -12,6 +12,7 @@ export interface INavListItem {
   href: string;
   label: string;
   isCurrent?: boolean;
+  variant?: TNavListItemVariants['variant'];
 }
 
 export interface INavListProps
@@ -44,7 +45,7 @@ export const NavList = ({
               href={item.href}
               label={item.label}
               isCurrent={item.isCurrent}
-              variant={variant}
+              variant={item.variant ?? variant}
               size={size}
             />
           )}
