@@ -7,9 +7,9 @@ import { caseStudyVariants } from '../../CaseStudy.variants';
 export type TCaseStudyStickerProps = TWithoutClassName<
   Omit<ComponentPropsWithoutRef<'div'>, 'children'>
 > &
-  Pick<IStickerProps, 'children'>;
+  Pick<IStickerProps, 'label'>;
 
-export const Sticker = ({ children, ...rest }: TCaseStudyStickerProps) => {
+export const Sticker = ({ label, ...rest }: TCaseStudyStickerProps) => {
   const classNames = caseStudyVariants();
 
   return (
@@ -17,7 +17,7 @@ export const Sticker = ({ children, ...rest }: TCaseStudyStickerProps) => {
       {...rest}
       className={classNames.sticker}
     >
-      <StickerAtom>{children}</StickerAtom>
+      <StickerAtom label={label} />
     </div>
   );
 };

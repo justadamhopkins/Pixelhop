@@ -50,7 +50,10 @@ export const ServiceDetailShowcase = () => (
             <ServiceDetail.Text>
               A custom design shaped around your business.
             </ServiceDetail.Text>
-            <Placeholder layout="text">[What&apos;s included]</Placeholder>
+            <Placeholder
+              layout="text"
+              label="[What's included]"
+            />
             <Button
               as={Link}
               href="/"

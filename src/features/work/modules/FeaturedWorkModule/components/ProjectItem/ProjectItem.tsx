@@ -43,6 +43,6 @@ export const ProjectItem = ({
       </ProjectCard.Content>
       <ProjectCard.Cta>{ctaLabel}</ProjectCard.Cta>
     </ProjectCard.Body>
-    {sticker && <ProjectCard.Sticker>{sticker}</ProjectCard.Sticker>}
+    {sticker && <ProjectCard.Sticker label={sticker} />}
   </ProjectCard>
 );

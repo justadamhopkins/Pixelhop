@@ -9,10 +9,12 @@ import {
 export interface INumberBadgeProps
   extends
     TNumberBadgeVariants,
-    TWithoutClassName<ComponentPropsWithoutRef<'span'>> {}
+    TWithoutClassName<Omit<ComponentPropsWithoutRef<'span'>, 'children'>> {
+  number: string;
+}
 
 export const NumberBadge = ({
-  children,
+  number,
   variant,
   ...rest
 }: INumberBadgeProps) => (
@@ -20,6 +22,6 @@ export const NumberBadge = ({
     {...rest}
     className={numberBadgeVariants({ variant })}
   >
-    {children}
+    {number}
   </span>
 );

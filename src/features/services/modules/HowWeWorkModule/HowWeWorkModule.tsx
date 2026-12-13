@@ -97,9 +97,8 @@ export const HowWeWorkModule = ({
           <Sticker
             variant={look.note}
             isDecorative={false}
-          >
-            {note}
-          </Sticker>
+            label={note}
+          />
         )}
       </SectionHeader>
     </ProcessStepList>

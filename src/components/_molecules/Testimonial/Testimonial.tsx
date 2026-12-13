@@ -44,7 +44,10 @@ export const Testimonial = ({
         <div className={classNames.body}>
           {sticker && (
             <span className={classNames.sticker}>
-              <Sticker variant="accentPink">{sticker}</Sticker>
+              <Sticker
+                variant="accentPink"
+                label={sticker}
+              />
             </span>
           )}
           <blockquote className={classNames.quote}>

@@ -9,11 +9,13 @@ import {
 export interface IPlaceholderProps
   extends
     TPlaceholderVariants,
-    TWithoutClassName<ComponentPropsWithoutRef<'div'>> {}
+    TWithoutClassName<Omit<ComponentPropsWithoutRef<'div'>, 'children'>> {
+  label: string;
+}
 
-/** Dashed means missing. `children` names what goes here, e.g. "[Studio photo]". */
+/** Dashed means missing. `label` names what goes here, e.g. "[Studio photo]". */
 export const Placeholder = ({
-  children,
+  label,
   variant,
   layout,
   ...rest
@@ -25,7 +27,7 @@ export const Placeholder = ({
       {...rest}
       className={classNames.root}
     >
-      <span className={classNames.label}>{children}</span>
+      <span className={classNames.label}>{label}</span>
     </div>
   );
 };

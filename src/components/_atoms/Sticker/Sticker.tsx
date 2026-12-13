@@ -19,13 +19,13 @@ export interface IStickerProps
   extends
     TStickerVariants,
     TWithoutClassName<Omit<ComponentPropsWithoutRef<'span'>, 'children'>> {
-  children: string;
+  label: string;
   /** Pass `false` when the words matter to the page. */
   isDecorative?: boolean;
 }
 
 export const Sticker = ({
-  children,
+  label,
   variant,
   layout = 'oval',
   isDecorative = true,
@@ -41,7 +41,7 @@ export const Sticker = ({
       aria-hidden={isDecorative || undefined}
       className={classNames.root}
     >
-      <Layout classNames={classNames}>{children}</Layout>
+      <Layout classNames={classNames}>{label}</Layout>
     </span>
   );
 };

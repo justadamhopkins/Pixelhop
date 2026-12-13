@@ -8,13 +8,16 @@ import {
 } from './OutlineDisplay.variants';
 
 export type TOutlineDisplayProps<C extends ElementType = 'p'> =
-  TPolymorphicProps<C, TOutlineDisplayVariants & { children: string }>;
+  TPolymorphicProps<
+    C,
+    TOutlineDisplayVariants & { text: string; children?: never }
+  >;
 
 export const OutlineDisplay = <C extends ElementType = 'p'>({
   as,
   variant,
   size,
-  children,
+  text,
   ...rest
 }: TOutlineDisplayProps<C>) => {
   const Component: ElementType = as ?? 'p';
@@ -25,24 +28,24 @@ export const OutlineDisplay = <C extends ElementType = 'p'>({
       {...rest}
       className={classNames.root}
     >
-      <VisuallyHidden>{children}</VisuallyHidden>
+      <VisuallyHidden>{text}</VisuallyHidden>
       <span
         aria-hidden="true"
         className={classNames.echo}
       >
-        {children}
+        {text}
       </span>
       <span
         aria-hidden="true"
         className={classNames.echo}
       >
-        {children}
+        {text}
       </span>
       <span
         aria-hidden="true"
         className={classNames.word}
       >
-        {children}
+        {text}
       </span>
     </Component>
   );

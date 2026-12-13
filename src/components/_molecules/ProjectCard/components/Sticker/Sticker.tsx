@@ -7,9 +7,9 @@ import { projectCardVariants } from '../../ProjectCard.variants';
 export type TProjectCardStickerProps = TWithoutClassName<
   Omit<ComponentPropsWithoutRef<'div'>, 'children'>
 > &
-  Pick<IStickerProps, 'children'>;
+  Pick<IStickerProps, 'label'>;
 
-export const Sticker = ({ children, ...rest }: TProjectCardStickerProps) => {
+export const Sticker = ({ label, ...rest }: TProjectCardStickerProps) => {
   const classNames = projectCardVariants();
 
   return (
@@ -17,7 +17,7 @@ export const Sticker = ({ children, ...rest }: TProjectCardStickerProps) => {
       {...rest}
       className={classNames.sticker}
     >
-      <StickerAtom>{children}</StickerAtom>
+      <StickerAtom label={label} />
     </div>
   );
 };

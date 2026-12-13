@@ -5,7 +5,7 @@ import { type TTileVariants, tileVariants } from './Tile.variants';
 
 export type TTileProps<C extends ElementType = 'span'> = TPolymorphicProps<
   C,
-  TTileVariants
+  TTileVariants & { letter: string; children?: never }
 >;
 
 /**
@@ -16,7 +16,7 @@ export const Tile = <C extends ElementType = 'span'>({
   as,
   variant,
   size,
-  children,
+  letter,
   ...rest
 }: TTileProps<C>) => {
   const Component: ElementType = as ?? 'span';
@@ -26,7 +26,7 @@ export const Tile = <C extends ElementType = 'span'>({
       {...rest}
       className={tileVariants({ variant, size })}
     >
-      {children}
+      {letter}
     </Component>
   );
 };

@@ -37,7 +37,7 @@ export const CaseStudyShowcase = () => (
             <CaseStudy.Media>
               <CaseStudyImage />
             </CaseStudy.Media>
-            <CaseStudy.Sticker>Launching soon</CaseStudy.Sticker>
+            <CaseStudy.Sticker label="Launching soon" />
             <CaseStudy.Body>
               <CaseStudy.Content>
                 <CaseStudy.Tag>Web design</CaseStudy.Tag>

@@ -32,7 +32,12 @@ export const Hero = ({
     >
       <div className="flex flex-col gap-space-l md:gap-space-xl">
         <div className="flex flex-col items-start gap-space-m">
-          {label && <Sticker isDecorative={false}>{label}</Sticker>}
+          {label && (
+            <Sticker
+              isDecorative={false}
+              label={label}
+            />
+          )}
           <SectionLayout.Title
             as="h1"
             size="displayM"

@@ -304,45 +304,64 @@ const FoundationsPage = () => {
           <h2 className="type-label">Tile</h2>
           <p className="inline-flex divide-x-3 divide-retro-ink self-start overflow-hidden rounded-retro-card border-retro border-retro-ink">
             <VisuallyHidden>Our</VisuallyHidden>
-            <Tile aria-hidden="true">O</Tile>
+            <Tile
+              aria-hidden="true"
+              letter="O"
+            />
             <Tile
               aria-hidden="true"
               variant="secondary"
-            >
-              U
-            </Tile>
-            <Tile aria-hidden="true">R</Tile>
+              letter="U"
+            />
+            <Tile
+              aria-hidden="true"
+              letter="R"
+            />
             <Tile
               aria-hidden="true"
               variant="accentInk"
-            >
-              S
-            </Tile>
+              letter="S"
+            />
           </p>
           <div className="flex flex-wrap items-end gap-space-m">
-            <Tile size="sm">A</Tile>
-            <Tile size="md">A</Tile>
-            <Tile size="lg">A</Tile>
+            <Tile
+              size="sm"
+              letter="A"
+            />
+            <Tile
+              size="md"
+              letter="A"
+            />
+            <Tile
+              size="lg"
+              letter="A"
+            />
           </div>
         </section>
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Placeholder</h2>
           <div className="grid gap-space-l sm:grid-cols-3">
-            <Placeholder>[Illustration: Pixelhop character]</Placeholder>
+            <Placeholder label="[Illustration: Pixelhop character]" />
             <div>
-              <Placeholder layout="text">[What&apos;s included]</Placeholder>
+              <Placeholder
+                layout="text"
+                label="[What's included]"
+              />
             </div>
-            <Placeholder layout="image">[Studio photo]</Placeholder>
+            <Placeholder
+              layout="image"
+              label="[Studio photo]"
+            />
           </div>
         </section>
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Number badge</h2>
           <div className="flex flex-wrap items-center gap-space-xs">
-            <NumberBadge>1</NumberBadge>
-            <NumberBadge>2</NumberBadge>
-            <NumberBadge>3</NumberBadge>
+            <NumberBadge number="1" />
+            <NumberBadge number="2" />
+            <NumberBadge number="3" />
           </div>
         </section>
 
@@ -356,11 +375,12 @@ const FoundationsPage = () => {
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Outline display</h2>
-          <OutlineDisplay>About us</OutlineDisplay>
+          <OutlineDisplay text="About us" />
           <div className="max-w-xs">
-            <OutlineDisplay size="displayS">
-              Supercalifragilistic
-            </OutlineDisplay>
+            <OutlineDisplay
+              size="displayS"
+              text="Supercalifragilistic"
+            />
           </div>
         </section>
 
@@ -606,20 +626,21 @@ const FoundationsPage = () => {
               <Sticker
                 variant="accentBlue"
                 layout="stamp"
-              >
-                LAUNCHING SOON •
-              </Sticker>
+                label="LAUNCHING SOON •"
+              />
             </div>
             <div className="w-40">
               <Sticker
                 variant="accentYellow"
                 layout="ring"
-              >
-                BUILT RIGHT • BUILT FAST •
-              </Sticker>
+                label="BUILT RIGHT • BUILT FAST •"
+              />
             </div>
-            <Sticker>AI-native</Sticker>
-            <Sticker variant="accentPink">Sample quote</Sticker>
+            <Sticker label="AI-native" />
+            <Sticker
+              variant="accentPink"
+              label="Sample quote"
+            />
           </div>
         </section>
 
@@ -959,19 +980,19 @@ const FoundationsPage = () => {
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Next step</h2>
           <ol className="divide-y-3 divide-retro-ink overflow-hidden rounded-retro-card border-retro border-retro-ink">
-            <NextStep as="li">
-              <NextStep.Number>1</NextStep.Number>
-              <NextStep.Text>
-                <NextStep.Lead>Chat.</NextStep.Lead> We have a chat about your
-                business and what you need.
-              </NextStep.Text>
+            <NextStep
+              as="li"
+              number="1"
+              lead="Chat."
+            >
+              We have a chat about your business and what you need.
             </NextStep>
-            <NextStep as="li">
-              <NextStep.Number>2</NextStep.Number>
-              <NextStep.Text>
-                <NextStep.Lead>Design.</NextStep.Lead> We design your site and
-                shape it with you.
-              </NextStep.Text>
+            <NextStep
+              as="li"
+              number="2"
+              lead="Design."
+            >
+              We design your site and shape it with you.
             </NextStep>
           </ol>
         </section>
@@ -1292,9 +1313,8 @@ const FoundationsPage = () => {
           <Sticker
             variant="accentYellow"
             isDecorative={false}
-          >
-            Fast turnaround: chat to launch in [X] weeks
-          </Sticker>
+            label="Fast turnaround: chat to launch in [X] weeks"
+          />
         </SectionLayout.Header>
       </ProcessStepList>
       <ProcessStepList
