@@ -1,11 +1,22 @@
 import { Icon } from '@atoms/Icon';
-import { NavLink } from '@atoms/NavLink';
+import { NavLink, type TNavLinkVariants } from '@atoms/NavLink';
 import Link from 'next/link';
 
 import {
   type TNavListItemVariants,
   navListItemVariants,
 } from './NavListItem.variants';
+
+const NAV_LINK_VARIANT = {
+  primary: 'primary',
+  onInk: 'onInk',
+  accentYellow: 'primary',
+  accentPink: 'primary',
+  accentGreen: 'primary',
+} as const satisfies Record<
+  NonNullable<TNavListItemVariants['variant']>,
+  TNavLinkVariants['variant']
+>;
 
 export interface INavListItemProps extends TNavListItemVariants {
   href: string;
@@ -24,6 +35,7 @@ export const NavListItem = ({
     <NavLink
       as={Link}
       href={href}
+      variant={NAV_LINK_VARIANT[variant ?? 'primary']}
       size={size}
       isCurrent={isCurrent}
     >

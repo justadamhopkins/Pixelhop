@@ -6,6 +6,7 @@ export const navLinkVariants = cva({
   variants: {
     variant: {
       primary: 'text-retro-ink focus-visible:focus-ring-retro',
+      onInk: 'text-retro-on-ink focus-visible:focus-ring-retro-on-ink',
     },
     size: {
       md: 'inline-flex items-center py-2.5 type-retro-label-s',
