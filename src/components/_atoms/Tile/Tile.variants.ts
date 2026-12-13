@@ -13,6 +13,7 @@ export const tileVariants = cva({
       sm: 'text-retro-title-m leading-[0.8]',
       md: 'text-retro-title-l leading-[0.8]',
       lg: 'text-retro-display-m leading-[0.8]',
+      inherit: 'leading-[0.8]',
     },
   },
   defaultVariants: { variant: 'primary', size: 'lg' },

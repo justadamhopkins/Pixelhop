@@ -1,11 +1,8 @@
 import { Container } from '@atoms/Container';
-import { SiteLogo } from '@atoms/SiteLogo';
-import { TextLink } from '@atoms/TextLink';
-import { type ILinkGroupItem, LinkGroup } from '@molecules/LinkGroup';
+import { type INavListItem, NavList } from '@molecules/NavList';
 
 import { type TFooter, type TNavigationLink } from '../../types';
 
-import { Bottom } from './components/Bottom';
 import { Brand } from './components/Brand';
 import { Top } from './components/Top';
 
@@ -13,38 +10,29 @@ export interface ISiteFooter {
   footer: TFooter;
 }
 
-const transformFooterLinks = (links: TNavigationLink[]): ILinkGroupItem[] =>
+const transformFooterLinks = (links: TNavigationLink[]): INavListItem[] =>
   links.map(({ label, href }) => ({ label, href }));
 
 export const SiteFooter = ({ footer }: ISiteFooter) => {
-  const { tagline, navigation, copyright, backToTop } = footer;
+  const { navigation, copyright } = footer;
 
   return (
-    <footer className="border-t-4 border-ink bg-surface pt-space-xl pb-space-m text-ink">
+    <footer className="bg-retro-ink pt-[clamp(48px,6vw,80px)] pb-retro-xl text-retro-on-ink">
       <Container>
-        <div className="flex flex-col gap-space-xl">
-          <SiteFooter.Top>
-            <SiteFooter.Brand>
-              <SiteLogo
-                label="Pixelhop home"
-                layout="full"
-              />
-              <p className="type-body">{tagline}</p>
-            </SiteFooter.Brand>
-            <LinkGroup
-              as="nav"
-              aria-label={navigation.label}
-              label={navigation.title}
+        <SiteFooter.Top>
+          <SiteFooter.Brand />
+          <div className="flex flex-wrap items-center gap-x-retro-xl gap-y-retro-2xs">
+            <NavList
+              label={navigation.label}
+              variant="onInk"
+              size="md"
               items={transformFooterLinks(navigation.links)}
             />
-          </SiteFooter.Top>
-          <SiteFooter.Bottom>
-            <p>
+            <p className="type-retro-label-s">
               <small className="text-[1em]">{`© ${new Date().getFullYear()} ${copyright}`}</small>
             </p>
-            <TextLink href="#top">{backToTop}</TextLink>
-          </SiteFooter.Bottom>
-        </div>
+          </div>
+        </SiteFooter.Top>
       </Container>
     </footer>
   );
@@ -52,4 +40,3 @@ export const SiteFooter = ({ footer }: ISiteFooter) => {
 
 SiteFooter.Top = Top;
 SiteFooter.Brand = Brand;
-SiteFooter.Bottom = Bottom;
