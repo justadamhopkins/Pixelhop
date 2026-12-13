@@ -15,11 +15,11 @@ export const caseStudyVariants = sva({
     'sticker',
   ],
   base: {
-    root: 'group flex flex-col',
+    root: 'group/case-study flex flex-col',
     media:
-      'grid min-w-0 place-items-center rounded-t-retro-panel-inner border-b-retro px-retro-m py-retro-xl @xl:px-retro-2xl @3xl:px-retro-3xl @3xl:py-18',
+      'grid min-w-0 place-items-center rounded-t-retro-panel-inner border-b-retro border-retro-ink px-retro-m py-retro-xl group-data-[variant=accentPink]/case-study:bg-retro-accent-pink group-data-[variant=primary]/case-study:bg-retro-ink @xl:px-retro-2xl @3xl:px-retro-3xl @3xl:py-18',
     frame:
-      'min-w-0 -rotate-[1.5deg] motion-safe:transition-transform motion-safe:duration-retro-slow motion-safe:ease-retro-spring motion-safe:group-hover:scale-101 motion-safe:group-hover:rotate-0',
+      'min-w-0 -rotate-[1.5deg] motion-safe:transition-transform motion-safe:duration-retro-slow motion-safe:ease-retro-spring motion-safe:group-hover/case-study:scale-101 motion-safe:group-hover/case-study:rotate-0',
     screen: 'relative aspect-16/10 overflow-hidden',
     body: 'grid min-w-0 wrap-anywhere @3xl:auto-cols-fr @3xl:grid-flow-col',
     content:
@@ -34,13 +34,11 @@ export const caseStudyVariants = sva({
   variants: {
     variant: {
       primary: {
-        media: 'border-retro-ink bg-retro-ink',
         description: 'text-retro-ink',
         detail: 'border-retro-ink',
         detailText: 'text-retro-ink',
       },
       accentPink: {
-        media: 'border-retro-ink bg-retro-accent-pink',
         description: 'text-retro-ink',
         detail: 'border-retro-ink',
         detailText: 'text-retro-ink',

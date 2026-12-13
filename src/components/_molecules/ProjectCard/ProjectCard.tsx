@@ -15,7 +15,6 @@ import {
   type TProjectCardVariants,
   projectCardVariants,
 } from './ProjectCard.variants';
-import { ProjectCardProvider } from './ProjectCardProvider';
 
 export interface IProjectCardProps
   extends
@@ -32,16 +31,20 @@ export const ProjectCard = ({
   const classNames = projectCardVariants(variants);
 
   return (
-    <ProjectCardProvider variants={variants}>
-      <Card
-        {...rest}
-        as="article"
-        variant="accentYellow"
-        size="bleed"
+    <Card
+      {...rest}
+      as="article"
+      variant="accentYellow"
+      size="bleed"
+    >
+      <div
+        className={classNames.root}
+        data-variant={variant}
+        data-layout={layout}
       >
-        <div className={classNames.root}>{children}</div>
-      </Card>
-    </ProjectCardProvider>
+        {children}
+      </div>
+    </Card>
   );
 };
 

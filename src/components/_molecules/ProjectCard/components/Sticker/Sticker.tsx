@@ -1,11 +1,8 @@
-'use client';
-
 import { type IStickerProps, Sticker as StickerAtom } from '@atoms/Sticker';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
 import { projectCardVariants } from '../../ProjectCard.variants';
-import { useProjectCardContext } from '../../ProjectCardProvider';
 
 export type TProjectCardStickerProps = TWithoutClassName<
   Omit<ComponentPropsWithoutRef<'div'>, 'children'>
@@ -13,8 +10,7 @@ export type TProjectCardStickerProps = TWithoutClassName<
   Pick<IStickerProps, 'children'>;
 
 export const Sticker = ({ children, ...rest }: TProjectCardStickerProps) => {
-  const { variants } = useProjectCardContext('ProjectCard.Sticker');
-  const classNames = projectCardVariants(variants);
+  const classNames = projectCardVariants();
 
   return (
     <div

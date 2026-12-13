@@ -7,7 +7,6 @@ import {
   type TCaseStudyVariants,
   caseStudyVariants,
 } from './CaseStudy.variants';
-import { CaseStudyProvider } from './CaseStudyProvider';
 import { Body } from './components/Body';
 import { Content } from './components/Content';
 import { Description } from './components/Description';
@@ -30,15 +29,18 @@ export const CaseStudy = ({
   const classNames = caseStudyVariants(variants);
 
   return (
-    <CaseStudyProvider variants={variants}>
-      <Card
-        {...rest}
-        as="article"
-        size="bleed"
+    <Card
+      {...rest}
+      as="article"
+      size="bleed"
+    >
+      <div
+        className={classNames.root}
+        data-variant={variant}
       >
-        <div className={classNames.root}>{children}</div>
-      </Card>
-    </CaseStudyProvider>
+        {children}
+      </div>
+    </Card>
   );
 };
 

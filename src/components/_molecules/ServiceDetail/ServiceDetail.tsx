@@ -10,7 +10,6 @@ import {
   type TServiceDetailVariants,
   serviceDetailVariants,
 } from './ServiceDetail.variants';
-import { ServiceDetailProvider } from './ServiceDetailProvider';
 
 export interface IServiceDetailProps
   extends
@@ -32,16 +31,19 @@ export const ServiceDetail = ({
   const classNames = serviceDetailVariants(variants);
 
   return (
-    <ServiceDetailProvider variants={variants}>
-      <Card
-        {...rest}
-        as="article"
-        variant={variant}
-        size="bleed"
+    <Card
+      {...rest}
+      as="article"
+      variant={variant}
+      size="bleed"
+    >
+      <div
+        className={classNames.root}
+        data-layout={layout}
       >
-        <div className={classNames.root}>{children}</div>
-      </Card>
-    </ServiceDetailProvider>
+        {children}
+      </div>
+    </Card>
   );
 };
 

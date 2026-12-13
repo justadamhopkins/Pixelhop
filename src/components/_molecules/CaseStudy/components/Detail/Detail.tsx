@@ -1,11 +1,8 @@
-'use client';
-
 import { Heading } from '@atoms/Heading';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
 import { caseStudyVariants } from '../../CaseStudy.variants';
-import { useCaseStudyContext } from '../../CaseStudyProvider';
 
 export interface ICaseStudyDetailProps extends TWithoutClassName<
   Omit<ComponentPropsWithoutRef<'div'>, 'title'>
@@ -14,8 +11,7 @@ export interface ICaseStudyDetailProps extends TWithoutClassName<
 }
 
 export const Detail = ({ title, children, ...rest }: ICaseStudyDetailProps) => {
-  const { variants } = useCaseStudyContext('CaseStudy.Detail');
-  const classNames = caseStudyVariants(variants);
+  const classNames = caseStudyVariants();
 
   return (
     <div

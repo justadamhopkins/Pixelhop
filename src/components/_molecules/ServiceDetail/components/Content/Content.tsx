@@ -1,18 +1,14 @@
-'use client';
-
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
 import { serviceDetailVariants } from '../../ServiceDetail.variants';
-import { useServiceDetailContext } from '../../ServiceDetailProvider';
 
 export type TServiceDetailContentProps = TWithoutClassName<
   ComponentPropsWithoutRef<'div'>
 >;
 
 export const Content = ({ children, ...rest }: TServiceDetailContentProps) => {
-  const { variants } = useServiceDetailContext('ServiceDetail.Content');
-  const classNames = serviceDetailVariants(variants);
+  const classNames = serviceDetailVariants();
 
   return (
     <div

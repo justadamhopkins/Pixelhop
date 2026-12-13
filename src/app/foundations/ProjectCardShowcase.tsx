@@ -103,7 +103,7 @@ export const ProjectCardShowcase = () => (
                 <ProjectCard.Tag>Web design</ProjectCard.Tag>
                 <ProjectCard.Title href="/">{title}</ProjectCard.Title>
               </ProjectCard.Content>
-              <ProjectCard.Cta>View project</ProjectCard.Cta>
+              <ProjectCard.Cta size="sm">View project</ProjectCard.Cta>
             </ProjectCard.Body>
             <ProjectCard.Sticker>Launching soon</ProjectCard.Sticker>
           </ProjectCard>

@@ -14,7 +14,6 @@ import {
   type TServiceCardVariants,
   serviceCardVariants,
 } from './ServiceCard.variants';
-import { ServiceCardProvider } from './ServiceCardProvider';
 
 export interface IServiceCardProps
   extends
@@ -30,17 +29,15 @@ export const ServiceCard = ({
   const classNames = serviceCardVariants(variants);
 
   return (
-    <ServiceCardProvider variants={variants}>
-      <Card
-        {...rest}
-        as="article"
-        variant={variant}
-        size="md"
-        hover="tilt"
-      >
-        <div className={classNames.body}>{children}</div>
-      </Card>
-    </ServiceCardProvider>
+    <Card
+      {...rest}
+      as="article"
+      variant={variant}
+      size="md"
+      hover="tilt"
+    >
+      <div className={classNames.body}>{children}</div>
+    </Card>
   );
 };
 
