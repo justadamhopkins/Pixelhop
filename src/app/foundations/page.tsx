@@ -20,10 +20,13 @@ import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
+import { BrowserSlotCard } from '@molecules/BrowserSlotCard';
+import { ContactLine } from '@molecules/ContactLine';
 import { IconButton } from '@molecules/IconButton';
 import { LinkGroup } from '@molecules/LinkGroup';
 import { NavList } from '@molecules/NavList';
 import { NavPill } from '@molecules/NavPill';
+import { NextStep } from '@molecules/NextStep';
 import { ProcessStep } from '@molecules/ProcessStep';
 import { ReasonItem } from '@molecules/ReasonItem';
 import { TeamMember } from '@molecules/TeamMember';
@@ -927,6 +930,63 @@ const FoundationsPage = () => {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Browser slot card</h2>
+          <BrowserSlotCard>
+            <BrowserSlotCard.Content>
+              <Heading
+                as="h3"
+                size="displayL"
+              >
+                Next launch: yours.
+              </Heading>
+              <Button
+                as={Link}
+                href="/contact"
+                variant="accentInk"
+              >
+                Start your project
+              </Button>
+            </BrowserSlotCard.Content>
+            <BrowserSlotCard.Stage>
+              <BrowserSlot>Your site here</BrowserSlot>
+            </BrowserSlotCard.Stage>
+          </BrowserSlotCard>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Next step</h2>
+          <ol className="divide-y-3 divide-retro-ink overflow-hidden rounded-retro-card border-retro border-retro-ink">
+            <NextStep as="li">
+              <NextStep.Number>1</NextStep.Number>
+              <NextStep.Text>
+                <NextStep.Lead>Chat.</NextStep.Lead> We have a chat about your
+                business and what you need.
+              </NextStep.Text>
+            </NextStep>
+            <NextStep as="li">
+              <NextStep.Number>2</NextStep.Number>
+              <NextStep.Text>
+                <NextStep.Lead>Design.</NextStep.Lead> We design your site and
+                shape it with you.
+              </NextStep.Text>
+            </NextStep>
+          </ol>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Contact line</h2>
+          <ContactLine>
+            Email{' '}
+            <TextLink
+              as="a"
+              href="mailto:averyveryverylongaddress.forthecontactline@pixelhop.example"
+            >
+              averyveryverylongaddress.forthecontactline@pixelhop.example
+            </TextLink>
+          </ContactLine>
         </section>
 
         <section className="flex flex-col gap-space-m">
