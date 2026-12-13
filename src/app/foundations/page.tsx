@@ -23,6 +23,7 @@ import { Tile } from '@atoms/Tile';
 import { IconButton } from '@molecules/IconButton';
 import { LinkGroup } from '@molecules/LinkGroup';
 import { NavList } from '@molecules/NavList';
+import { NavPill } from '@molecules/NavPill';
 import { ProcessStep } from '@molecules/ProcessStep';
 import { ReasonItem } from '@molecules/ReasonItem';
 import { TeamMember } from '@molecules/TeamMember';
@@ -824,13 +825,89 @@ const FoundationsPage = () => {
             label="Main"
             items={NAV_ITEMS}
           />
-          <div className="max-w-xs border-3 border-ink">
+          <div className="max-w-xs border-t-3 border-retro-ink">
             <NavList
               label="Mobile menu"
               size="lg"
               items={NAV_ITEMS}
             />
           </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Nav pill</h2>
+          <p>
+            Below 1024px the links and Contact hide and the menu button shows.
+          </p>
+          <NavPill>
+            <NavPill.Logo>
+              <SiteLogo label="Pixelhop home" />
+            </NavPill.Logo>
+            <NavPill.Links>
+              <NavList
+                label="Main"
+                items={NAV_ITEMS.slice(0, 3)}
+              />
+            </NavPill.Links>
+            <NavPill.Action>
+              <Button
+                as={Link}
+                href="/#contact"
+                size="sm"
+                variant="secondary"
+              >
+                Contact
+                <Icon
+                  name="arrow-right"
+                  size="inherit"
+                />
+              </Button>
+            </NavPill.Action>
+            <NavPill.Menu>
+              <IconButton
+                icon="menu"
+                label="Open menu"
+                aria-expanded={false}
+              />
+            </NavPill.Menu>
+          </NavPill>
+          <p className="type-small">Current page: Contact</p>
+          <NavPill>
+            <NavPill.Logo>
+              <SiteLogo label="Pixelhop home" />
+            </NavPill.Logo>
+            <NavPill.Links>
+              <NavList
+                label="Main"
+                items={NAV_ITEMS.slice(0, 3).map(item => ({
+                  ...item,
+                  isCurrent: false,
+                }))}
+              />
+            </NavPill.Links>
+            <NavPill.Action>
+              <Button
+                as={Link}
+                href="/#contact"
+                size="sm"
+                variant="accentPink"
+                aria-current="page"
+              >
+                Contact
+                <Icon
+                  name="arrow-right"
+                  size="inherit"
+                />
+              </Button>
+            </NavPill.Action>
+            <NavPill.Menu>
+              <IconButton
+                icon="menu"
+                label="Open menu"
+                aria-expanded={false}
+              />
+            </NavPill.Menu>
+          </NavPill>
         </section>
 
         <section className="flex flex-col gap-space-m">

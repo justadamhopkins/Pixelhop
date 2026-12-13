@@ -5,7 +5,7 @@ export const navListVariants = cva({
   base: 'flex',
   variants: {
     size: {
-      md: 'flex-wrap gap-space-2xs',
+      md: 'flex-wrap gap-x-retro-xl',
       lg: 'flex-col',
     },
   },

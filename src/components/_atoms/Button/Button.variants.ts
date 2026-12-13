@@ -13,6 +13,8 @@ export const buttonVariants = cva({
         'border-retro-ink bg-retro-ink text-retro-on-ink focus-visible:focus-ring-retro disabled:bg-transparent disabled:text-retro-ink aria-disabled:bg-transparent aria-disabled:text-retro-ink',
       onPrimary:
         'border-retro-ink bg-retro-ink text-retro-primary focus-visible:focus-ring-retro disabled:bg-transparent disabled:text-retro-ink aria-disabled:bg-transparent aria-disabled:text-retro-ink',
+      accentPink:
+        'border-retro-ink bg-retro-accent-pink text-retro-ink focus-visible:focus-ring-retro disabled:bg-transparent aria-disabled:bg-transparent',
       secondaryOnInk:
         'border-retro-on-ink bg-transparent text-retro-on-ink focus-visible:focus-ring-retro-on-ink',
     },
