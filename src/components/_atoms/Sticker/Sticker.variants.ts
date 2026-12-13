@@ -12,28 +12,28 @@ export const stickerVariants = sva({
   variants: {
     variant: {
       primary: {
-        root: 'border-retro-ink bg-retro-surface text-retro-ink',
+        root: 'text-retro-ink',
         outer: 'fill-retro-surface stroke-retro-ink',
         inner: 'fill-retro-primary stroke-retro-ink',
         text: 'fill-retro-ink',
         pixel: 'fill-retro-ink',
       },
       accentBlue: {
-        root: 'border-retro-ink bg-retro-accent-blue text-retro-ink',
+        root: 'text-retro-ink',
         outer: 'fill-retro-accent-blue stroke-retro-ink',
         inner: 'fill-retro-surface stroke-retro-ink',
         text: 'fill-retro-ink',
         pixel: 'fill-retro-ink',
       },
       accentYellow: {
-        root: 'border-retro-ink bg-retro-accent-yellow text-retro-ink',
+        root: 'text-retro-ink',
         outer: 'fill-retro-accent-yellow stroke-retro-ink',
         inner: 'fill-retro-accent-pink stroke-retro-ink',
         text: 'fill-retro-ink',
         pixel: 'fill-retro-ink',
       },
       accentPink: {
-        root: 'border-retro-ink bg-retro-accent-pink text-retro-ink',
+        root: 'text-retro-ink',
         outer: 'fill-retro-accent-pink stroke-retro-ink',
         inner: 'fill-retro-surface stroke-retro-ink',
         text: 'fill-retro-ink',
@@ -44,10 +44,28 @@ export const stickerVariants = sva({
       stamp: { root: 'block -rotate-8' },
       ring: { root: 'block -rotate-12' },
       oval: {
-        root: 'inline-block rotate-5 rounded-retro-round border-retro px-5 py-2.5 font-retro-display text-[0.9375rem] leading-none font-black whitespace-nowrap uppercase',
+        root: 'inline-block rotate-5 rounded-retro-round border-retro px-5 py-2.5 text-center font-retro-display text-[0.9375rem] leading-none font-black text-balance uppercase',
       },
     },
   },
+  compoundVariants: [
+    {
+      variants: { layout: 'oval', variant: 'primary' },
+      classNames: { root: 'border-retro-ink bg-retro-surface' },
+    },
+    {
+      variants: { layout: 'oval', variant: 'accentBlue' },
+      classNames: { root: 'border-retro-ink bg-retro-accent-blue' },
+    },
+    {
+      variants: { layout: 'oval', variant: 'accentYellow' },
+      classNames: { root: 'border-retro-ink bg-retro-accent-yellow' },
+    },
+    {
+      variants: { layout: 'oval', variant: 'accentPink' },
+      classNames: { root: 'border-retro-ink bg-retro-accent-pink' },
+    },
+  ],
   defaultVariants: { variant: 'primary', layout: 'oval' },
 });
 

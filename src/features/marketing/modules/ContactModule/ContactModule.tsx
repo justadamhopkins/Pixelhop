@@ -47,7 +47,12 @@ export const ContactModule = ({
     />
     <p>
       Prefer email?{' '}
-      <TextLink href={`mailto:${email.address}`}>{email.label}</TextLink>
+      <TextLink
+        variant="onInk"
+        href={`mailto:${email.address}`}
+      >
+        {email.label}
+      </TextLink>
     </p>
   </CallToAction>
 );

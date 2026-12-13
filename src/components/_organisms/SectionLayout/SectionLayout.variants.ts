@@ -19,7 +19,7 @@ export const sectionLayoutVariants = sva({
       accentPink: {
         root: 'border-ink bg-accent-pink text-ink [--color-focus:var(--color-ink)]',
       },
-      onInk: { root: 'border-ink bg-ink text-surface' },
+      onInk: { root: 'border-ink bg-ink text-surface focus-scope-on-ink' },
     },
     size: {
       md: { root: 'py-space-2xl-3xl' },
