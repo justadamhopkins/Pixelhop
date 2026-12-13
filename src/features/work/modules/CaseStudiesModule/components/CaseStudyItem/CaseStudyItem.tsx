@@ -34,7 +34,7 @@ export const CaseStudyItem = ({
     {sticker && <CaseStudy.Sticker>{sticker}</CaseStudy.Sticker>}
     <CaseStudy.Body>
       <CaseStudy.Content>
-        <CaseStudy.Tag case="sentence">{tag}</CaseStudy.Tag>
+        <CaseStudy.Tag>{tag}</CaseStudy.Tag>
         <CaseStudy.Title>{title}</CaseStudy.Title>
         <CaseStudy.Description>{description}</CaseStudy.Description>
       </CaseStudy.Content>

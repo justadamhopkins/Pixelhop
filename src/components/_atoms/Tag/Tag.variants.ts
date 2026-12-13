@@ -2,20 +2,17 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const tagVariants = cva({
-  base: 'inline-block border-3 px-2.5 py-1.25',
+  base: 'inline-block rounded-retro-pill border-retro px-3.5 py-1 type-retro-tag',
   variants: {
     variant: {
-      primary: 'border-ink bg-transparent text-ink',
-      accentGreen: 'border-ink bg-accent-green text-ink',
-      accentBlue: 'border-ink bg-accent-blue text-ink',
-      accentPink: 'border-ink bg-accent-pink text-ink',
-    },
-    case: {
-      upper: 'type-tag',
-      sentence: 'type-small font-bold',
+      primary: 'border-retro-ink bg-retro-surface text-retro-ink',
+      accentYellow: 'border-retro-ink bg-retro-accent-yellow text-retro-ink',
+      accentGreen: 'border-retro-ink bg-retro-accent-green text-retro-ink',
+      accentBlue: 'border-retro-ink bg-retro-accent-blue text-retro-ink',
+      accentPink: 'border-retro-ink bg-retro-accent-pink text-retro-ink',
     },
   },
-  defaultVariants: { variant: 'primary', case: 'upper' },
+  defaultVariants: { variant: 'primary' },
 });
 
 export type TTagVariants = VariantsOf<typeof tagVariants>;

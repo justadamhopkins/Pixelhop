@@ -512,17 +512,12 @@ const FoundationsPage = () => {
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Highlight</h2>
           <Heading size="displayM">
-            Your first proper website. <Highlight>Fast.</Highlight>
+            Built <Highlight>right.</Highlight>
           </Heading>
-          <div className="bg-accent-blue p-space-l">
+          <div className="bg-retro-accent-pink p-space-l">
             <Heading size="displayM">
               Your first proper website.{' '}
               <Highlight variant="secondary">Fast.</Highlight>
-            </Heading>
-          </div>
-          <div className="bg-ink p-space-l text-surface">
-            <Heading size="displayM">
-              Your first proper website. <Highlight>Fast.</Highlight>
             </Heading>
           </div>
           <div className="max-w-xs">
@@ -539,7 +534,7 @@ const FoundationsPage = () => {
             <Tag variant="accentGreen">Green</Tag>
             <Tag variant="accentBlue">Blue</Tag>
             <Tag variant="accentPink">Pink</Tag>
-            <Tag case="sentence">Sentence case</Tag>
+            <Tag variant="accentYellow">Yellow</Tag>
           </div>
           <ul className="flex flex-wrap gap-2.5">
             <Tag as="li">Branding</Tag>
@@ -561,19 +556,24 @@ const FoundationsPage = () => {
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Sticker</h2>
           <div className="flex flex-wrap items-center gap-space-l p-space-s">
-            <Sticker>Launching soon</Sticker>
-            <Sticker
-              variant="accentPink"
-              tilt="right"
-            >
-              Sample quote
-            </Sticker>
-            <Sticker
-              variant="secondary"
-              case="sentence"
-            >
-              Fast turnaround: chat to launch
-            </Sticker>
+            <div className="w-32">
+              <Sticker
+                variant="accentBlue"
+                layout="stamp"
+              >
+                LAUNCHING SOON •
+              </Sticker>
+            </div>
+            <div className="w-40">
+              <Sticker
+                variant="accentYellow"
+                layout="ring"
+              >
+                BUILT RIGHT • BUILT FAST •
+              </Sticker>
+            </div>
+            <Sticker>AI-native</Sticker>
+            <Sticker variant="accentPink">Sample quote</Sticker>
           </div>
         </section>
 
@@ -1001,13 +1001,7 @@ const FoundationsPage = () => {
         variant="accentPink"
         title={
           <>
-            Our{' '}
-            <Highlight
-              variant="secondary"
-              layout="block"
-            >
-              work
-            </Highlight>
+            Our <Highlight variant="secondary">work</Highlight>
           </>
         }
         intro="Websites for business owners launching their first site, rebranding, or replacing a dated one."
@@ -1021,12 +1015,7 @@ const FoundationsPage = () => {
         title={
           <>
             No middlemen.{' '}
-            <Highlight
-              variant="secondary"
-              layout="block"
-            >
-              No hand-offs.
-            </Highlight>
+            <Highlight variant="secondary">No hand-offs.</Highlight>
           </>
         }
         intro="One small team designs, builds and launches your site. You talk to the people doing the work, from the first call to launch day."
@@ -1112,8 +1101,8 @@ const FoundationsPage = () => {
             <SectionLayout.Title>Four steps to launch</SectionLayout.Title>
           </SectionLayout.HeadingGroup>
           <Sticker
-            variant="primary"
-            case="sentence"
+            variant="accentYellow"
+            isDecorative={false}
           >
             Fast turnaround: chat to launch in [X] weeks
           </Sticker>

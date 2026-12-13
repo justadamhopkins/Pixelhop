@@ -37,7 +37,7 @@ export const Testimonial = ({
     >
       {sticker && (
         <div className={classNames.sticker}>
-          <Sticker tilt="right">{sticker}</Sticker>
+          <Sticker>{sticker}</Sticker>
         </div>
       )}
       <div className={classNames.body}>

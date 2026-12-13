@@ -163,7 +163,7 @@ export const ProjectListShowcase = () => (
           </ProjectCard.Media>
           <ProjectCard.Body>
             <ProjectCard.Content>
-              <ProjectCard.Tag case="sentence">{item.tag}</ProjectCard.Tag>
+              <ProjectCard.Tag>{item.tag}</ProjectCard.Tag>
               <ProjectCard.Title>{item.title}</ProjectCard.Title>
               <ProjectCard.Description>
                 {item.description}

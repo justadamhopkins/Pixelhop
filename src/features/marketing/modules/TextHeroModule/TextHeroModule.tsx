@@ -32,7 +32,6 @@ export const TextHeroModule = ({
         title={title}
         highlight={highlight}
         variant="secondary"
-        layout="block"
       />
     }
   />

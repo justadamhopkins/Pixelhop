@@ -40,7 +40,7 @@ export const ProjectItem = ({
     </ProjectCard.Media>
     <ProjectCard.Body>
       <ProjectCard.Content>
-        <ProjectCard.Tag case="sentence">{tag}</ProjectCard.Tag>
+        <ProjectCard.Tag>{tag}</ProjectCard.Tag>
         <ProjectCard.Title>{title}</ProjectCard.Title>
         <ProjectCard.Description>{description}</ProjectCard.Description>
         {meta && <ProjectCard.Meta>{meta}</ProjectCard.Meta>}
