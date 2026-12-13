@@ -21,10 +21,7 @@ export const Media = ({ children, ...rest }: TCaseStudyMediaProps) => {
       className={classNames.media}
     >
       <div className={classNames.frame}>
-        <BrowserFrame
-          hasUrlBar={true}
-          hasShadow={false}
-        >
+        <BrowserFrame>
           <div className={classNames.screen}>{children}</div>
         </BrowserFrame>
       </div>

@@ -14,11 +14,9 @@ export interface IBrowserFrameProps
 export const BrowserFrame = ({
   children,
   variant,
-  hasUrlBar,
-  hasShadow,
   ...rest
 }: IBrowserFrameProps) => {
-  const classNames = browserFrameVariants({ variant, hasUrlBar, hasShadow });
+  const classNames = browserFrameVariants({ variant });
 
   return (
     <div
@@ -32,7 +30,6 @@ export const BrowserFrame = ({
         <span className={classNames.dot} />
         <span className={classNames.dot} />
         <span className={classNames.dot} />
-        {hasUrlBar && <span className={classNames.url} />}
       </div>
       <div className={classNames.body}>{children}</div>
     </div>

@@ -1,6 +1,7 @@
 import { ActionGroup } from '@atoms/ActionGroup';
 import { ActionRow } from '@atoms/ActionRow';
 import { BrowserFrame } from '@atoms/BrowserFrame';
+import { BrowserSlot } from '@atoms/BrowserSlot';
 import { Button } from '@atoms/Button';
 import { Card } from '@atoms/Card';
 import { Container } from '@atoms/Container';
@@ -592,10 +593,15 @@ const FoundationsPage = () => {
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Browser frame</h2>
-          <div className="bg-accent-blue p-5">
+          <div className="grid gap-space-l p-space-s sm:grid-cols-2">
             <BrowserFrame>
-              <p className="p-space-m type-small">[SCREENSHOT]</p>
+              <Image
+                src={placeholder}
+                alt=""
+                className="size-full object-cover"
+              />
             </BrowserFrame>
+            <BrowserSlot>Your site here</BrowserSlot>
           </div>
         </section>
 
