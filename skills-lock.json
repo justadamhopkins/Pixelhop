@@ -1,34 +1,41 @@
 {
-  "version": 2,
   "skills": {
     "class-recipe": {
-      "source": "lynstack/recipe",
-      "sourceType": "github",
+      "computedHash": "19f95892be8565f0cea9834a4b315f40b24c5fd53f03fe678faa736a72e85d81",
       "skillPath": "packages/class-recipe/skills/class-recipe/SKILL.md",
-      "computedHash": "19f95892be8565f0cea9834a4b315f40b24c5fd53f03fe678faa736a72e85d81"
+      "source": "lynstack/recipe",
+      "sourceType": "github"
     },
     "modern-web-guidance": {
-      "source": "GoogleChrome/modern-web-guidance",
-      "sourceType": "github",
+      "computedHash": "9e69ce00dc314b64f6664031b70295ea46c7de93ac682c624808df6e48e08b66",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
-      "computedHash": "9e69ce00dc314b64f6664031b70295ea46c7de93ac682c624808df6e48e08b66"
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
     },
     "tailwind-design-system": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
+      "computedHash": "c807f0c9619e8c389879f55846c2e395956f1073ab6d01a93fbb30b340015ab1",
       "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
-      "computedHash": "c807f0c9619e8c389879f55846c2e395956f1073ab6d01a93fbb30b340015ab1"
+      "source": "wshobson/agents",
+      "sourceType": "github"
     },
     "traits": {
+      "computedHash": "0feea79a8dfeebf24fd991f608d0ae468d7edc1733d1688157164496121e9d27",
       "source": "./node_modules/traits",
-      "sourceType": "local",
-      "computedHash": "0feea79a8dfeebf24fd991f608d0ae468d7edc1733d1688157164496121e9d27"
+      "sourceType": "local"
     },
     "varlock": {
-      "source": "dmno-dev/varlock",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/varlock/SKILL.md",
-      "computedHash": ""
+      "source": "dmno-dev/varlock",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "b65525acaa709f7565aefd21d5def822cb4169cb1e78cd0e4fef630f084ff088",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
