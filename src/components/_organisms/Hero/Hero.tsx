@@ -1,7 +1,6 @@
 import { ActionGroup } from '@atoms/ActionGroup';
 import { ActionRow } from '@atoms/ActionRow';
 import { Sticker } from '@atoms/Sticker';
-import { type ITileGridItem, TileGrid } from '@molecules/TileGrid';
 import { SectionLayout } from '@organisms/SectionLayout';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
@@ -12,14 +11,12 @@ export interface IHeroProps extends TWithoutClassName<
   label?: string;
   title: ReactNode;
   intro?: string;
-  tiles?: ITileGridItem[];
 }
 
 export const Hero = ({
   label,
   title,
   intro,
-  tiles,
   children,
   ...rest
 }: IHeroProps) => {
@@ -53,7 +50,6 @@ export const Hero = ({
             {children && <ActionGroup>{children}</ActionGroup>}
           </ActionRow>
         )}
-        {tiles && <TileGrid items={tiles} />}
       </div>
     </SectionLayout>
   );

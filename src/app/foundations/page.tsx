@@ -29,13 +29,8 @@ import { NavPill } from '@molecules/NavPill';
 import { NextStep } from '@molecules/NextStep';
 import { ProcessStep } from '@molecules/ProcessStep';
 import { ReasonItem } from '@molecules/ReasonItem';
-import { TeamMember } from '@molecules/TeamMember';
-import { Testimonial } from '@molecules/Testimonial';
-import { TileGrid } from '@molecules/TileGrid';
-import { CallToAction } from '@organisms/CallToAction';
 import { Hero } from '@organisms/Hero';
 import { ProcessStepList } from '@organisms/ProcessStepList';
-import { QuoteBlock } from '@organisms/QuoteBlock';
 import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
 import { TextHero } from '@organisms/TextHero';
@@ -138,27 +133,6 @@ const REASONS = [
     text: 'Every pixel is placed on purpose.',
   },
 ] as const;
-
-const TILES = [
-  { number: '01', title: 'Website design', href: '/design' },
-  {
-    number: '02',
-    title: 'Website build',
-    href: '/build',
-    variant: 'accentBlue',
-  },
-  { number: '03', title: 'Branding', href: '/branding', variant: 'accentPink' },
-  { number: '04', title: 'Support', href: '/support', variant: 'secondary' },
-] as const;
-
-const TEAM = [
-  { name: '[Name]', role: '[Role]' },
-  { name: '[Name]two', role: '[Role]' },
-  {
-    name: 'Alexandria Montgomery-Featherstonehaugh',
-    role: 'Founder, lead designer and general head of long job titles',
-  },
-];
 
 const ICON_SIZES = ['inherit', 'sm', 'md', 'lg', 'xl'] as const;
 
@@ -1091,44 +1065,6 @@ const FoundationsPage = () => {
         <ServiceDetailShowcase />
 
         <section className="flex flex-col gap-space-m">
-          <h2 className="type-label">Testimonial</h2>
-          <div className="pt-space-m">
-            <Testimonial
-              name="[Client name]"
-              business="[Business name]"
-              sticker="Sample quote"
-            >
-              [A short quote from a real client goes here once collected.]
-            </Testimonial>
-          </div>
-        </section>
-
-        <section className="flex flex-col gap-space-m">
-          <h2 className="type-label">Team member</h2>
-          <ul className="grid grid-cols-1 gap-space-l md:grid-cols-3">
-            {TEAM.map(({ name, role }) => (
-              <li
-                key={name}
-                className="grid"
-              >
-                <TeamMember
-                  name={name}
-                  role={role}
-                >
-                  <Image
-                    src={placeholder}
-                    alt=""
-                    fill={true}
-                    sizes="(min-width: 48rem) 33vw, 100vw"
-                    unoptimized={true}
-                  />
-                </TeamMember>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Container</h2>
           <div className="bg-ink py-space-s">
             <Container>
@@ -1144,21 +1080,6 @@ const FoundationsPage = () => {
               </p>
             </Container>
           </div>
-        </section>
-        <section className="flex flex-col gap-space-m">
-          <h2 className="type-label">Tile grid</h2>
-          <TileGrid items={[...TILES]} />
-          <TileGrid
-            items={[
-              ...TILES.slice(0, 3),
-              {
-                number: '04',
-                title: 'Branding, rebrands and everything in between',
-                href: '/long',
-                variant: 'secondary',
-              },
-            ]}
-          />
         </section>
       </div>
 
@@ -1182,7 +1103,6 @@ const FoundationsPage = () => {
           </>
         }
         intro="We design and build fast, proper websites for small businesses."
-        tiles={[...TILES]}
       >
         <Button
           as={Link}
@@ -1371,75 +1291,6 @@ const FoundationsPage = () => {
           </SectionLayout.HeadingGroup>
         </SectionLayout.Header>
       </ProcessStepList>
-
-      <Container>
-        <h3 className="py-space-m type-label">Quote block</h3>
-      </Container>
-      <QuoteBlock variant="accentPink">
-        <SectionLayout.Header>
-          <SectionLayout.HeadingGroup>
-            <SectionLayout.Eyebrow>05 Testimonials</SectionLayout.Eyebrow>
-            <SectionLayout.Title>What clients say</SectionLayout.Title>
-          </SectionLayout.HeadingGroup>
-        </SectionLayout.Header>
-        <QuoteBlock.Quote>
-          <Testimonial
-            name="[Client name]"
-            business="[Business name]"
-            sticker="Sample quote"
-          >
-            [A short quote from a real client goes here once collected.]
-          </Testimonial>
-        </QuoteBlock.Quote>
-      </QuoteBlock>
-      <QuoteBlock variant="accentPink">
-        <SectionLayout.Header>
-          <SectionLayout.HeadingGroup>
-            <SectionLayout.Title>A long quote</SectionLayout.Title>
-          </SectionLayout.HeadingGroup>
-        </SectionLayout.Header>
-        <QuoteBlock.Quote>
-          <Testimonial
-            name="Alexandria Montgomery-Featherstonehaugh"
-            business="A very long business name that has to wrap at 320px"
-          >
-            We started with a short chat to understand our business, our
-            customers and what we wanted the website to do. Then they designed
-            it, built it and launched it, keeping us in the loop at every step
-            so there were no surprises when it went live.
-          </Testimonial>
-        </QuoteBlock.Quote>
-      </QuoteBlock>
-
-      <Container>
-        <h3 className="py-space-m type-label">Call to action</h3>
-      </Container>
-      <CallToAction
-        eyebrow="06 Contact"
-        title={
-          <>
-            Got a project? <Highlight>Let&apos;s talk.</Highlight>
-          </>
-        }
-        intro="Tell us about your business and what you need. We reply within a day."
-      >
-        <Button
-          as={Link}
-          href="/"
-        >
-          Start your project
-          <Icon
-            name="arrow-right"
-            size="inherit"
-          />
-        </Button>
-        <p>
-          Prefer email?{' '}
-          <TextLink href="mailto:hello@pixelhop.example">
-            hello@pixelhop.example
-          </TextLink>
-        </p>
-      </CallToAction>
     </>
   );
 };

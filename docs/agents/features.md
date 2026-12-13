@@ -26,7 +26,7 @@ src/features/
   <domain>/modules/<Name>Module/ <Name>Module.tsx (data type + component) and index.ts
 ```
 
-Domains today: `marketing`, `services`, `work`, `testimonials`. A module that renders a list owns its item component in `<Name>Module/components/<Item>/`.
+Domains today: `marketing`, `services`, `work`. A module that renders a list owns its item component in `<Name>Module/components/<Item>/`.
 
 ## Rules
 
