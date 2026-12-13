@@ -627,9 +627,21 @@ const FoundationsPage = () => {
             <Logo layout="wordmark" />
             <Logo label="" />
           </div>
-          <div className="bg-ink p-space-l text-surface">
+          <div className="flex flex-wrap items-center gap-space-l bg-retro-ink p-space-l">
             <Logo variant="onInk" />
+            <Logo
+              variant="onInk"
+              layout="wordmark"
+            />
           </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Skip link</h2>
+          <p>
+            Press Tab on page load: the skip link shows top left as an ink pill
+            with a cream ring.
+          </p>
         </section>
 
         <section className="flex flex-col gap-space-m">
