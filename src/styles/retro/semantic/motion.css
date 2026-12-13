@@ -8,6 +8,27 @@
   --animate-reel-spin: reel-spin 3.4s cubic-bezier(0.6, 0, 0.25, 1.12) 1
     forwards;
 
+  --animate-bunny-hop: bunny-hop 0.9s cubic-bezier(0.25, 0.7, 0.35, 1) 0.35s
+    both;
+
+  @keyframes bunny-hop {
+    0% {
+      transform: translate(85%, 45%) rotate(18deg);
+    }
+    45% {
+      transform: translate(35%, -30%) rotate(6deg);
+    }
+    78% {
+      transform: translate(0, 0) scale(1.12, 0.86);
+    }
+    90% {
+      transform: translate(0, -4%) scale(0.96, 1.04);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
   @keyframes reel-spin {
     to {
       translate: 0 calc(-100% + 1em);

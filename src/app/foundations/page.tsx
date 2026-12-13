@@ -1154,23 +1154,50 @@ const FoundationsPage = () => {
         }
         intro="We design and build fast, proper websites for small businesses."
       >
-        <Button
-          as={Link}
-          href="/"
-        >
-          Start your project
-          <Icon
-            name="arrow-right"
-            size="inherit"
-          />
-        </Button>
-        <Button
-          as={Link}
-          href="/"
-          variant="secondary"
-        >
-          See our work
-        </Button>
+        <Hero.Actions>
+          <Button
+            as={Link}
+            href="/"
+          >
+            Start your project
+            <Icon
+              name="arrow-right"
+              size="inherit"
+            />
+          </Button>
+          <Button
+            as={Link}
+            href="/"
+            variant="secondary"
+          >
+            See our work
+          </Button>
+        </Hero.Actions>
+        <Hero.Art>
+          <BrowserFrame>
+            <Placeholder
+              layout="image"
+              label="[Site preview]"
+            />
+          </BrowserFrame>
+        </Hero.Art>
+      </Hero>
+      <Hero
+        title={
+          <>
+            Supercalifragilisticexpialidocious-websites{' '}
+            <Highlight>built right.</Highlight>
+          </>
+        }
+      >
+        <Hero.Actions>
+          <Button
+            as={Link}
+            href="/"
+          >
+            Start your project
+          </Button>
+        </Hero.Actions>
       </Hero>
       <Hero title="Only a title" />
 
