@@ -8,12 +8,12 @@ export const reelsVariants = cva({
       primary: 'divide-retro-ink border-retro-ink',
     },
     size: {
-      three: 'text-reel',
-      four: 'text-reel-4',
-      five: 'text-reel-5',
+      lg: 'text-reel-lg',
+      md: 'text-reel-md',
+      sm: 'text-reel-sm',
     },
   },
-  defaultVariants: { variant: 'primary', size: 'three' },
+  defaultVariants: { variant: 'primary', size: 'lg' },
 });
 
 export type TReelsVariants = VariantsOf<typeof reelsVariants>;

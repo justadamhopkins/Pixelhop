@@ -38,9 +38,9 @@ const twMerge = extendTailwindMerge<'text-stroke'>({
         'retro-label-m',
         'retro-label-s',
         'retro-tag',
-        'reel',
-        'reel-4',
-        'reel-5',
+        'reel-lg',
+        'reel-md',
+        'reel-sm',
       ],
       spacing: [
         'space-3xs',

@@ -11,7 +11,7 @@ export interface IStatusHeroReelsProps extends TWithoutClassName<
 
 export const Reels = ({ label, children }: IStatusHeroReelsProps) => {
   const count = Children.count(children);
-  const size = count > 4 ? 'five' : count === 4 ? 'four' : 'three';
+  const size = count > 4 ? 'sm' : count === 4 ? 'md' : 'lg';
 
   return (
     <div
