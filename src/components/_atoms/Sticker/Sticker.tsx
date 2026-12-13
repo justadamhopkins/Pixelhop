@@ -1,7 +1,19 @@
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef, useId } from 'react';
+import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
+import { Oval } from './components/Oval';
+import { Ring } from './components/Ring';
+import { type IStickerLayoutProps } from './components/types';
 import { type TStickerVariants, stickerVariants } from './Sticker.variants';
+
+const STICKER_LAYOUTS = {
+  oval: Oval,
+  stamp: Ring,
+  ring: Ring,
+} satisfies Record<
+  NonNullable<TStickerVariants['layout']>,
+  (props: IStickerLayoutProps) => ReactNode
+>;
 
 export interface IStickerProps
   extends
@@ -19,8 +31,8 @@ export const Sticker = ({
   isDecorative = true,
   ...rest
 }: IStickerProps) => {
-  const ringId = useId();
   const classNames = stickerVariants({ variant, layout });
+  const Layout = STICKER_LAYOUTS[layout];
 
   return (
     <span
@@ -28,63 +40,7 @@ export const Sticker = ({
       aria-hidden={isDecorative || undefined}
       className={classNames.root}
     >
-      {layout === 'oval' ? (
-        children
-      ) : (
-        <svg
-          viewBox="0 0 100 100"
-          className={classNames.svg}
-        >
-          <defs>
-            <path
-              id={ringId}
-              d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"
-            />
-          </defs>
-          <circle
-            cx={50}
-            cy={50}
-            r={47}
-            className={classNames.outer}
-          />
-          <circle
-            cx={50}
-            cy={50}
-            r={23}
-            className={classNames.inner}
-          />
-          <text className={classNames.text}>
-            <textPath
-              href={`#${ringId}`}
-              textLength={214}
-              lengthAdjust="spacing"
-            >
-              {children}
-            </textPath>
-          </text>
-          <rect
-            x={40}
-            y={53}
-            width={6}
-            height={6}
-            className={classNames.pixel}
-          />
-          <rect
-            x={46}
-            y={47}
-            width={6}
-            height={6}
-            className={classNames.pixel}
-          />
-          <rect
-            x={52}
-            y={41}
-            width={6}
-            height={6}
-            className={classNames.pixel}
-          />
-        </svg>
-      )}
+      <Layout classNames={classNames}>{children}</Layout>
     </span>
   );
 };
