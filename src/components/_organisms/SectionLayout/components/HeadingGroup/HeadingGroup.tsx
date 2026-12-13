@@ -12,5 +12,5 @@ export const HeadingGroup = ({ children }: TSectionLayoutHeadingGroupProps) => {
     return children;
   }
 
-  return <hgroup className="flex flex-col gap-space-s">{children}</hgroup>;
+  return <hgroup className="flex flex-col gap-retro-s">{children}</hgroup>;
 };

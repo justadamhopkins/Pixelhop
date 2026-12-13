@@ -16,7 +16,7 @@ export interface ISectionLayoutTitleProps extends TWithoutClassName<
 export const Title = ({
   id,
   as = 'h2',
-  size = 'titleL',
+  size = 'displayM',
   variant = 'primary',
   children,
 }: ISectionLayoutTitleProps) => (

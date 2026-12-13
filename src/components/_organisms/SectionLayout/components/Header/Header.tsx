@@ -6,7 +6,7 @@ export type TSectionLayoutHeaderProps = TWithoutClassName<
 >;
 
 export const Header = ({ children }: TSectionLayoutHeaderProps) => (
-  <header className="flex flex-wrap items-end justify-between gap-space-s">
+  <header className="flex flex-wrap items-end justify-between gap-retro-m">
     {children}
   </header>
 );
