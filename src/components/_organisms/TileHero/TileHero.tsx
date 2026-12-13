@@ -43,7 +43,6 @@ export const TileHero = ({ variant, word, intro, ...rest }: ITileHeroProps) => {
         >
           <ListRenderer
             items={rows}
-            getId={({ item }) => item.text}
             render={({ item: row, index: rowIndex }) => (
               <span className={classNames.row}>
                 <ListRenderer

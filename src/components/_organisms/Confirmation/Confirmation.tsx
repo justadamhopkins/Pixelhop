@@ -1,13 +1,13 @@
 import { Heading } from '@atoms/Heading';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
+import { type ComponentPropsWithRef } from 'react';
 
 import { Actions } from './components/Actions';
 import { Steps } from './components/Steps';
 import { confirmationVariants } from './Confirmation.variants';
 
 export interface IConfirmationProps extends TWithoutClassName<
-  Omit<ComponentPropsWithoutRef<'div'>, 'title'>
+  Omit<ComponentPropsWithRef<'div'>, 'title'>
 > {
   title: string;
   lede?: string;
@@ -23,7 +23,7 @@ export const Confirmation = ({
 
   return (
     <div
-      role="status"
+      tabIndex={-1}
       {...rest}
       className={classNames.root}
     >
