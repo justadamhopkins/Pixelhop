@@ -38,6 +38,7 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
   const { label, links, menuAction } = navigation;
   const pathname = usePathname();
   const { isOpen, setIsOpen } = useOffcanvasMenu();
+  const isMenuActionCurrent = pathname === menuAction.href;
 
   return (
     <Drawer
@@ -82,6 +83,7 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
             as={Link}
             href={menuAction.href}
             size="lg"
+            aria-current={isMenuActionCurrent ? 'page' : undefined}
           >
             {menuAction.label}
             <Icon
