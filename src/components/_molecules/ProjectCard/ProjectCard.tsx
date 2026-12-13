@@ -17,17 +17,17 @@ import {
 } from './ProjectCard.variants';
 import { ProjectCardProvider } from './ProjectCardProvider';
 
-export type TProjectCardProps<C extends ElementType = 'div'> =
+export type TProjectCardProps<C extends ElementType = 'article'> =
   TPolymorphicProps<C, TProjectCardVariants>;
 
-export const ProjectCard = <C extends ElementType = 'div'>({
+export const ProjectCard = <C extends ElementType = 'article'>({
   as,
   variant = 'primary',
   layout = 'featured',
   children,
   ...rest
 }: TProjectCardProps<C>) => {
-  const Component: ElementType = as ?? 'div';
+  const Component: ElementType = as ?? 'article';
   const variants = { variant, layout };
   const classNames = projectCardVariants(variants);
 
@@ -39,7 +39,7 @@ export const ProjectCard = <C extends ElementType = 'div'>({
         variant="accentYellow"
         isFullBleed={true}
       >
-        <article className={classNames.root}>{children}</article>
+        <div className={classNames.root}>{children}</div>
       </Card>
     </ProjectCardProvider>
   );

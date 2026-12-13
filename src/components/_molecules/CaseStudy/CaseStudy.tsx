@@ -16,18 +16,16 @@ import { Media } from './components/Media';
 import { Sticker } from './components/Sticker';
 import { Title } from './components/Title';
 
-export type TCaseStudyProps<C extends ElementType = 'div'> = TPolymorphicProps<
-  C,
-  TCaseStudyVariants
->;
+export type TCaseStudyProps<C extends ElementType = 'article'> =
+  TPolymorphicProps<C, TCaseStudyVariants>;
 
-export const CaseStudy = <C extends ElementType = 'div'>({
+export const CaseStudy = <C extends ElementType = 'article'>({
   as,
   variant = 'primary',
   children,
   ...rest
 }: TCaseStudyProps<C>) => {
-  const Component: ElementType = as ?? 'div';
+  const Component: ElementType = as ?? 'article';
   const variants = { variant };
   const classNames = caseStudyVariants(variants);
 
@@ -38,7 +36,7 @@ export const CaseStudy = <C extends ElementType = 'div'>({
         as={Component}
         isFullBleed={true}
       >
-        <article className={classNames.root}>{children}</article>
+        <div className={classNames.root}>{children}</div>
       </Card>
     </CaseStudyProvider>
   );
