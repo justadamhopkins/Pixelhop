@@ -13,13 +13,13 @@ export const cardVariants = cva({
       accentInk:
         'border-retro-ink bg-retro-ink text-retro-on-ink focus-scope-on-ink',
     },
-    size: { md: 'p-retro-l', lg: 'p-retro-xl' },
-    isFullBleed: { true: 'p-0' },
-    isInteractive: {
-      true: 'motion-safe:transition-transform motion-safe:duration-retro-base motion-safe:ease-retro-spring motion-safe:hover:-rotate-[0.6deg]',
+    size: { bleed: 'p-0', md: 'p-retro-l', lg: 'p-retro-xl' },
+    hover: {
+      none: '',
+      tilt: 'motion-safe:transition-transform motion-safe:duration-retro-base motion-safe:ease-retro-spring motion-safe:hover:-rotate-[0.6deg]',
     },
   },
-  defaultVariants: { variant: 'primary', size: 'md' },
+  defaultVariants: { variant: 'primary', size: 'md', hover: 'none' },
 });
 
 export type TCardVariants = VariantsOf<typeof cardVariants>;

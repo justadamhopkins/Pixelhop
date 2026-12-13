@@ -679,13 +679,13 @@ const FoundationsPage = () => {
           <div className="grid grid-cols-1 gap-space-l md:grid-cols-2">
             <Card size="md">Medium card, padded.</Card>
             <Card size="lg">Large card, large padding.</Card>
-            <Card isFullBleed={true}>
+            <Card size="bleed">
               <p className="p-space-xs">Bleed layout, the child pads itself.</p>
             </Card>
             <Card
               as={Link}
               href="/"
-              isInteractive={true}
+              hover="tilt"
             >
               Interactive card as a Link. Lifts 2px, shadow grows.
             </Card>

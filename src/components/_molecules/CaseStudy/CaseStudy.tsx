@@ -34,7 +34,7 @@ export const CaseStudy = ({
       <Card
         {...rest}
         as="article"
-        isFullBleed={true}
+        size="bleed"
       >
         <div className={classNames.root}>{children}</div>
       </Card>

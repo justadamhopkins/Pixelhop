@@ -32,7 +32,7 @@ export const Testimonial = ({
     <Card
       {...rest}
       as="figure"
-      isFullBleed={true}
+      size="bleed"
     >
       <div className={classNames.root}>
         <div className={classNames.mark}>

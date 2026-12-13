@@ -37,7 +37,7 @@ export const ProjectCard = ({
         {...rest}
         as="article"
         variant="accentYellow"
-        isFullBleed={true}
+        size="bleed"
       >
         <div className={classNames.root}>{children}</div>
       </Card>

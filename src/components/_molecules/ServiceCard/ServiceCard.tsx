@@ -36,7 +36,7 @@ export const ServiceCard = ({
         as="article"
         variant={variant}
         size="md"
-        isInteractive={true}
+        hover="tilt"
       >
         <div className={classNames.body}>{children}</div>
       </Card>

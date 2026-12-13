@@ -37,7 +37,7 @@ export const ServiceDetail = ({
         {...rest}
         as="article"
         variant={variant}
-        isFullBleed={true}
+        size="bleed"
       >
         <div className={classNames.root}>{children}</div>
       </Card>

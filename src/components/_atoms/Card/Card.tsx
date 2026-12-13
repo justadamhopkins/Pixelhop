@@ -13,8 +13,7 @@ export const Card = <C extends ElementType = 'div'>({
   as,
   variant,
   size,
-  isInteractive,
-  isFullBleed,
+  hover,
   children,
   ...rest
 }: TCardProps<C>) => {
@@ -23,7 +22,7 @@ export const Card = <C extends ElementType = 'div'>({
   return (
     <Component
       {...rest}
-      className={cardVariants({ variant, size, isFullBleed, isInteractive })}
+      className={cardVariants({ variant, size, hover })}
     >
       {children}
     </Component>
