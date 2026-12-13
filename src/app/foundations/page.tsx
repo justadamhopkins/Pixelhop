@@ -15,7 +15,9 @@ import { NavLink } from '@atoms/NavLink';
 import { NumberBadge } from '@atoms/NumberBadge';
 import { OutlineDisplay } from '@atoms/OutlineDisplay';
 import { Placeholder } from '@atoms/Placeholder';
+import { Reel } from '@atoms/Reel';
 import { SiteLogo } from '@atoms/SiteLogo';
+import { Stage } from '@atoms/Stage';
 import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
@@ -29,21 +31,22 @@ import { NavPill } from '@molecules/NavPill';
 import { NextStep } from '@molecules/NextStep';
 import { ProcessStep } from '@molecules/ProcessStep';
 import { ReasonItem } from '@molecules/ReasonItem';
-import { TeamMember } from '@molecules/TeamMember';
-import { Testimonial } from '@molecules/Testimonial';
-import { TileGrid } from '@molecules/TileGrid';
 import { CallToAction } from '@organisms/CallToAction';
+import { Confirmation } from '@organisms/Confirmation';
 import { Hero } from '@organisms/Hero';
+import { OutlineHero } from '@organisms/OutlineHero';
 import { ProcessStepList } from '@organisms/ProcessStepList';
-import { QuoteBlock } from '@organisms/QuoteBlock';
 import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
-import { TextHero } from '@organisms/TextHero';
+import { SplitSection } from '@organisms/SplitSection';
+import { StatusHero } from '@organisms/StatusHero';
+import { TileHero } from '@organisms/TileHero';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { CaseStudyShowcase } from './CaseStudyShowcase';
+import { DialogShowcase } from './DialogShowcase';
 import placeholder from './placeholder.svg';
 import {
   ProjectCardShowcase,
@@ -138,27 +141,6 @@ const REASONS = [
     text: 'Every pixel is placed on purpose.',
   },
 ] as const;
-
-const TILES = [
-  { number: '01', title: 'Website design', href: '/design' },
-  {
-    number: '02',
-    title: 'Website build',
-    href: '/build',
-    variant: 'accentBlue',
-  },
-  { number: '03', title: 'Branding', href: '/branding', variant: 'accentPink' },
-  { number: '04', title: 'Support', href: '/support', variant: 'secondary' },
-] as const;
-
-const TEAM = [
-  { name: '[Name]', role: '[Role]' },
-  { name: '[Name]two', role: '[Role]' },
-  {
-    name: 'Alexandria Montgomery-Featherstonehaugh',
-    role: 'Founder, lead designer and general head of long job titles',
-  },
-];
 
 const ICON_SIZES = ['inherit', 'sm', 'md', 'lg', 'xl'] as const;
 
@@ -353,6 +335,54 @@ const FoundationsPage = () => {
               layout="image"
               label="[Studio photo]"
             />
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Stage</h2>
+          <div className="grid gap-space-l sm:grid-cols-2">
+            <Stage>
+              <Placeholder label="[Art]" />
+            </Stage>
+            <Stage variant="accentBlue">
+              <Placeholder label="[Art]" />
+            </Stage>
+            <Stage hasDots={true}>
+              <Placeholder label="[Art]" />
+            </Stage>
+            <Stage
+              variant="accentBlue"
+              hasDots={true}
+            >
+              <Placeholder label="[Art]" />
+            </Stage>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Reel</h2>
+          <div className="grid grid-cols-3 divide-x-3 divide-retro-ink self-start overflow-hidden rounded-retro-card border-retro border-retro-ink text-[8rem]">
+            <Reel>
+              <span>4</span>
+            </Reel>
+            <Reel variant="secondary">
+              <span>0</span>
+              <span>7</span>
+              <span>4</span>
+            </Reel>
+            <Reel variant="accentBlue">
+              <span>1</span>
+              <span>2</span>
+              <span>3</span>
+              <span>5</span>
+              <span>6</span>
+              <span>7</span>
+              <span>8</span>
+              <Logo
+                layout="mark"
+                label=""
+              />
+            </Reel>
           </div>
         </section>
 
@@ -1090,43 +1120,7 @@ const FoundationsPage = () => {
 
         <ServiceDetailShowcase />
 
-        <section className="flex flex-col gap-space-m">
-          <h2 className="type-label">Testimonial</h2>
-          <div className="pt-space-m">
-            <Testimonial
-              name="[Client name]"
-              business="[Business name]"
-              sticker="Sample quote"
-            >
-              [A short quote from a real client goes here once collected.]
-            </Testimonial>
-          </div>
-        </section>
-
-        <section className="flex flex-col gap-space-m">
-          <h2 className="type-label">Team member</h2>
-          <ul className="grid grid-cols-1 gap-space-l md:grid-cols-3">
-            {TEAM.map(({ name, role }) => (
-              <li
-                key={name}
-                className="grid"
-              >
-                <TeamMember
-                  name={name}
-                  role={role}
-                >
-                  <Image
-                    src={placeholder}
-                    alt=""
-                    fill={true}
-                    sizes="(min-width: 48rem) 33vw, 100vw"
-                    unoptimized={true}
-                  />
-                </TeamMember>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <DialogShowcase />
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Container</h2>
@@ -1144,21 +1138,6 @@ const FoundationsPage = () => {
               </p>
             </Container>
           </div>
-        </section>
-        <section className="flex flex-col gap-space-m">
-          <h2 className="type-label">Tile grid</h2>
-          <TileGrid items={[...TILES]} />
-          <TileGrid
-            items={[
-              ...TILES.slice(0, 3),
-              {
-                number: '04',
-                title: 'Branding, rebrands and everything in between',
-                href: '/long',
-                variant: 'secondary',
-              },
-            ]}
-          />
         </section>
       </div>
 
@@ -1182,54 +1161,127 @@ const FoundationsPage = () => {
           </>
         }
         intro="We design and build fast, proper websites for small businesses."
-        tiles={[...TILES]}
       >
-        <Button
-          as={Link}
-          href="/"
-        >
-          Start your project
-          <Icon
-            name="arrow-right"
-            size="inherit"
-          />
-        </Button>
-        <Button
-          as={Link}
-          href="/"
-          variant="secondary"
-        >
-          See our work
-        </Button>
+        <Hero.Actions>
+          <Button
+            as={Link}
+            href="/"
+          >
+            Start your project
+            <Icon
+              name="arrow-right"
+              size="inherit"
+            />
+          </Button>
+          <Button
+            as={Link}
+            href="/"
+            variant="secondary"
+          >
+            See our work
+          </Button>
+        </Hero.Actions>
+        <Hero.Art>
+          <BrowserFrame>
+            <Placeholder
+              layout="image"
+              label="[Site preview]"
+            />
+          </BrowserFrame>
+        </Hero.Art>
+      </Hero>
+      <Hero
+        title={
+          <>
+            Supercalifragilisticexpialidocious-websites{' '}
+            <Highlight>built right.</Highlight>
+          </>
+        }
+      >
+        <Hero.Actions>
+          <Button
+            as={Link}
+            href="/"
+          >
+            Start your project
+          </Button>
+        </Hero.Actions>
       </Hero>
       <Hero title="Only a title" />
 
       <Container>
-        <h3 className="py-space-m type-label">Text hero</h3>
+        <h3 className="py-space-m type-label">Tile hero</h3>
       </Container>
-      <TextHero
+      <TileHero
         variant="accentPink"
-        title={
-          <>
-            Our <Highlight variant="secondary">work</Highlight>
-          </>
-        }
+        word="Our work"
         intro="Websites for business owners launching their first site, rebranding, or replacing a dated one."
       />
-      <TextHero
+      <TileHero
         variant="accentBlue"
-        title="Only a title"
+        word="Services"
       />
-      <TextHero
+      <TileHero
         variant="onPrimary"
-        title={
-          <>
-            No middlemen.{' '}
-            <Highlight variant="secondary">No hand-offs.</Highlight>
-          </>
-        }
-        intro="One small team designs, builds and launches your site. You talk to the people doing the work, from the first call to launch day."
+        word="Internationalisation"
+        intro="A long word wraps its tiles at 320px."
       />
+
+      <Container>
+        <h3 className="py-space-m type-label">Outline hero</h3>
+      </Container>
+      <OutlineHero
+        variant="accentGreen"
+        text="About us"
+        lede="An AI-native web studio. You deal with whoever does the work."
+      />
+      <OutlineHero
+        variant="accentBlue"
+        text="Contact us"
+        lede="Tell us about your business and what you need. We reply within a day."
+      >
+        <ContactLine>
+          Email{' '}
+          <TextLink
+            as="a"
+            href="mailto:hello@pixelhop.example"
+          >
+            hello@pixelhop.example
+          </TextLink>
+        </ContactLine>
+        <ContactLine>
+          Phone{' '}
+          <TextLink
+            as="a"
+            href="tel:+440000000000"
+          >
+            +44 0000 000000
+          </TextLink>
+        </ContactLine>
+      </OutlineHero>
+      <OutlineHero text="Internationalisation" />
+
+      <Container>
+        <h3 className="py-space-m type-label">Split section</h3>
+      </Container>
+      <SplitSection>
+        <SplitSection.Copy>
+          <SectionLayout.Title>Who we are</SectionLayout.Title>
+          <p>
+            Pixelhop is an AI-native web studio. We design, write and build your
+            site with current AI tools, so it goes live sooner.
+          </p>
+          <p>
+            You talk to whoever does the work, directly, the whole way through.
+          </p>
+        </SplitSection.Copy>
+        <SplitSection.Art>
+          <SplitSection.Stage>
+            <Placeholder label="[Studio art]" />
+          </SplitSection.Stage>
+          <SplitSection.Sticker label="AI-native" />
+        </SplitSection.Art>
+      </SplitSection>
 
       <Container>
         <h3 className="py-space-m type-label">Reason list</h3>
@@ -1373,73 +1425,198 @@ const FoundationsPage = () => {
       </ProcessStepList>
 
       <Container>
-        <h3 className="py-space-m type-label">Quote block</h3>
-      </Container>
-      <QuoteBlock variant="accentPink">
-        <SectionLayout.Header>
-          <SectionLayout.HeadingGroup>
-            <SectionLayout.Eyebrow>05 Testimonials</SectionLayout.Eyebrow>
-            <SectionLayout.Title>What clients say</SectionLayout.Title>
-          </SectionLayout.HeadingGroup>
-        </SectionLayout.Header>
-        <QuoteBlock.Quote>
-          <Testimonial
-            name="[Client name]"
-            business="[Business name]"
-            sticker="Sample quote"
-          >
-            [A short quote from a real client goes here once collected.]
-          </Testimonial>
-        </QuoteBlock.Quote>
-      </QuoteBlock>
-      <QuoteBlock variant="accentPink">
-        <SectionLayout.Header>
-          <SectionLayout.HeadingGroup>
-            <SectionLayout.Title>A long quote</SectionLayout.Title>
-          </SectionLayout.HeadingGroup>
-        </SectionLayout.Header>
-        <QuoteBlock.Quote>
-          <Testimonial
-            name="Alexandria Montgomery-Featherstonehaugh"
-            business="A very long business name that has to wrap at 320px"
-          >
-            We started with a short chat to understand our business, our
-            customers and what we wanted the website to do. Then they designed
-            it, built it and launched it, keeping us in the loop at every step
-            so there were no surprises when it went live.
-          </Testimonial>
-        </QuoteBlock.Quote>
-      </QuoteBlock>
-
-      <Container>
         <h3 className="py-space-m type-label">Call to action</h3>
       </Container>
-      <CallToAction
-        eyebrow="06 Contact"
-        title={
-          <>
-            Got a project? <Highlight>Let&apos;s talk.</Highlight>
-          </>
-        }
-        intro="Tell us about your business and what you need. We reply within a day."
-      >
-        <Button
-          as={Link}
-          href="/"
-        >
-          Start your project
-          <Icon
-            name="arrow-right"
-            size="inherit"
-          />
-        </Button>
-        <p>
-          Prefer email?{' '}
-          <TextLink href="mailto:hello@pixelhop.example">
-            hello@pixelhop.example
-          </TextLink>
-        </p>
+      <CallToAction variant="onPrimary">
+        <CallToAction.Copy>
+          <SectionLayout.Title size="displayL">
+            Next launch:
+            <br />
+            yours.
+          </SectionLayout.Title>
+          <ActionGroup>
+            <Button
+              as={Link}
+              href="/"
+              variant="onPrimary"
+            >
+              Start your project
+              <Icon
+                name="arrow-right"
+                size="inherit"
+              />
+            </Button>
+          </ActionGroup>
+        </CallToAction.Copy>
+        <BrowserSlot>Your site here</BrowserSlot>
       </CallToAction>
+
+      <Container>
+        <h3 className="py-space-m type-label">Confirmation</h3>
+      </Container>
+      <Container>
+        <Confirmation
+          title="Thanks."
+          lede="We'll reply by email within a day. Here's what happens next."
+        >
+          <Confirmation.Steps>
+            <NextStep
+              as="li"
+              number="1"
+              lead="Chat."
+            >
+              We have a chat about your business and what you need.
+            </NextStep>
+            <NextStep
+              as="li"
+              number="2"
+              lead="Design."
+            >
+              We design your site and shape it with you.
+            </NextStep>
+            <NextStep
+              as="li"
+              number="3"
+              lead="Build."
+            >
+              We build it. You see it as it goes.
+            </NextStep>
+          </Confirmation.Steps>
+          <Confirmation.Actions>
+            <Button
+              as={Link}
+              href="/"
+            >
+              See our latest project
+            </Button>
+            <Button
+              as={Link}
+              href="/"
+              variant="secondary"
+            >
+              See how we work
+            </Button>
+          </Confirmation.Actions>
+        </Confirmation>
+      </Container>
+
+      <Container>
+        <h3 className="py-space-m type-label">Status hero</h3>
+      </Container>
+      <StatusHero variant="accentPink">
+        <StatusHero.Reels label="404">
+          <Reel>
+            <span>4</span>
+            <span>7</span>
+            <span>2</span>
+            <span>9</span>
+            <span>4</span>
+          </Reel>
+          <Reel variant="secondary">
+            <span>0</span>
+            <span>2</span>
+            <span>9</span>
+            <span>7</span>
+            <span>0</span>
+          </Reel>
+          <Reel variant="accentBlue">
+            <span>4</span>
+            <span>9</span>
+            <span>3</span>
+            <span>2</span>
+            <span>4</span>
+          </Reel>
+        </StatusHero.Reels>
+        <StatusHero.Body
+          title="Page not found."
+          lede="The page may have moved, or the link has a typo."
+        >
+          <StatusHero.Actions>
+            <Button
+              as={Link}
+              href="/"
+            >
+              Back to home
+            </Button>
+            <Button
+              as={Link}
+              href="/work"
+              variant="secondary"
+            >
+              See our work
+            </Button>
+          </StatusHero.Actions>
+        </StatusHero.Body>
+      </StatusHero>
+      <StatusHero variant="accentPink">
+        <StatusHero.Reels label="Oops">
+          <Reel>
+            <Logo
+              layout="mark"
+              label=""
+            />
+          </Reel>
+          <Reel variant="secondary">
+            <Logo
+              layout="mark"
+              label=""
+            />
+          </Reel>
+          <Reel variant="accentBlue">
+            <span>P</span>
+          </Reel>
+          <Reel variant="accentGreen">
+            <span>S</span>
+          </Reel>
+        </StatusHero.Reels>
+        <StatusHero.Body
+          title="Something broke on our end."
+          lede="It's not you. Try again in a moment."
+        >
+          <StatusHero.Actions>
+            <Button type="button">Try again</Button>
+          </StatusHero.Actions>
+          <ContactLine>
+            Email{' '}
+            <TextLink
+              as="a"
+              href="mailto:hello@pixelhop.example"
+            >
+              hello@pixelhop.example
+            </TextLink>
+          </ContactLine>
+        </StatusHero.Body>
+      </StatusHero>
+      <StatusHero variant="accentBlue">
+        <StatusHero.Reels label="Fives">
+          <Reel>
+            <span>5</span>
+            <span>1</span>
+            <span>5</span>
+          </Reel>
+          <Reel variant="secondary">
+            <span>5</span>
+            <span>2</span>
+            <span>5</span>
+          </Reel>
+          <Reel variant="accentGreen">
+            <span>5</span>
+            <span>3</span>
+            <span>5</span>
+          </Reel>
+          <Reel>
+            <span>5</span>
+            <span>4</span>
+            <span>5</span>
+          </Reel>
+          <Reel variant="secondary">
+            <span>5</span>
+            <span>6</span>
+            <span>5</span>
+          </Reel>
+        </StatusHero.Reels>
+        <StatusHero.Body title="Five reels fit at 320px." />
+      </StatusHero>
     </>
   );
 };

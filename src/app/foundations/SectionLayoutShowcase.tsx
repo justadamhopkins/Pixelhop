@@ -11,6 +11,7 @@ const headingVariantMap = {
   onPrimary: 'primary',
   accentBlue: 'primary',
   accentPink: 'primary',
+  accentGreen: 'primary',
   onInk: 'onInk',
 } as const satisfies Record<
   NonNullable<TSectionLayoutVariants['variant']>,
@@ -91,6 +92,13 @@ export const SectionLayoutShowcase = () => (
       variant="accentPink"
       eyebrow="04 Accent pink"
       title="Section on pink"
+    >
+      <p>Body content.</p>
+    </Demo>
+    <Demo
+      variant="accentGreen"
+      eyebrow="04 Accent green"
+      title="Section on green"
     >
       <p>Body content.</p>
     </Demo>

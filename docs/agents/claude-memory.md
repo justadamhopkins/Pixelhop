@@ -233,7 +233,7 @@ metadata:
 
 Make the item rendered by `ListRenderer` its own component, with its own variants, rather than writing the item markup inline in `render`.
 
-- Used by one component only: keep it local, in `<Component>/components/<Item>/` (e.g. `ProcessStepList/components/ProcessStepItem/`, `TileGrid/components/TileItem/`).
+- Used by one component only: keep it local, in `<Component>/components/<Item>/` (e.g. `ProcessStepList/components/ProcessStepItem/`).
 - Going to be reused elsewhere: put it in the matching atomic folder (`_atoms`, `_molecules`, `_organisms`).
 
 **Why:** the user's stated preference (2026-11-24), after `ProcessStepItem` was extracted from `ProcessStepList`. Reason not given.

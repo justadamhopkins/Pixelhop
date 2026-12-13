@@ -1,0 +1,23 @@
+import { sva } from '@libs/classRecipe/recipe';
+import { type VariantsOf } from '@lynstack/class-recipe';
+
+export const statusHeroVariants = sva({
+  slots: ['root', 'body', 'text', 'lede'],
+  base: {
+    root: '@container flex flex-col gap-retro-xl',
+    body: 'grid items-end gap-x-retro-3xl gap-y-retro-m border-t-retro pt-retro-xl sm:grid-cols-[minmax(0,1fr)_auto]',
+    text: 'flex min-w-0 flex-col gap-retro-xs sm:col-start-1',
+    lede: 'max-w-[56ch] type-retro-body-l font-semibold text-pretty',
+  },
+  variants: {
+    variant: {
+      primary: {
+        body: 'border-retro-ink',
+        lede: 'text-retro-ink',
+      },
+    },
+  },
+  defaultVariants: { variant: 'primary' },
+});
+
+export type TStatusHeroVariants = VariantsOf<typeof statusHeroVariants>;

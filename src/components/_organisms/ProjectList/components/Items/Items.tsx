@@ -11,7 +11,7 @@ export const Items = <T,>({
   getId,
 }: TProjectListItemsProps<T>) => {
   return (
-    <ul className="grid grid-cols-1 gap-space-l pr-2.5 pb-2.5">
+    <ul className="grid grid-cols-1 gap-retro-xl">
       <ListRenderer
         items={items}
         getId={getId}

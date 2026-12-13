@@ -17,7 +17,7 @@
   - Parts attach to the root by assignment: `ProjectCard.Media = Media;`. Don't use `Object.assign`.
   - Add a shared context (built with `@utilities/createContext`) only when parts share state. Put the shared context in `<Name>Provider.tsx` (`'use client'`) next to the root. The root file stays a server component so server code can use its dot parts and pass `as={Link}`.
   - A layout compound with nothing shared (e.g. `SectionLayout`) is plain server parts attached by assignment: no context, no `'use client'`.
-- No ReactNode slot props for actions or footers (`actions`, `footer`). Compose them as children: `ActionRow` around the content and an `ActionGroup`; Hero and CallToAction take their actions as `children`; `ProjectList.Footer` goes inside `ProjectList`.
+- No ReactNode slot props for actions or footers (`actions`, `footer`). Compose them as children: `ActionRow` around the content and an `ActionGroup`; Hero takes its actions as `children`; `ProjectList.Footer` goes inside `ProjectList`.
 - Be explicit with props: destructure and pass props by name instead of spreading `{...rest}`. Spread only when more than 7 props would otherwise be passed.
 
 ## Constants

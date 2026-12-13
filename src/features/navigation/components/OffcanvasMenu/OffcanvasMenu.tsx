@@ -3,7 +3,7 @@
 import { Button } from '@atoms/Button';
 import { SiteLogo } from '@atoms/SiteLogo';
 import { transformNavigationLinks } from '@helpers/adapters/navigation';
-import { Dialog } from '@molecules/Dialog';
+import { Drawer } from '@molecules/Drawer';
 import { IconButton } from '@molecules/IconButton';
 import { NavList } from '@molecules/NavList';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
@@ -24,12 +24,12 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
   const { isOpen, setIsOpen } = useOffcanvasMenu();
 
   return (
-    <Dialog
+    <Drawer
       open={isOpen}
       onOpenChange={setIsOpen}
     >
       <div className="lg:hidden">
-        <Dialog.Trigger
+        <Drawer.Trigger
           render={
             <IconButton
               variant="secondary"
@@ -39,16 +39,16 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
           }
         />
       </div>
-      <Dialog.Popup>
-        <Dialog.Title>
+      <Drawer.Popup>
+        <Drawer.Title>
           <VisuallyHidden>Menu</VisuallyHidden>
-        </Dialog.Title>
+        </Drawer.Title>
         <div className="flex min-h-20 items-center justify-between gap-3 border-b-3 border-ink pr-4 pl-5">
           <SiteLogo
             label="Pixelhop home"
             layout="full"
           />
-          <Dialog.Close
+          <Drawer.Close
             render={
               <IconButton
                 icon="close"
@@ -72,7 +72,7 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
             {action.label}
           </Button>
         </div>
-      </Dialog.Popup>
-    </Dialog>
+      </Drawer.Popup>
+    </Drawer>
   );
 };

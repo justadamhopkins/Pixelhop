@@ -8,6 +8,7 @@ const twMerge = extendTailwindMerge<'text-stroke'>({
     classGroups: {
       'border-w': [{ border: retroBorderWidths }],
       'border-w-x': [{ 'border-x': retroBorderWidths }],
+      'divide-x': [{ 'divide-x': retroBorderWidths }],
       'border-w-y': [{ 'border-y': retroBorderWidths }],
       'border-w-t': [{ 'border-t': retroBorderWidths }],
       'border-w-r': [{ 'border-r': retroBorderWidths }],
@@ -37,6 +38,9 @@ const twMerge = extendTailwindMerge<'text-stroke'>({
         'retro-label-m',
         'retro-label-s',
         'retro-tag',
+        'reel-lg',
+        'reel-md',
+        'reel-sm',
       ],
       spacing: [
         'space-3xs',

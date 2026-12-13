@@ -37,22 +37,24 @@ export const HeroModule = ({
     }
     intro={intro}
   >
-    <Action
-      action={primaryAction}
-      size="lg"
-      hasArrow={true}
-    />
-    {secondaryAction && (
-      <TextLink
-        as={Link}
-        href={secondaryAction.href}
-      >
-        {secondaryAction.label}
-        <Icon
-          name="arrow-right"
-          size="sm"
-        />
-      </TextLink>
-    )}
+    <Hero.Actions>
+      <Action
+        action={primaryAction}
+        size="lg"
+        hasArrow={true}
+      />
+      {secondaryAction && (
+        <TextLink
+          as={Link}
+          href={secondaryAction.href}
+        >
+          {secondaryAction.label}
+          <Icon
+            name="arrow-right"
+            size="sm"
+          />
+        </TextLink>
+      )}
+    </Hero.Actions>
   </Hero>
 );

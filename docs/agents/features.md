@@ -26,7 +26,7 @@ src/features/
   <domain>/modules/<Name>Module/ <Name>Module.tsx (data type + component) and index.ts
 ```
 
-Domains today: `marketing`, `services`, `work`, `testimonials`. A module that renders a list owns its item component in `<Name>Module/components/<Item>/`.
+Domains today: `marketing`, `services`, `work`. A module that renders a list owns its item component in `<Name>Module/components/<Item>/`.
 
 ## Rules
 
@@ -35,7 +35,7 @@ Domains today: `marketing`, `services`, `work`, `testimonials`. A module that re
 - Every module is a server component. No `'use client'` under `src/features`, with two exceptions (see [Layout-level features](#layout-level-features)). Compound cards (`ProjectCard`, `ServiceCard`) keep their context in `<Name>Provider.tsx`, so modules can use their dot parts and pass `as={Link}`.
 - Emphasised title words are a `title` string plus an optional `highlight` string, rendered by `HighlightTitle`. It takes an optional `variant` that the module sets, for example `secondary` (paper) on a pink hero.
 - Optional content renders nothing when absent.
-- Exactly one `h1` per page, from `Hero` or `TextHero`. Other module headings are `h2`; card and step titles are `h3`.
+- Exactly one `h1` per page, from `Hero`, `TileHero`, `OutlineHero` or `StatusHero`. Other module headings are `h2`; card and step titles are `h3`.
 - A module destructures its data and passes props to the organism by name. `ModuleRenderer` is the one place that spreads `{...module}`.
 - Mapping data to organism props (lists of tiles, reasons, steps) goes in an `transform<Thing>` function above the component in the same file, typed from the data and organism types: `const transformReasons = (reasons: TReason[]): TReasonListItem[] => …`. The component body only renders.
 - Feature component props are `I<Name>` with no `Props` suffix (`IProjectItem`, `ISectionHeader`, `IAction`). The `Props` suffix belongs to the atomic layer (`IButtonProps`).
@@ -48,7 +48,7 @@ Some features belong to the layout, not a page, such as the site header. They li
 
 The two `'use client'` exceptions are both in `navigation/components`, because they read the current path (agreed 2026-11-28):
 
-- `OffcanvasMenu` holds the open state of the mobile menu through `useOffcanvasMenu`. It composes the `Dialog` molecule directly; there is no off-canvas organism.
+- `OffcanvasMenu` holds the open state of the mobile menu through `useOffcanvasMenu`. It composes the `Drawer` molecule directly; there is no off-canvas organism.
 - `DesktopNav` renders the desktop links and the action, so its links can carry `aria-current="page"`.
 
 Both read the pathname with `usePathname` and map links through `transformNavigationLinks` in `@helpers/adapters/navigation`, which sets `isCurrent`. The navigation data reaches the client bundle with them, which is three links and the action.
