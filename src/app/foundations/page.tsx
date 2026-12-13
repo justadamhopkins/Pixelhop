@@ -242,7 +242,7 @@ const FoundationsPage = () => {
             </a>
           </div>
           <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
-            <Button variant="onInk">Button on ink</Button>
+            <Button variant="secondaryOnInk">Button on ink</Button>
           </div>
         </section>
 
@@ -321,52 +321,48 @@ const FoundationsPage = () => {
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Button</h2>
           <div className="flex flex-wrap items-center gap-space-m">
-            <Button size="xl">Primary xl</Button>
-            <Button>Primary lg</Button>
-            <Button size="md">Primary md</Button>
-            <Button size="sm">Primary sm</Button>
-            <Button variant="secondary">Secondary lg</Button>
-            <Button
-              variant="secondary"
-              size="md"
-            >
-              Secondary md
-            </Button>
-            <Button disabled={true}>Disabled</Button>
             <Button>
-              With icon
+              Start your project
               <Icon
                 name="arrow-right"
                 size="inherit"
               />
             </Button>
+            <Button variant="secondary">See our work</Button>
+            <Button variant="accentInk">
+              View project
+              <Icon
+                name="arrow-up-right"
+                size="inherit"
+              />
+            </Button>
+            <Button disabled={true}>Send enquiry</Button>
             <Button
               as={Link}
               href="/"
+              variant="secondary"
             >
               As Link
             </Button>
-            <Button
-              as="a"
-              href="/"
-            >
-              As anchor
-            </Button>
           </div>
-          <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
-            <Button variant="onInk">On ink lg</Button>
-            <Button
-              variant="onInk"
-              size="md"
-            >
-              On ink md
-            </Button>
-            <Button
-              variant="onInk"
-              size="xl"
-            >
-              On ink xl
-            </Button>
+          <div className="flex flex-wrap items-end gap-space-m">
+            <Button>Large</Button>
+            <Button size="md">Medium</Button>
+            <Button size="sm">Small</Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-space-m bg-retro-primary p-space-l">
+            <Button variant="onPrimary">Start your project</Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-space-m bg-retro-ink p-space-l">
+            <Button variant="secondaryOnInk">See our work</Button>
+          </div>
+          <p className="type-small">
+            Action pairs: one filled button, then an outline button or a text
+            link.
+          </p>
+          <div className="flex flex-wrap items-center gap-space-m">
+            <Button>Start your project</Button>
+            <Button variant="secondary">See our work</Button>
           </div>
         </section>
 
@@ -1186,8 +1182,6 @@ const FoundationsPage = () => {
         <Button
           as={Link}
           href="/"
-          variant="onInk"
-          size="xl"
         >
           Start your project
           <Icon

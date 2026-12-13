@@ -42,8 +42,7 @@ export const ContactModule = ({
   >
     <Action
       action={action}
-      variant="onInk"
-      size="xl"
+      size="lg"
       hasArrow={true}
     />
     <p>

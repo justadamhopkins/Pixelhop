@@ -28,8 +28,7 @@ export const CallToActionModule = ({
   >
     <Action
       action={action}
-      variant="onInk"
-      size="xl"
+      size="lg"
       hasArrow={true}
     />
   </CallToAction>

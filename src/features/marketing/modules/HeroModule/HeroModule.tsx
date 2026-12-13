@@ -39,7 +39,7 @@ export const HeroModule = ({
   >
     <Action
       action={primaryAction}
-      size="xl"
+      size="lg"
       hasArrow={true}
     />
     {secondaryAction && (
