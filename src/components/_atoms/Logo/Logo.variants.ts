@@ -2,12 +2,10 @@ import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const logoVariants = sva({
-  slots: ['root', 'mark', 'face', 'pixel', 'wordmark'],
+  slots: ['root', 'mark', 'wordmark'],
   base: {
     root: 'inline-flex items-center gap-2.5',
-    mark: 'shrink-0',
-    face: 'fill-retro-accent-green stroke-retro-ink',
-    pixel: 'fill-retro-ink',
+    mark: 'flex shrink-0',
   },
   variants: {
     variant: {
@@ -27,9 +25,10 @@ export const logoVariants = sva({
       wordmark: { wordmark: 'type-retro-display-s' },
     },
     size: {
-      sm: { mark: 'size-9' },
-      md: { mark: 'size-10' },
-      lg: { mark: 'size-11' },
+      sm: { mark: 'text-[2.25rem]' },
+      md: { mark: 'text-[2.5rem]' },
+      lg: { mark: 'text-[2.75rem]' },
+      inherit: {},
     },
   },
   defaultVariants: { variant: 'primary', layout: 'full', size: 'md' },

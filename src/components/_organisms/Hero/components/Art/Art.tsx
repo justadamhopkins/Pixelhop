@@ -28,7 +28,7 @@ export const Art = ({ children }: THeroArtProps) => (
         />
         <div
           aria-hidden="true"
-          className="absolute top-[13%] left-[44%] w-[30%] origin-bottom motion-safe:animate-bunny-hop [&_svg]:size-full [&>span]:flex"
+          className="absolute top-[13%] left-[44%] w-[30%] origin-bottom motion-safe:animate-bunny-hop [&_span]:flex [&_span]:w-full [&_svg]:size-full"
         >
           <Logo
             layout="mark"
