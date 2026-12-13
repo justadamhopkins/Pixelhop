@@ -4,28 +4,23 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 export const sectionLayoutVariants = sva({
   slots: ['root', 'inner'],
   base: {
-    root: 'border-b-3',
-    inner: 'flex flex-col gap-space-xl',
+    root: 'border-b-retro border-retro-ink',
+    inner: 'flex flex-col gap-retro-head',
   },
   variants: {
     variant: {
-      primary: { root: 'border-ink bg-surface text-ink' },
-      onPrimary: {
-        root: 'border-ink bg-primary text-ink [--color-focus:var(--color-ink)]',
+      primary: { root: 'bg-retro-surface text-retro-ink' },
+      onPrimary: { root: 'bg-retro-primary text-retro-ink' },
+      accentBlue: { root: 'bg-retro-accent-blue text-retro-ink' },
+      accentPink: { root: 'bg-retro-accent-pink text-retro-ink' },
+      accentGreen: { root: 'bg-retro-accent-green text-retro-ink' },
+      onInk: {
+        root: 'bg-retro-ink text-retro-on-ink focus-scope-on-ink',
       },
-      accentBlue: {
-        root: 'border-ink bg-accent-blue text-ink [--color-focus:var(--color-ink)]',
-      },
-      accentPink: {
-        root: 'border-ink bg-accent-pink text-ink [--color-focus:var(--color-ink)]',
-      },
-      onInk: { root: 'border-ink bg-ink text-surface focus-scope-on-ink' },
     },
     size: {
-      md: { root: 'py-space-2xl-3xl' },
-      sm: {
-        root: 'pt-space-l pb-space-2xl md:pt-space-2xl md:pb-space-3xl',
-      },
+      md: { root: 'py-retro-section' },
+      sm: { root: 'pt-retro-page-top pb-retro-page-bottom' },
       none: {},
     },
   },
