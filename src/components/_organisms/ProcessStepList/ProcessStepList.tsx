@@ -7,14 +7,11 @@ import { ListRenderer } from '@utilities/ListRenderer';
 import { type ComponentPropsWithoutRef } from 'react';
 
 import {
-  type IProcessStepItemProps,
+  type TProcessStepItemProps,
   ProcessStepItem,
 } from './components/ProcessStepItem';
 
-export type TProcessStepListItem = Omit<
-  IProcessStepItemProps,
-  'hasArrow' | 'isRowEnd'
->;
+export type TProcessStepListItem = TProcessStepItemProps;
 
 export interface IProcessStepListProps
   extends
@@ -37,18 +34,16 @@ export const ProcessStepList = ({
       size={size}
     >
       {children}
-      <ol className="grid grid-cols-1 md:grid-cols-2 md:gap-x-18 md:gap-y-space-l xl:flex xl:flex-row xl:gap-0">
+      <ol className="grid grid-cols-1 overflow-hidden rounded-retro-panel border-retro border-retro-ink">
         <ListRenderer
           items={items}
           getId={({ item }) => item.number}
-          render={({ item, index, self }) => (
+          render={({ item }) => (
             <ProcessStepItem
               number={item.number}
               title={item.title}
               detail={item.detail}
               variant={item.variant}
-              hasArrow={index < self.length - 1}
-              isRowEnd={index % 2 === 1}
             >
               {item.children}
             </ProcessStepItem>
