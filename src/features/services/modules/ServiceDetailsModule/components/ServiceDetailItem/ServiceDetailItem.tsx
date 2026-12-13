@@ -11,10 +11,10 @@ export const ServiceDetailItem = ({
   title,
   text,
 }: IServiceDetailItem) => (
-  <ServiceDetail
-    id={slug}
-    title={title}
-  >
-    {text}
+  <ServiceDetail id={slug}>
+    <ServiceDetail.Content>
+      <ServiceDetail.Title>{title}</ServiceDetail.Title>
+      <ServiceDetail.Text>{text}</ServiceDetail.Text>
+    </ServiceDetail.Content>
   </ServiceDetail>
 );

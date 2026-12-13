@@ -948,6 +948,15 @@ const FoundationsPage = () => {
               ]}
             />
           </div>
+          <div className="flex flex-col gap-retro-m rounded-retro-panel bg-retro-ink p-retro-l">
+            <LinkGroup
+              as="nav"
+              aria-label="Footer on ink"
+              variant="onInk"
+              label="Pages"
+              items={NAV_ITEMS}
+            />
+          </div>
         </section>
 
         <section className="flex flex-col gap-space-m">

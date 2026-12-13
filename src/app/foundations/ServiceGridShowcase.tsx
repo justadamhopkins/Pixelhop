@@ -94,7 +94,12 @@ export const ServiceGridShowcase = () => (
       items={SERVICE_DETAILS}
       getId={({ item }) => item.id}
       render={({ item }) => (
-        <ServiceDetail title={item.title}>{item.text}</ServiceDetail>
+        <ServiceDetail>
+          <ServiceDetail.Content>
+            <ServiceDetail.Title>{item.title}</ServiceDetail.Title>
+            <ServiceDetail.Text>{item.text}</ServiceDetail.Text>
+          </ServiceDetail.Content>
+        </ServiceDetail>
       )}
     >
       <SectionLayout.Header>

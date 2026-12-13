@@ -16,7 +16,7 @@ export const Title = ({
   <Heading
     {...rest}
     as={headingAs}
-    size="titleL"
+    size="displayM"
   >
     {children}
   </Heading>

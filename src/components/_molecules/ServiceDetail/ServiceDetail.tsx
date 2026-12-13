@@ -1,46 +1,51 @@
 import { Card } from '@atoms/Card';
-import { Heading } from '@atoms/Heading';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
+import { Art } from './components/Art';
+import { Content } from './components/Content';
+import { Text } from './components/Text';
+import { Title } from './components/Title';
 import {
   type TServiceDetailVariants,
   serviceDetailVariants,
 } from './ServiceDetail.variants';
+import { ServiceDetailProvider } from './ServiceDetailProvider';
 
 export interface IServiceDetailProps
   extends
     TServiceDetailVariants,
-    TWithoutClassName<Omit<ComponentPropsWithoutRef<'article'>, 'title'>> {
-  title: string;
-}
+    TWithoutClassName<ComponentPropsWithoutRef<'article'>> {}
 
+/**
+ * A service row: `ServiceDetail.Content` (Title, Text, actions) and an
+ * optional `ServiceDetail.Art`. `layout` puts the art at the start or end on
+ * `lg`; below `lg` it sits on top.
+ */
 export const ServiceDetail = ({
-  title,
   variant = 'primary',
+  layout = 'artEnd',
   children,
   ...rest
 }: IServiceDetailProps) => {
-  const classNames = serviceDetailVariants({ variant });
+  const variants = { variant, layout };
+  const classNames = serviceDetailVariants(variants);
 
   return (
-    <Card
-      {...rest}
-      as="article"
-      size="lg"
-      isFullBleed={true}
-    >
-      <div className={classNames.root}>
-        <div className={classNames.title}>
-          <Heading
-            as="h3"
-            size="titleM"
-          >
-            {title}
-          </Heading>
-        </div>
-        <p className={classNames.body}>{children}</p>
-      </div>
-    </Card>
+    <ServiceDetailProvider variants={variants}>
+      <Card
+        {...rest}
+        as="article"
+        variant={variant}
+        isFullBleed={true}
+      >
+        <div className={classNames.root}>{children}</div>
+      </Card>
+    </ServiceDetailProvider>
   );
 };
+
+ServiceDetail.Content = Content;
+ServiceDetail.Title = Title;
+ServiceDetail.Text = Text;
+ServiceDetail.Art = Art;

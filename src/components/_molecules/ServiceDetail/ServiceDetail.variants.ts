@@ -2,20 +2,49 @@ import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const serviceDetailVariants = sva({
-  slots: ['root', 'title', 'body'],
+  slots: ['root', 'content', 'text', 'art'],
   base: {
-    root: 'flex grow flex-wrap',
-    title: 'min-w-0 grow-10 basis-85 p-space-m wrap-anywhere md:p-space-l',
-    body: 'min-w-0 grow-16 basis-105 p-space-m type-body-lg wrap-anywhere md:p-space-l',
+    root: 'grid grow',
+    content:
+      'flex min-w-0 flex-col items-start justify-between gap-retro-xl p-retro-xl wrap-break-word lg:p-retro-3xl',
+    text: 'type-retro-body-l font-semibold',
+    art: 'grid place-items-center p-retro-xl max-lg:order-first max-lg:rounded-t-retro-panel-inner max-lg:border-b-retro',
   },
   variants: {
     variant: {
       primary: {
-        body: 'text-ink shadow-divider',
+        text: 'text-retro-ink',
+        art: 'border-retro-ink bg-retro-surface',
+      },
+      accentYellow: {
+        text: 'text-retro-ink',
+        art: 'border-retro-ink bg-retro-surface',
+      },
+      accentPink: {
+        text: 'text-retro-ink',
+        art: 'border-retro-ink bg-retro-surface',
+      },
+      accentBlue: {
+        text: 'text-retro-ink',
+        art: 'border-retro-ink bg-retro-surface',
+      },
+      accentGreen: {
+        text: 'text-retro-ink',
+        art: 'border-retro-ink bg-retro-surface',
+      },
+    },
+    layout: {
+      artEnd: {
+        root: 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]',
+        art: '*:-rotate-4 lg:rounded-r-retro-panel-inner lg:border-l-retro',
+      },
+      artStart: {
+        root: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]',
+        art: '*:rotate-4 lg:order-first lg:rounded-l-retro-panel-inner lg:border-r-retro',
       },
     },
   },
-  defaultVariants: { variant: 'primary' },
+  defaultVariants: { variant: 'primary', layout: 'artEnd' },
 });
 
 export type TServiceDetailVariants = VariantsOf<typeof serviceDetailVariants>;

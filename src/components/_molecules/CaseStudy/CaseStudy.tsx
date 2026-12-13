@@ -36,7 +36,6 @@ export const CaseStudy = <C extends ElementType = 'div'>({
       <Card
         {...rest}
         as={Component}
-        size="lg"
         isFullBleed={true}
       >
         <article className={classNames.root}>{children}</article>

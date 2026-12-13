@@ -45,6 +45,7 @@ export const LinkGroup = <C extends ElementType = 'div'>({
             <LinkGroupItem
               href={item.href}
               label={item.label}
+              variant={variant}
             />
           )}
         />

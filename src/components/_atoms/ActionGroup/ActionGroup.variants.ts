@@ -2,7 +2,7 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const actionGroupVariants = cva({
-  base: 'flex shrink-0 gap-space-s max-md:basis-full',
+  base: 'flex shrink-0 gap-retro-s max-md:basis-full',
   variants: {
     layout: {
       row: 'flex-wrap max-md:*:basis-full',
