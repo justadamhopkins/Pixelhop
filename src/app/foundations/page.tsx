@@ -369,7 +369,9 @@ const FoundationsPage = () => {
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Text link</h2>
           <div className="flex flex-wrap items-center gap-space-m">
-            <TextLink href="/">Plain link</TextLink>
+            <TextLink href="mailto:hello@pixelhop.example">
+              hello@pixelhop.example
+            </TextLink>
             <TextLink href="/">
               With icon
               <Icon
@@ -384,11 +386,38 @@ const FoundationsPage = () => {
               As Link
             </TextLink>
           </div>
+          <div className="max-w-xs">
+            <TextLink href="mailto:hello@averyveryverylongbusinessname.example">
+              hello@averyveryverylongbusinessname.example
+            </TextLink>
+          </div>
+          <div className="flex flex-wrap items-center gap-space-m bg-retro-ink p-space-l">
+            <TextLink
+              href="mailto:hello@pixelhop.example"
+              variant="onInk"
+            >
+              hello@pixelhop.example
+            </TextLink>
+            <TextLink
+              href="/"
+              variant="onInk"
+              size="sm"
+            >
+              Work
+            </TextLink>
+            <TextLink
+              href="/"
+              variant="onInk"
+              size="sm"
+            >
+              About
+            </TextLink>
+          </div>
         </section>
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Nav link</h2>
-          <nav className="flex flex-wrap items-center gap-space-xs">
+          <nav className="flex flex-wrap items-center gap-space-l">
             <NavLink
               href="/"
               isCurrent={true}
@@ -397,41 +426,53 @@ const FoundationsPage = () => {
             </NavLink>
             <NavLink href="/">Services</NavLink>
             <NavLink href="/">About</NavLink>
-            <NavLink href="/">Contact</NavLink>
-          </nav>
-          <nav className="flex max-w-xs flex-col divide-y-3 divide-ink">
-            <NavLink
-              href="/"
-              size="lg"
-            >
-              Work
-            </NavLink>
-            <NavLink
-              href="/"
-              size="lg"
-            >
-              Services
-            </NavLink>
-            <NavLink
-              href="/"
-              size="lg"
-            >
-              About
-            </NavLink>
-            <NavLink
-              href="/"
-              size="lg"
-            >
-              Contact
-            </NavLink>
-          </nav>
-          <nav>
             <NavLink
               as={Link}
               href="/"
             >
               As Link
             </NavLink>
+          </nav>
+          <nav className="max-w-sm overflow-hidden rounded-retro-panel border-retro border-retro-ink">
+            <ul className="divide-y-3 divide-retro-ink">
+              <li className="bg-retro-accent-yellow">
+                <NavLink
+                  href="/"
+                  size="lg"
+                  isCurrent={true}
+                >
+                  Work
+                  <Icon
+                    name="arrow-right"
+                    size="inherit"
+                  />
+                </NavLink>
+              </li>
+              <li className="bg-retro-accent-pink">
+                <NavLink
+                  href="/"
+                  size="lg"
+                >
+                  Services
+                  <Icon
+                    name="arrow-right"
+                    size="inherit"
+                  />
+                </NavLink>
+              </li>
+              <li className="bg-retro-accent-green">
+                <NavLink
+                  href="/"
+                  size="lg"
+                >
+                  About
+                  <Icon
+                    name="arrow-right"
+                    size="inherit"
+                  />
+                </NavLink>
+              </li>
+            </ul>
           </nav>
         </section>
 

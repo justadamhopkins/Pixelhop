@@ -11,6 +11,7 @@ export type TTextLinkProps<C extends ElementType = 'a'> = TPolymorphicProps<
 export const TextLink = <C extends ElementType = 'a'>({
   as,
   variant,
+  size,
   children,
   ...rest
 }: TTextLinkProps<C>) => {
@@ -19,7 +20,7 @@ export const TextLink = <C extends ElementType = 'a'>({
   return (
     <Component
       {...rest}
-      className={textLinkVariants({ variant })}
+      className={textLinkVariants({ variant, size })}
     >
       {children}
     </Component>
