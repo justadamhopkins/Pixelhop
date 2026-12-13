@@ -7,6 +7,7 @@ export type TNavigation = {
   label: string;
   links: TNavigationLink[];
   action: TNavigationLink;
+  menuAction: TNavigationLink;
 };
 
 export type TFooterNavigation = {
