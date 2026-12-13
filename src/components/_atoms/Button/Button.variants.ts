@@ -2,7 +2,7 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const buttonVariants = cva({
-  base: 'inline-flex min-w-24 items-center justify-center rounded-retro-pill border-retro whitespace-nowrap disabled:cursor-not-allowed disabled:border-dashed aria-disabled:cursor-not-allowed aria-disabled:border-dashed motion-safe:transition-transform motion-safe:duration-retro-fast motion-safe:ease-retro-spring motion-safe:hover:scale-103 motion-safe:hover:-rotate-2 motion-safe:disabled:scale-100 motion-safe:disabled:rotate-0 motion-safe:aria-disabled:scale-100 motion-safe:aria-disabled:rotate-0',
+  base: 'inline-flex min-w-22.5 items-center justify-center rounded-retro-pill border-retro whitespace-nowrap disabled:cursor-not-allowed disabled:border-dashed aria-disabled:cursor-not-allowed aria-disabled:border-dashed motion-safe:transition-transform motion-safe:duration-retro-fast motion-safe:ease-retro-spring motion-safe:hover:scale-103 motion-safe:hover:-rotate-2 motion-safe:disabled:scale-100 motion-safe:disabled:rotate-0 motion-safe:aria-disabled:scale-100 motion-safe:aria-disabled:rotate-0',
   variants: {
     variant: {
       primary:
