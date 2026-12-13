@@ -44,3 +44,11 @@
     }
   }
 }
+
+@utility drawer-swipe-x {
+  transform: translateX(var(--drawer-swipe-movement-x));
+}
+
+@utility drawer-swipe-fade {
+  opacity: calc(1 - var(--drawer-swipe-progress));
+}

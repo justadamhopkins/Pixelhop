@@ -48,7 +48,7 @@ Some features belong to the layout, not a page, such as the site header. They li
 
 The two `'use client'` exceptions are both in `navigation/components`, because they read the current path (agreed 2026-11-28):
 
-- `OffcanvasMenu` holds the open state of the mobile menu through `useOffcanvasMenu`. It composes the `Dialog` molecule directly; there is no off-canvas organism.
+- `OffcanvasMenu` holds the open state of the mobile menu through `useOffcanvasMenu`. It composes the `Drawer` molecule directly; there is no off-canvas organism.
 - `DesktopNav` renders the desktop links and the action, so its links can carry `aria-current="page"`.
 
 Both read the pathname with `usePathname` and map links through `transformNavigationLinks` in `@helpers/adapters/navigation`, which sets `isCurrent`. The navigation data reaches the client bundle with them, which is three links and the action.
