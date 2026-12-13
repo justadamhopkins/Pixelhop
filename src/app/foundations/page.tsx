@@ -39,6 +39,7 @@ import { ProcessStepList } from '@organisms/ProcessStepList';
 import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
 import { SplitSection } from '@organisms/SplitSection';
+import { StatusHero } from '@organisms/StatusHero';
 import { TileHero } from '@organisms/TileHero';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import Image from 'next/image';
@@ -1493,6 +1494,124 @@ const FoundationsPage = () => {
           </Confirmation.Actions>
         </Confirmation>
       </Container>
+
+      <Container>
+        <h3 className="py-space-m type-label">Status hero</h3>
+      </Container>
+      <StatusHero
+        variant="accentPink"
+        title="Page not found."
+        lede="The page may have moved, or the link has a typo."
+      >
+        <StatusHero.Reels label="404">
+          <Reel>
+            <span>4</span>
+            <span>7</span>
+            <span>2</span>
+            <span>9</span>
+            <span>4</span>
+          </Reel>
+          <Reel variant="secondary">
+            <span>0</span>
+            <span>2</span>
+            <span>9</span>
+            <span>7</span>
+            <span>0</span>
+          </Reel>
+          <Reel variant="accentBlue">
+            <span>4</span>
+            <span>9</span>
+            <span>3</span>
+            <span>2</span>
+            <span>4</span>
+          </Reel>
+        </StatusHero.Reels>
+        <StatusHero.Actions>
+          <Button
+            as={Link}
+            href="/"
+          >
+            Back to home
+          </Button>
+          <Button
+            as={Link}
+            href="/work"
+            variant="secondary"
+          >
+            See our work
+          </Button>
+        </StatusHero.Actions>
+      </StatusHero>
+      <StatusHero
+        variant="accentPink"
+        title="Something broke on our end."
+        lede="It's not you. Try again in a moment."
+      >
+        <StatusHero.Reels label="Oops">
+          <Reel>
+            <Logo
+              layout="mark"
+              label=""
+            />
+          </Reel>
+          <Reel variant="secondary">
+            <Logo
+              layout="mark"
+              label=""
+            />
+          </Reel>
+          <Reel variant="accentBlue">
+            <span>P</span>
+          </Reel>
+          <Reel variant="accentGreen">
+            <span>S</span>
+          </Reel>
+        </StatusHero.Reels>
+        <StatusHero.Actions>
+          <Button type="button">Try again</Button>
+        </StatusHero.Actions>
+        <ContactLine>
+          Email{' '}
+          <TextLink
+            as="a"
+            href="mailto:hello@pixelhop.example"
+          >
+            hello@pixelhop.example
+          </TextLink>
+        </ContactLine>
+      </StatusHero>
+      <StatusHero
+        variant="accentBlue"
+        title="Five reels fit at 320px."
+      >
+        <StatusHero.Reels label="Fives">
+          <Reel>
+            <span>5</span>
+            <span>1</span>
+            <span>5</span>
+          </Reel>
+          <Reel variant="secondary">
+            <span>5</span>
+            <span>2</span>
+            <span>5</span>
+          </Reel>
+          <Reel variant="accentGreen">
+            <span>5</span>
+            <span>3</span>
+            <span>5</span>
+          </Reel>
+          <Reel>
+            <span>5</span>
+            <span>4</span>
+            <span>5</span>
+          </Reel>
+          <Reel variant="secondary">
+            <span>5</span>
+            <span>6</span>
+            <span>5</span>
+          </Reel>
+        </StatusHero.Reels>
+      </StatusHero>
     </>
   );
 };
