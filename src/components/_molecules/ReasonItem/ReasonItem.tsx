@@ -1,6 +1,5 @@
 import { Heading } from '@atoms/Heading';
 import { Icon, type TIconName } from '@atoms/Icon';
-import { Tile } from '@atoms/Tile';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
@@ -36,24 +35,17 @@ export const ReasonItem = ({
       {...rest}
       className={classNames.root}
     >
-      <Tile
-        variant="secondary"
+      <Icon
+        name={icon}
         size="lg"
+      />
+      <Heading
+        as="h3"
+        size="titleM"
       >
-        <Icon
-          name={icon}
-          size="lg"
-        />
-      </Tile>
-      <div className={classNames.body}>
-        <Heading
-          as="h3"
-          size="titleM"
-        >
-          {title}
-        </Heading>
-        <p className={classNames.text}>{children}</p>
-      </div>
+        {title}
+      </Heading>
+      <p className={classNames.text}>{children}</p>
     </div>
   );
 };

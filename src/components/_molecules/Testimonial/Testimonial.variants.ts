@@ -2,31 +2,21 @@ import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const testimonialVariants = sva({
-  slots: [
-    'sticker',
-    'body',
-    'quote',
-    'caption',
-    'avatar',
-    'author',
-    'business',
-  ],
+  slots: ['root', 'mark', 'body', 'sticker', 'quote', 'caption'],
   base: {
-    sticker: 'absolute -top-4 right-space-s',
-    body: 'flex flex-col p-space-m lg:p-space-xl',
-    quote: 'mt-space-m type-quote',
-    caption: 'mt-space-m flex items-center gap-space-xs type-body',
-    avatar: 'size-12 shrink-0 border-3',
-    author: 'flex flex-col',
-    business: 'type-small',
+    root: 'grid grow sm:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]',
+    mark: 'grid place-items-start rounded-t-retro-panel-inner border-b-retro p-retro-l sm:place-items-center sm:rounded-none sm:rounded-l-retro-panel-inner sm:border-r-retro sm:border-b-0 sm:p-retro-2xl',
+    body: 'relative flex flex-col justify-center gap-retro-l p-retro-xl lg:p-retro-3xl',
+    sticker: 'absolute -top-5.5 right-retro-l',
+    quote: 'type-retro-body-xl',
+    caption: 'type-retro-small',
   },
   variants: {
     variant: {
       primary: {
-        quote: 'text-ink',
-        caption: 'text-ink',
-        avatar: 'border-ink bg-accent-pink',
-        business: 'text-ink',
+        mark: 'border-retro-ink bg-retro-primary text-retro-ink',
+        quote: 'text-retro-ink',
+        caption: 'text-retro-ink',
       },
     },
   },

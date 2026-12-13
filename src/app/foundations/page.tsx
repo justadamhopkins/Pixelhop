@@ -912,11 +912,11 @@ const FoundationsPage = () => {
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Reason item</h2>
-          <ol className="border-t-3 border-ink bg-primary px-space-m">
+          <ul className="grid rounded-retro-panel border-retro border-retro-ink bg-retro-accent-green px-retro-xl pb-retro-2xs sm:grid-cols-2 sm:gap-x-retro-3xl">
             {REASONS.map(({ icon, title, text }) => (
               <li
                 key={title}
-                className="border-b-3 border-ink py-space-s last:border-b-0"
+                className="first:*:border-t-0 sm:nth-2:*:border-t-0"
               >
                 <ReasonItem
                   icon={icon}
@@ -926,7 +926,7 @@ const FoundationsPage = () => {
                 </ReasonItem>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
 
         <section className="flex flex-col gap-space-m">
@@ -952,11 +952,12 @@ const FoundationsPage = () => {
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Process step</h2>
-          <ol className="grid grid-cols-1 gap-space-l sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="divide-y-3 divide-retro-ink overflow-hidden rounded-retro-panel border-retro border-retro-ink">
             <li>
               <ProcessStep
                 number="01"
                 title="Chat"
+                variant="accentYellow"
               >
                 Tell us about your business and what you need.
               </ProcessStep>
@@ -966,33 +967,16 @@ const FoundationsPage = () => {
                 number="02"
                 title="Design"
               >
-                We design it and share it for feedback.
+                We design your site and shape it with you.
               </ProcessStep>
             </li>
             <li>
               <ProcessStep
                 number="03"
-                title="Build"
+                title="Supercalifragilistic"
                 detail="More detail on this step"
               >
                 We build it fast and keep you in the loop.
-              </ProcessStep>
-            </li>
-            <li>
-              <ProcessStep
-                number="04"
-                title="Launch"
-              >
-                We go live and hand it over.
-              </ProcessStep>
-            </li>
-            <li>
-              <ProcessStep
-                number="04"
-                title="Launch"
-                variant="accentInk"
-              >
-                Your new site goes live.
               </ProcessStep>
             </li>
             <li>
@@ -1018,7 +1002,7 @@ const FoundationsPage = () => {
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Testimonial</h2>
-          <div className="bg-accent-pink p-space-l">
+          <div className="pt-space-m">
             <Testimonial
               name="[Client name]"
               business="[Business name]"
