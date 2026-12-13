@@ -16,6 +16,7 @@ import { NumberBadge } from '@atoms/NumberBadge';
 import { OutlineDisplay } from '@atoms/OutlineDisplay';
 import { Placeholder } from '@atoms/Placeholder';
 import { SiteLogo } from '@atoms/SiteLogo';
+import { Stage } from '@atoms/Stage';
 import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
@@ -327,6 +328,27 @@ const FoundationsPage = () => {
               layout="image"
               label="[Studio photo]"
             />
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Stage</h2>
+          <div className="grid gap-space-l sm:grid-cols-2">
+            <Stage>
+              <Placeholder label="[Art]" />
+            </Stage>
+            <Stage variant="accentBlue">
+              <Placeholder label="[Art]" />
+            </Stage>
+            <Stage hasDots={true}>
+              <Placeholder label="[Art]" />
+            </Stage>
+            <Stage
+              variant="accentBlue"
+              hasDots={true}
+            >
+              <Placeholder label="[Art]" />
+            </Stage>
           </div>
         </section>
 
