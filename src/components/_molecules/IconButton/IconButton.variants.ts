@@ -2,15 +2,15 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const iconButtonVariants = cva({
-  base: 'inline-flex items-center justify-center border-3 p-2.25 transition',
+  base: 'text-xl inline-flex aspect-square items-center justify-center rounded-retro-round border-retro leading-none focus-visible:focus-ring-retro motion-safe:transition-transform motion-safe:duration-retro-fast motion-safe:ease-retro-spring motion-safe:hover:scale-103 motion-safe:hover:-rotate-2',
   variants: {
     variant: {
-      primary:
-        'border-ink bg-primary text-ink shadow-sm hover:translate-0.75 hover:shadow-xs active:translate-1 active:shadow-none',
-      secondary: 'border-ink bg-surface text-ink hover:bg-primary',
+      primary: 'border-retro-ink bg-retro-primary text-retro-ink',
+      secondary: 'border-retro-ink bg-retro-surface text-retro-ink',
     },
+    size: { md: 'p-2.25', lg: 'p-3.25' },
   },
-  defaultVariants: { variant: 'primary' },
+  defaultVariants: { variant: 'primary', size: 'md' },
 });
 
 export type TIconButtonVariants = VariantsOf<typeof iconButtonVariants>;

@@ -22,6 +22,7 @@ export const IconButton = <C extends ElementType = 'button'>({
   icon,
   label,
   variant,
+  size,
   ...rest
 }: TIconButtonProps<C>) => {
   const Component: ElementType = as ?? 'button';
@@ -31,9 +32,12 @@ export const IconButton = <C extends ElementType = 'button'>({
       {...(Component === 'button' && { type: 'button' })}
       {...rest}
       aria-label={label}
-      className={iconButtonVariants({ variant })}
+      className={iconButtonVariants({ variant, size })}
     >
-      <Icon name={icon} />
+      <Icon
+        name={icon}
+        size="inherit"
+      />
     </Component>
   );
 };

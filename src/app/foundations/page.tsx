@@ -701,14 +701,19 @@ const FoundationsPage = () => {
           <h2 className="type-label">Icon button</h2>
           <div className="flex flex-wrap items-center gap-space-m">
             <IconButton
-              variant="secondary"
               icon="menu"
-              label="Menu"
+              label="Open menu"
               aria-expanded={false}
             />
             <IconButton
               icon="close"
               label="Close menu"
+            />
+            <IconButton
+              variant="secondary"
+              size="lg"
+              icon="arrow-right"
+              label="Go to web design"
             />
           </div>
         </section>
