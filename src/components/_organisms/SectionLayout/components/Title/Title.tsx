@@ -8,7 +8,7 @@ export interface ISectionLayoutTitleProps extends TWithoutClassName<
   as?: 'h1' | 'h2';
   size?: Extract<
     NonNullable<THeadingVariants['size']>,
-    'displayXl' | 'displayM' | 'displayS' | 'titleL'
+    'displayXl' | 'displayL' | 'displayM' | 'displayS' | 'titleL'
   >;
   variant?: THeadingVariants['variant'];
 }

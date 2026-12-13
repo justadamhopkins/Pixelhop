@@ -31,6 +31,7 @@ import { NavPill } from '@molecules/NavPill';
 import { NextStep } from '@molecules/NextStep';
 import { ProcessStep } from '@molecules/ProcessStep';
 import { ReasonItem } from '@molecules/ReasonItem';
+import { CallToAction } from '@organisms/CallToAction';
 import { Hero } from '@organisms/Hero';
 import { OutlineHero } from '@organisms/OutlineHero';
 import { ProcessStepList } from '@organisms/ProcessStepList';
@@ -1415,6 +1416,33 @@ const FoundationsPage = () => {
           </SectionLayout.HeadingGroup>
         </SectionLayout.Header>
       </ProcessStepList>
+
+      <Container>
+        <h3 className="py-space-m type-label">Call to action</h3>
+      </Container>
+      <CallToAction variant="onPrimary">
+        <CallToAction.Copy>
+          <SectionLayout.Title size="displayL">
+            Next launch:
+            <br />
+            yours.
+          </SectionLayout.Title>
+          <ActionGroup>
+            <Button
+              as={Link}
+              href="/"
+              variant="onPrimary"
+            >
+              Start your project
+              <Icon
+                name="arrow-right"
+                size="inherit"
+              />
+            </Button>
+          </ActionGroup>
+        </CallToAction.Copy>
+        <BrowserSlot>Your site here</BrowserSlot>
+      </CallToAction>
     </>
   );
 };
