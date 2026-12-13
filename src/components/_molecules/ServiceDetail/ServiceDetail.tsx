@@ -34,7 +34,7 @@ export const ServiceDetail = ({
         <div className={classNames.title}>
           <Heading
             as="h3"
-            size="h3"
+            size="titleM"
           >
             {title}
           </Heading>

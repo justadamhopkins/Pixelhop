@@ -452,35 +452,44 @@ const FoundationsPage = () => {
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Heading</h2>
-          <Heading size="display">Display</Heading>
-          <Heading>Heading 2</Heading>
-          <Heading size="h3">Heading 3</Heading>
+          <Heading size="displayXl">Display XL</Heading>
+          <Heading size="displayL">Display L</Heading>
+          <Heading size="displayM">Display M</Heading>
+          <Heading size="displayS">Display S</Heading>
+          <Heading>Title L</Heading>
+          <Heading size="titleM">Title M</Heading>
+          <Heading size="titleS">Title S</Heading>
           <Heading
             as="h1"
-            size="h3"
+            size="titleM"
           >
-            h1 with the h3 look
+            h1 with the title M look
           </Heading>
+          <div className="max-w-xs">
+            <Heading size="displayM">
+              Supercalifragilisticexpialidociousness
+            </Heading>
+          </div>
         </section>
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Highlight</h2>
-          <Heading size="display">
+          <Heading size="displayM">
             Your first proper website. <Highlight>Fast.</Highlight>
           </Heading>
           <div className="bg-accent-blue p-space-l">
-            <Heading size="display">
+            <Heading size="displayM">
               Your first proper website.{' '}
               <Highlight variant="secondary">Fast.</Highlight>
             </Heading>
           </div>
           <div className="bg-ink p-space-l text-surface">
-            <Heading size="display">
+            <Heading size="displayM">
               Your first proper website. <Highlight>Fast.</Highlight>
             </Heading>
           </div>
           <div className="max-w-xs">
-            <Heading size="display">
+            <Heading size="displayM">
               Your first <Highlight>proper website.</Highlight>
             </Heading>
           </div>

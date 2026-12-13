@@ -49,7 +49,7 @@ export const ReasonItem = ({
       <div className={classNames.body}>
         <Heading
           as="h3"
-          size="h3"
+          size="titleM"
         >
           {title}
         </Heading>

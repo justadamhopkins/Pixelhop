@@ -61,7 +61,7 @@ export const ProcessStep = ({
         </Tile>
         <Heading
           as="h3"
-          size="h3"
+          size="titleM"
           variant={headingVariantMap[variant]}
         >
           {title}

@@ -2,19 +2,21 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const cardVariants = cva({
-  base: 'relative flex flex-col border-3 transition',
+  base: 'relative flex flex-col rounded-retro-panel border-retro',
   variants: {
     variant: {
-      primary: 'border-ink bg-surface text-ink shadow-ink',
-      accentYellow: 'border-ink bg-accent-yellow text-ink shadow-ink',
-      accentPink: 'border-ink bg-accent-pink text-ink shadow-ink',
-      accentBlue: 'border-ink bg-accent-blue text-ink shadow-ink',
-      accentGreen: 'border-ink bg-accent-green text-ink shadow-ink',
-      accentInk: 'border-ink bg-ink text-surface shadow-ink',
+      primary: 'border-retro-ink bg-retro-surface text-retro-ink',
+      accentYellow: 'border-retro-ink bg-retro-accent-yellow text-retro-ink',
+      accentPink: 'border-retro-ink bg-retro-accent-pink text-retro-ink',
+      accentBlue: 'border-retro-ink bg-retro-accent-blue text-retro-ink',
+      accentGreen: 'border-retro-ink bg-retro-accent-green text-retro-ink',
+      accentInk: 'border-retro-ink bg-retro-ink text-retro-on-ink',
     },
-    size: { md: 'p-space-m shadow-md', lg: 'p-space-l shadow-lg' },
+    size: { md: 'p-retro-l', lg: 'p-retro-xl' },
     isFullBleed: { true: 'p-0' },
-    isInteractive: { true: 'hover:shadow-lg motion-safe:hover:-translate-0.5' },
+    isInteractive: {
+      true: 'motion-safe:transition-transform motion-safe:duration-retro-base motion-safe:ease-retro-spring motion-safe:hover:-rotate-[0.6deg]',
+    },
   },
   defaultVariants: { variant: 'primary', size: 'md' },
 });

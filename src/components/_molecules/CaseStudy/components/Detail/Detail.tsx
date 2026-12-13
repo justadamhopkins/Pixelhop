@@ -24,7 +24,7 @@ export const Detail = ({ title, children, ...rest }: ICaseStudyDetailProps) => {
     >
       <Heading
         as="h3"
-        size="h3"
+        size="titleM"
       >
         {title}
       </Heading>

@@ -2,16 +2,20 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const headingVariants = cva({
+  base: 'wrap-break-word',
   variants: {
-    variant: { primary: 'text-ink', onInk: 'text-surface' },
+    variant: { primary: 'text-retro-ink', onInk: 'text-retro-on-ink' },
     size: {
-      displayXl: 'type-display-xl wrap-break-word',
-      display: 'type-display',
-      h2: 'type-h2',
-      h3: 'type-h3',
+      displayXl: 'type-retro-display-xl',
+      displayL: 'type-retro-display-l',
+      displayM: 'type-retro-display-m',
+      displayS: 'type-retro-display-s',
+      titleL: 'type-retro-title-l',
+      titleM: 'type-retro-title-m',
+      titleS: 'type-retro-title-s',
     },
   },
-  defaultVariants: { variant: 'primary', size: 'h2' },
+  defaultVariants: { variant: 'primary', size: 'titleL' },
 });
 
 export type THeadingVariants = VariantsOf<typeof headingVariants>;

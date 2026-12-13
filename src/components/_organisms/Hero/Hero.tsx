@@ -42,7 +42,7 @@ export const Hero = ({
           )}
           <SectionLayout.Title
             as="h1"
-            size="display"
+            size="displayM"
           >
             {title}
           </SectionLayout.Title>
