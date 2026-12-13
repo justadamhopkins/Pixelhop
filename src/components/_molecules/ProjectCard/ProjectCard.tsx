@@ -1,7 +1,7 @@
 import { Card } from '@atoms/Card';
 import { Tag } from '@atoms/Tag';
-import { type TPolymorphicProps } from '@typings/polymorphic';
-import { type ElementType } from 'react';
+import { type TWithoutClassName } from '@typings/utils';
+import { type ComponentPropsWithoutRef } from 'react';
 
 import { Body } from './components/Body';
 import { Content } from './components/Content';
@@ -17,17 +17,17 @@ import {
 } from './ProjectCard.variants';
 import { ProjectCardProvider } from './ProjectCardProvider';
 
-export type TProjectCardProps<C extends ElementType = 'article'> =
-  TPolymorphicProps<C, TProjectCardVariants>;
+export interface IProjectCardProps
+  extends
+    TProjectCardVariants,
+    TWithoutClassName<ComponentPropsWithoutRef<'article'>> {}
 
-export const ProjectCard = <C extends ElementType = 'article'>({
-  as,
+export const ProjectCard = ({
   variant = 'primary',
   layout = 'featured',
   children,
   ...rest
-}: TProjectCardProps<C>) => {
-  const Component: ElementType = as ?? 'article';
+}: IProjectCardProps) => {
   const variants = { variant, layout };
   const classNames = projectCardVariants(variants);
 
@@ -35,7 +35,7 @@ export const ProjectCard = <C extends ElementType = 'article'>({
     <ProjectCardProvider variants={variants}>
       <Card
         {...rest}
-        as={Component}
+        as="article"
         variant="accentYellow"
         isFullBleed={true}
       >

@@ -1,7 +1,7 @@
 import { Card } from '@atoms/Card';
 import { Tag } from '@atoms/Tag';
-import { type TPolymorphicProps } from '@typings/polymorphic';
-import { type ElementType } from 'react';
+import { type TWithoutClassName } from '@typings/utils';
+import { type ComponentPropsWithoutRef } from 'react';
 
 import { Art } from './components/Art';
 import { Cta } from './components/Cta';
@@ -16,16 +16,16 @@ import {
 } from './ServiceCard.variants';
 import { ServiceCardProvider } from './ServiceCardProvider';
 
-export type TServiceCardProps<C extends ElementType = 'article'> =
-  TPolymorphicProps<C, TServiceCardVariants>;
+export interface IServiceCardProps
+  extends
+    TServiceCardVariants,
+    TWithoutClassName<ComponentPropsWithoutRef<'article'>> {}
 
-export const ServiceCard = <C extends ElementType = 'article'>({
-  as,
+export const ServiceCard = ({
   variant = 'primary',
   children,
   ...rest
-}: TServiceCardProps<C>) => {
-  const Component: ElementType = as ?? 'article';
+}: IServiceCardProps) => {
   const variants = { variant };
   const classNames = serviceCardVariants(variants);
 
@@ -33,7 +33,7 @@ export const ServiceCard = <C extends ElementType = 'article'>({
     <ServiceCardProvider variants={variants}>
       <Card
         {...rest}
-        as={Component}
+        as="article"
         variant={variant}
         size="md"
         isInteractive={true}

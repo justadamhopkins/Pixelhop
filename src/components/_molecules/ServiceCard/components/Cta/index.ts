@@ -1,1 +1,1 @@
-export { Cta, type TServiceCardCtaProps } from './Cta';
+export { Cta, type IServiceCardCtaProps } from './Cta';

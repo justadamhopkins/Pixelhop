@@ -13,10 +13,7 @@ import placeholder from './placeholder.svg';
 export const ProjectCardShowcase = () => (
   <section className="flex flex-col gap-space-m">
     <h2 className="type-label">Project card</h2>
-    <ProjectCard
-      as={Link}
-      href="/"
-    >
+    <ProjectCard>
       <ProjectCard.Media>
         <Image
           src={placeholder}
@@ -29,7 +26,7 @@ export const ProjectCardShowcase = () => (
       <ProjectCard.Body>
         <ProjectCard.Content>
           <ProjectCard.Tag>Web design</ProjectCard.Tag>
-          <ProjectCard.Title>Speech Hoppy</ProjectCard.Title>
+          <ProjectCard.Title href="/">Speech Hoppy</ProjectCard.Title>
           <ProjectCard.Description>
             One line on the project and what we built.
           </ProjectCard.Description>
@@ -59,19 +56,10 @@ export const ProjectCardShowcase = () => (
             No root link. The CTA is a Link.
           </ProjectCard.Description>
         </ProjectCard.Content>
-        <ProjectCard.Cta
-          as={Link}
-          href="/"
-        >
-          View project
-        </ProjectCard.Cta>
+        <ProjectCard.Cta>View project</ProjectCard.Cta>
       </ProjectCard.Body>
     </ProjectCard>
-    <ProjectCard
-      as={Link}
-      href="/"
-      variant="accentBlue"
-    >
+    <ProjectCard variant="accentBlue">
       <ProjectCard.Media>
         <Image
           src={placeholder}
@@ -84,7 +72,7 @@ export const ProjectCardShowcase = () => (
       <ProjectCard.Body>
         <ProjectCard.Content>
           <ProjectCard.Tag>Branding</ProjectCard.Tag>
-          <ProjectCard.Title>
+          <ProjectCard.Title href="/">
             A deliberately long project title that has to wrap at 320px
           </ProjectCard.Title>
           <ProjectCard.Description>
@@ -98,8 +86,6 @@ export const ProjectCardShowcase = () => (
       {['Project one', 'Project two'].map(title => (
         <li key={title}>
           <ProjectCard
-            as={Link}
-            href="/"
             variant="accentBlue"
             layout="compact"
           >
@@ -115,7 +101,7 @@ export const ProjectCardShowcase = () => (
             <ProjectCard.Body>
               <ProjectCard.Content>
                 <ProjectCard.Tag>Web design</ProjectCard.Tag>
-                <ProjectCard.Title>{title}</ProjectCard.Title>
+                <ProjectCard.Title href="/">{title}</ProjectCard.Title>
               </ProjectCard.Content>
               <ProjectCard.Cta>View project</ProjectCard.Cta>
             </ProjectCard.Body>
@@ -148,10 +134,7 @@ export const ProjectListShowcase = () => (
     <ProjectList.Items
       items={PROJECTS}
       render={({ item }) => (
-        <ProjectCard
-          as={Link}
-          href="/"
-        >
+        <ProjectCard>
           <ProjectCard.Media>
             <Image
               src={placeholder}
@@ -164,7 +147,7 @@ export const ProjectListShowcase = () => (
           <ProjectCard.Body>
             <ProjectCard.Content>
               <ProjectCard.Tag>{item.tag}</ProjectCard.Tag>
-              <ProjectCard.Title>{item.title}</ProjectCard.Title>
+              <ProjectCard.Title href="/">{item.title}</ProjectCard.Title>
               <ProjectCard.Description>
                 {item.description}
               </ProjectCard.Description>

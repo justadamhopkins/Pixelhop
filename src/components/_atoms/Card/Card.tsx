@@ -2,6 +2,7 @@ import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
 import { type TCardVariants, cardVariants } from './Card.variants';
+import { Link } from './components/Link';
 
 export type TCardProps<C extends ElementType = 'div'> = TPolymorphicProps<
   C,
@@ -28,3 +29,5 @@ export const Card = <C extends ElementType = 'div'>({
     </Component>
   );
 };
+
+Card.Link = Link;

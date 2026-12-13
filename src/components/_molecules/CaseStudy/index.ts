@@ -1,4 +1,4 @@
-export { CaseStudy, type TCaseStudyProps } from './CaseStudy';
+export { CaseStudy, type ICaseStudyProps } from './CaseStudy';
 export { type TCaseStudyBodyProps } from './components/Body';
 export { type TCaseStudyContentProps } from './components/Content';
 export { type TCaseStudyDescriptionProps } from './components/Description';

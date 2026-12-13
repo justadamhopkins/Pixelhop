@@ -23,7 +23,7 @@ export const projectCardVariants = sva({
     content: 'flex min-w-0 flex-col items-start wrap-break-word',
     description: 'type-retro-body font-semibold',
     meta: 'type-retro-small',
-    sticker: 'absolute z-10',
+    sticker: 'pointer-events-none absolute z-10',
   },
   variants: {
     variant: {

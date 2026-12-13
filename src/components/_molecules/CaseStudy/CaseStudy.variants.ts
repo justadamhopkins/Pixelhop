@@ -28,7 +28,8 @@ export const caseStudyVariants = sva({
     detail:
       'flex min-w-0 flex-col gap-retro-2xs border-t-retro p-retro-l lg:border-t-0 lg:border-l-retro lg:p-retro-xl',
     detailText: 'type-retro-body',
-    sticker: 'absolute -top-retro-2xl right-retro-m z-10 lg:right-retro-2xl',
+    sticker:
+      'pointer-events-none absolute -top-retro-2xl right-retro-m z-10 lg:right-retro-2xl',
   },
   variants: {
     variant: {

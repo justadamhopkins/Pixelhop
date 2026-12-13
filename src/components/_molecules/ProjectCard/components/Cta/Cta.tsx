@@ -2,26 +2,22 @@
 
 import { Button } from '@atoms/Button';
 import { Icon } from '@atoms/Icon';
-import { type TPolymorphicProps } from '@typings/polymorphic';
-import { type ElementType } from 'react';
+import { type TWithoutClassName } from '@typings/utils';
+import { type ComponentPropsWithoutRef } from 'react';
 
 import { useProjectCardContext } from '../../ProjectCardProvider';
 
-export type TProjectCardCtaProps<C extends ElementType = 'span'> =
-  TPolymorphicProps<C, object>;
+export type TProjectCardCtaProps = TWithoutClassName<
+  Pick<ComponentPropsWithoutRef<'span'>, 'children'>
+>;
 
-export const Cta = <C extends ElementType = 'span'>({
-  as,
-  children,
-  ...rest
-}: TProjectCardCtaProps<C>) => {
-  const Component: ElementType = as ?? 'span';
+export const Cta = ({ children }: TProjectCardCtaProps) => {
   const { variants } = useProjectCardContext('ProjectCard.Cta');
 
   return (
     <Button
-      {...rest}
-      as={Component}
+      as="span"
+      aria-hidden={true}
       variant="accentInk"
       size={variants.layout === 'compact' ? 'sm' : 'md'}
     >

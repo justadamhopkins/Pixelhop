@@ -10,7 +10,8 @@ export const cardVariants = cva({
       accentPink: 'border-retro-ink bg-retro-accent-pink text-retro-ink',
       accentBlue: 'border-retro-ink bg-retro-accent-blue text-retro-ink',
       accentGreen: 'border-retro-ink bg-retro-accent-green text-retro-ink',
-      accentInk: 'border-retro-ink bg-retro-ink text-retro-on-ink',
+      accentInk:
+        'border-retro-ink bg-retro-ink text-retro-on-ink focus-scope-on-ink',
     },
     size: { md: 'p-retro-l', lg: 'p-retro-xl' },
     isFullBleed: { true: 'p-0' },
