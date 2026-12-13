@@ -4,6 +4,15 @@
   --transition-duration-retro-fast: var(--retro-duration-150);
   --transition-duration-retro-base: var(--retro-duration-200);
   --transition-duration-retro-slow: var(--retro-duration-250);
+
+  --animate-reel-spin: reel-spin 3.4s cubic-bezier(0.6, 0, 0.25, 1.12) 1
+    forwards;
+
+  @keyframes reel-spin {
+    to {
+      translate: 0 calc(-100% + 1em);
+    }
+  }
 }
 
 /* Keep colour transitions; drop the overshoot. Components dampen their own movement. */

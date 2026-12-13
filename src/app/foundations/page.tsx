@@ -15,6 +15,7 @@ import { NavLink } from '@atoms/NavLink';
 import { NumberBadge } from '@atoms/NumberBadge';
 import { OutlineDisplay } from '@atoms/OutlineDisplay';
 import { Placeholder } from '@atoms/Placeholder';
+import { Reel } from '@atoms/Reel';
 import { SiteLogo } from '@atoms/SiteLogo';
 import { Stage } from '@atoms/Stage';
 import { Sticker } from '@atoms/Sticker';
@@ -349,6 +350,33 @@ const FoundationsPage = () => {
             >
               <Placeholder label="[Art]" />
             </Stage>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Reel</h2>
+          <div className="grid grid-cols-3 divide-x-3 divide-retro-ink self-start overflow-hidden rounded-retro-card border-retro border-retro-ink text-[8rem]">
+            <Reel>
+              <span>4</span>
+            </Reel>
+            <Reel variant="secondary">
+              <span>0</span>
+              <span>7</span>
+              <span>4</span>
+            </Reel>
+            <Reel variant="accentBlue">
+              <span>1</span>
+              <span>2</span>
+              <span>3</span>
+              <span>5</span>
+              <span>6</span>
+              <span>7</span>
+              <span>8</span>
+              <Logo
+                layout="mark"
+                label=""
+              />
+            </Reel>
           </div>
         </section>
 
