@@ -1,13 +1,12 @@
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type TAccent, type TModuleBase } from '@features/page/types';
-import { HighlightTitle } from '@features/shared/components/HighlightTitle';
-import { type ITextHeroProps, TextHero } from '@organisms/TextHero';
+import { type ITileHeroProps, TileHero } from '@organisms/TileHero';
 
 const heroVariantMap = {
   yellow: 'onPrimary',
   pink: 'accentPink',
   blue: 'accentBlue',
-} as const satisfies Record<TAccent, ITextHeroProps['variant']>;
+} as const satisfies Record<TAccent, ITileHeroProps['variant']>;
 
 export type TTextHeroModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.TEXT_HERO;
@@ -23,16 +22,10 @@ export const TextHeroModule = ({
   highlight,
   intro,
 }: TTextHeroModuleData) => (
-  <TextHero
+  <TileHero
     id={anchorId}
     variant={heroVariantMap[appearance?.accent ?? 'pink']}
     intro={intro}
-    title={
-      <HighlightTitle
-        title={title}
-        highlight={highlight}
-        variant="secondary"
-      />
-    }
+    word={[title, highlight].filter(Boolean).join(' ')}
   />
 );

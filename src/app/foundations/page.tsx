@@ -35,7 +35,7 @@ import { Hero } from '@organisms/Hero';
 import { ProcessStepList } from '@organisms/ProcessStepList';
 import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
-import { TextHero } from '@organisms/TextHero';
+import { TileHero } from '@organisms/TileHero';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -1202,30 +1202,21 @@ const FoundationsPage = () => {
       <Hero title="Only a title" />
 
       <Container>
-        <h3 className="py-space-m type-label">Text hero</h3>
+        <h3 className="py-space-m type-label">Tile hero</h3>
       </Container>
-      <TextHero
+      <TileHero
         variant="accentPink"
-        title={
-          <>
-            Our <Highlight variant="secondary">work</Highlight>
-          </>
-        }
+        word="Our work"
         intro="Websites for business owners launching their first site, rebranding, or replacing a dated one."
       />
-      <TextHero
+      <TileHero
         variant="accentBlue"
-        title="Only a title"
+        word="Services"
       />
-      <TextHero
+      <TileHero
         variant="onPrimary"
-        title={
-          <>
-            No middlemen.{' '}
-            <Highlight variant="secondary">No hand-offs.</Highlight>
-          </>
-        }
-        intro="One small team designs, builds and launches your site. You talk to the people doing the work, from the first call to launch day."
+        word="Internationalisation"
+        intro="A long word wraps its tiles at 320px."
       />
 
       <Container>
