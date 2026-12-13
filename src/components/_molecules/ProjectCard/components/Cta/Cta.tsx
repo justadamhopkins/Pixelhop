@@ -27,10 +27,7 @@ export const Cta = <C extends ElementType = 'span'>({
       className={classNames.cta}
     >
       <span className={classNames.label}>{children}</span>
-      <Tile
-        size={size}
-        hasShadow={true}
-      >
+      <Tile size={size}>
         <Icon
           name="arrow-up-right"
           size={size}

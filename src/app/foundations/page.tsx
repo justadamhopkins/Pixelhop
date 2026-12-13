@@ -11,6 +11,7 @@ import { Highlight } from '@atoms/Highlight';
 import { ICON_NAMES, Icon } from '@atoms/Icon';
 import { Logo } from '@atoms/Logo';
 import { NavLink } from '@atoms/NavLink';
+import { OutlineDisplay } from '@atoms/OutlineDisplay';
 import { SiteLogo } from '@atoms/SiteLogo';
 import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
@@ -31,6 +32,7 @@ import { QuoteBlock } from '@organisms/QuoteBlock';
 import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
 import { TextHero } from '@organisms/TextHero';
+import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -293,29 +295,37 @@ const FoundationsPage = () => {
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Tile</h2>
-          <div className="flex flex-wrap items-center gap-space-m">
-            <Tile size="sm" />
-            <Tile size="md" />
-            <Tile size="lg" />
+          <p className="inline-flex divide-x-3 divide-retro-ink self-start overflow-hidden rounded-retro-card border-retro border-retro-ink">
+            <VisuallyHidden>Our</VisuallyHidden>
+            <Tile aria-hidden="true">O</Tile>
             <Tile
+              aria-hidden="true"
               variant="secondary"
-              size="sm"
-            />
-            <Tile
-              variant="secondary"
-              size="md"
-            />
-            <Tile
-              variant="secondary"
-              size="lg"
-            />
-            <Tile hasShadow={true} />
-            <Tile hasShadow={true}>
-              <Icon
-                name="ai-native"
-                size="lg"
-              />
+            >
+              U
             </Tile>
+            <Tile aria-hidden="true">R</Tile>
+            <Tile
+              aria-hidden="true"
+              variant="accentInk"
+            >
+              S
+            </Tile>
+          </p>
+          <div className="flex flex-wrap items-end gap-space-m">
+            <Tile size="sm">A</Tile>
+            <Tile size="md">A</Tile>
+            <Tile size="lg">A</Tile>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Outline display</h2>
+          <OutlineDisplay>About us</OutlineDisplay>
+          <div className="max-w-xs">
+            <OutlineDisplay size="displayS">
+              Supercalifragilistic
+            </OutlineDisplay>
           </div>
         </section>
 

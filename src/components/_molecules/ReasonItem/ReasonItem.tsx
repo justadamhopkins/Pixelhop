@@ -39,7 +39,6 @@ export const ReasonItem = ({
       <Tile
         variant="secondary"
         size="lg"
-        hasShadow={true}
       >
         <Icon
           name={icon}
