@@ -2,7 +2,7 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const headingVariants = cva({
-  base: 'wrap-break-word',
+  base: 'text-balance wrap-break-word',
   variants: {
     variant: { primary: 'text-retro-ink', onInk: 'text-retro-on-ink' },
     size: {

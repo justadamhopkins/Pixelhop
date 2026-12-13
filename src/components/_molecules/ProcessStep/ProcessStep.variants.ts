@@ -2,12 +2,14 @@ import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const processStepVariants = sva({
-  slots: ['root', 'name', 'number', 'body', 'text', 'detail'],
+  slots: ['root', 'layout', 'name', 'number', 'body', 'text', 'detail'],
   base: {
-    root: 'group grid items-center gap-x-retro-l gap-y-retro-2xs px-retro-l py-retro-m sm:grid-cols-[minmax(0,1fr)_auto] lg:px-retro-2xl lg:py-retro-xl',
+    root: 'group @container',
+    layout:
+      'grid items-center gap-x-retro-l gap-y-retro-2xs px-retro-l py-retro-m @xl:grid-cols-[minmax(0,1fr)_auto] @3xl:px-retro-2xl @3xl:py-retro-xl',
     name: 'flex flex-col items-start gap-retro-2xs motion-safe:transition-transform motion-safe:duration-retro-base motion-safe:ease-retro-spring motion-safe:group-hover:translate-x-3',
     number: 'type-retro-label-m',
-    body: 'flex flex-col gap-retro-2xs sm:items-end sm:text-right',
+    body: 'flex flex-col gap-retro-2xs @xl:items-end @xl:text-right',
     text: 'type-retro-body-l font-bold text-balance',
     detail: 'type-retro-small',
   },

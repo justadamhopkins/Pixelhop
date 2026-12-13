@@ -2,7 +2,7 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const cardVariants = cva({
-  base: 'relative flex flex-col rounded-retro-panel border-retro',
+  base: '@container relative flex flex-col rounded-retro-panel border-retro [&:has([data-card-link])_:is(a,button,input,select,textarea):not([data-card-link])]:relative [&:has([data-card-link])_:is(a,button,input,select,textarea):not([data-card-link])]:z-1',
   variants: {
     variant: {
       primary: 'border-retro-ink bg-retro-surface text-retro-ink',

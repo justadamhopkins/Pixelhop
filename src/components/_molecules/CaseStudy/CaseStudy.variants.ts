@@ -17,19 +17,19 @@ export const caseStudyVariants = sva({
   base: {
     root: 'group flex flex-col',
     media:
-      'grid min-w-0 place-items-center rounded-t-retro-panel-inner border-b-retro px-retro-m py-retro-xl sm:px-retro-2xl lg:px-retro-3xl lg:py-18',
+      'grid min-w-0 place-items-center rounded-t-retro-panel-inner border-b-retro px-retro-m py-retro-xl @xl:px-retro-2xl @3xl:px-retro-3xl @3xl:py-18',
     frame:
       'min-w-0 -rotate-[1.5deg] motion-safe:transition-transform motion-safe:duration-retro-slow motion-safe:ease-retro-spring motion-safe:group-hover:scale-101 motion-safe:group-hover:rotate-0',
     screen: 'relative aspect-16/10 overflow-hidden',
-    body: 'grid min-w-0 wrap-anywhere lg:auto-cols-fr lg:grid-flow-col',
+    body: 'grid min-w-0 wrap-anywhere @3xl:auto-cols-fr @3xl:grid-flow-col',
     content:
-      'flex min-w-0 flex-col items-start gap-retro-s p-retro-l lg:p-retro-xl',
-    description: 'type-retro-body font-semibold',
+      'flex min-w-0 flex-col items-start gap-retro-s p-retro-l @3xl:p-retro-xl',
+    description: 'type-retro-body font-semibold text-pretty',
     detail:
-      'flex min-w-0 flex-col gap-retro-2xs border-t-retro p-retro-l lg:border-t-0 lg:border-l-retro lg:p-retro-xl',
-    detailText: 'type-retro-body',
+      'flex min-w-0 flex-col gap-retro-2xs border-t-retro p-retro-l @3xl:border-t-0 @3xl:border-l-retro @3xl:p-retro-xl',
+    detailText: 'type-retro-body text-pretty',
     sticker:
-      'pointer-events-none absolute -top-retro-2xl right-retro-m z-10 lg:right-retro-2xl',
+      'pointer-events-none absolute -top-retro-2xl right-retro-m z-10 @3xl:right-retro-2xl',
   },
   variants: {
     variant: {

@@ -40,19 +40,21 @@ export const ProcessStep = ({
       {...rest}
       className={classNames.root}
     >
-      <div className={classNames.name}>
-        <span className={classNames.number}>{number}</span>
-        <Heading
-          as="h3"
-          size="displayL"
-          variant={headingVariantMap[variant]}
-        >
-          {title}
-        </Heading>
-      </div>
-      <div className={classNames.body}>
-        <p className={classNames.text}>{children}</p>
-        {detail && <p className={classNames.detail}>{detail}</p>}
+      <div className={classNames.layout}>
+        <div className={classNames.name}>
+          <span className={classNames.number}>{number}</span>
+          <Heading
+            as="h3"
+            size="displayL"
+            variant={headingVariantMap[variant]}
+          >
+            {title}
+          </Heading>
+        </div>
+        <div className={classNames.body}>
+          <p className={classNames.text}>{children}</p>
+          {detail && <p className={classNames.detail}>{detail}</p>}
+        </div>
       </div>
     </div>
   );

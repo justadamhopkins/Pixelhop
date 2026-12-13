@@ -6,9 +6,9 @@ export const serviceDetailVariants = sva({
   base: {
     root: 'grid grow',
     content:
-      'flex min-w-0 flex-col items-start justify-between gap-retro-xl p-retro-xl wrap-break-word lg:p-retro-3xl',
-    text: 'type-retro-body-l font-semibold',
-    art: 'grid place-items-center p-retro-xl max-lg:order-first max-lg:rounded-t-retro-panel-inner max-lg:border-b-retro',
+      'flex min-w-0 flex-col items-start justify-between gap-retro-xl p-retro-xl wrap-break-word @3xl:p-retro-3xl',
+    text: 'type-retro-body-l font-semibold text-pretty',
+    art: 'grid place-items-center p-retro-xl @max-3xl:order-first @max-3xl:rounded-t-retro-panel-inner @max-3xl:border-b-retro',
   },
   variants: {
     variant: {
@@ -35,12 +35,12 @@ export const serviceDetailVariants = sva({
     },
     layout: {
       artEnd: {
-        root: 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]',
-        art: '*:-rotate-4 lg:rounded-r-retro-panel-inner lg:border-l-retro',
+        root: '@3xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]',
+        art: '*:-rotate-4 @3xl:rounded-r-retro-panel-inner @3xl:border-l-retro',
       },
       artStart: {
-        root: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]',
-        art: '*:rotate-4 lg:order-first lg:rounded-l-retro-panel-inner lg:border-r-retro',
+        root: '@3xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]',
+        art: '*:rotate-4 @3xl:order-first @3xl:rounded-l-retro-panel-inner @3xl:border-r-retro',
       },
     },
   },
