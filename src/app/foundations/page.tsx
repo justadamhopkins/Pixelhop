@@ -1273,8 +1273,10 @@ const FoundationsPage = () => {
           </p>
         </SplitSection.Copy>
         <SplitSection.Art>
-          <Placeholder label="[Studio art]" />
-          <Sticker label="AI-native" />
+          <SplitSection.Stage>
+            <Placeholder label="[Studio art]" />
+          </SplitSection.Stage>
+          <SplitSection.Sticker label="AI-native" />
         </SplitSection.Art>
       </SplitSection>
 
@@ -1498,11 +1500,7 @@ const FoundationsPage = () => {
       <Container>
         <h3 className="py-space-m type-label">Status hero</h3>
       </Container>
-      <StatusHero
-        variant="accentPink"
-        title="Page not found."
-        lede="The page may have moved, or the link has a typo."
-      >
+      <StatusHero variant="accentPink">
         <StatusHero.Reels label="404">
           <Reel>
             <span>4</span>
@@ -1526,27 +1524,28 @@ const FoundationsPage = () => {
             <span>4</span>
           </Reel>
         </StatusHero.Reels>
-        <StatusHero.Actions>
-          <Button
-            as={Link}
-            href="/"
-          >
-            Back to home
-          </Button>
-          <Button
-            as={Link}
-            href="/work"
-            variant="secondary"
-          >
-            See our work
-          </Button>
-        </StatusHero.Actions>
+        <StatusHero.Body
+          title="Page not found."
+          lede="The page may have moved, or the link has a typo."
+        >
+          <StatusHero.Actions>
+            <Button
+              as={Link}
+              href="/"
+            >
+              Back to home
+            </Button>
+            <Button
+              as={Link}
+              href="/work"
+              variant="secondary"
+            >
+              See our work
+            </Button>
+          </StatusHero.Actions>
+        </StatusHero.Body>
       </StatusHero>
-      <StatusHero
-        variant="accentPink"
-        title="Something broke on our end."
-        lede="It's not you. Try again in a moment."
-      >
+      <StatusHero variant="accentPink">
         <StatusHero.Reels label="Oops">
           <Reel>
             <Logo
@@ -1567,23 +1566,25 @@ const FoundationsPage = () => {
             <span>S</span>
           </Reel>
         </StatusHero.Reels>
-        <StatusHero.Actions>
-          <Button type="button">Try again</Button>
-        </StatusHero.Actions>
-        <ContactLine>
-          Email{' '}
-          <TextLink
-            as="a"
-            href="mailto:hello@pixelhop.example"
-          >
-            hello@pixelhop.example
-          </TextLink>
-        </ContactLine>
+        <StatusHero.Body
+          title="Something broke on our end."
+          lede="It's not you. Try again in a moment."
+        >
+          <StatusHero.Actions>
+            <Button type="button">Try again</Button>
+          </StatusHero.Actions>
+          <ContactLine>
+            Email{' '}
+            <TextLink
+              as="a"
+              href="mailto:hello@pixelhop.example"
+            >
+              hello@pixelhop.example
+            </TextLink>
+          </ContactLine>
+        </StatusHero.Body>
       </StatusHero>
-      <StatusHero
-        variant="accentBlue"
-        title="Five reels fit at 320px."
-      >
+      <StatusHero variant="accentBlue">
         <StatusHero.Reels label="Fives">
           <Reel>
             <span>5</span>
@@ -1611,6 +1612,7 @@ const FoundationsPage = () => {
             <span>5</span>
           </Reel>
         </StatusHero.Reels>
+        <StatusHero.Body title="Five reels fit at 320px." />
       </StatusHero>
     </>
   );

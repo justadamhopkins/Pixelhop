@@ -7,6 +7,8 @@ import { type ComponentPropsWithoutRef } from 'react';
 
 import { Art } from './components/Art';
 import { Copy } from './components/Copy';
+import { Stage } from './components/Stage';
+import { Sticker } from './components/Sticker';
 import { splitSectionVariants } from './SplitSection.variants';
 
 export interface ISplitSectionProps
@@ -31,3 +33,5 @@ export const SplitSection = ({
 
 SplitSection.Copy = Copy;
 SplitSection.Art = Art;
+SplitSection.Stage = Stage;
+SplitSection.Sticker = Sticker;
