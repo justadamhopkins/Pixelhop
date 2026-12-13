@@ -5,13 +5,16 @@ import { BrowserSlot } from '@atoms/BrowserSlot';
 import { Button } from '@atoms/Button';
 import { Card } from '@atoms/Card';
 import { Container } from '@atoms/Container';
+import { Divider } from '@atoms/Divider';
 import { Eyebrow } from '@atoms/Eyebrow';
 import { Heading } from '@atoms/Heading';
 import { Highlight } from '@atoms/Highlight';
 import { ICON_NAMES, Icon } from '@atoms/Icon';
 import { Logo } from '@atoms/Logo';
 import { NavLink } from '@atoms/NavLink';
+import { NumberBadge } from '@atoms/NumberBadge';
 import { OutlineDisplay } from '@atoms/OutlineDisplay';
+import { Placeholder } from '@atoms/Placeholder';
 import { SiteLogo } from '@atoms/SiteLogo';
 import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
@@ -316,6 +319,34 @@ const FoundationsPage = () => {
             <Tile size="sm">A</Tile>
             <Tile size="md">A</Tile>
             <Tile size="lg">A</Tile>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Placeholder</h2>
+          <div className="grid gap-space-l sm:grid-cols-3">
+            <Placeholder>[Illustration: Pixelhop character]</Placeholder>
+            <div>
+              <Placeholder layout="text">[What&apos;s included]</Placeholder>
+            </div>
+            <Placeholder layout="image">[Studio photo]</Placeholder>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Number badge</h2>
+          <div className="flex flex-wrap items-center gap-space-xs">
+            <NumberBadge>1</NumberBadge>
+            <NumberBadge>2</NumberBadge>
+            <NumberBadge>3</NumberBadge>
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Divider</h2>
+          <Divider />
+          <div className="bg-retro-ink p-space-l">
+            <Divider variant="onInk" />
           </div>
         </section>
 
