@@ -46,6 +46,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { CaseStudyShowcase } from './CaseStudyShowcase';
+import { DialogShowcase } from './DialogShowcase';
 import placeholder from './placeholder.svg';
 import {
   ProjectCardShowcase,
@@ -1118,6 +1119,8 @@ const FoundationsPage = () => {
         <CaseStudyShowcase />
 
         <ServiceDetailShowcase />
+
+        <DialogShowcase />
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Container</h2>

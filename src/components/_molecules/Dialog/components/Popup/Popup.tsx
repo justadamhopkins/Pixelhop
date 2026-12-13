@@ -11,15 +11,17 @@ export interface IDialogPopupProps
     TDialogVariants,
     TWithoutClassName<Pick<ComponentPropsWithoutRef<'div'>, 'children'>> {}
 
-export const Popup = ({ side, variant, children }: IDialogPopupProps) => {
-  const classNames = dialogVariants({ side, variant });
+export const Popup = ({ variant, children }: IDialogPopupProps) => {
+  const classNames = dialogVariants({ variant });
 
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className={classNames.backdrop} />
-      <BaseDialog.Popup className={classNames.popup}>
-        {children}
-      </BaseDialog.Popup>
+      <BaseDialog.Viewport className={classNames.viewport}>
+        <BaseDialog.Popup className={classNames.popup}>
+          {children}
+        </BaseDialog.Popup>
+      </BaseDialog.Viewport>
     </BaseDialog.Portal>
   );
 };
