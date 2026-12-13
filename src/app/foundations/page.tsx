@@ -32,6 +32,7 @@ import { NextStep } from '@molecules/NextStep';
 import { ProcessStep } from '@molecules/ProcessStep';
 import { ReasonItem } from '@molecules/ReasonItem';
 import { Hero } from '@organisms/Hero';
+import { OutlineHero } from '@organisms/OutlineHero';
 import { ProcessStepList } from '@organisms/ProcessStepList';
 import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
@@ -1218,6 +1219,40 @@ const FoundationsPage = () => {
         word="Internationalisation"
         intro="A long word wraps its tiles at 320px."
       />
+
+      <Container>
+        <h3 className="py-space-m type-label">Outline hero</h3>
+      </Container>
+      <OutlineHero
+        variant="accentGreen"
+        text="About us"
+        lede="An AI-native web studio. You deal with whoever does the work."
+      />
+      <OutlineHero
+        variant="accentBlue"
+        text="Contact us"
+        lede="Tell us about your business and what you need. We reply within a day."
+      >
+        <ContactLine>
+          Email{' '}
+          <TextLink
+            as="a"
+            href="mailto:hello@pixelhop.example"
+          >
+            hello@pixelhop.example
+          </TextLink>
+        </ContactLine>
+        <ContactLine>
+          Phone{' '}
+          <TextLink
+            as="a"
+            href="tel:+440000000000"
+          >
+            +44 0000 000000
+          </TextLink>
+        </ContactLine>
+      </OutlineHero>
+      <OutlineHero text="Internationalisation" />
 
       <Container>
         <h3 className="py-space-m type-label">Reason list</h3>
