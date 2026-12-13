@@ -35,40 +35,15 @@ export const Logo = ({
           viewBox="0 0 40 40"
           className={classNames.mark}
         >
-          <rect
-            x={4}
-            y={4}
-            width={36}
-            height={36}
-            className={classNames.shadow}
-          />
-          <rect
-            x={1.5}
-            y={1.5}
-            width={33}
-            height={33}
+          <circle
+            cx={20}
+            cy={20}
+            r={18.5}
             strokeWidth={3}
             className={classNames.face}
           />
-          <rect
-            x={7}
-            y={23}
-            width={6}
-            height={6}
-            className={classNames.pixel}
-          />
-          <rect
-            x={15}
-            y={15}
-            width={6}
-            height={6}
-            className={classNames.pixel}
-          />
-          <rect
-            x={23}
-            y={7}
-            width={6}
-            height={6}
+          <path
+            d="M14 9.5h3v9h-3zM23 9.5h3v9h-3zM11 18.5h18v3H11zM11 21.5h3v3h-3zM17 21.5h6v3h-6zM26 21.5h3v3h-3zM11 24.5h18v3H11zM14 27.5h12v3H14z"
             className={classNames.pixel}
           />
         </svg>

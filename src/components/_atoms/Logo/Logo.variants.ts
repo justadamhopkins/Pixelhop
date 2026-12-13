@@ -2,24 +2,20 @@ import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const logoVariants = sva({
-  slots: ['root', 'mark', 'shadow', 'face', 'pixel', 'wordmark'],
+  slots: ['root', 'mark', 'face', 'pixel', 'wordmark'],
   base: {
     root: 'inline-flex items-center gap-2.5',
     mark: 'shrink-0',
+    face: 'fill-retro-accent-green stroke-retro-ink',
+    pixel: 'fill-retro-ink',
   },
   variants: {
     variant: {
       primary: {
         root: 'text-retro-ink',
-        shadow: 'fill-retro-ink',
-        face: 'fill-retro-primary stroke-retro-ink',
-        pixel: 'fill-retro-ink',
       },
       onInk: {
         root: 'text-retro-on-ink',
-        shadow: 'fill-retro-on-ink',
-        face: 'fill-retro-primary stroke-retro-ink',
-        pixel: 'fill-retro-ink',
       },
     },
     layout: {
