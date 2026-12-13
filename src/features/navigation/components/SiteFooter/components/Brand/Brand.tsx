@@ -1,5 +1,18 @@
-import { Logo } from '@atoms/Logo';
-import { Tile } from '@atoms/Tile';
+import { ListRenderer } from '@utilities/ListRenderer';
+
+import { type TWordmarkCell, WordmarkCell } from './components/WordmarkCell';
+
+/** PIXELH(bunny)P, one cell per grid column. */
+const WORDMARK_CELLS: TWordmarkCell[] = [
+  { kind: 'letter', letter: 'P', variant: 'primary' },
+  { kind: 'letter', letter: 'I', variant: 'secondary' },
+  { kind: 'letter', letter: 'X', variant: 'secondary' },
+  { kind: 'letter', letter: 'E', variant: 'secondary' },
+  { kind: 'letter', letter: 'L', variant: 'secondary' },
+  { kind: 'letter', letter: 'H', variant: 'primary' },
+  { kind: 'bunny' },
+  { kind: 'letter', letter: 'P', variant: 'secondary' },
+];
 
 /**
  * Tiled PIXELH(bunny)P wordmark. It reads once as "Pixelhop"; the tiles are
@@ -15,48 +28,9 @@ export const Brand = () => (
       aria-hidden="true"
       className="grid grid-cols-8 gap-0.75 bg-retro-ink text-[min(calc(100cqw/8*0.72),88px)] leading-[0.8]"
     >
-      <Tile
-        letter="P"
-        variant="primary"
-        size="inherit"
-      />
-      <Tile
-        letter="I"
-        variant="secondary"
-        size="inherit"
-      />
-      <Tile
-        letter="X"
-        variant="secondary"
-        size="inherit"
-      />
-      <Tile
-        letter="E"
-        variant="secondary"
-        size="inherit"
-      />
-      <Tile
-        letter="L"
-        variant="secondary"
-        size="inherit"
-      />
-      <Tile
-        letter="H"
-        variant="primary"
-        size="inherit"
-      />
-      <span className="grid place-items-center bg-retro-ink px-[0.12em] pt-[0.16em] pb-[0.1em] [&_svg]:size-[0.84em]">
-        <Logo
-          layout="mark"
-          size="inherit"
-          variant="onInk"
-          label=""
-        />
-      </span>
-      <Tile
-        letter="P"
-        variant="secondary"
-        size="inherit"
+      <ListRenderer
+        items={WORDMARK_CELLS}
+        render={({ item }) => <WordmarkCell cell={item} />}
       />
     </span>
   </p>
