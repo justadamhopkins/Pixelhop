@@ -11,22 +11,22 @@ import {
 const accentLookMap = {
   none: {
     section: 'primary',
-    note: 'primary',
+    note: 'accentYellow',
     lastStep: 'accentYellow',
   },
   yellow: {
     section: 'onPrimary',
-    note: 'secondary',
+    note: 'primary',
     lastStep: 'accentInk',
   },
   pink: {
     section: 'accentPink',
-    note: 'secondary',
+    note: 'primary',
     lastStep: 'accentInk',
   },
   blue: {
     section: 'accentBlue',
-    note: 'secondary',
+    note: 'primary',
     lastStep: 'accentInk',
   },
 } as const satisfies Record<
@@ -96,10 +96,9 @@ export const HowWeWorkModule = ({
         {note && (
           <Sticker
             variant={look.note}
-            case="sentence"
-          >
-            {note}
-          </Sticker>
+            isDecorative={false}
+            label={note}
+          />
         )}
       </SectionHeader>
     </ProcessStepList>

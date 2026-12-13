@@ -2,9 +2,9 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const introVariants = cva({
-  base: 'type-body-lg',
+  base: 'type-retro-body font-bold sm:text-right',
   variants: {
-    variant: { primary: 'text-ink', onInk: 'text-surface' },
+    variant: { primary: 'text-retro-ink', onInk: 'text-retro-on-ink' },
     size: { fluid: '', lg: 'max-w-4xl' },
   },
   defaultVariants: { variant: 'primary', size: 'fluid' },

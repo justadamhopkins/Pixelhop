@@ -2,15 +2,14 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const navLinkVariants = cva({
-  base: 'transition-colors',
+  base: 'no-underline decoration-3 underline-offset-5 hover:underline aria-[current=page]:underline',
   variants: {
     variant: {
-      primary:
-        'border-transparent hover:bg-primary aria-[current=page]:border-ink aria-[current=page]:bg-primary',
+      primary: 'text-retro-ink focus-visible:focus-ring-retro',
     },
     size: {
-      md: 'inline-flex items-center border-3 px-3 py-1.75 type-body font-bold',
-      lg: 'flex items-center justify-between gap-3 px-5 py-6 type-h3',
+      md: 'inline-flex items-center py-2.5 type-retro-label-s',
+      lg: 'flex items-center justify-between gap-retro-s py-4.5 pr-4 pl-5 type-retro-title-m',
     },
   },
   defaultVariants: { variant: 'primary', size: 'md' },

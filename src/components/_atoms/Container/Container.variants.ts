@@ -2,7 +2,7 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const containerVariants = cva({
-  base: 'mx-auto w-full px-space-s-xl',
+  base: 'mx-auto w-full px-retro-gutter',
   variants: {
     width: { content: 'max-w-content', site: 'max-w-site' },
   },

@@ -1,6 +1,4 @@
-import { Card } from '@atoms/Card';
 import { Heading, type THeadingVariants } from '@atoms/Heading';
-import { Tile, type TTileProps } from '@atoms/Tile';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
@@ -8,15 +6,6 @@ import {
   type TProcessStepVariants,
   processStepVariants,
 } from './ProcessStep.variants';
-
-const tileVariantMap = {
-  primary: 'primary',
-  accentYellow: 'secondary',
-  accentInk: 'primary',
-} as const satisfies Record<
-  NonNullable<TProcessStepVariants['variant']>,
-  TTileProps['variant']
->;
 
 const headingVariantMap = {
   primary: 'primary',
@@ -47,28 +36,26 @@ export const ProcessStep = ({
   const classNames = processStepVariants({ variant });
 
   return (
-    <Card
+    <div
       {...rest}
-      size="md"
-      variant={variant}
+      className={classNames.root}
     >
-      <div className={classNames.body}>
-        <Tile
-          size="sm"
-          variant={tileVariantMap[variant]}
-        >
+      <div className={classNames.layout}>
+        <div className={classNames.name}>
           <span className={classNames.number}>{number}</span>
-        </Tile>
-        <Heading
-          as="h3"
-          size="h3"
-          variant={headingVariantMap[variant]}
-        >
-          {title}
-        </Heading>
-        <p className={classNames.text}>{children}</p>
-        {detail && <p className={classNames.detail}>{detail}</p>}
+          <Heading
+            as="h3"
+            size="displayL"
+            variant={headingVariantMap[variant]}
+          >
+            {title}
+          </Heading>
+        </div>
+        <div className={classNames.body}>
+          <p className={classNames.text}>{children}</p>
+          {detail && <p className={classNames.detail}>{detail}</p>}
+        </div>
       </div>
-    </Card>
+    </div>
   );
 };

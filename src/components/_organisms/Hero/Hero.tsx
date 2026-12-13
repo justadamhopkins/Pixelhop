@@ -34,15 +34,13 @@ export const Hero = ({
         <div className="flex flex-col items-start gap-space-m">
           {label && (
             <Sticker
-              variant="secondary"
-              tilt="left"
-            >
-              {label}
-            </Sticker>
+              isDecorative={false}
+              label={label}
+            />
           )}
           <SectionLayout.Title
             as="h1"
-            size="display"
+            size="displayM"
           >
             {title}
           </SectionLayout.Title>

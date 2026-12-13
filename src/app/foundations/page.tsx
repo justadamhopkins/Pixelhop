@@ -1,23 +1,32 @@
 import { ActionGroup } from '@atoms/ActionGroup';
 import { ActionRow } from '@atoms/ActionRow';
 import { BrowserFrame } from '@atoms/BrowserFrame';
+import { BrowserSlot } from '@atoms/BrowserSlot';
 import { Button } from '@atoms/Button';
 import { Card } from '@atoms/Card';
 import { Container } from '@atoms/Container';
+import { Divider } from '@atoms/Divider';
 import { Eyebrow } from '@atoms/Eyebrow';
 import { Heading } from '@atoms/Heading';
 import { Highlight } from '@atoms/Highlight';
 import { ICON_NAMES, Icon } from '@atoms/Icon';
 import { Logo } from '@atoms/Logo';
 import { NavLink } from '@atoms/NavLink';
+import { NumberBadge } from '@atoms/NumberBadge';
+import { OutlineDisplay } from '@atoms/OutlineDisplay';
+import { Placeholder } from '@atoms/Placeholder';
 import { SiteLogo } from '@atoms/SiteLogo';
 import { Sticker } from '@atoms/Sticker';
 import { Tag } from '@atoms/Tag';
 import { TextLink } from '@atoms/TextLink';
 import { Tile } from '@atoms/Tile';
+import { BrowserSlotCard } from '@molecules/BrowserSlotCard';
+import { ContactLine } from '@molecules/ContactLine';
 import { IconButton } from '@molecules/IconButton';
 import { LinkGroup } from '@molecules/LinkGroup';
 import { NavList } from '@molecules/NavList';
+import { NavPill } from '@molecules/NavPill';
+import { NextStep } from '@molecules/NextStep';
 import { ProcessStep } from '@molecules/ProcessStep';
 import { ReasonItem } from '@molecules/ReasonItem';
 import { TeamMember } from '@molecules/TeamMember';
@@ -30,6 +39,7 @@ import { QuoteBlock } from '@organisms/QuoteBlock';
 import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
 import { TextHero } from '@organisms/TextHero';
+import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -242,7 +252,7 @@ const FoundationsPage = () => {
             </a>
           </div>
           <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
-            <Button variant="onInk">Button on ink</Button>
+            <Button variant="secondaryOnInk">Button on ink</Button>
           </div>
         </section>
 
@@ -292,88 +302,142 @@ const FoundationsPage = () => {
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Tile</h2>
-          <div className="flex flex-wrap items-center gap-space-m">
-            <Tile size="sm" />
-            <Tile size="md" />
-            <Tile size="lg" />
+          <p className="inline-flex divide-x-3 divide-retro-ink self-start overflow-hidden rounded-retro-card border-retro border-retro-ink">
+            <VisuallyHidden>Our</VisuallyHidden>
             <Tile
+              aria-hidden="true"
+              letter="O"
+            />
+            <Tile
+              aria-hidden="true"
               variant="secondary"
+              letter="U"
+            />
+            <Tile
+              aria-hidden="true"
+              letter="R"
+            />
+            <Tile
+              aria-hidden="true"
+              variant="accentInk"
+              letter="S"
+            />
+          </p>
+          <div className="flex flex-wrap items-end gap-space-m">
+            <Tile
               size="sm"
+              letter="A"
             />
             <Tile
-              variant="secondary"
               size="md"
+              letter="A"
             />
             <Tile
-              variant="secondary"
               size="lg"
+              letter="A"
             />
-            <Tile hasShadow={true} />
-            <Tile hasShadow={true}>
-              <Icon
-                name="ai-native"
-                size="lg"
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Placeholder</h2>
+          <div className="grid gap-space-l sm:grid-cols-3">
+            <Placeholder label="[Illustration: Pixelhop character]" />
+            <div>
+              <Placeholder
+                layout="text"
+                label="[What's included]"
               />
-            </Tile>
+            </div>
+            <Placeholder
+              layout="image"
+              label="[Studio photo]"
+            />
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Number badge</h2>
+          <div className="flex flex-wrap items-center gap-space-xs">
+            <NumberBadge number="1" />
+            <NumberBadge number="2" />
+            <NumberBadge number="3" />
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Divider</h2>
+          <Divider />
+          <div className="bg-retro-ink p-space-l">
+            <Divider variant="onInk" />
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Outline display</h2>
+          <OutlineDisplay text="About us" />
+          <div className="max-w-xs">
+            <OutlineDisplay
+              size="displayS"
+              text="Supercalifragilistic"
+            />
           </div>
         </section>
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Button</h2>
           <div className="flex flex-wrap items-center gap-space-m">
-            <Button size="xl">Primary xl</Button>
-            <Button>Primary lg</Button>
-            <Button size="md">Primary md</Button>
-            <Button size="sm">Primary sm</Button>
-            <Button variant="secondary">Secondary lg</Button>
-            <Button
-              variant="secondary"
-              size="md"
-            >
-              Secondary md
-            </Button>
-            <Button disabled={true}>Disabled</Button>
             <Button>
-              With icon
+              Start your project
               <Icon
                 name="arrow-right"
                 size="inherit"
               />
             </Button>
+            <Button variant="secondary">See our work</Button>
+            <Button variant="accentInk">
+              View project
+              <Icon
+                name="arrow-up-right"
+                size="inherit"
+              />
+            </Button>
+            <Button disabled={true}>Send enquiry</Button>
             <Button
               as={Link}
               href="/"
+              variant="secondary"
             >
               As Link
             </Button>
-            <Button
-              as="a"
-              href="/"
-            >
-              As anchor
-            </Button>
           </div>
-          <div className="flex flex-wrap items-center gap-space-l bg-ink p-space-l">
-            <Button variant="onInk">On ink lg</Button>
-            <Button
-              variant="onInk"
-              size="md"
-            >
-              On ink md
-            </Button>
-            <Button
-              variant="onInk"
-              size="xl"
-            >
-              On ink xl
-            </Button>
+          <div className="flex flex-wrap items-end gap-space-m">
+            <Button>Large</Button>
+            <Button size="md">Medium</Button>
+            <Button size="sm">Small</Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-space-m bg-retro-primary p-space-l">
+            <Button variant="onPrimary">Start your project</Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-space-m bg-retro-ink p-space-l">
+            <Button variant="secondaryOnInk">See our work</Button>
+          </div>
+          <p className="type-small">
+            Action pairs: one filled button, then an outline button or a text
+            link.
+          </p>
+          <div className="flex flex-wrap items-center gap-space-m">
+            <Button>Start your project</Button>
+            <Button variant="secondary">See our work</Button>
           </div>
         </section>
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Text link</h2>
           <div className="flex flex-wrap items-center gap-space-m">
-            <TextLink href="/">Plain link</TextLink>
+            <TextLink href="mailto:hello@pixelhop.example">
+              hello@pixelhop.example
+            </TextLink>
             <TextLink href="/">
               With icon
               <Icon
@@ -388,11 +452,38 @@ const FoundationsPage = () => {
               As Link
             </TextLink>
           </div>
+          <div className="max-w-xs">
+            <TextLink href="mailto:hello@averyveryverylongbusinessname.example">
+              hello@averyveryverylongbusinessname.example
+            </TextLink>
+          </div>
+          <div className="flex flex-wrap items-center gap-space-m bg-retro-ink p-space-l">
+            <TextLink
+              href="mailto:hello@pixelhop.example"
+              variant="onInk"
+            >
+              hello@pixelhop.example
+            </TextLink>
+            <TextLink
+              href="/"
+              variant="onInk"
+              size="sm"
+            >
+              Work
+            </TextLink>
+            <TextLink
+              href="/"
+              variant="onInk"
+              size="sm"
+            >
+              About
+            </TextLink>
+          </div>
         </section>
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Nav link</h2>
-          <nav className="flex flex-wrap items-center gap-space-xs">
+          <nav className="flex flex-wrap items-center gap-space-l">
             <NavLink
               href="/"
               isCurrent={true}
@@ -401,41 +492,53 @@ const FoundationsPage = () => {
             </NavLink>
             <NavLink href="/">Services</NavLink>
             <NavLink href="/">About</NavLink>
-            <NavLink href="/">Contact</NavLink>
-          </nav>
-          <nav className="flex max-w-xs flex-col divide-y-3 divide-ink">
-            <NavLink
-              href="/"
-              size="lg"
-            >
-              Work
-            </NavLink>
-            <NavLink
-              href="/"
-              size="lg"
-            >
-              Services
-            </NavLink>
-            <NavLink
-              href="/"
-              size="lg"
-            >
-              About
-            </NavLink>
-            <NavLink
-              href="/"
-              size="lg"
-            >
-              Contact
-            </NavLink>
-          </nav>
-          <nav>
             <NavLink
               as={Link}
               href="/"
             >
               As Link
             </NavLink>
+          </nav>
+          <nav className="max-w-sm overflow-hidden rounded-retro-panel border-retro border-retro-ink">
+            <ul className="divide-y-3 divide-retro-ink">
+              <li className="bg-retro-accent-yellow">
+                <NavLink
+                  href="/"
+                  size="lg"
+                  isCurrent={true}
+                >
+                  Work
+                  <Icon
+                    name="arrow-right"
+                    size="inherit"
+                  />
+                </NavLink>
+              </li>
+              <li className="bg-retro-accent-pink">
+                <NavLink
+                  href="/"
+                  size="lg"
+                >
+                  Services
+                  <Icon
+                    name="arrow-right"
+                    size="inherit"
+                  />
+                </NavLink>
+              </li>
+              <li className="bg-retro-accent-green">
+                <NavLink
+                  href="/"
+                  size="lg"
+                >
+                  About
+                  <Icon
+                    name="arrow-right"
+                    size="inherit"
+                  />
+                </NavLink>
+              </li>
+            </ul>
           </nav>
         </section>
 
@@ -452,35 +555,39 @@ const FoundationsPage = () => {
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Heading</h2>
-          <Heading size="display">Display</Heading>
-          <Heading>Heading 2</Heading>
-          <Heading size="h3">Heading 3</Heading>
+          <Heading size="displayXl">Display XL</Heading>
+          <Heading size="displayL">Display L</Heading>
+          <Heading size="displayM">Display M</Heading>
+          <Heading size="displayS">Display S</Heading>
+          <Heading>Title L</Heading>
+          <Heading size="titleM">Title M</Heading>
+          <Heading size="titleS">Title S</Heading>
           <Heading
             as="h1"
-            size="h3"
+            size="titleM"
           >
-            h1 with the h3 look
+            h1 with the title M look
           </Heading>
+          <div className="max-w-xs">
+            <Heading size="displayM">
+              Supercalifragilisticexpialidociousness
+            </Heading>
+          </div>
         </section>
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Highlight</h2>
-          <Heading size="display">
-            Your first proper website. <Highlight>Fast.</Highlight>
+          <Heading size="displayM">
+            Built <Highlight>right.</Highlight>
           </Heading>
-          <div className="bg-accent-blue p-space-l">
-            <Heading size="display">
+          <div className="bg-retro-accent-pink p-space-l">
+            <Heading size="displayM">
               Your first proper website.{' '}
               <Highlight variant="secondary">Fast.</Highlight>
             </Heading>
           </div>
-          <div className="bg-ink p-space-l text-surface">
-            <Heading size="display">
-              Your first proper website. <Highlight>Fast.</Highlight>
-            </Heading>
-          </div>
           <div className="max-w-xs">
-            <Heading size="display">
+            <Heading size="displayM">
               Your first <Highlight>proper website.</Highlight>
             </Heading>
           </div>
@@ -493,7 +600,7 @@ const FoundationsPage = () => {
             <Tag variant="accentGreen">Green</Tag>
             <Tag variant="accentBlue">Blue</Tag>
             <Tag variant="accentPink">Pink</Tag>
-            <Tag case="sentence">Sentence case</Tag>
+            <Tag variant="accentYellow">Yellow</Tag>
           </div>
           <ul className="flex flex-wrap gap-2.5">
             <Tag as="li">Branding</Tag>
@@ -515,19 +622,25 @@ const FoundationsPage = () => {
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Sticker</h2>
           <div className="flex flex-wrap items-center gap-space-l p-space-s">
-            <Sticker>Launching soon</Sticker>
+            <div className="w-32">
+              <Sticker
+                variant="accentBlue"
+                layout="stamp"
+                label="LAUNCHING SOON •"
+              />
+            </div>
+            <div className="w-40">
+              <Sticker
+                variant="accentYellow"
+                layout="ring"
+                label="BUILT RIGHT • BUILT FAST •"
+              />
+            </div>
+            <Sticker label="AI-native" />
             <Sticker
               variant="accentPink"
-              tilt="right"
-            >
-              Sample quote
-            </Sticker>
-            <Sticker
-              variant="secondary"
-              case="sentence"
-            >
-              Fast turnaround: chat to launch
-            </Sticker>
+              label="Sample quote"
+            />
           </div>
         </section>
 
@@ -539,17 +652,34 @@ const FoundationsPage = () => {
             <Logo layout="wordmark" />
             <Logo label="" />
           </div>
-          <div className="bg-ink p-space-l text-surface">
+          <div className="flex flex-wrap items-center gap-space-l bg-retro-ink p-space-l">
             <Logo variant="onInk" />
+            <Logo
+              variant="onInk"
+              layout="wordmark"
+            />
           </div>
         </section>
 
         <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Skip link</h2>
+          <p>
+            Press Tab on page load: the skip link shows top left as an ink pill
+            with a cream ring.
+          </p>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Browser frame</h2>
-          <div className="bg-accent-blue p-5">
+          <div className="grid gap-space-l p-space-s sm:grid-cols-2">
             <BrowserFrame>
-              <p className="p-space-m type-small">[SCREENSHOT]</p>
+              <Image
+                src={placeholder}
+                alt=""
+                className="size-full object-cover"
+              />
             </BrowserFrame>
+            <BrowserSlot>Your site here</BrowserSlot>
           </div>
         </section>
 
@@ -570,13 +700,13 @@ const FoundationsPage = () => {
           <div className="grid grid-cols-1 gap-space-l md:grid-cols-2">
             <Card size="md">Medium card, padded.</Card>
             <Card size="lg">Large card, large padding.</Card>
-            <Card isFullBleed={true}>
+            <Card size="bleed">
               <p className="p-space-xs">Bleed layout, the child pads itself.</p>
             </Card>
             <Card
               as={Link}
               href="/"
-              isInteractive={true}
+              hover="tilt"
             >
               Interactive card as a Link. Lifts 2px, shadow grows.
             </Card>
@@ -696,14 +826,19 @@ const FoundationsPage = () => {
           <h2 className="type-label">Icon button</h2>
           <div className="flex flex-wrap items-center gap-space-m">
             <IconButton
-              variant="secondary"
               icon="menu"
-              label="Menu"
+              label="Open menu"
               aria-expanded={false}
             />
             <IconButton
               icon="close"
               label="Close menu"
+            />
+            <IconButton
+              variant="secondary"
+              size="lg"
+              icon="arrow-right"
+              label="Go to web design"
             />
           </div>
         </section>
@@ -714,7 +849,7 @@ const FoundationsPage = () => {
             label="Main"
             items={NAV_ITEMS}
           />
-          <div className="max-w-xs border-3 border-ink">
+          <div className="max-w-xs border-t-3 border-retro-ink">
             <NavList
               label="Mobile menu"
               size="lg"
@@ -724,12 +859,88 @@ const FoundationsPage = () => {
         </section>
 
         <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Nav pill</h2>
+          <p>
+            Below 1024px the links and Contact hide and the menu button shows.
+          </p>
+          <NavPill>
+            <NavPill.Logo>
+              <SiteLogo label="Pixelhop home" />
+            </NavPill.Logo>
+            <NavPill.Links>
+              <NavList
+                label="Main"
+                items={NAV_ITEMS.slice(0, 3)}
+              />
+            </NavPill.Links>
+            <NavPill.Action>
+              <Button
+                as={Link}
+                href="/#contact"
+                size="sm"
+                variant="secondary"
+              >
+                Contact
+                <Icon
+                  name="arrow-right"
+                  size="inherit"
+                />
+              </Button>
+            </NavPill.Action>
+            <NavPill.Menu>
+              <IconButton
+                icon="menu"
+                label="Open menu"
+                aria-expanded={false}
+              />
+            </NavPill.Menu>
+          </NavPill>
+          <p className="type-small">Current page: Contact</p>
+          <NavPill>
+            <NavPill.Logo>
+              <SiteLogo label="Pixelhop home" />
+            </NavPill.Logo>
+            <NavPill.Links>
+              <NavList
+                label="Main"
+                items={NAV_ITEMS.slice(0, 3).map(item => ({
+                  ...item,
+                  isCurrent: false,
+                }))}
+              />
+            </NavPill.Links>
+            <NavPill.Action>
+              <Button
+                as={Link}
+                href="/#contact"
+                size="sm"
+                variant="accentPink"
+                aria-current="page"
+              >
+                Contact
+                <Icon
+                  name="arrow-right"
+                  size="inherit"
+                />
+              </Button>
+            </NavPill.Action>
+            <NavPill.Menu>
+              <IconButton
+                icon="menu"
+                label="Open menu"
+                aria-expanded={false}
+              />
+            </NavPill.Menu>
+          </NavPill>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Reason item</h2>
-          <ol className="border-t-3 border-ink bg-primary px-space-m">
+          <ul className="grid rounded-retro-panel border-retro border-retro-ink bg-retro-accent-green px-retro-xl pb-retro-2xs sm:grid-cols-2 sm:gap-x-retro-3xl">
             {REASONS.map(({ icon, title, text }) => (
               <li
                 key={title}
-                className="border-b-3 border-ink py-space-s last:border-b-0"
+                className="first:*:border-t-0 sm:nth-2:*:border-t-0"
               >
                 <ReasonItem
                   icon={icon}
@@ -739,7 +950,64 @@ const FoundationsPage = () => {
                 </ReasonItem>
               </li>
             ))}
+          </ul>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Browser slot card</h2>
+          <BrowserSlotCard>
+            <BrowserSlotCard.Content>
+              <Heading
+                as="h3"
+                size="displayL"
+              >
+                Next launch: yours.
+              </Heading>
+              <Button
+                as={Link}
+                href="/contact"
+                variant="accentInk"
+              >
+                Start your project
+              </Button>
+            </BrowserSlotCard.Content>
+            <BrowserSlotCard.Stage>
+              <BrowserSlot>Your site here</BrowserSlot>
+            </BrowserSlotCard.Stage>
+          </BrowserSlotCard>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Next step</h2>
+          <ol className="divide-y-3 divide-retro-ink overflow-hidden rounded-retro-card border-retro border-retro-ink">
+            <NextStep
+              as="li"
+              number="1"
+              lead="Chat."
+            >
+              We have a chat about your business and what you need.
+            </NextStep>
+            <NextStep
+              as="li"
+              number="2"
+              lead="Design."
+            >
+              We design your site and shape it with you.
+            </NextStep>
           </ol>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Contact line</h2>
+          <ContactLine>
+            Email{' '}
+            <TextLink
+              as="a"
+              href="mailto:averyveryverylongaddress.forthecontactline@pixelhop.example"
+            >
+              averyveryverylongaddress.forthecontactline@pixelhop.example
+            </TextLink>
+          </ContactLine>
         </section>
 
         <section className="flex flex-col gap-space-m">
@@ -761,15 +1029,25 @@ const FoundationsPage = () => {
               ]}
             />
           </div>
+          <div className="flex flex-col gap-retro-m rounded-retro-panel bg-retro-ink p-retro-l">
+            <LinkGroup
+              as="nav"
+              aria-label="Footer on ink"
+              variant="onInk"
+              label="Pages"
+              items={NAV_ITEMS}
+            />
+          </div>
         </section>
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Process step</h2>
-          <ol className="grid grid-cols-1 gap-space-l sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="divide-y-3 divide-retro-ink overflow-hidden rounded-retro-panel border-retro border-retro-ink">
             <li>
               <ProcessStep
                 number="01"
                 title="Chat"
+                variant="accentYellow"
               >
                 Tell us about your business and what you need.
               </ProcessStep>
@@ -779,33 +1057,16 @@ const FoundationsPage = () => {
                 number="02"
                 title="Design"
               >
-                We design it and share it for feedback.
+                We design your site and shape it with you.
               </ProcessStep>
             </li>
             <li>
               <ProcessStep
                 number="03"
-                title="Build"
+                title="Supercalifragilistic"
                 detail="More detail on this step"
               >
                 We build it fast and keep you in the loop.
-              </ProcessStep>
-            </li>
-            <li>
-              <ProcessStep
-                number="04"
-                title="Launch"
-              >
-                We go live and hand it over.
-              </ProcessStep>
-            </li>
-            <li>
-              <ProcessStep
-                number="04"
-                title="Launch"
-                variant="accentInk"
-              >
-                Your new site goes live.
               </ProcessStep>
             </li>
             <li>
@@ -831,7 +1092,7 @@ const FoundationsPage = () => {
 
         <section className="flex flex-col gap-space-m">
           <h2 className="type-label">Testimonial</h2>
-          <div className="bg-accent-pink p-space-l">
+          <div className="pt-space-m">
             <Testimonial
               name="[Client name]"
               business="[Business name]"
@@ -950,13 +1211,7 @@ const FoundationsPage = () => {
         variant="accentPink"
         title={
           <>
-            Our{' '}
-            <Highlight
-              variant="secondary"
-              layout="block"
-            >
-              work
-            </Highlight>
+            Our <Highlight variant="secondary">work</Highlight>
           </>
         }
         intro="Websites for business owners launching their first site, rebranding, or replacing a dated one."
@@ -970,12 +1225,7 @@ const FoundationsPage = () => {
         title={
           <>
             No middlemen.{' '}
-            <Highlight
-              variant="secondary"
-              layout="block"
-            >
-              No hand-offs.
-            </Highlight>
+            <Highlight variant="secondary">No hand-offs.</Highlight>
           </>
         }
         intro="One small team designs, builds and launches your site. You talk to the people doing the work, from the first call to launch day."
@@ -1061,11 +1311,10 @@ const FoundationsPage = () => {
             <SectionLayout.Title>Four steps to launch</SectionLayout.Title>
           </SectionLayout.HeadingGroup>
           <Sticker
-            variant="primary"
-            case="sentence"
-          >
-            Fast turnaround: chat to launch in [X] weeks
-          </Sticker>
+            variant="accentYellow"
+            isDecorative={false}
+            label="Fast turnaround: chat to launch in [X] weeks"
+          />
         </SectionLayout.Header>
       </ProcessStepList>
       <ProcessStepList
@@ -1177,8 +1426,6 @@ const FoundationsPage = () => {
         <Button
           as={Link}
           href="/"
-          variant="onInk"
-          size="xl"
         >
           Start your project
           <Icon

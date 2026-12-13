@@ -4,7 +4,10 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 export const siteLogoVariants = cva({
   base: 'inline-flex no-underline',
   variants: {
-    variant: { primary: 'text-ink', onInk: 'text-surface' },
+    variant: {
+      primary: 'text-retro-ink focus-visible:focus-ring-retro',
+      onInk: 'text-retro-on-ink focus-visible:focus-ring-retro-on-ink',
+    },
   },
   defaultVariants: { variant: 'primary' },
 });

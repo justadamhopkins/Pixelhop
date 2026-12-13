@@ -1,7 +1,7 @@
-import { Card, type TCardProps } from '@atoms/Card';
+import { Card } from '@atoms/Card';
 import { Tag } from '@atoms/Tag';
-import { type TPolymorphicProps } from '@typings/polymorphic';
-import { type ElementType } from 'react';
+import { type TWithoutClassName } from '@typings/utils';
+import { type ComponentPropsWithoutRef } from 'react';
 
 import { Body } from './components/Body';
 import { Content } from './components/Content';
@@ -15,42 +15,36 @@ import {
   type TProjectCardVariants,
   projectCardVariants,
 } from './ProjectCard.variants';
-import { ProjectCardProvider } from './ProjectCardProvider';
 
-const cardSizeMap = {
-  featured: 'lg',
-  compact: 'md',
-} as const satisfies Record<
-  NonNullable<TProjectCardVariants['layout']>,
-  TCardProps['size']
->;
+export interface IProjectCardProps
+  extends
+    TProjectCardVariants,
+    TWithoutClassName<ComponentPropsWithoutRef<'article'>> {}
 
-export type TProjectCardProps<C extends ElementType = 'div'> =
-  TPolymorphicProps<C, TProjectCardVariants>;
-
-export const ProjectCard = <C extends ElementType = 'div'>({
-  as,
+export const ProjectCard = ({
   variant = 'primary',
   layout = 'featured',
   children,
   ...rest
-}: TProjectCardProps<C>) => {
-  const Component: ElementType = as ?? 'div';
+}: IProjectCardProps) => {
   const variants = { variant, layout };
   const classNames = projectCardVariants(variants);
 
   return (
-    <ProjectCardProvider variants={variants}>
-      <Card
-        {...rest}
-        as={Component}
-        size={cardSizeMap[layout]}
-        isInteractive={true}
-        isFullBleed={true}
+    <Card
+      {...rest}
+      as="article"
+      variant="accentYellow"
+      size="bleed"
+    >
+      <div
+        className={classNames.root}
+        data-variant={variant}
+        data-layout={layout}
       >
-        <article className={classNames.root}>{children}</article>
-      </Card>
-    </ProjectCardProvider>
+        {children}
+      </div>
+    </Card>
   );
 };
 

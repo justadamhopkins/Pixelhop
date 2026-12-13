@@ -1,26 +1,47 @@
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
+import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
+import { Oval } from './components/Oval';
+import { Ring } from './components/Ring';
+import { type IStickerLayoutProps } from './components/types';
 import { type TStickerVariants, stickerVariants } from './Sticker.variants';
+
+const STICKER_LAYOUTS = {
+  OVAL: Oval,
+  STAMP: Ring,
+  RING: Ring,
+} satisfies Record<
+  Uppercase<NonNullable<TStickerVariants['layout']>>,
+  (props: IStickerLayoutProps) => ReactNode
+>;
 
 export interface IStickerProps
   extends
     TStickerVariants,
-    TWithoutClassName<ComponentPropsWithoutRef<'span'>> {}
+    TWithoutClassName<Omit<ComponentPropsWithoutRef<'span'>, 'children'>> {
+  label: string;
+  /** Pass `false` when the words matter to the page. */
+  isDecorative?: boolean;
+}
 
 export const Sticker = ({
-  children,
+  label,
   variant,
-  tilt,
-  case: textCase,
+  layout = 'oval',
+  isDecorative = true,
   ...rest
 }: IStickerProps) => {
+  const classNames = stickerVariants({ variant, layout });
+  const Layout =
+    STICKER_LAYOUTS[layout.toUpperCase() as keyof typeof STICKER_LAYOUTS];
+
   return (
     <span
       {...rest}
-      className={stickerVariants({ variant, tilt, case: textCase })}
+      aria-hidden={isDecorative || undefined}
+      className={classNames.root}
     >
-      {children}
+      <Layout classNames={classNames}>{label}</Layout>
     </span>
   );
 };

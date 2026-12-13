@@ -28,3 +28,7 @@
   outline: var(--retro-focus-width) solid var(--color-retro-focus-on-ink);
   outline-offset: var(--retro-focus-offset);
 }
+
+@utility focus-scope-on-ink {
+  --color-retro-focus: var(--color-retro-focus-on-ink);
+}

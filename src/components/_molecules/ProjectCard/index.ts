@@ -1,4 +1,4 @@
-export { ProjectCard, type TProjectCardProps } from './ProjectCard';
+export { ProjectCard, type IProjectCardProps } from './ProjectCard';
 export { type TProjectCardBodyProps } from './components/Body';
 export { type TProjectCardContentProps } from './components/Content';
 export { type TProjectCardDescriptionProps } from './components/Description';

@@ -1,6 +1,5 @@
 import { ProjectCard } from '@molecules/ProjectCard';
 import Image from 'next/image';
-import Link from 'next/link';
 
 export interface IProjectItem {
   tag: string;
@@ -13,7 +12,7 @@ export interface IProjectItem {
   imageSrc: string;
 }
 
-// The whole card is the link and its title names the project, so the
+// The title link covers the whole card and names the project, so the
 // screenshot is decorative here. The data keeps `image.alt` for uses outside a link.
 
 export const ProjectItem = ({
@@ -26,10 +25,7 @@ export const ProjectItem = ({
   ctaLabel,
   imageSrc,
 }: IProjectItem) => (
-  <ProjectCard
-    as={Link}
-    href={href}
-  >
+  <ProjectCard>
     <ProjectCard.Media>
       <Image
         src={imageSrc}
@@ -40,13 +36,13 @@ export const ProjectItem = ({
     </ProjectCard.Media>
     <ProjectCard.Body>
       <ProjectCard.Content>
-        <ProjectCard.Tag case="sentence">{tag}</ProjectCard.Tag>
-        <ProjectCard.Title>{title}</ProjectCard.Title>
+        <ProjectCard.Tag>{tag}</ProjectCard.Tag>
+        <ProjectCard.Title href={href}>{title}</ProjectCard.Title>
         <ProjectCard.Description>{description}</ProjectCard.Description>
         {meta && <ProjectCard.Meta>{meta}</ProjectCard.Meta>}
       </ProjectCard.Content>
       <ProjectCard.Cta>{ctaLabel}</ProjectCard.Cta>
     </ProjectCard.Body>
-    {sticker && <ProjectCard.Sticker>{sticker}</ProjectCard.Sticker>}
+    {sticker && <ProjectCard.Sticker label={sticker} />}
   </ProjectCard>
 );

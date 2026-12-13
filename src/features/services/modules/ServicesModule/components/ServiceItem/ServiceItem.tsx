@@ -1,6 +1,4 @@
 import { ServiceCard, type TServiceCardVariants } from '@molecules/ServiceCard';
-import Link from 'next/link';
-import { useId } from 'react';
 
 export interface IServiceItem extends TServiceCardVariants {
   title: string;
@@ -8,20 +6,9 @@ export interface IServiceItem extends TServiceCardVariants {
   href: string;
 }
 
-export const ServiceItem = ({ title, text, href, variant }: IServiceItem) => {
-  const titleId = useId();
-  const textId = useId();
-
-  return (
-    <ServiceCard
-      as={Link}
-      href={href}
-      variant={variant}
-      aria-labelledby={titleId}
-      aria-describedby={textId}
-    >
-      <ServiceCard.Title id={titleId}>{title}</ServiceCard.Title>
-      <ServiceCard.Text id={textId}>{text}</ServiceCard.Text>
-    </ServiceCard>
-  );
-};
+export const ServiceItem = ({ title, text, href, variant }: IServiceItem) => (
+  <ServiceCard variant={variant}>
+    <ServiceCard.Title href={href}>{title}</ServiceCard.Title>
+    <ServiceCard.Text>{text}</ServiceCard.Text>
+  </ServiceCard>
+);

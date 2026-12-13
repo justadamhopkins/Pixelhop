@@ -8,7 +8,7 @@ export interface ISectionLayoutTitleProps extends TWithoutClassName<
   as?: 'h1' | 'h2';
   size?: Extract<
     NonNullable<THeadingVariants['size']>,
-    'displayXl' | 'display' | 'h2'
+    'displayXl' | 'displayM' | 'titleL'
   >;
   variant?: THeadingVariants['variant'];
 }
@@ -16,7 +16,7 @@ export interface ISectionLayoutTitleProps extends TWithoutClassName<
 export const Title = ({
   id,
   as = 'h2',
-  size = 'h2',
+  size = 'displayM',
   variant = 'primary',
   children,
 }: ISectionLayoutTitleProps) => (

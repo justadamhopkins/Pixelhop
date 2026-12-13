@@ -37,7 +37,7 @@ export const CaseStudyShowcase = () => (
             <CaseStudy.Media>
               <CaseStudyImage />
             </CaseStudy.Media>
-            <CaseStudy.Sticker>Launching soon</CaseStudy.Sticker>
+            <CaseStudy.Sticker label="Launching soon" />
             <CaseStudy.Body>
               <CaseStudy.Content>
                 <CaseStudy.Tag>Web design</CaseStudy.Tag>
@@ -65,14 +65,15 @@ export const CaseStudyShowcase = () => (
         <CaseStudy.Content>
           <CaseStudy.Tag>Branding</CaseStudy.Tag>
           <CaseStudy.Title headingAs="h3">
-            No sticker and a single detail
+            No sticker, ink stage
           </CaseStudy.Title>
-          <CaseStudy.Description>
-            Ink media panel, the primary variant.
-          </CaseStudy.Description>
+          <CaseStudy.Description>The primary variant.</CaseStudy.Description>
         </CaseStudy.Content>
         <CaseStudy.Detail title="The brief">
-          Only one detail block, so there is no leftover gap or rule.
+          What the client needed and why they came to us.
+        </CaseStudy.Detail>
+        <CaseStudy.Detail title="What we did">
+          The design, build and launch work we delivered.
         </CaseStudy.Detail>
       </CaseStudy.Body>
     </CaseStudy>

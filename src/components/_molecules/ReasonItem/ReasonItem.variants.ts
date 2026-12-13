@@ -2,14 +2,18 @@ import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const reasonItemVariants = sva({
-  slots: ['root', 'body', 'text'],
+  slots: ['root', 'text'],
   base: {
-    root: 'flex items-start gap-space-m',
-    body: 'flex flex-col gap-space-2xs',
-    text: 'type-body',
+    root: 'flex flex-col items-start gap-retro-xs border-t-retro pt-7 pb-retro-2xl',
+    text: 'type-retro-body',
   },
   variants: {
-    variant: { primary: { text: 'text-ink' } },
+    variant: {
+      primary: {
+        root: 'border-retro-ink text-retro-ink',
+        text: 'text-retro-ink',
+      },
+    },
   },
   defaultVariants: { variant: 'primary' },
 });

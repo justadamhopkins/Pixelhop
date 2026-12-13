@@ -39,7 +39,7 @@ export const CallToAction = ({
           )}
           <SectionLayout.Title
             as="h2"
-            size="display"
+            size="displayM"
             variant="onInk"
           >
             {title}

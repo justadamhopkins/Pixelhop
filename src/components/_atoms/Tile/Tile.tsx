@@ -5,19 +5,18 @@ import { type TTileVariants, tileVariants } from './Tile.variants';
 
 export type TTileProps<C extends ElementType = 'span'> = TPolymorphicProps<
   C,
-  TTileVariants
+  TTileVariants & { letter: string; children?: never }
 >;
 
 /**
- * Square frame, usually around an icon. Renders a `span` by default; pass
- * `as="div"` when it wraps block content (paragraphs, headings, divs).
+ * One display letter cell. A row of tiles spells a word: the caller draws the
+ * outline and dividers, and puts the real word in `VisuallyHidden`.
  */
 export const Tile = <C extends ElementType = 'span'>({
   as,
   variant,
   size,
-  hasShadow,
-  children,
+  letter,
   ...rest
 }: TTileProps<C>) => {
   const Component: ElementType = as ?? 'span';
@@ -25,9 +24,9 @@ export const Tile = <C extends ElementType = 'span'>({
   return (
     <Component
       {...rest}
-      className={tileVariants({ variant, size, hasShadow })}
+      className={tileVariants({ variant, size })}
     >
-      {children}
+      {letter}
     </Component>
   );
 };

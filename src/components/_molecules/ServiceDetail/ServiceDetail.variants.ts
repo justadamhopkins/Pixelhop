@@ -2,20 +2,47 @@ import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const serviceDetailVariants = sva({
-  slots: ['root', 'title', 'body'],
+  slots: ['root', 'content', 'text', 'art'],
   base: {
-    root: 'flex grow flex-wrap',
-    title: 'min-w-0 grow-10 basis-85 p-space-m wrap-anywhere md:p-space-l',
-    body: 'min-w-0 grow-16 basis-105 p-space-m type-body-lg wrap-anywhere md:p-space-l',
+    root: 'group/service-detail grid grow',
+    content:
+      'flex min-w-0 flex-col items-start justify-between gap-retro-xl p-retro-xl wrap-break-word @3xl:p-retro-3xl',
+    text: 'type-retro-body-l font-semibold text-pretty',
+    art: 'grid place-items-center p-retro-xl group-data-[layout=artEnd]/service-detail:*:-rotate-4 group-data-[layout=artStart]/service-detail:*:rotate-4 @max-3xl:order-first @max-3xl:rounded-t-retro-panel-inner @max-3xl:border-b-retro group-data-[layout=artEnd]/service-detail:@3xl:rounded-r-retro-panel-inner group-data-[layout=artEnd]/service-detail:@3xl:border-l-retro group-data-[layout=artStart]/service-detail:@3xl:order-first group-data-[layout=artStart]/service-detail:@3xl:rounded-l-retro-panel-inner group-data-[layout=artStart]/service-detail:@3xl:border-r-retro',
   },
   variants: {
     variant: {
       primary: {
-        body: 'text-ink shadow-divider',
+        text: 'text-retro-ink',
+        art: 'border-retro-ink bg-retro-surface',
+      },
+      accentYellow: {
+        text: 'text-retro-ink',
+        art: 'border-retro-ink bg-retro-surface',
+      },
+      accentPink: {
+        text: 'text-retro-ink',
+        art: 'border-retro-ink bg-retro-surface',
+      },
+      accentBlue: {
+        text: 'text-retro-ink',
+        art: 'border-retro-ink bg-retro-surface',
+      },
+      accentGreen: {
+        text: 'text-retro-ink',
+        art: 'border-retro-ink bg-retro-surface',
+      },
+    },
+    layout: {
+      artEnd: {
+        root: '@3xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]',
+      },
+      artStart: {
+        root: '@3xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]',
       },
     },
   },
-  defaultVariants: { variant: 'primary' },
+  defaultVariants: { variant: 'primary', layout: 'artEnd' },
 });
 
 export type TServiceDetailVariants = VariantsOf<typeof serviceDetailVariants>;

@@ -28,7 +28,12 @@ export const NavListItem = ({
       isCurrent={isCurrent}
     >
       {label}
-      {size === 'lg' && <Icon name="arrow-right" />}
+      {size === 'lg' && (
+        <Icon
+          name="arrow-right"
+          size="inherit"
+        />
+      )}
     </NavLink>
   </li>
 );

@@ -15,35 +15,33 @@ export const caseStudyVariants = sva({
     'sticker',
   ],
   base: {
-    root: 'flex grow flex-wrap',
+    root: 'group/case-study flex flex-col',
     media:
-      'flex min-w-0 grow-17 basis-130 items-center justify-center p-space-m md:p-space-l',
-    frame: 'min-w-0 grow shadow-lg',
+      'grid min-w-0 place-items-center rounded-t-retro-panel-inner border-b-retro border-retro-ink px-retro-m py-retro-xl group-data-[variant=accentPink]/case-study:bg-retro-accent-pink group-data-[variant=primary]/case-study:bg-retro-ink @xl:px-retro-2xl @3xl:px-retro-3xl @3xl:py-18',
+    frame:
+      'min-w-0 -rotate-[1.5deg] motion-safe:transition-transform motion-safe:duration-retro-slow motion-safe:ease-retro-spring motion-safe:group-hover/case-study:scale-101 motion-safe:group-hover/case-study:rotate-0',
     screen: 'relative aspect-16/10 overflow-hidden',
-    body: 'flex min-w-0 grow-10 basis-90 flex-col gap-space-l p-space-m wrap-anywhere md:p-space-l',
-    content: 'flex min-w-0 flex-col items-start gap-space-s',
-    description: 'type-body-lg',
-    detail: 'flex flex-col gap-space-2xs border-t-3 pt-space-s',
-    detailText: 'type-body',
-    sticker: 'absolute top-3.5 left-3.5 z-10',
+    body: 'grid min-w-0 wrap-anywhere @3xl:auto-cols-fr @3xl:grid-flow-col',
+    content:
+      'flex min-w-0 flex-col items-start gap-retro-s p-retro-l @3xl:p-retro-xl',
+    description: 'type-retro-body font-semibold text-pretty',
+    detail:
+      'flex min-w-0 flex-col gap-retro-2xs border-t-retro p-retro-l @3xl:border-t-0 @3xl:border-l-retro @3xl:p-retro-xl',
+    detailText: 'type-retro-body text-pretty',
+    sticker:
+      'pointer-events-none absolute -top-retro-2xl right-retro-m z-10 @3xl:right-retro-2xl',
   },
   variants: {
     variant: {
       primary: {
-        media: 'bg-ink',
-        frame: 'shadow-primary',
-        body: 'shadow-divider',
-        description: 'text-ink',
-        detail: 'border-ink',
-        detailText: 'text-ink',
+        description: 'text-retro-ink',
+        detail: 'border-retro-ink',
+        detailText: 'text-retro-ink',
       },
       accentPink: {
-        media: 'bg-accent-pink',
-        frame: 'shadow-ink',
-        body: 'shadow-divider',
-        description: 'text-ink',
-        detail: 'border-ink',
-        detailText: 'text-ink',
+        description: 'text-retro-ink',
+        detail: 'border-retro-ink',
+        detailText: 'text-retro-ink',
       },
     },
   },

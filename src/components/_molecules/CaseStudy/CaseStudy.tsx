@@ -1,13 +1,12 @@
 import { Card } from '@atoms/Card';
 import { Tag } from '@atoms/Tag';
-import { type TPolymorphicProps } from '@typings/polymorphic';
-import { type ElementType } from 'react';
+import { type TWithoutClassName } from '@typings/utils';
+import { type ComponentPropsWithoutRef } from 'react';
 
 import {
   type TCaseStudyVariants,
   caseStudyVariants,
 } from './CaseStudy.variants';
-import { CaseStudyProvider } from './CaseStudyProvider';
 import { Body } from './components/Body';
 import { Content } from './components/Content';
 import { Description } from './components/Description';
@@ -16,32 +15,32 @@ import { Media } from './components/Media';
 import { Sticker } from './components/Sticker';
 import { Title } from './components/Title';
 
-export type TCaseStudyProps<C extends ElementType = 'div'> = TPolymorphicProps<
-  C,
-  TCaseStudyVariants
->;
+export interface ICaseStudyProps
+  extends
+    TCaseStudyVariants,
+    TWithoutClassName<ComponentPropsWithoutRef<'article'>> {}
 
-export const CaseStudy = <C extends ElementType = 'div'>({
-  as,
+export const CaseStudy = ({
   variant = 'primary',
   children,
   ...rest
-}: TCaseStudyProps<C>) => {
-  const Component: ElementType = as ?? 'div';
+}: ICaseStudyProps) => {
   const variants = { variant };
   const classNames = caseStudyVariants(variants);
 
   return (
-    <CaseStudyProvider variants={variants}>
-      <Card
-        {...rest}
-        as={Component}
-        size="lg"
-        isFullBleed={true}
+    <Card
+      {...rest}
+      as="article"
+      size="bleed"
+    >
+      <div
+        className={classNames.root}
+        data-variant={variant}
       >
-        <article className={classNames.root}>{children}</article>
-      </Card>
-    </CaseStudyProvider>
+        {children}
+      </div>
+    </Card>
   );
 };
 

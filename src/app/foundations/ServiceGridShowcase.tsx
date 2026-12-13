@@ -38,22 +38,16 @@ const SERVICES = [
 ];
 
 const renderService = ({ item }: { item: (typeof SERVICES)[number] }) => (
-  <ServiceCard
-    as={Link}
-    href="/"
-  >
+  <ServiceCard>
     <ServiceCard.Header>
-      <ServiceCard.Tag
-        variant="accentGreen"
-        case="sentence"
-      >
-        {item.tag}
-      </ServiceCard.Tag>
+      <ServiceCard.Tag variant="accentGreen">{item.tag}</ServiceCard.Tag>
       <ServiceCard.Number>{item.number}</ServiceCard.Number>
     </ServiceCard.Header>
-    <ServiceCard.Title>{item.title}</ServiceCard.Title>
-    <ServiceCard.Text>{item.text}</ServiceCard.Text>
-    <ServiceCard.Cta>Learn more</ServiceCard.Cta>
+    <ServiceCard.Title href="/">{item.title}</ServiceCard.Title>
+    <ServiceCard.Footer>
+      <ServiceCard.Text>{item.text}</ServiceCard.Text>
+      <ServiceCard.Cta label={item.title} />
+    </ServiceCard.Footer>
   </ServiceCard>
 );
 
@@ -97,7 +91,12 @@ export const ServiceGridShowcase = () => (
       items={SERVICE_DETAILS}
       getId={({ item }) => item.id}
       render={({ item }) => (
-        <ServiceDetail title={item.title}>{item.text}</ServiceDetail>
+        <ServiceDetail>
+          <ServiceDetail.Content>
+            <ServiceDetail.Title>{item.title}</ServiceDetail.Title>
+            <ServiceDetail.Text>{item.text}</ServiceDetail.Text>
+          </ServiceDetail.Content>
+        </ServiceDetail>
       )}
     >
       <SectionLayout.Header>

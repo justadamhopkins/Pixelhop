@@ -1,10 +1,43 @@
 import { createRecipes } from '@lynstack/class-recipe';
 import { extendTailwindMerge } from 'tailwind-merge';
 
-const twMerge = extendTailwindMerge({
+const retroBorderWidths = ['retro', 'retro-fine'];
+
+const twMerge = extendTailwindMerge<'text-stroke'>({
   extend: {
+    classGroups: {
+      'border-w': [{ border: retroBorderWidths }],
+      'border-w-x': [{ 'border-x': retroBorderWidths }],
+      'border-w-y': [{ 'border-y': retroBorderWidths }],
+      'border-w-t': [{ 'border-t': retroBorderWidths }],
+      'border-w-r': [{ 'border-r': retroBorderWidths }],
+      'border-w-b': [{ 'border-b': retroBorderWidths }],
+      'border-w-l': [{ 'border-l': retroBorderWidths }],
+      'text-stroke': [{ 'text-stroke': [() => true] }],
+    },
     theme: {
-      text: ['display', 'h2', 'h3', 'body-lg', 'body', 'small'],
+      text: [
+        'display',
+        'h2',
+        'h3',
+        'body-lg',
+        'body',
+        'small',
+        'retro-display-xl',
+        'retro-display-l',
+        'retro-display-m',
+        'retro-display-s',
+        'retro-title-l',
+        'retro-title-m',
+        'retro-title-s',
+        'retro-body-xl',
+        'retro-body-l',
+        'retro-body',
+        'retro-small',
+        'retro-label-m',
+        'retro-label-s',
+        'retro-tag',
+      ],
       spacing: [
         'space-3xs',
         'space-2xs',
