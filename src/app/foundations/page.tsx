@@ -36,6 +36,7 @@ import { OutlineHero } from '@organisms/OutlineHero';
 import { ProcessStepList } from '@organisms/ProcessStepList';
 import { ReasonList } from '@organisms/ReasonList';
 import { SectionLayout } from '@organisms/SectionLayout';
+import { SplitSection } from '@organisms/SplitSection';
 import { TileHero } from '@organisms/TileHero';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import Image from 'next/image';
@@ -1253,6 +1254,26 @@ const FoundationsPage = () => {
         </ContactLine>
       </OutlineHero>
       <OutlineHero text="Internationalisation" />
+
+      <Container>
+        <h3 className="py-space-m type-label">Split section</h3>
+      </Container>
+      <SplitSection>
+        <SplitSection.Copy>
+          <SectionLayout.Title>Who we are</SectionLayout.Title>
+          <p>
+            Pixelhop is an AI-native web studio. We design, write and build your
+            site with current AI tools, so it goes live sooner.
+          </p>
+          <p>
+            You talk to whoever does the work, directly, the whole way through.
+          </p>
+        </SplitSection.Copy>
+        <SplitSection.Art>
+          <Placeholder label="[Studio art]" />
+          <Sticker label="AI-native" />
+        </SplitSection.Art>
+      </SplitSection>
 
       <Container>
         <h3 className="py-space-m type-label">Reason list</h3>
