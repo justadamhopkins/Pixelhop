@@ -3,7 +3,9 @@ import { Tag } from '@atoms/Tag';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
+import { Art } from './components/Art';
 import { Cta } from './components/Cta';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Number } from './components/Number';
 import { Text } from './components/Text';
@@ -46,5 +48,7 @@ ServiceCard.Header = Header;
 ServiceCard.Tag = Tag;
 ServiceCard.Number = Number;
 ServiceCard.Title = Title;
+ServiceCard.Art = Art;
 ServiceCard.Text = Text;
+ServiceCard.Footer = Footer;
 ServiceCard.Cta = Cta;

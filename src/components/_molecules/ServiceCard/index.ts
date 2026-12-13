@@ -5,3 +5,5 @@ export { type TServiceCardNumberProps } from './components/Number';
 export { type TServiceCardTextProps } from './components/Text';
 export { type IServiceCardTitleProps } from './components/Title';
 export { type TServiceCardCtaProps } from './components/Cta';
+export { type TServiceCardArtProps } from './components/Art';
+export { type TServiceCardFooterProps } from './components/Footer';

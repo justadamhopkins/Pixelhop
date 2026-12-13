@@ -5,7 +5,7 @@ import { createContext } from '@utilities/createContext';
 import { type TServiceCardVariants } from './ServiceCard.variants';
 
 type TServiceCardContext = {
-  variants: Required<Omit<TServiceCardVariants, 'isDecorative'>>;
+  variants: Required<TServiceCardVariants>;
 };
 
 const [ServiceCardProvider, useServiceCardContext] =

@@ -1,11 +1,10 @@
 'use client';
 
+import { Button } from '@atoms/Button';
 import { Icon } from '@atoms/Icon';
-import { Tile } from '@atoms/Tile';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
 
-import { projectCardVariants } from '../../ProjectCard.variants';
 import { useProjectCardContext } from '../../ProjectCardProvider';
 
 export type TProjectCardCtaProps<C extends ElementType = 'span'> =
@@ -18,21 +17,19 @@ export const Cta = <C extends ElementType = 'span'>({
 }: TProjectCardCtaProps<C>) => {
   const Component: ElementType = as ?? 'span';
   const { variants } = useProjectCardContext('ProjectCard.Cta');
-  const classNames = projectCardVariants(variants);
-  const size = variants.layout === 'compact' ? 'md' : 'lg';
 
   return (
-    <Component
+    <Button
       {...rest}
-      className={classNames.cta}
+      as={Component}
+      variant="accentInk"
+      size={variants.layout === 'compact' ? 'sm' : 'md'}
     >
-      <span className={classNames.label}>{children}</span>
-      <Tile size={size}>
-        <Icon
-          name="arrow-up-right"
-          size={size}
-        />
-      </Tile>
-    </Component>
+      {children}
+      <Icon
+        name="arrow-up-right"
+        size="inherit"
+      />
+    </Button>
   );
 };

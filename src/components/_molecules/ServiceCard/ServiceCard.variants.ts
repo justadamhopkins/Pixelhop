@@ -2,23 +2,23 @@ import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const serviceCardVariants = sva({
-  slots: ['body', 'header', 'number', 'text', 'cta'],
+  slots: ['body', 'header', 'number', 'art', 'footer', 'text'],
   base: {
-    body: 'flex grow flex-col gap-space-xs',
-    header: 'flex items-center justify-between gap-space-xs',
-    number: 'type-number',
-    text: 'grow type-body',
-    cta: 'inline-flex items-center gap-2 font-bold underline decoration-3 underline-offset-6',
+    body: 'flex grow flex-col justify-between gap-retro-l',
+    header: 'flex items-center justify-between gap-retro-xs',
+    number: 'type-retro-label-m',
+    art: 'grid grow place-items-center *:-rotate-4',
+    footer: 'flex items-end justify-between gap-retro-s',
+    text: 'type-retro-body font-semibold',
   },
   variants: {
     variant: {
-      primary: { text: 'text-ink', cta: 'text-ink' },
-      accentYellow: { text: 'text-ink', cta: 'text-ink' },
-      accentPink: { text: 'text-ink', cta: 'text-ink' },
-      accentBlue: { text: 'text-ink', cta: 'text-ink' },
-      accentGreen: { text: 'text-ink', cta: 'text-ink' },
+      primary: { number: 'text-retro-ink', text: 'text-retro-ink' },
+      accentYellow: { number: 'text-retro-ink', text: 'text-retro-ink' },
+      accentPink: { number: 'text-retro-ink', text: 'text-retro-ink' },
+      accentBlue: { number: 'text-retro-ink', text: 'text-retro-ink' },
+      accentGreen: { number: 'text-retro-ink', text: 'text-retro-ink' },
     },
-    isDecorative: { true: { cta: 'max-md:hidden' } },
   },
   defaultVariants: { variant: 'primary' },
 });

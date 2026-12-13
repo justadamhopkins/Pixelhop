@@ -47,8 +47,10 @@ const renderService = ({ item }: { item: (typeof SERVICES)[number] }) => (
       <ServiceCard.Number>{item.number}</ServiceCard.Number>
     </ServiceCard.Header>
     <ServiceCard.Title>{item.title}</ServiceCard.Title>
-    <ServiceCard.Text>{item.text}</ServiceCard.Text>
-    <ServiceCard.Cta>Learn more</ServiceCard.Cta>
+    <ServiceCard.Footer>
+      <ServiceCard.Text>{item.text}</ServiceCard.Text>
+      <ServiceCard.Cta label={item.title} />
+    </ServiceCard.Footer>
   </ServiceCard>
 );
 
