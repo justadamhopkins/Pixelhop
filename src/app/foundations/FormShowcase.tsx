@@ -1,6 +1,14 @@
 'use client';
 
-import { type FieldElementProps } from '@formisch/react';
+import {
+  Field,
+  type FieldElementProps,
+  Form,
+  focus,
+  getDeepErrorEntries,
+  useForm,
+  type ValidPath,
+} from '@formisch/react';
 import { FormAlert } from '@molecules/form/FormAlert';
 import {
   FormErrorSummary,
@@ -10,7 +18,10 @@ import { FormSubmitButton } from '@molecules/form/FormSubmitButton';
 import { RadioChipField } from '@molecules/form/RadioChipField';
 import { TextareaField } from '@molecules/form/TextareaField';
 import { TextField } from '@molecules/form/TextField';
+import { type TFormFieldPath } from '@typings/form';
+import { hasArrayGotValues } from '@utils/primitives/boolean';
 import { useState } from 'react';
+import * as v from 'valibot';
 
 const getStaticFieldProps = (name: string): FieldElementProps => ({
   name,
@@ -27,6 +38,173 @@ const NEED_ITEMS = [
   { value: 'rebrand', label: 'Rebrand' },
   { value: 'not-sure', label: 'Not sure yet' },
 ];
+
+const DEMO_SCHEMA = v.object({
+  name: v.pipe(v.string('Enter your name.'), v.nonEmpty('Enter your name.')),
+  email: v.pipe(
+    v.string('Enter an email like name@yourbusiness.com.'),
+    v.email('Enter an email like name@yourbusiness.com.'),
+  ),
+  phone: v.optional(v.string()),
+  website: v.optional(
+    v.union([
+      v.literal(''),
+      v.pipe(
+        v.string(),
+        v.url('Enter a web address like https://yourbusiness.com.'),
+      ),
+    ]),
+  ),
+  need: v.picklist(
+    NEED_ITEMS.map(item => item.value),
+    'Choose what you need.',
+  ),
+  message: v.pipe(
+    v.string('Tell us about your project.'),
+    v.nonEmpty('Tell us about your project.'),
+  ),
+});
+
+const DemoForm = () => {
+  const form = useForm({ schema: DEMO_SCHEMA });
+  const [isFailed, setIsFailed] = useState(false);
+
+  const summaryItems = getDeepErrorEntries(form).flatMap(({ path, errors }) =>
+    hasArrayGotValues(path) ? [{ path, message: errors[0] }] : [],
+  );
+  const isSummaryShown =
+    form.isSubmitted && !form.isSubmitting && hasArrayGotValues(summaryItems);
+
+  const handleItemSelect = (path: TFormFieldPath) =>
+    focus(form, {
+      path: path as ValidPath<v.InferInput<typeof DEMO_SCHEMA>, TFormFieldPath>,
+    });
+
+  const handleSubmit = async () => {
+    setIsFailed(false);
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    setIsFailed(true);
+  };
+
+  return (
+    <Form
+      of={form}
+      onSubmit={handleSubmit}
+      className="flex max-w-lg flex-col gap-space-s"
+    >
+      {isSummaryShown && (
+        <FormErrorSummary
+          title={`Check ${summaryItems.length} things before sending`}
+          items={summaryItems}
+          onItemSelect={handleItemSelect}
+        />
+      )}
+      {isFailed && (
+        <FormAlert title="Your enquiry didn't send">
+          Your answers are still here. Check your connection, then press Send
+          enquiry again.
+        </FormAlert>
+      )}
+      <Field
+        of={form}
+        path={['name']}
+      >
+        {field => (
+          <TextField
+            {...field.props}
+            input={field.input}
+            errors={field.errors}
+            label="Name"
+            autoComplete="name"
+          />
+        )}
+      </Field>
+      <Field
+        of={form}
+        path={['email']}
+      >
+        {field => (
+          <TextField
+            {...field.props}
+            input={field.input}
+            errors={field.errors}
+            label="Email"
+            type="email"
+            autoComplete="email"
+          />
+        )}
+      </Field>
+      <Field
+        of={form}
+        path={['phone']}
+      >
+        {field => (
+          <TextField
+            {...field.props}
+            input={field.input}
+            errors={field.errors}
+            label="Phone"
+            type="tel"
+            autoComplete="tel"
+            isOptional={true}
+          />
+        )}
+      </Field>
+      <Field
+        of={form}
+        path={['website']}
+      >
+        {field => (
+          <TextField
+            {...field.props}
+            input={field.input}
+            errors={field.errors}
+            label="Website"
+            type="url"
+            autoComplete="url"
+            isOptional={true}
+          />
+        )}
+      </Field>
+      <Field
+        of={form}
+        path={['need']}
+      >
+        {field => (
+          <RadioChipField
+            value={field.input}
+            onValueChange={field.onChange}
+            errors={field.errors}
+            label="What do you need?"
+            items={NEED_ITEMS}
+          />
+        )}
+      </Field>
+      <Field
+        of={form}
+        path={['message']}
+      >
+        {field => (
+          <TextareaField
+            {...field.props}
+            input={field.input}
+            errors={field.errors}
+            label="Message"
+            hint="What does your business do, and what should the new site help with?"
+          />
+        )}
+      </Field>
+      <div>
+        <FormSubmitButton
+          isSending={form.isSubmitting}
+          sendingLabel="Sending…"
+        >
+          Send enquiry
+        </FormSubmitButton>
+      </div>
+    </Form>
+  );
+};
 
 const SUMMARY_ITEMS: IFormErrorSummaryItem[] = [
   { path: ['name'], message: 'Enter your name.' },
@@ -45,6 +223,8 @@ export const FormShowcase = () => {
 
   return (
     <section className="flex flex-col gap-space-m">
+      <h2 className="type-label">Form</h2>
+      <DemoForm />
       <h2 className="type-label">Fields</h2>
       <div className="flex max-w-lg flex-col gap-space-s">
         <TextField
@@ -68,6 +248,15 @@ export const FormShowcase = () => {
           label="Phone"
           type="tel"
           isOptional={true}
+        />
+        <TextField
+          {...getStaticFieldProps('long')}
+          input=""
+          errors={[
+            'Enter an email address we can reply to, written like name@yourbusiness.com, with no spaces.',
+          ]}
+          label="A deliberately long label to check that wrapping works on narrow screens"
+          hint="A deliberately long hint that keeps going to check that it wraps onto several lines without overflowing the field."
         />
         <TextareaField
           {...getStaticFieldProps('message')}
