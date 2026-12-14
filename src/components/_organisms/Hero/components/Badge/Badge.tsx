@@ -6,7 +6,7 @@ export interface IHeroBadgeProps {
 }
 
 export const Badge = ({ icon, label }: IHeroBadgeProps) => (
-  <div className="absolute top-[-30px] left-[-10px] w-27.5 -rotate-12 sm:top-[-40px] sm:left-[-48px] sm:w-40 [&_svg]:size-full">
+  <div className="pointer-events-none absolute top-[-30px] left-[-10px] w-27.5 -rotate-12 lg:top-[-40px] lg:left-[-48px] lg:w-40 [&_svg]:size-full">
     <Icon
       name={icon}
       label={label}
