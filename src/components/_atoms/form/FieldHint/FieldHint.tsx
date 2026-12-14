@@ -6,10 +6,15 @@ import {
   fieldHintVariants,
 } from './FieldHint.variants';
 
-export type TFieldHintProps = PropsWithChildren<TFieldHintVariants>;
+export type TFieldHintProps = PropsWithChildren<
+  TFieldHintVariants & { id?: string }
+>;
 
-export const FieldHint = ({ variant, children }: TFieldHintProps) => (
-  <BaseField.Description className={fieldHintVariants({ variant })}>
+export const FieldHint = ({ id, variant, children }: TFieldHintProps) => (
+  <BaseField.Description
+    id={id}
+    className={fieldHintVariants({ variant })}
+  >
     {children}
   </BaseField.Description>
 );

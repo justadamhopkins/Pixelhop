@@ -15,6 +15,7 @@ export interface IRadioChipGroupProps extends TRadioChipGroupVariants {
   name?: string;
   'aria-labelledby'?: string;
   'aria-label'?: string;
+  'aria-describedby'?: string;
 }
 
 export const RadioChipGroup = ({
@@ -23,14 +24,14 @@ export const RadioChipGroup = ({
   name,
   variant,
   children,
-  ...accessibleName
+  ...ariaProps
 }: PropsWithChildren<IRadioChipGroupProps>) => (
   <RadioGroup
     value={value}
     onValueChange={onValueChange}
     name={name}
     className={radioChipGroupVariants({ variant }).root}
-    {...accessibleName}
+    {...ariaProps}
   >
     {children}
   </RadioGroup>

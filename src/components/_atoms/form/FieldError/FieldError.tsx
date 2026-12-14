@@ -9,12 +9,14 @@ import {
 } from './FieldError.variants';
 
 export interface IFieldErrorProps extends TFieldErrorVariants {
+  id?: string;
   errors: TFieldErrors;
 }
 
-export const FieldError = ({ errors, variant }: IFieldErrorProps) => {
+export const FieldError = ({ id, errors, variant }: IFieldErrorProps) => {
   return (
     <BaseField.Error
+      id={id}
       match={!isNull(errors)}
       className={fieldErrorVariants({ variant })}
     >
