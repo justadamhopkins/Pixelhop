@@ -14,7 +14,6 @@ export type THeroBadge = {
 
 export type THeroImage = {
   src: string;
-  alt: string;
   width: number;
   height: number;
 };
