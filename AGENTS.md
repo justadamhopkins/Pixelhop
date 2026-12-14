@@ -14,6 +14,7 @@ Business website for the Pixelhop design studio (Next.js 16, TypeScript, Tailwin
 - [Features](docs/agents/features.md)
 - [Class recipe](docs/agents/class-recipe.md)
 - [Git workflow](docs/agents/git-workflow.md)
+- [Forms](docs/agents/forms.md)
 
 <!-- BEGIN:nextjs-agent-rules -->
 
