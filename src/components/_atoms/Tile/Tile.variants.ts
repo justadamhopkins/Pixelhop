@@ -15,24 +15,10 @@ export const tileVariants = cva({
       lg: 'text-retro-display-m leading-[0.8]',
       inherit: 'leading-[0.8]',
       fluid:
-        'text-[min(72cqw,160px)] leading-[0.8] motion-safe:animate-tile-width',
-    },
-    delay: {
-      0: 'motion-safe:[animation-delay:0s]',
-      1: 'motion-safe:[animation-delay:0.12s]',
-      2: 'motion-safe:[animation-delay:0.24s]',
-      3: 'motion-safe:[animation-delay:0.36s]',
-      4: 'motion-safe:[animation-delay:0.48s]',
-      5: 'motion-safe:[animation-delay:0.6s]',
-      6: 'motion-safe:[animation-delay:0.72s]',
-      7: 'motion-safe:[animation-delay:0.84s]',
-      8: 'motion-safe:[animation-delay:0.96s]',
-      9: 'motion-safe:[animation-delay:1.08s]',
-      10: 'motion-safe:[animation-delay:1.2s]',
-      11: 'motion-safe:[animation-delay:1.32s]',
+        'text-tile leading-[0.8] [animation-delay:inherit] motion-safe:*:animate-tile-width motion-safe:*:[animation-delay:inherit]',
     },
   },
-  defaultVariants: { variant: 'primary', size: 'lg', delay: 0 },
+  defaultVariants: { variant: 'primary', size: 'lg' },
 });
 
 export type TTileVariants = VariantsOf<typeof tileVariants>;

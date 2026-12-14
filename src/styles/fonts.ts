@@ -21,5 +21,4 @@ export const FONT_ARCHIVO = Archivo({
   preload: true,
   variable: '--font-archivo',
   subsets: ['latin'],
-  axes: ['wdth'],
 });

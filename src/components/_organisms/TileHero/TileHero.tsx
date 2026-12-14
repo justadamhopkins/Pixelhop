@@ -1,5 +1,5 @@
 import { Logo } from '@atoms/Logo';
-import { Tile, type TTileVariants } from '@atoms/Tile';
+import { Tile } from '@atoms/Tile';
 import {
   SectionLayout,
   type TSectionLayoutVariants,
@@ -21,18 +21,13 @@ export interface ITileHeroProps extends TWithoutClassName<
 
 export const TileHero = ({ variant, word, intro, ...rest }: ITileHeroProps) => {
   const classNames = tileHeroVariants();
-  const words = word.split(' ').filter(Boolean);
-  const rows = words.map((text, rowIndex) => {
-    const offset = words.slice(0, rowIndex).join('').length;
-
-    return {
+  const rows = word
+    .split(' ')
+    .filter(Boolean)
+    .map(text => ({
       text,
-      letters: Array.from(text).map((letter, index) => ({
-        letter,
-        delay: ((offset + index) % 12) as TTileVariants['delay'],
-      })),
-    };
-  });
+      letters: Array.from(text).map(letter => ({ letter })),
+    }));
 
   return (
     <SectionLayout
@@ -57,7 +52,6 @@ export const TileHero = ({ variant, word, intro, ...rest }: ITileHeroProps) => {
                       <Tile
                         letter={item.letter}
                         size="fluid"
-                        delay={item.delay}
                         variant={index % 2 === 0 ? 'primary' : 'secondary'}
                       />
                     </span>

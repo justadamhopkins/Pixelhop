@@ -28,7 +28,7 @@ export const CaseStudyItem = ({
         src={imageSrc}
         alt={imageAlt}
         fill={true}
-        sizes="(min-width: 48rem) 63vw, 100vw"
+        sizes="(min-width: 90rem) 68rem, (min-width: 48rem) 80vw, 76vw"
       />
     </CaseStudy.Media>
     {sticker && (

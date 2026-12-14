@@ -11,18 +11,18 @@
   --animate-bunny-hop: bunny-hop 0.9s cubic-bezier(0.25, 0.7, 0.35, 1) 0.35s
     both;
 
-  --animate-tile-width: tile-width 4s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+  --animate-tile-width: tile-width 4s cubic-bezier(0.6, 0, 0.2, 1);
 
-  --animate-tile-hop: tile-hop 1.8s cubic-bezier(0.3, 0, 0.2, 1) infinite;
+  --animate-tile-hop: tile-hop 1.8s cubic-bezier(0.3, 0, 0.2, 1);
 
   @keyframes tile-width {
     0%,
     40%,
     100% {
-      font-stretch: 100%;
+      scale: 1;
     }
     20% {
-      font-stretch: 62%;
+      scale: 0.62 1;
     }
   }
 
@@ -30,10 +30,10 @@
     0%,
     55%,
     100% {
-      transform: translateY(0);
+      translate: 0;
     }
     28% {
-      transform: translateY(-12%);
+      translate: 0 -12%;
     }
   }
 

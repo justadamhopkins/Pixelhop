@@ -16,7 +16,6 @@ export const Tile = <C extends ElementType = 'span'>({
   as,
   variant,
   size,
-  delay,
   letter,
   ...rest
 }: TTileProps<C>) => {
@@ -25,9 +24,9 @@ export const Tile = <C extends ElementType = 'span'>({
   return (
     <Component
       {...rest}
-      className={tileVariants({ variant, size, delay })}
+      className={tileVariants({ variant, size })}
     >
-      {letter}
+      <span>{letter}</span>
     </Component>
   );
 };
