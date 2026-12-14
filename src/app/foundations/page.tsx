@@ -1330,11 +1330,17 @@ const FoundationsPage = () => {
             title: REASONS[0].title,
             children: REASONS[0].text,
           },
+          {
+            title: REASONS[1].title,
+            children: REASONS[1].text,
+          },
         ]}
       >
         <SectionLayout.Header>
           <SectionLayout.HeadingGroup>
-            <SectionLayout.Title>A list with one item</SectionLayout.Title>
+            <SectionLayout.Title>
+              A list with and without icons
+            </SectionLayout.Title>
           </SectionLayout.HeadingGroup>
         </SectionLayout.Header>
       </ReasonList>
