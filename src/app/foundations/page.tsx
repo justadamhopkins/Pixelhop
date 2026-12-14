@@ -1154,7 +1154,6 @@ const FoundationsPage = () => {
         <h3 className="py-space-m type-label">Hero</h3>
       </Container>
       <Hero
-        label="AI-native web studio"
         title={
           <>
             Your first proper website. <Highlight>Built right.</Highlight>
@@ -1182,12 +1181,19 @@ const FoundationsPage = () => {
           </Button>
         </Hero.Actions>
         <Hero.Art>
-          <BrowserFrame>
-            <Placeholder
-              layout="image"
-              label="[Site preview]"
-            />
-          </BrowserFrame>
+          <Hero.Frame>
+            <BrowserFrame>
+              <Placeholder
+                layout="image"
+                label="[Site preview]"
+              />
+            </BrowserFrame>
+          </Hero.Frame>
+          <Hero.Badge
+            icon="sticker-ring"
+            label="Built right, built fast"
+          />
+          <Hero.Sticker label="AI-native" />
         </Hero.Art>
       </Hero>
       <Hero

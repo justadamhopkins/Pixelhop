@@ -11,9 +11,7 @@ export const Art = ({ children }: THeroArtProps) => (
   <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
     <Stage variant="accentGreen">
       <div className="relative aspect-square">
-        <div className="absolute right-[12%] bottom-[15%] left-[9%] -rotate-3">
-          {children}
-        </div>
+        {children}
         <span
           aria-hidden="true"
           className="absolute top-[22%] left-[93%] size-3 bg-retro-ink"
