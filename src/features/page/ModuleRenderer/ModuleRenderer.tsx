@@ -1,6 +1,5 @@
 import { HeroModule } from '@features/marketing/modules/HeroModule';
 import { TextHeroModule } from '@features/marketing/modules/TextHeroModule';
-import { WhyPixelhopModule } from '@features/marketing/modules/WhyPixelhopModule';
 import { HowWeWorkModule } from '@features/services/modules/HowWeWorkModule';
 import { ServiceDetailsModule } from '@features/services/modules/ServiceDetailsModule';
 import { ServicesModule } from '@features/services/modules/ServicesModule';
@@ -19,8 +18,6 @@ export const ModuleRenderer = ({ module }: IModuleRenderer) => {
   switch (module.type) {
     case MODULE_TYPE.HERO:
       return <HeroModule {...module} />;
-    case MODULE_TYPE.WHY_PIXELHOP:
-      return <WhyPixelhopModule {...module} />;
     case MODULE_TYPE.SERVICES:
       return <ServicesModule {...module} />;
     case MODULE_TYPE.SERVICE_DETAILS:

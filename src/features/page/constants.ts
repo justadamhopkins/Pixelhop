@@ -2,7 +2,6 @@ import { type TValueOf } from '@typings/utils';
 
 export const MODULE_TYPE = {
   HERO: 'HERO',
-  WHY_PIXELHOP: 'WHY_PIXELHOP',
   SERVICES: 'SERVICES',
   SERVICE_DETAILS: 'SERVICE_DETAILS',
   FEATURED_WORK: 'FEATURED_WORK',

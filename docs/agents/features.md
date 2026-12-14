@@ -1,6 +1,6 @@
 # Features
 
-The feature layer sits between the generic organisms and the pages. Organisms hold no content. A feature module is where real content meets an organism, under a name that says where it is used (`WhyPixelhopModule`, not `ReasonList`).
+The feature layer sits between the generic organisms and the pages. Organisms hold no content. A feature module is where real content meets an organism, under a name that says where it is used (`HeroModule`, not `Hero`).
 
 ## Flow
 
