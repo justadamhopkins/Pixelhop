@@ -73,6 +73,8 @@ export const HeroModule = ({
             width={image.width}
             height={image.height}
             sizes="(min-width: 62rem) 40vw, 90vw"
+            loading="eager"
+            fetchPriority="high"
           />
         </BrowserFrame>
       </Hero.Frame>
