@@ -39,14 +39,12 @@ export const OutlineHero = ({
       size="sm"
     >
       <div className={classNames.content}>
-        <div className={classNames.display}>
-          <OutlineDisplay
-            as="h1"
-            size={size}
-            text={text}
-            hasMark={hasMark}
-          />
-        </div>
+        <OutlineDisplay
+          as="h1"
+          size={size}
+          text={text}
+          hasMark={hasMark}
+        />
         {lede && <p className={classNames.lede}>{lede}</p>}
         {children && <div className={classNames.extra}>{children}</div>}
       </div>
