@@ -12,7 +12,7 @@ export const createCaseStudiesModule = (): TCaseStudiesModuleData => ({
       description: '[One line on the project and what we built]',
       brief: '[What Speech Hoppy needed from its site]',
       whatWeDid: '[Design, build and anything else we delivered]',
-      sticker: 'Launching soon',
+      sticker: 'Launching soon •',
       image: {
         src: '/images/work/speech-hoppy.webp',
         alt: 'Two children stretching pink slime at a classroom table',

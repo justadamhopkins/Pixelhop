@@ -31,7 +31,13 @@ export const CaseStudyItem = ({
         sizes="(min-width: 48rem) 63vw, 100vw"
       />
     </CaseStudy.Media>
-    {sticker && <CaseStudy.Sticker label={sticker} />}
+    {sticker && (
+      <CaseStudy.Sticker
+        label={sticker}
+        variant="accentBlue"
+        layout="ring"
+      />
+    )}
     <CaseStudy.Body>
       <CaseStudy.Content>
         <CaseStudy.Tag>{tag}</CaseStudy.Tag>

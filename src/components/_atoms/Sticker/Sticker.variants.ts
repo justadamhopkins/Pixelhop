@@ -7,7 +7,7 @@ export const stickerVariants = sva({
     svg: 'block w-full',
     outer: 'stroke-[2.5]',
     inner: 'stroke-[2.5]',
-    text: 'font-retro-display text-[10px] font-black uppercase',
+    text: 'font-retro-display text-[10px] font-black uppercase font-stretch-expanded',
   },
   variants: {
     variant: {

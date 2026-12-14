@@ -19,7 +19,7 @@ export const Title = ({
   <Heading
     {...rest}
     as={headingAs}
-    size="displayM"
+    size="displayS"
   >
     {href ? <Card.Link href={href}>{children}</Card.Link> : children}
   </Heading>
