@@ -39,27 +39,27 @@ The retro organisms are built (`2026-12-13-retro-organisms-design.md`). Rebuild 
 
 ### Copy (design, word for word)
 
-- Hero: title "Your first proper website." highlight "Built right."; intro "An AI-native studio helping businesses launch and rebrand, working directly with you, no layers in between. We use current AI tools, so your site goes live sooner."; actions "Start your project" (`/contact`), "See our work" (`/work`). Stickers "Built right • built fast" (ring), "AI-native" (oval).
-- Latest project: title "Our latest project", header action "See all work" (`/work`). Card: tag "Web design", "Speech Hoppy", "[One line on the project and what we built]", "View project", sticker "Launching soon".
+- Hero: title "Your first proper website." highlight "Built right."; intro "An AI-native studio helping businesses launch and rebrand, working directly with you, no layers in between. We use current AI tools, so your site goes live sooner."; actions "Start your project" (`/contact`), "See our work" (`/work`). Ring "Built right • built fast" is the `sticker-ring` icon (text baked in); "AI-native" is the `Sticker` atom oval.
+- Latest project: title "Our latest project", header action "See all work" (`/work`). Card: tag "Web design", "Speech Hoppy", "[One line on the project and what we built]", "View project", "Launching soon" sticker is the `sticker-round` icon (text baked in).
 - Services: title "Four jobs we take on", header action "See all services" (`/services`). Tiles: Website design "A custom design shaped around your business."; Website development "Sites that load fast and work on phones."; Branding and rebrands "A new look, or a fresh one, that fits your business."; Care and updates "We keep your site up to date after launch.". All link to `/services`.
 - Chat to launch: title "Chat to launch", note "Fast turnaround: chat to launch in [X] weeks". Steps: Chat "Tell us about your business and what you need."; Design "We design your site and shape it with you."; Build "We build it. You see it as it goes."; Launch "Your new site goes live.".
 - Next launch: title "Next launch: yours.", action "Start your project" (`/contact`), slot "Your site here".
 
 ### Modules
 
-| Section        | Module                              | Organism          | Notes                                                                                                                                                              |
-| -------------- | ----------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Hero           | `HeroModule` (marketing)            | `Hero`            | Art: browser shot in `Hero.Art`, ring and oval `Sticker`s. Hero `label` sticker goes from the text column (not on the board); the data's `label` field is removed. |
-| Latest project | `FeaturedWorkModule` (work)         | `ProjectList`     | Header pill action replaces footer text link; `eyebrow` removed. Yellow card, pink stage.                                                                          |
-| Services       | `ServicesModule` (services)         | `ServiceGrid`     | Header pill action; `eyebrow` removed. Tile colours green, blue, pink, yellow, set in module. First tile shows `website-design` icon via `ServiceCard.Art`.        |
-| Chat to launch | `HowWeWorkModule` (services)        | `ProcessStepList` | All bands `accentYellow`, no numbers shown, note right of title. `eyebrow` becomes optional (Services page keeps its own).                                         |
-| Next launch    | `NextLaunchModule` (new, marketing) | `CallToAction`    | Yellow section, ink button, `BrowserSlotCard` slot. New `MODULE_TYPE.NEXT_LAUNCH`, union member, renderer case, factory.                                           |
+| Section        | Module                              | Organism          | Notes                                                                                                                                                                                          |
+| -------------- | ----------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero           | `HeroModule` (marketing)            | `Hero`            | Art: browser shot in `Hero.Art`, `sticker-ring` `Icon` and "AI-native" oval `Sticker`. Hero `label` sticker goes from the text column (not on the board); the data's `label` field is removed. |
+| Latest project | `FeaturedWorkModule` (work)         | `ProjectList`     | Header pill action replaces footer text link; `eyebrow` removed. Yellow card, pink stage.                                                                                                      |
+| Services       | `ServicesModule` (services)         | `ServiceGrid`     | Header pill action; `eyebrow` removed. Tile colours green, blue, pink, yellow, set in module. First tile shows `website-design` icon via `ServiceCard.Art`.                                    |
+| Chat to launch | `HowWeWorkModule` (services)        | `ProcessStepList` | All bands `accentYellow`, no numbers shown, note right of title. `eyebrow` becomes optional (Services page keeps its own).                                                                     |
+| Next launch    | `NextLaunchModule` (new, marketing) | `CallToAction`    | Yellow section, ink button, `BrowserSlotCard` slot. New `MODULE_TYPE.NEXT_LAUNCH`, union member, renderer case, factory.                                                                       |
 
 Section header actions render through the shared `Action` component as `SectionHeader` children.
 
 ### Organism changes
 
-Only where a board look can't be reached with current parts or variants: add a variant or part, never content. Examples to check: `ProjectCard` yellow body, step bands without a visible number, hero art holding stickers in place. Each change also goes on /foundations.
+Only where a board look can't be reached with current parts or variants: add a variant or part, never content. Known gap: `ProjectCard.Sticker` renders the `Sticker` atom, but the board shows the `sticker-round` icon; it takes an icon name from the module instead of a label (the `sticker` data field becomes an icon choice, e.g. `LAUNCHING_SOON`, mapped to the icon in the module). Examples to check: `ProjectCard` yellow body, step bands without a visible number, hero art holding stickers in place. Each change also goes on /foundations.
 
 ### Removals
 
@@ -69,7 +69,8 @@ Only where a board look can't be reached with current parts or variants: add a v
 
 ## Calls made without asking (check these)
 
-- The board in the link is Retro site's home (the page id didn't match a canvas page).
+- Board confirmed by user: canvas `dabb42b3`, Retro site home. Design approved 2026-12-14.
+
 - `NextLaunchModule` name and marketing domain.
 - Hero's text-column label sticker is removed, since the board has none.
 - How we work restyle also changes the Services page's steps section (shared module), with Services keeping its eyebrow.
