@@ -4,18 +4,18 @@ import { type TServicesModuleData } from '@features/services/modules/ServicesMod
 export const createServicesModule = (): TServicesModuleData => ({
   type: MODULE_TYPE.SERVICES,
   _key: 'services',
-  eyebrow: 'Services',
-  title: 'What we do',
+  title: 'Four jobs we take on',
   action: { label: 'See all services', href: '/services' },
   services: [
     {
       title: 'Website design',
       text: 'A custom design shaped around your business.',
       href: '/services',
+      art: 'WEBSITE_DESIGN',
     },
     {
       title: 'Website development',
-      text: 'Fast, solid sites built with the latest technology.',
+      text: 'Sites that load fast and work on phones.',
       href: '/services',
     },
     {
