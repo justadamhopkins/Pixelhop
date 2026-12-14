@@ -9,6 +9,7 @@
   --spacing-retro-xl: var(--retro-space-32);
   --spacing-retro-2xl: var(--retro-space-40);
   --spacing-retro-3xl: var(--retro-space-56);
+  --spacing-retro-split: utopia.clamp(32, 86);
   --spacing-retro-section: utopia.clamp(72, 128);
   --spacing-retro-head: utopia.clamp(32, 56);
   --spacing-retro-page-top: utopia.clamp(48, 104);

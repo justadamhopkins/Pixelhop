@@ -18,7 +18,7 @@ export const AboutIntroModule = ({
 }: TAboutIntroModuleData) => (
   <SplitSection id={anchorId}>
     <SplitSection.Copy>
-      <SectionLayout.Title>{title}</SectionLayout.Title>
+      <SectionLayout.Title size="displayS">{title}</SectionLayout.Title>
       <ListRenderer
         items={paragraphs.map(text => ({ text }))}
         getId={({ item }) => item.text}
