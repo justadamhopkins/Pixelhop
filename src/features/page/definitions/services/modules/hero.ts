@@ -4,7 +4,6 @@ import { MODULE_TYPE } from '@features/page/constants';
 export const createTextHeroModule = (): TTextHeroModuleData => ({
   type: MODULE_TYPE.TEXT_HERO,
   _key: 'hero',
-  appearance: { accent: 'blue' },
   title: 'Our',
   highlight: 'craft',
   intro:
