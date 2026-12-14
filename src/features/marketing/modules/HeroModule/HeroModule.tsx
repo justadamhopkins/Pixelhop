@@ -41,7 +41,7 @@ export const HeroModule = ({
       <Action
         action={primaryAction}
         size="lg"
-        hasArrow={true}
+        icon="arrow-right"
       />
       {secondaryAction && (
         <TextLink
