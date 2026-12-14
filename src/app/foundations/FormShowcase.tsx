@@ -1,6 +1,11 @@
 'use client';
 
 import { type FieldElementProps } from '@formisch/react';
+import { FormAlert } from '@molecules/form/FormAlert';
+import {
+  FormErrorSummary,
+  type IFormErrorSummaryItem,
+} from '@molecules/form/FormErrorSummary';
 import { RadioChipField } from '@molecules/form/RadioChipField';
 import { TextareaField } from '@molecules/form/TextareaField';
 import { TextField } from '@molecules/form/TextField';
@@ -20,6 +25,17 @@ const NEED_ITEMS = [
   { value: 'replace', label: 'Replace my site' },
   { value: 'rebrand', label: 'Rebrand' },
   { value: 'not-sure', label: 'Not sure yet' },
+];
+
+const SUMMARY_ITEMS: IFormErrorSummaryItem[] = [
+  { path: ['name'], message: 'Enter your name.' },
+  { path: ['email'], message: 'Enter an email like name@yourbusiness.com.' },
+  {
+    path: ['website'],
+    message: 'Enter a web address like https://yourbusiness.com.',
+  },
+  { path: ['need'], message: 'Choose what you need.' },
+  { path: ['message'], message: 'Tell us about your project.' },
 ];
 
 export const FormShowcase = () => {
@@ -77,6 +93,19 @@ export const FormShowcase = () => {
           hint="Choose one. Not sure yet is fine."
           items={NEED_ITEMS}
         />
+      </div>
+      <div className="flex max-w-lg flex-col gap-space-s">
+        <FormErrorSummary
+          title="Check 5 things before sending"
+          items={SUMMARY_ITEMS}
+          onItemSelect={path =>
+            document.getElementById(String(path[0]))?.focus()
+          }
+        />
+        <FormAlert title="Your enquiry didn't send">
+          Your answers are still here. Check your connection, then press Send
+          enquiry again.
+        </FormAlert>
       </div>
     </section>
   );
