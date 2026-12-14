@@ -18,7 +18,7 @@ export const OutlineHeroModule = ({
     variant="accentGreen"
     size="fill"
     text={title}
-    hasMark={true}
+    markCharacter="o"
     lede={intro}
   />
 );

@@ -13,7 +13,7 @@ export type TOutlineDisplayProps<C extends ElementType = 'p'> =
     C,
     TOutlineDisplayVariants & {
       text: string;
-      hasMark?: boolean;
+      markCharacter?: string;
       children?: never;
     }
   >;
@@ -23,12 +23,15 @@ export const OutlineDisplay = <C extends ElementType = 'p'>({
   variant,
   size,
   text,
-  hasMark = false,
+  markCharacter,
   ...rest
 }: TOutlineDisplayProps<C>) => {
   const Component: ElementType = as ?? 'p';
   const classNames = outlineDisplayVariants({ variant, size });
-  const markIndex = hasMark ? text.search(/o/i) : -1;
+  const characters = Array.from(text);
+  const markIndex = characters.findIndex(
+    character => character.toLowerCase() === markCharacter?.toLowerCase(),
+  );
 
   return (
     <Component
@@ -56,14 +59,14 @@ export const OutlineDisplay = <C extends ElementType = 'p'>({
           text
         ) : (
           <>
-            {text.slice(0, markIndex)}
+            {characters.slice(0, markIndex).join('')}
             <span className={classNames.mark}>
               <Icon
                 name="bunny-yellow"
                 size="inherit"
               />
             </span>
-            {text.slice(markIndex + 1)}
+            {characters.slice(markIndex + 1).join('')}
           </>
         )}
       </span>

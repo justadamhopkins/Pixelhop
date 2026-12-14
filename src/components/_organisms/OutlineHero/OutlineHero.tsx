@@ -17,7 +17,7 @@ export interface IOutlineHeroProps extends TWithoutClassName<
   variant?: Exclude<TSectionLayoutVariants['variant'], 'onInk'>;
   size?: Extract<TOutlineDisplayProps['size'], 'displayXl' | 'fill'>;
   text: string;
-  hasMark?: boolean;
+  markCharacter?: string;
   lede?: string;
 }
 
@@ -25,7 +25,7 @@ export const OutlineHero = ({
   variant,
   size = 'displayXl',
   text,
-  hasMark,
+  markCharacter,
   lede,
   children,
   ...rest
@@ -43,7 +43,7 @@ export const OutlineHero = ({
           as="h1"
           size={size}
           text={text}
-          hasMark={hasMark}
+          markCharacter={markCharacter}
         />
         {lede && <p className={classNames.lede}>{lede}</p>}
         {children && <div className={classNames.extra}>{children}</div>}
