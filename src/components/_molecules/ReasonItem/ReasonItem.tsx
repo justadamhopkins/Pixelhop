@@ -17,7 +17,7 @@ export interface IReasonItemProps
   extends
     TReasonItemVariants,
     TWithoutClassName<Omit<ComponentPropsWithoutRef<'div'>, 'title'>> {
-  icon: TReasonIcon;
+  icon?: TReasonIcon;
   title: string;
 }
 
@@ -35,10 +35,12 @@ export const ReasonItem = ({
       {...rest}
       className={classNames.root}
     >
-      <Icon
-        name={icon}
-        size="lg"
-      />
+      {icon && (
+        <Icon
+          name={icon}
+          size="lg"
+        />
+      )}
       <Heading
         as="h3"
         size="titleM"

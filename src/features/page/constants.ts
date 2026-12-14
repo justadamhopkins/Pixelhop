@@ -9,6 +9,9 @@ export const MODULE_TYPE = {
   TEXT_HERO: 'TEXT_HERO',
   CASE_STUDIES: 'CASE_STUDIES',
   NEXT_LAUNCH: 'NEXT_LAUNCH',
+  OUTLINE_HERO: 'OUTLINE_HERO',
+  ABOUT_INTRO: 'ABOUT_INTRO',
+  WHY_PIXELHOP: 'WHY_PIXELHOP',
 } as const;
 
 export type TModuleType = TValueOf<typeof MODULE_TYPE>;

@@ -2,9 +2,11 @@ import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
 import { illustrationVariants } from './Illustration.variants';
+import Bunny from './illustrations/bunny.inline.svg';
 import WebsiteDesign from './illustrations/website-design.inline.svg';
 
 const INLINE_ILLUSTRATION_MAP = {
+  bunny: Bunny,
   'website-design': WebsiteDesign,
 };
 

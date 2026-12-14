@@ -6,7 +6,7 @@ export type TSplitSectionCopyProps = TWithoutClassName<
 >;
 
 export const Copy = ({ children }: TSplitSectionCopyProps) => (
-  <div className="flex min-w-0 flex-col gap-retro-m [&>p]:max-w-[62ch] [&>p]:type-retro-body-l">
+  <div className="flex min-w-0 flex-col gap-retro-m [&>p]:max-w-[42ch] [&>p]:type-retro-body-l [&>p]:text-pretty">
     {children}
   </div>
 );

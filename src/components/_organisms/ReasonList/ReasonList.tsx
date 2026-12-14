@@ -35,7 +35,7 @@ export const ReasonList = ({
       size={size}
     >
       {children}
-      <ol className={reasonListVariants()}>
+      <ul className={reasonListVariants()}>
         <ListRenderer
           items={items}
           getId={({ item }) => item.title}
@@ -49,7 +49,7 @@ export const ReasonList = ({
             </ReasonListItem>
           )}
         />
-      </ol>
+      </ul>
     </SectionLayout>
   );
 };
