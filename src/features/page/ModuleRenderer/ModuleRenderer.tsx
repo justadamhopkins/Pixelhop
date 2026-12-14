@@ -1,4 +1,5 @@
 import { HeroModule } from '@features/marketing/modules/HeroModule';
+import { NextLaunchModule } from '@features/marketing/modules/NextLaunchModule';
 import { TextHeroModule } from '@features/marketing/modules/TextHeroModule';
 import { HowWeWorkModule } from '@features/services/modules/HowWeWorkModule';
 import { ServiceDetailsModule } from '@features/services/modules/ServiceDetailsModule';
@@ -30,6 +31,8 @@ export const ModuleRenderer = ({ module }: IModuleRenderer) => {
       return <TextHeroModule {...module} />;
     case MODULE_TYPE.CASE_STUDIES:
       return <CaseStudiesModule {...module} />;
+    case MODULE_TYPE.NEXT_LAUNCH:
+      return <NextLaunchModule {...module} />;
     default:
       return assertNever(module);
   }

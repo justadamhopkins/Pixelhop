@@ -1,4 +1,5 @@
 import { type THeroModuleData } from '@features/marketing/modules/HeroModule';
+import { type TNextLaunchModuleData } from '@features/marketing/modules/NextLaunchModule';
 import { type TTextHeroModuleData } from '@features/marketing/modules/TextHeroModule';
 import { type THowWeWorkModuleData } from '@features/services/modules/HowWeWorkModule';
 import { type TServiceDetailsModuleData } from '@features/services/modules/ServiceDetailsModule';
@@ -26,7 +27,8 @@ export type TModule =
   | TFeaturedWorkModuleData
   | THowWeWorkModuleData
   | TTextHeroModuleData
-  | TCaseStudiesModuleData;
+  | TCaseStudiesModuleData
+  | TNextLaunchModuleData;
 
 export type TPageDefinition = {
   modules: TModule[];
