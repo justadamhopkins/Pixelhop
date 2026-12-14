@@ -3,8 +3,8 @@ import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
 import { Action, type TAction } from '@features/shared/components/Action';
 import { SectionHeader } from '@features/shared/components/SectionHeader';
-import { type TImage } from '@features/shared/types';
 import { ProjectList } from '@organisms/ProjectList';
+import { type TImage } from '@typings/client';
 
 import { ProjectItem } from './components/ProjectItem';
 

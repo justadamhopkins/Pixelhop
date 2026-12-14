@@ -4,8 +4,8 @@ import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
 import { Action, type TAction } from '@features/shared/components/Action';
 import { HighlightTitle } from '@features/shared/components/HighlightTitle';
-import { type TImage } from '@features/shared/types';
 import { Hero } from '@organisms/Hero';
+import { type TImage } from '@typings/client';
 import Image from 'next/image';
 
 export type THeroBadge = {
