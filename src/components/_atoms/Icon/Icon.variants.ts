@@ -10,7 +10,7 @@ export const iconVariants = cva({
       md: 'size-6',
       lg: 'size-8',
       xl: 'size-12',
-      '2xl': 'size-70',
+      fill: 'h-auto w-full',
     },
   },
   defaultVariants: { size: 'md' },
