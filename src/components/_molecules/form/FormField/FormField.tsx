@@ -1,0 +1,34 @@
+import { FieldError } from '@atoms/form/FieldError';
+import { FieldHint } from '@atoms/form/FieldHint';
+import { Label } from '@atoms/form/Label';
+import { Field as BaseField } from '@base-ui/react/field';
+import { type TFieldErrors } from '@typings/form';
+import { isNull } from '@utils/primitives/boolean';
+import { type PropsWithChildren } from 'react';
+
+import { formFieldVariants } from './FormField.variants';
+
+export interface IFormFieldProps {
+  label: string;
+  isOptional?: boolean;
+  hint?: string;
+  errors: TFieldErrors;
+}
+
+export const FormField = ({
+  label,
+  isOptional = false,
+  hint,
+  errors,
+  children,
+}: PropsWithChildren<IFormFieldProps>) => (
+  <BaseField.Root
+    invalid={!isNull(errors)}
+    className={formFieldVariants()}
+  >
+    <Label isOptional={isOptional}>{label}</Label>
+    <FieldError errors={errors} />
+    {children}
+    {hint && <FieldHint>{hint}</FieldHint>}
+  </BaseField.Root>
+);
