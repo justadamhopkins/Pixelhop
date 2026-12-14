@@ -1244,7 +1244,7 @@ const FoundationsPage = () => {
       <TileHero
         variant="onPrimary"
         word="Internationalisation"
-        intro="A long word wraps its tiles at 320px."
+        intro="A long word shrinks its tiles to fit."
       />
 
       <Container>

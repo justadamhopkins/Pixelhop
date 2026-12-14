@@ -48,20 +48,25 @@ export const TileHero = ({ variant, word, intro, ...rest }: ITileHeroProps) => {
                 <ListRenderer
                   items={row.letters}
                   render={({ item, index }) => (
-                    <Tile
-                      letter={item.letter}
-                      variant={index % 2 === 0 ? 'primary' : 'secondary'}
-                    />
+                    <span className={classNames.cell}>
+                      <Tile
+                        letter={item.letter}
+                        size="fluid"
+                        variant={index % 2 === 0 ? 'primary' : 'secondary'}
+                      />
+                    </span>
                   )}
                 />
                 {rowIndex === 0 && (
-                  <span className={classNames.bunny}>
-                    <Logo
-                      layout="mark"
-                      size="inherit"
-                      variant="onInk"
-                      label=""
-                    />
+                  <span className={classNames.cell}>
+                    <span className={classNames.bunny}>
+                      <Logo
+                        layout="mark"
+                        size="inherit"
+                        variant="onInk"
+                        label=""
+                      />
+                    </span>
                   </span>
                 )}
               </span>

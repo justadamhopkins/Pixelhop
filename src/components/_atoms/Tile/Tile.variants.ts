@@ -14,6 +14,8 @@ export const tileVariants = cva({
       md: 'text-retro-title-l leading-[0.8]',
       lg: 'text-retro-display-m leading-[0.8]',
       inherit: 'leading-[0.8]',
+      fluid:
+        'text-tile leading-[0.8] [animation-delay:inherit] motion-safe:*:animate-tile-width motion-safe:*:[animation-delay:inherit]',
     },
   },
   defaultVariants: { variant: 'primary', size: 'lg' },

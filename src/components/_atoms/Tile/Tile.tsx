@@ -26,7 +26,7 @@ export const Tile = <C extends ElementType = 'span'>({
       {...rest}
       className={tileVariants({ variant, size })}
     >
-      {letter}
+      <span>{letter}</span>
     </Component>
   );
 };

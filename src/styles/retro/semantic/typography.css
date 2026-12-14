@@ -21,6 +21,7 @@
   --text-reel-lg: min(100cqw / 2.9, 340px);
   --text-reel-md: min(100cqw / 3.9, 300px);
   --text-reel-sm: min(100cqw / 4.9, 260px);
+  --text-tile: min(72cqw, 160px);
   /* shortcut: fills the container for 8-character headings like "About us", add a size per length if needed */
   --text-retro-display-fill: clamp(3rem, 18.6cqw, 14.5rem);
 }
