@@ -21,13 +21,18 @@ export interface ITileHeroProps extends TWithoutClassName<
 
 export const TileHero = ({ variant, word, intro, ...rest }: ITileHeroProps) => {
   const classNames = tileHeroVariants();
-  const rows = word
-    .split(' ')
-    .filter(Boolean)
-    .map(text => ({
+  const words = word.split(' ').filter(Boolean);
+  const rows = words.map((text, rowIndex) => {
+    const offset = words.slice(0, rowIndex).join('').length;
+
+    return {
       text,
-      letters: Array.from(text).map(letter => ({ letter })),
-    }));
+      letters: Array.from(text).map((letter, index) => ({
+        letter,
+        delay: `${(offset + index) * 0.12}s`,
+      })),
+    };
+  });
 
   return (
     <SectionLayout
@@ -48,20 +53,26 @@ export const TileHero = ({ variant, word, intro, ...rest }: ITileHeroProps) => {
                 <ListRenderer
                   items={row.letters}
                   render={({ item, index }) => (
-                    <Tile
-                      letter={item.letter}
-                      variant={index % 2 === 0 ? 'primary' : 'secondary'}
-                    />
+                    <span className={classNames.cell}>
+                      <Tile
+                        letter={item.letter}
+                        size="fluid"
+                        style={{ animationDelay: item.delay }}
+                        variant={index % 2 === 0 ? 'primary' : 'secondary'}
+                      />
+                    </span>
                   )}
                 />
                 {rowIndex === 0 && (
-                  <span className={classNames.bunny}>
-                    <Logo
-                      layout="mark"
-                      size="inherit"
-                      variant="onInk"
-                      label=""
-                    />
+                  <span className={classNames.cell}>
+                    <span className={classNames.bunny}>
+                      <Logo
+                        layout="mark"
+                        size="inherit"
+                        variant="onInk"
+                        label=""
+                      />
+                    </span>
                   </span>
                 )}
               </span>

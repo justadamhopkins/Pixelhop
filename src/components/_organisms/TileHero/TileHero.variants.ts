@@ -2,19 +2,21 @@ import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const tileHeroVariants = sva({
-  slots: ['tiles', 'row', 'bunny', 'intro'],
+  slots: ['tiles', 'row', 'cell', 'bunny', 'intro'],
   base: {
-    tiles: 'grid gap-0.75 overflow-hidden rounded-retro-card border-retro',
-    row: 'flex flex-wrap gap-0.75 *:grow',
+    tiles: 'grid divide-y-3 overflow-hidden rounded-retro-card border-retro',
+    row: 'grid auto-cols-fr grid-flow-col divide-x-3',
+    cell: '@container grid min-w-0',
     bunny:
-      'grid place-items-center px-[0.12em] pt-[0.16em] pb-[0.1em] text-retro-display-m leading-[0.8] [&_svg]:size-[0.84em]',
+      'grid place-items-center px-[0.12em] pt-[0.16em] pb-[0.1em] text-[min(72cqw,160px)] leading-[0.8] [&_svg]:size-[0.84em] motion-safe:[&_svg]:animate-tile-hop',
     intro: 'max-w-[56ch] type-retro-body-l font-semibold text-pretty',
   },
   variants: {
     variant: {
       primary: {
-        tiles: 'border-retro-ink bg-retro-ink',
-        row: 'bg-retro-ink',
+        tiles: 'divide-retro-ink border-retro-ink bg-retro-ink',
+        row: 'divide-retro-ink',
+        cell: '',
         bunny: 'bg-retro-ink',
         intro: 'text-retro-ink',
       },
