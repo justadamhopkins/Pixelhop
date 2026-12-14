@@ -7,7 +7,7 @@ export const serviceCardVariants = sva({
     body: 'flex grow flex-col justify-between gap-retro-l',
     header: 'flex items-center justify-between gap-retro-xs',
     number: 'type-retro-label-m',
-    art: 'grid grow place-items-center *:-rotate-4',
+    art: 'grid grow place-items-center *:h-auto *:max-w-full *:-rotate-4',
     footer: 'flex items-end justify-between gap-retro-s',
     text: 'type-retro-body font-semibold',
   },
