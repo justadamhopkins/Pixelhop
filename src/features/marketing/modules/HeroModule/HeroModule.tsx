@@ -1,34 +1,53 @@
-import { Icon } from '@atoms/Icon';
-import { TextLink } from '@atoms/TextLink';
+import { BrowserFrame } from '@atoms/BrowserFrame';
+import { type TIconName } from '@atoms/Icon';
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
 import { Action, type TAction } from '@features/shared/components/Action';
 import { HighlightTitle } from '@features/shared/components/HighlightTitle';
 import { Hero } from '@organisms/Hero';
-import Link from 'next/link';
+import Image from 'next/image';
+
+export type THeroBadge = {
+  icon: 'BUILT_RIGHT';
+  label: string;
+};
+
+export type THeroImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
 
 export type THeroModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.HERO;
-  label: string;
   title: string;
   highlight?: string;
   intro: string;
   primaryAction: TAction;
   secondaryAction?: TAction;
+  badge: THeroBadge;
+  sticker: string;
+  image: THeroImage;
 };
+
+const badgeIconMap = {
+  BUILT_RIGHT: 'sticker-ring',
+} satisfies Record<THeroBadge['icon'], TIconName>;
 
 export const HeroModule = ({
   anchorId,
-  label,
   title,
   highlight,
   intro,
   primaryAction,
   secondaryAction,
+  badge,
+  sticker,
+  image,
 }: THeroModuleData) => (
   <Hero
     id={anchorId}
-    label={label}
     title={
       <HighlightTitle
         title={title}
@@ -44,17 +63,30 @@ export const HeroModule = ({
         icon="arrow-right"
       />
       {secondaryAction && (
-        <TextLink
-          as={Link}
-          href={secondaryAction.href}
-        >
-          {secondaryAction.label}
-          <Icon
-            name="arrow-right"
-            size="sm"
-          />
-        </TextLink>
+        <Action
+          action={secondaryAction}
+          variant="secondary"
+          size="lg"
+        />
       )}
     </Hero.Actions>
+    <Hero.Art>
+      <Hero.Frame>
+        <BrowserFrame>
+          <Image
+            src={image.src}
+            alt=""
+            width={image.width}
+            height={image.height}
+            sizes="(min-width: 62rem) 40vw, 90vw"
+          />
+        </BrowserFrame>
+      </Hero.Frame>
+      <Hero.Badge
+        icon={badgeIconMap[badge.icon]}
+        label={badge.label}
+      />
+      <Hero.Sticker label={sticker} />
+    </Hero.Art>
   </Hero>
 );
