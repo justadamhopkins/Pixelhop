@@ -19,7 +19,7 @@ export const ServiceCardShowcase = () => (
           <ServiceCard.Art>
             <Icon
               name="attention-to-detail"
-              size="xl"
+              size="2xl"
             />
           </ServiceCard.Art>
           <ServiceCard.Footer>

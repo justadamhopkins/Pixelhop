@@ -26,7 +26,7 @@ export const ServiceItem = ({
       <ServiceCard.Art>
         <Icon
           name={art}
-          size="xl"
+          size="2xl"
         />
       </ServiceCard.Art>
     )}
