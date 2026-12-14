@@ -8,6 +8,7 @@ import {
   type TProcessStepListItem,
 } from '@organisms/ProcessStepList';
 import { SectionLayout } from '@organisms/SectionLayout';
+import { type TMaybeNull } from '@typings/utils';
 
 const accentLookMap = {
   none: {
@@ -38,7 +39,7 @@ const accentLookMap = {
   TAccent | 'none',
   {
     section: IProcessStepListProps['variant'];
-    note: IStickerProps['variant'] | null;
+    note: TMaybeNull<IStickerProps['variant']>;
     step: TProcessStepListItem['variant'];
     lastStep: TProcessStepListItem['variant'];
   }
