@@ -1,3 +1,4 @@
+import { Icon } from '@atoms/Icon';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import { type ElementType } from 'react';
@@ -10,7 +11,11 @@ import {
 export type TOutlineDisplayProps<C extends ElementType = 'p'> =
   TPolymorphicProps<
     C,
-    TOutlineDisplayVariants & { text: string; children?: never }
+    TOutlineDisplayVariants & {
+      text: string;
+      hasMark?: boolean;
+      children?: never;
+    }
   >;
 
 export const OutlineDisplay = <C extends ElementType = 'p'>({
@@ -18,10 +23,12 @@ export const OutlineDisplay = <C extends ElementType = 'p'>({
   variant,
   size,
   text,
+  hasMark = false,
   ...rest
 }: TOutlineDisplayProps<C>) => {
   const Component: ElementType = as ?? 'p';
   const classNames = outlineDisplayVariants({ variant, size });
+  const markIndex = hasMark ? text.search(/o/i) : -1;
 
   return (
     <Component
@@ -45,7 +52,20 @@ export const OutlineDisplay = <C extends ElementType = 'p'>({
         aria-hidden="true"
         className={classNames.word}
       >
-        {text}
+        {markIndex === -1 ? (
+          text
+        ) : (
+          <>
+            {text.slice(0, markIndex)}
+            <span className={classNames.mark}>
+              <Icon
+                name="bunny-yellow"
+                size="inherit"
+              />
+            </span>
+            {text.slice(markIndex + 1)}
+          </>
+        )}
       </span>
     </Component>
   );
