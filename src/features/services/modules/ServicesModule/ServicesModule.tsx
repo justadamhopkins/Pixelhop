@@ -1,31 +1,33 @@
-import { Icon } from '@atoms/Icon';
-import { TextLink } from '@atoms/TextLink';
+import { type TIllustrationName } from '@atoms/Illustration';
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
-import { type TAction } from '@features/shared/components/Action';
+import { Action, type TAction } from '@features/shared/components/Action';
 import { SectionHeader } from '@features/shared/components/SectionHeader';
 import { type TServiceCardVariants } from '@molecules/ServiceCard';
 import { ServiceGrid } from '@organisms/ServiceGrid';
-import Link from 'next/link';
 
 import { ServiceItem } from './components/ServiceItem';
 
 const serviceInks = [
-  'accentYellow',
-  'accentPink',
-  'accentBlue',
   'accentGreen',
+  'accentBlue',
+  'accentPink',
+  'accentYellow',
 ] as const satisfies NonNullable<TServiceCardVariants['variant']>[];
 
 export type TService = {
   title: string;
   text: string;
   href: string;
+  art?: 'WEBSITE_DESIGN';
 };
+
+const artIllustrationMap = {
+  WEBSITE_DESIGN: 'website-design',
+} satisfies Record<NonNullable<TService['art']>, TIllustrationName>;
 
 export type TServicesModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.SERVICES;
-  eyebrow: string;
   title: string;
   action: TAction;
   services: TService[];
@@ -33,7 +35,6 @@ export type TServicesModuleData = TModuleBase & {
 
 export const ServicesModule = ({
   anchorId,
-  eyebrow,
   title,
   action,
   services,
@@ -48,23 +49,17 @@ export const ServicesModule = ({
         title={item.title}
         text={item.text}
         href={item.href}
+        art={item.art && artIllustrationMap[item.art]}
       />
     )}
   >
-    <SectionHeader
-      eyebrow={eyebrow}
-      title={title}
-    >
-      <TextLink
-        as={Link}
-        href={action.href}
-      >
-        {action.label}
-        <Icon
-          name="arrow-right"
-          size="sm"
-        />
-      </TextLink>
+    <SectionHeader title={title}>
+      <Action
+        action={action}
+        variant="secondary"
+        size="sm"
+        icon="arrow-up-right"
+      />
     </SectionHeader>
   </ServiceGrid>
 );

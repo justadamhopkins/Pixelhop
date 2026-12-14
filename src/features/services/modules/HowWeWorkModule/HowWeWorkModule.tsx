@@ -7,46 +7,53 @@ import {
   ProcessStepList,
   type TProcessStepListItem,
 } from '@organisms/ProcessStepList';
+import { SectionLayout } from '@organisms/SectionLayout';
+import { type TMaybeNull } from '@typings/utils';
 
 const accentLookMap = {
   none: {
     section: 'primary',
-    note: 'accentYellow',
+    note: null,
+    step: 'accentYellow',
     lastStep: 'accentYellow',
   },
   yellow: {
     section: 'onPrimary',
     note: 'primary',
+    step: 'primary',
     lastStep: 'accentInk',
   },
   pink: {
     section: 'accentPink',
     note: 'primary',
+    step: 'primary',
     lastStep: 'accentInk',
   },
   blue: {
     section: 'accentBlue',
     note: 'primary',
+    step: 'primary',
     lastStep: 'accentInk',
   },
 } as const satisfies Record<
   TAccent | 'none',
   {
     section: IProcessStepListProps['variant'];
-    note: IStickerProps['variant'];
+    note: TMaybeNull<IStickerProps['variant']>;
+    step: TProcessStepListItem['variant'];
     lastStep: TProcessStepListItem['variant'];
   }
 >;
 
 export type TProcessStep = {
-  number: string;
+  number?: string;
   title: string;
   text: string;
 };
 
 export type THowWeWorkModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.HOW_WE_WORK;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   note?: string;
   steps: TProcessStep[];
@@ -54,10 +61,11 @@ export type THowWeWorkModuleData = TModuleBase & {
 
 const transformSteps = (
   steps: TProcessStep[],
+  stepVariant: TProcessStepListItem['variant'],
   lastStepVariant: TProcessStepListItem['variant'],
 ): TProcessStepListItem[] => {
   const stepVariantMap = {
-    false: 'primary',
+    false: stepVariant,
     true: lastStepVariant,
   } as const satisfies Record<`${boolean}`, TProcessStepListItem['variant']>;
 
@@ -87,19 +95,22 @@ export const HowWeWorkModule = ({
     <ProcessStepList
       id={anchorId}
       variant={look.section}
-      items={transformSteps(steps, look.lastStep)}
+      items={transformSteps(steps, look.step, look.lastStep)}
     >
       <SectionHeader
         eyebrow={eyebrow}
         title={title}
       >
-        {note && (
-          <Sticker
-            variant={look.note}
-            isDecorative={false}
-            label={note}
-          />
-        )}
+        {note &&
+          (look.note ? (
+            <Sticker
+              variant={look.note}
+              isDecorative={false}
+              label={note}
+            />
+          ) : (
+            <SectionLayout.Note>{note}</SectionLayout.Note>
+          ))}
       </SectionHeader>
     </ProcessStepList>
   );

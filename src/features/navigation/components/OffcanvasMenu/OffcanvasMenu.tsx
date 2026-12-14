@@ -78,7 +78,7 @@ export const OffcanvasMenu = ({ navigation }: IOffcanvasMenu) => {
           size="lg"
           items={transformMenuLinks(links, pathname)}
         />
-        <div className="flex flex-col px-5 pt-8 pb-7">
+        <div className="mt-auto flex flex-col px-5 pt-8 pb-7">
           <Button
             as={Link}
             href={menuAction.href}

@@ -1,4 +1,4 @@
-import { type TNonEmptyArray } from '@typings/utils';
+import { type TMaybeNull, type TNonEmptyArray } from '@typings/utils';
 
 export const isString = (value: unknown): value is string =>
   typeof value === 'string';
@@ -18,6 +18,6 @@ export const isErrorInstance = (value: unknown): value is Error =>
   value instanceof Error;
 
 export const hasArrayGotValues = <T>(
-  data?: ReadonlyArray<T> | null,
+  data?: TMaybeNull<ReadonlyArray<T>>,
 ): data is TNonEmptyArray<T> =>
   !!data && Array.isArray(data) && data.length > 0;

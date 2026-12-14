@@ -6,6 +6,7 @@ import { Eyebrow } from './components/Eyebrow';
 import { Header } from './components/Header';
 import { HeadingGroup } from './components/HeadingGroup';
 import { Intro } from './components/Intro';
+import { Note } from './components/Note';
 import { Title } from './components/Title';
 import {
   type TSectionLayoutVariants,
@@ -42,3 +43,4 @@ SectionLayout.HeadingGroup = HeadingGroup;
 SectionLayout.Eyebrow = Eyebrow;
 SectionLayout.Title = Title;
 SectionLayout.Intro = Intro;
+SectionLayout.Note = Note;

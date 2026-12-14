@@ -21,7 +21,6 @@ import ProcessArrow from './icons/process-arrow.inline.svg';
 import Quote from './icons/quote.inline.svg';
 import StickerRing from './icons/sticker-ring.inline.svg';
 import StickerRound from './icons/sticker-round.inline.svg';
-import WebsiteDesign from './icons/website-design.inline.svg';
 
 const INLINE_ICON_MAP = {
   'ai-native': AiNative,
@@ -43,7 +42,6 @@ const INLINE_ICON_MAP = {
   quote: Quote,
   'sticker-ring': StickerRing,
   'sticker-round': StickerRound,
-  'website-design': WebsiteDesign,
 };
 
 export type TIconName = keyof typeof INLINE_ICON_MAP;

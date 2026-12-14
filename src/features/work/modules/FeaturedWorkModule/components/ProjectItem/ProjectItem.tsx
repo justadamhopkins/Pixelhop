@@ -1,3 +1,4 @@
+import { type TIconName } from '@atoms/Icon';
 import { ProjectCard } from '@molecules/ProjectCard';
 import Image from 'next/image';
 
@@ -6,7 +7,7 @@ export interface IProjectItem {
   title: string;
   description: string;
   meta?: string;
-  sticker?: string;
+  sticker?: TIconName;
   href: string;
   ctaLabel: string;
   imageSrc: string;
@@ -43,6 +44,6 @@ export const ProjectItem = ({
       </ProjectCard.Content>
       <ProjectCard.Cta>{ctaLabel}</ProjectCard.Cta>
     </ProjectCard.Body>
-    {sticker && <ProjectCard.Sticker label={sticker} />}
+    {sticker && <ProjectCard.Sticker icon={sticker} />}
   </ProjectCard>
 );

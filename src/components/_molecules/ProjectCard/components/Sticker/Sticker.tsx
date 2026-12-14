@@ -1,4 +1,4 @@
-import { type IStickerProps, Sticker as StickerAtom } from '@atoms/Sticker';
+import { Icon, type TIconName } from '@atoms/Icon';
 import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
@@ -6,10 +6,11 @@ import { projectCardVariants } from '../../ProjectCard.variants';
 
 export type TProjectCardStickerProps = TWithoutClassName<
   Omit<ComponentPropsWithoutRef<'div'>, 'children'>
-> &
-  Pick<IStickerProps, 'label'>;
+> & {
+  icon: TIconName;
+};
 
-export const Sticker = ({ label, ...rest }: TProjectCardStickerProps) => {
+export const Sticker = ({ icon, ...rest }: TProjectCardStickerProps) => {
   const classNames = projectCardVariants();
 
   return (
@@ -17,7 +18,7 @@ export const Sticker = ({ label, ...rest }: TProjectCardStickerProps) => {
       {...rest}
       className={classNames.sticker}
     >
-      <StickerAtom label={label} />
+      <Icon name={icon} />
     </div>
   );
 };

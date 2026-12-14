@@ -1,20 +1,12 @@
-import { Icon } from '@atoms/Icon';
-import { TextLink } from '@atoms/TextLink';
+import { type TIconName } from '@atoms/Icon';
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
-import { type TAction } from '@features/shared/components/Action';
+import { Action, type TAction } from '@features/shared/components/Action';
 import { SectionHeader } from '@features/shared/components/SectionHeader';
 import { ProjectList } from '@organisms/ProjectList';
-import Link from 'next/link';
+import { type TImage } from '@typings/client';
 
 import { ProjectItem } from './components/ProjectItem';
-
-export type TProjectImage = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-};
 
 export type TProject = {
   slug: string;
@@ -22,35 +14,38 @@ export type TProject = {
   title: string;
   description: string;
   meta?: string;
-  sticker?: string;
+  sticker?: 'LAUNCHING_SOON';
   href: string;
   ctaLabel: string;
-  image: TProjectImage;
+  image: TImage;
 };
+
+const stickerIconMap = {
+  LAUNCHING_SOON: 'sticker-round',
+} satisfies Record<NonNullable<TProject['sticker']>, TIconName>;
 
 export type TFeaturedWorkModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.FEATURED_WORK;
-  eyebrow: string;
   title: string;
   projects: TProject[];
-  footerAction: TAction;
+  action: TAction;
 };
 
 export const FeaturedWorkModule = ({
   anchorId,
-  eyebrow,
   title,
   projects,
-  footerAction,
+  action,
 }: TFeaturedWorkModuleData) => (
-  <ProjectList
-    id={anchorId}
-    variant="accentBlue"
-  >
-    <SectionHeader
-      eyebrow={eyebrow}
-      title={title}
-    />
+  <ProjectList id={anchorId}>
+    <SectionHeader title={title}>
+      <Action
+        action={action}
+        variant="secondary"
+        size="sm"
+        icon="arrow-up-right"
+      />
+    </SectionHeader>
     <ProjectList.Items
       items={projects}
       getId={({ item }) => item.slug}
@@ -60,24 +55,12 @@ export const FeaturedWorkModule = ({
           title={item.title}
           description={item.description}
           meta={item.meta}
-          sticker={item.sticker}
+          sticker={item.sticker && stickerIconMap[item.sticker]}
           href={item.href}
           ctaLabel={item.ctaLabel}
           imageSrc={item.image.src}
         />
       )}
     />
-    <ProjectList.Footer>
-      <TextLink
-        as={Link}
-        href={footerAction.href}
-      >
-        {footerAction.label}
-        <Icon
-          name="arrow-right"
-          size="sm"
-        />
-      </TextLink>
-    </ProjectList.Footer>
   </ProjectList>
 );

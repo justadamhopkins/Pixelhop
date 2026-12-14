@@ -10,6 +10,7 @@ import { Eyebrow } from '@atoms/Eyebrow';
 import { Heading } from '@atoms/Heading';
 import { Highlight } from '@atoms/Highlight';
 import { ICON_NAMES, Icon } from '@atoms/Icon';
+import { ILLUSTRATION_NAMES, Illustration } from '@atoms/Illustration';
 import { Logo } from '@atoms/Logo';
 import { NavLink } from '@atoms/NavLink';
 import { NumberBadge } from '@atoms/NumberBadge';
@@ -280,6 +281,22 @@ const FoundationsPage = () => {
               />
             ))}
           </div>
+        </section>
+
+        <section className="flex flex-col gap-space-m">
+          <h2 className="type-label">Illustration</h2>
+          <p>Fills its container. The parent sets the size.</p>
+          <ul className="grid grid-cols-2 gap-space-m md:grid-cols-4">
+            {ILLUSTRATION_NAMES.map(name => (
+              <li
+                key={name}
+                className="flex flex-col gap-space-xs border-3 border-ink p-space-s"
+              >
+                <code className="type-small">{name}</code>
+                <Illustration name={name} />
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="flex flex-col gap-space-m">
@@ -1083,10 +1100,7 @@ const FoundationsPage = () => {
               </ProcessStep>
             </li>
             <li>
-              <ProcessStep
-                number="02"
-                title="Design"
-              >
+              <ProcessStep title="Design">
                 We design your site and shape it with you.
               </ProcessStep>
             </li>
@@ -1154,7 +1168,6 @@ const FoundationsPage = () => {
         <h3 className="py-space-m type-label">Hero</h3>
       </Container>
       <Hero
-        label="AI-native web studio"
         title={
           <>
             Your first proper website. <Highlight>Built right.</Highlight>
@@ -1182,12 +1195,19 @@ const FoundationsPage = () => {
           </Button>
         </Hero.Actions>
         <Hero.Art>
-          <BrowserFrame>
-            <Placeholder
-              layout="image"
-              label="[Site preview]"
-            />
-          </BrowserFrame>
+          <Hero.Frame>
+            <BrowserFrame>
+              <Placeholder
+                layout="image"
+                label="[Site preview]"
+              />
+            </BrowserFrame>
+          </Hero.Frame>
+          <Hero.Badge
+            icon="sticker-ring"
+            label="Built right, built fast"
+          />
+          <Hero.Sticker label="AI-native" />
         </Hero.Art>
       </Hero>
       <Hero

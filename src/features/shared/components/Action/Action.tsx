@@ -1,5 +1,5 @@
 import { Button, type TButtonVariants } from '@atoms/Button';
-import { Icon } from '@atoms/Icon';
+import { Icon, type TIconName } from '@atoms/Icon';
 import Link from 'next/link';
 
 export type TAction = {
@@ -11,15 +11,10 @@ export interface IAction {
   action: TAction;
   variant?: TButtonVariants['variant'];
   size?: TButtonVariants['size'];
-  hasArrow?: boolean;
+  icon?: TIconName;
 }
 
-export const Action = ({
-  action,
-  variant,
-  size,
-  hasArrow = false,
-}: IAction) => (
+export const Action = ({ action, variant, size, icon }: IAction) => (
   <Button
     as={Link}
     href={action.href}
@@ -27,9 +22,9 @@ export const Action = ({
     size={size}
   >
     {action.label}
-    {hasArrow && (
+    {icon && (
       <Icon
-        name="arrow-right"
+        name={icon}
         size="inherit"
       />
     )}

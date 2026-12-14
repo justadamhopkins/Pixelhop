@@ -4,7 +4,6 @@ import { type TFeaturedWorkModuleData } from '@features/work/modules/FeaturedWor
 export const createFeaturedWorkModule = (): TFeaturedWorkModuleData => ({
   type: MODULE_TYPE.FEATURED_WORK,
   _key: 'featured-work',
-  eyebrow: 'Featured work',
   title: 'Our latest project',
   projects: [
     {
@@ -12,7 +11,7 @@ export const createFeaturedWorkModule = (): TFeaturedWorkModuleData => ({
       tag: 'Web design',
       title: 'Speech Hoppy',
       description: '[One line on the project and what we built]',
-      sticker: 'Launching soon',
+      sticker: 'LAUNCHING_SOON',
       href: '/work',
       ctaLabel: 'View project',
       image: {
@@ -23,5 +22,5 @@ export const createFeaturedWorkModule = (): TFeaturedWorkModuleData => ({
       },
     },
   ],
-  footerAction: { label: 'See all work', href: '/work' },
+  action: { label: 'See all work', href: '/work' },
 });
