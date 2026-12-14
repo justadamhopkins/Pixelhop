@@ -4,7 +4,7 @@ import { type VariantsOf } from '@lynstack/class-recipe';
 export const outlineHeroVariants = sva({
   slots: ['content', 'lede', 'extra'],
   base: {
-    content: 'flex flex-col items-start gap-retro-xl',
+    content: '@container flex flex-col items-start gap-retro-xl',
     lede: 'max-w-[56ch] type-retro-body-l font-semibold text-pretty',
     extra: 'flex flex-wrap items-center gap-retro-l',
   },

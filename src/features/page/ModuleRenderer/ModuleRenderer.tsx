@@ -1,6 +1,9 @@
+import { AboutIntroModule } from '@features/marketing/modules/AboutIntroModule';
 import { HeroModule } from '@features/marketing/modules/HeroModule';
 import { NextLaunchModule } from '@features/marketing/modules/NextLaunchModule';
+import { OutlineHeroModule } from '@features/marketing/modules/OutlineHeroModule';
 import { TextHeroModule } from '@features/marketing/modules/TextHeroModule';
+import { WhyPixelhopModule } from '@features/marketing/modules/WhyPixelhopModule';
 import { HowWeWorkModule } from '@features/services/modules/HowWeWorkModule';
 import { ServiceDetailsModule } from '@features/services/modules/ServiceDetailsModule';
 import { ServicesModule } from '@features/services/modules/ServicesModule';
@@ -33,6 +36,12 @@ export const ModuleRenderer = ({ module }: IModuleRenderer) => {
       return <CaseStudiesModule {...module} />;
     case MODULE_TYPE.NEXT_LAUNCH:
       return <NextLaunchModule {...module} />;
+    case MODULE_TYPE.OUTLINE_HERO:
+      return <OutlineHeroModule {...module} />;
+    case MODULE_TYPE.ABOUT_INTRO:
+      return <AboutIntroModule {...module} />;
+    case MODULE_TYPE.WHY_PIXELHOP:
+      return <WhyPixelhopModule {...module} />;
     default:
       return assertNever(module);
   }

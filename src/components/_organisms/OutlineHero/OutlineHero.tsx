@@ -1,4 +1,7 @@
-import { OutlineDisplay } from '@atoms/OutlineDisplay';
+import {
+  OutlineDisplay,
+  type TOutlineDisplayProps,
+} from '@atoms/OutlineDisplay';
 import {
   SectionLayout,
   type TSectionLayoutVariants,
@@ -12,13 +15,17 @@ export interface IOutlineHeroProps extends TWithoutClassName<
   ComponentPropsWithoutRef<'section'>
 > {
   variant?: Exclude<TSectionLayoutVariants['variant'], 'onInk'>;
+  size?: Extract<TOutlineDisplayProps['size'], 'displayXl' | 'fill'>;
   text: string;
+  markCharacter?: string;
   lede?: string;
 }
 
 export const OutlineHero = ({
   variant,
+  size = 'displayXl',
   text,
+  markCharacter,
   lede,
   children,
   ...rest
@@ -34,8 +41,9 @@ export const OutlineHero = ({
       <div className={classNames.content}>
         <OutlineDisplay
           as="h1"
-          size="displayXl"
+          size={size}
           text={text}
+          markCharacter={markCharacter}
         />
         {lede && <p className={classNames.lede}>{lede}</p>}
         {children && <div className={classNames.extra}>{children}</div>}

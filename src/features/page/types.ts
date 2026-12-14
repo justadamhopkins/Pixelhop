@@ -1,6 +1,9 @@
+import { type TAboutIntroModuleData } from '@features/marketing/modules/AboutIntroModule';
 import { type THeroModuleData } from '@features/marketing/modules/HeroModule';
 import { type TNextLaunchModuleData } from '@features/marketing/modules/NextLaunchModule';
+import { type TOutlineHeroModuleData } from '@features/marketing/modules/OutlineHeroModule';
 import { type TTextHeroModuleData } from '@features/marketing/modules/TextHeroModule';
+import { type TWhyPixelhopModuleData } from '@features/marketing/modules/WhyPixelhopModule';
 import { type THowWeWorkModuleData } from '@features/services/modules/HowWeWorkModule';
 import { type TServiceDetailsModuleData } from '@features/services/modules/ServiceDetailsModule';
 import { type TServicesModuleData } from '@features/services/modules/ServicesModule';
@@ -28,7 +31,10 @@ export type TModule =
   | THowWeWorkModuleData
   | TTextHeroModuleData
   | TCaseStudiesModuleData
-  | TNextLaunchModuleData;
+  | TNextLaunchModuleData
+  | TOutlineHeroModuleData
+  | TAboutIntroModuleData
+  | TWhyPixelhopModuleData;
 
 export type TPageDefinition = {
   modules: TModule[];
