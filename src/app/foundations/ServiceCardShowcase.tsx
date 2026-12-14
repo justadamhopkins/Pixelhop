@@ -1,6 +1,6 @@
 'use client';
 
-import { Icon } from '@atoms/Icon';
+import { Illustration } from '@atoms/Illustration';
 import { ServiceCard } from '@molecules/ServiceCard';
 
 export const ServiceCardShowcase = () => (
@@ -17,10 +17,7 @@ export const ServiceCardShowcase = () => (
             Website design
           </ServiceCard.Title>
           <ServiceCard.Art>
-            <Icon
-              name="attention-to-detail"
-              size="fill"
-            />
+            <Illustration name="website-design" />
           </ServiceCard.Art>
           <ServiceCard.Footer>
             <ServiceCard.Text>

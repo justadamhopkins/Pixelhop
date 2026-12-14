@@ -1,4 +1,4 @@
-import { type TIconName } from '@atoms/Icon';
+import { type TIllustrationName } from '@atoms/Illustration';
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
 import { Action, type TAction } from '@features/shared/components/Action';
@@ -22,9 +22,9 @@ export type TService = {
   art?: 'WEBSITE_DESIGN';
 };
 
-const artIconMap = {
+const artIllustrationMap = {
   WEBSITE_DESIGN: 'website-design',
-} satisfies Record<NonNullable<TService['art']>, TIconName>;
+} satisfies Record<NonNullable<TService['art']>, TIllustrationName>;
 
 export type TServicesModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.SERVICES;
@@ -49,7 +49,7 @@ export const ServicesModule = ({
         title={item.title}
         text={item.text}
         href={item.href}
-        art={item.art && artIconMap[item.art]}
+        art={item.art && artIllustrationMap[item.art]}
       />
     )}
   >

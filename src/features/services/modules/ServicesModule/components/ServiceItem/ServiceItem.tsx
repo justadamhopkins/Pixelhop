@@ -1,11 +1,11 @@
-import { Icon, type TIconName } from '@atoms/Icon';
+import { Illustration, type TIllustrationName } from '@atoms/Illustration';
 import { ServiceCard, type TServiceCardVariants } from '@molecules/ServiceCard';
 
 export interface IServiceItem extends TServiceCardVariants {
   title: string;
   text: string;
   href: string;
-  art?: TIconName;
+  art?: TIllustrationName;
 }
 
 export const ServiceItem = ({
@@ -24,10 +24,7 @@ export const ServiceItem = ({
     </ServiceCard.Title>
     {art && (
       <ServiceCard.Art>
-        <Icon
-          name={art}
-          size="fill"
-        />
+        <Illustration name={art} />
       </ServiceCard.Art>
     )}
     <ServiceCard.Footer>
