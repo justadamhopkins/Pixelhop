@@ -1,5 +1,5 @@
 import { Logo } from '@atoms/Logo';
-import { Tile } from '@atoms/Tile';
+import { Tile, type TTileVariants } from '@atoms/Tile';
 import {
   SectionLayout,
   type TSectionLayoutVariants,
@@ -29,7 +29,7 @@ export const TileHero = ({ variant, word, intro, ...rest }: ITileHeroProps) => {
       text,
       letters: Array.from(text).map((letter, index) => ({
         letter,
-        delay: `${(offset + index) * 0.12}s`,
+        delay: ((offset + index) % 12) as TTileVariants['delay'],
       })),
     };
   });
@@ -57,7 +57,7 @@ export const TileHero = ({ variant, word, intro, ...rest }: ITileHeroProps) => {
                       <Tile
                         letter={item.letter}
                         size="fluid"
-                        style={{ animationDelay: item.delay }}
+                        delay={item.delay}
                         variant={index % 2 === 0 ? 'primary' : 'secondary'}
                       />
                     </span>

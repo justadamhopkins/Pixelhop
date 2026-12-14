@@ -17,8 +17,22 @@ export const tileVariants = cva({
       fluid:
         'text-[min(72cqw,160px)] leading-[0.8] motion-safe:animate-tile-width',
     },
+    delay: {
+      0: 'motion-safe:[animation-delay:0s]',
+      1: 'motion-safe:[animation-delay:0.12s]',
+      2: 'motion-safe:[animation-delay:0.24s]',
+      3: 'motion-safe:[animation-delay:0.36s]',
+      4: 'motion-safe:[animation-delay:0.48s]',
+      5: 'motion-safe:[animation-delay:0.6s]',
+      6: 'motion-safe:[animation-delay:0.72s]',
+      7: 'motion-safe:[animation-delay:0.84s]',
+      8: 'motion-safe:[animation-delay:0.96s]',
+      9: 'motion-safe:[animation-delay:1.08s]',
+      10: 'motion-safe:[animation-delay:1.2s]',
+      11: 'motion-safe:[animation-delay:1.32s]',
+    },
   },
-  defaultVariants: { variant: 'primary', size: 'lg' },
+  defaultVariants: { variant: 'primary', size: 'lg', delay: 0 },
 });
 
 export type TTileVariants = VariantsOf<typeof tileVariants>;
