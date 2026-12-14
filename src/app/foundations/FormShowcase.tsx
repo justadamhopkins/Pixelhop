@@ -6,6 +6,7 @@ import {
   FormErrorSummary,
   type IFormErrorSummaryItem,
 } from '@molecules/form/FormErrorSummary';
+import { FormSubmitButton } from '@molecules/form/FormSubmitButton';
 import { RadioChipField } from '@molecules/form/RadioChipField';
 import { TextareaField } from '@molecules/form/TextareaField';
 import { TextField } from '@molecules/form/TextField';
@@ -106,6 +107,20 @@ export const FormShowcase = () => {
           Your answers are still here. Check your connection, then press Send
           enquiry again.
         </FormAlert>
+      </div>
+      <div className="flex flex-wrap items-center gap-space-s">
+        <FormSubmitButton
+          isSending={false}
+          sendingLabel="Sending…"
+        >
+          Send enquiry
+        </FormSubmitButton>
+        <FormSubmitButton
+          isSending={true}
+          sendingLabel="Sending…"
+        >
+          Send enquiry
+        </FormSubmitButton>
       </div>
     </section>
   );
