@@ -2,10 +2,16 @@ import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
 
 import { illustrationVariants } from './Illustration.variants';
+import Branding from './illustrations/branding.inline.svg';
+import Care from './illustrations/care.inline.svg';
 import WebsiteDesign from './illustrations/website-design.inline.svg';
+import WebsiteDevelopment from './illustrations/website-development.inline.svg';
 
 const INLINE_ILLUSTRATION_MAP = {
   'website-design': WebsiteDesign,
+  'website-development': WebsiteDevelopment,
+  branding: Branding,
+  care: Care,
 };
 
 export type TIllustrationName = keyof typeof INLINE_ILLUSTRATION_MAP;
