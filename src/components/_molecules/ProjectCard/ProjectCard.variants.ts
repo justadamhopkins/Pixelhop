@@ -26,7 +26,7 @@ export const projectCardVariants = sva({
     description: 'type-retro-body font-semibold text-pretty',
     meta: 'type-retro-small',
     sticker:
-      'pointer-events-none absolute z-10 group-data-[layout=compact]/project-card:-top-retro-s group-data-[layout=compact]/project-card:right-retro-s group-data-[layout=featured]/project-card:-top-retro-2xl group-data-[layout=featured]/project-card:right-retro-m group-data-[layout=featured]/project-card:@3xl:right-auto group-data-[layout=featured]/project-card:@3xl:left-[calc(40.8%-4rem)]',
+      'pointer-events-none absolute z-10 w-[clamp(6rem,10vw,8.25rem)] rotate-12 group-data-[layout=compact]/project-card:-top-retro-s group-data-[layout=compact]/project-card:right-retro-s group-data-[layout=featured]/project-card:-top-retro-2xl group-data-[layout=featured]/project-card:right-retro-m group-data-[layout=featured]/project-card:@3xl:right-auto group-data-[layout=featured]/project-card:@3xl:left-[calc(40.8%-4rem)] [&_svg]:size-full',
   },
   variants: {
     variant: {

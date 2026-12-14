@@ -34,7 +34,7 @@ export const ProjectCardShowcase = () => (
         </ProjectCard.Content>
         <ProjectCard.Cta>View project</ProjectCard.Cta>
       </ProjectCard.Body>
-      <ProjectCard.Sticker label="Launching soon" />
+      <ProjectCard.Sticker icon="sticker-round" />
     </ProjectCard>
     <ProjectCard variant="accentBlue">
       <ProjectCard.Media>
@@ -105,7 +105,7 @@ export const ProjectCardShowcase = () => (
               </ProjectCard.Content>
               <ProjectCard.Cta size="sm">View project</ProjectCard.Cta>
             </ProjectCard.Body>
-            <ProjectCard.Sticker label="Launching soon" />
+            <ProjectCard.Sticker icon="sticker-round" />
           </ProjectCard>
         </li>
       ))}
@@ -155,7 +155,7 @@ export const ProjectListShowcase = () => (
             </ProjectCard.Content>
             <ProjectCard.Cta>View project</ProjectCard.Cta>
           </ProjectCard.Body>
-          <ProjectCard.Sticker label="Launching soon" />
+          <ProjectCard.Sticker icon="sticker-round" />
         </ProjectCard>
       )}
     />
