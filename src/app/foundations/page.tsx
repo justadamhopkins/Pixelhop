@@ -1083,10 +1083,7 @@ const FoundationsPage = () => {
               </ProcessStep>
             </li>
             <li>
-              <ProcessStep
-                number="02"
-                title="Design"
-              >
+              <ProcessStep title="Design">
                 We design your site and shape it with you.
               </ProcessStep>
             </li>

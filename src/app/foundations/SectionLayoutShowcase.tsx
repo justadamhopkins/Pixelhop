@@ -121,6 +121,17 @@ export const SectionLayoutShowcase = () => (
       <p>The action sits right of the heading and wraps below on mobile.</p>
     </Demo>
     <Demo
+      eyebrow="06 Note"
+      title="Section with a note"
+      action={
+        <SectionLayout.Note>
+          Fast turnaround: chat to launch in [X] weeks
+        </SectionLayout.Note>
+      }
+    >
+      <p>The note sits right of the heading and balances its lines.</p>
+    </Demo>
+    <Demo
       size="sm"
       title="Small size"
     >

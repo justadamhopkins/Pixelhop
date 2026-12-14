@@ -20,7 +20,7 @@ export interface IProcessStepProps
   extends
     TProcessStepVariants,
     TWithoutClassName<Omit<ComponentPropsWithoutRef<'div'>, 'title'>> {
-  number: string;
+  number?: string;
   title: string;
   detail?: string;
 }
@@ -42,7 +42,7 @@ export const ProcessStep = ({
     >
       <div className={classNames.layout}>
         <div className={classNames.name}>
-          <span className={classNames.number}>{number}</span>
+          {number && <span className={classNames.number}>{number}</span>}
           <Heading
             as="h3"
             size="displayL"

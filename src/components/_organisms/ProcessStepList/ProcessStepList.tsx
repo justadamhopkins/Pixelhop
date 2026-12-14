@@ -37,7 +37,7 @@ export const ProcessStepList = ({
       <ol className="grid grid-cols-1 overflow-hidden rounded-retro-panel border-retro border-retro-ink">
         <ListRenderer
           items={items}
-          getId={({ item }) => item.number}
+          getId={({ item }) => item.title}
           render={({ item }) => (
             <ProcessStepItem
               number={item.number}
