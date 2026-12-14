@@ -4,18 +4,13 @@ import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
 import { Action, type TAction } from '@features/shared/components/Action';
 import { HighlightTitle } from '@features/shared/components/HighlightTitle';
+import { type TImage } from '@features/shared/types';
 import { Hero } from '@organisms/Hero';
 import Image from 'next/image';
 
 export type THeroBadge = {
   icon: 'BUILT_RIGHT';
   label: string;
-};
-
-export type THeroImage = {
-  src: string;
-  width: number;
-  height: number;
 };
 
 export type THeroModuleData = TModuleBase & {
@@ -27,7 +22,7 @@ export type THeroModuleData = TModuleBase & {
   secondaryAction?: TAction;
   badge: THeroBadge;
   sticker: string;
-  image: THeroImage;
+  image: TImage;
 };
 
 const badgeIconMap = {
@@ -74,7 +69,7 @@ export const HeroModule = ({
         <BrowserFrame>
           <Image
             src={image.src}
-            alt=""
+            alt={image.alt}
             width={image.width}
             height={image.height}
             sizes="(min-width: 62rem) 40vw, 90vw"

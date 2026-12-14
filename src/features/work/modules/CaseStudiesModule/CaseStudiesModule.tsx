@@ -1,15 +1,9 @@
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
+import { type TImage } from '@features/shared/types';
 import { ProjectList } from '@organisms/ProjectList';
 
 import { CaseStudyItem } from './components/CaseStudyItem';
-
-export type TCaseStudyImage = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-};
 
 export type TCaseStudy = {
   slug: string;
@@ -19,7 +13,7 @@ export type TCaseStudy = {
   brief: string;
   whatWeDid: string;
   sticker?: string;
-  image: TCaseStudyImage;
+  image: TImage;
 };
 
 export type TCaseStudiesModuleData = TModuleBase & {

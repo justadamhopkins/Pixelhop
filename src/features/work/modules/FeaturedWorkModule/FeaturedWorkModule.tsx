@@ -3,16 +3,10 @@ import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
 import { Action, type TAction } from '@features/shared/components/Action';
 import { SectionHeader } from '@features/shared/components/SectionHeader';
+import { type TImage } from '@features/shared/types';
 import { ProjectList } from '@organisms/ProjectList';
 
 import { ProjectItem } from './components/ProjectItem';
-
-export type TProjectImage = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-};
 
 export type TProject = {
   slug: string;
@@ -23,7 +17,7 @@ export type TProject = {
   sticker?: 'LAUNCHING_SOON';
   href: string;
   ctaLabel: string;
-  image: TProjectImage;
+  image: TImage;
 };
 
 const stickerIconMap = {

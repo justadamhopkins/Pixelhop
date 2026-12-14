@@ -39,7 +39,8 @@ Domains today: `marketing`, `services`, `work`. A module that renders a list own
 - A module destructures its data and passes props to the organism by name. `ModuleRenderer` is the one place that spreads `{...module}`.
 - Mapping data to organism props (lists of tiles, reasons, steps) goes in an `transform<Thing>` function above the component in the same file, typed from the data and organism types: `const transformReasons = (reasons: TReason[]): TReasonListItem[] => …`. The component body only renders.
 - Feature component props are `I<Name>` with no `Props` suffix (`IProjectItem`, `ISectionHeader`, `IAction`). The `Props` suffix belongs to the atomic layer (`IButtonProps`).
-- Module data types are the client boundary: the shape a future query layer will emit. Write them as `type`, prefixed `T`, and never derive them from component or organism props. Give each list item or nested object its own named type above the module data type (`TProject`, `TService`, `TProjectImage`), named for what it is rather than suffixed `Item`, so the module type reads `projects: TProject[]`.
+- Module data types are the client boundary: the shape a future query layer will emit. Write them as `type`, prefixed `T`, and never derive them from component or organism props. Give each list item or nested object its own named type above the module data type (`TProject`, `TService`), named for what it is rather than suffixed `Item`, so the module type reads `projects: TProject[]`.
+- Data shapes several modules share, such as `TImage`, live in `shared/types.ts`. Use them instead of a module-local copy.
 - Link to real paths (`/work`, `/services`, `/contact`) even if the page isn't built yet.
 
 ## Layout-level features

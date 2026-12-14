@@ -14,6 +14,7 @@ export const createHeroModule = (): THeroModuleData => ({
   sticker: 'AI-native',
   image: {
     src: '/images/work/speech-hoppy.webp',
+    alt: '',
     width: 1379,
     height: 920,
   },
