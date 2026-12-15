@@ -1,3 +1,4 @@
+import { type TContactFormModuleData } from '@features/contact/modules/ContactFormModule';
 import { type TAboutIntroModuleData } from '@features/marketing/modules/AboutIntroModule';
 import { type THeroModuleData } from '@features/marketing/modules/HeroModule';
 import { type TNextLaunchModuleData } from '@features/marketing/modules/NextLaunchModule';
@@ -34,7 +35,8 @@ export type TModule =
   | TNextLaunchModuleData
   | TOutlineHeroModuleData
   | TAboutIntroModuleData
-  | TWhyPixelhopModuleData;
+  | TWhyPixelhopModuleData
+  | TContactFormModuleData;
 
 export type TPageDefinition = {
   modules: TModule[];
