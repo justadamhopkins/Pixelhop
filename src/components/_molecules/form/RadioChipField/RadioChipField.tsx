@@ -5,6 +5,7 @@ import { RadioChipGroup } from '@atoms/form/RadioChipGroup';
 import { Field as BaseField } from '@base-ui/react/field';
 import { Fieldset } from '@base-ui/react/fieldset';
 import { type TFieldErrors } from '@typings/form';
+import { type TMaybeUndefined } from '@typings/utils';
 import { ListRenderer } from '@utilities/ListRenderer';
 import { isNull } from '@utils/primitives/boolean';
 import { useId } from 'react';
@@ -17,7 +18,7 @@ export interface IRadioChipFieldItem {
 }
 
 export interface IRadioChipFieldProps {
-  value: string | undefined;
+  value: TMaybeUndefined<string>;
   onValueChange: (value: string) => void;
   errors: TFieldErrors;
   label: string;

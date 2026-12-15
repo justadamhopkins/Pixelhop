@@ -2,9 +2,10 @@ import { Textarea } from '@atoms/form/Textarea';
 import { type FieldElementProps } from '@formisch/react';
 import { FormField } from '@molecules/form/FormField';
 import { type TFieldErrors } from '@typings/form';
+import { type TMaybeUndefined } from '@typings/utils';
 
 export interface ITextareaFieldProps extends FieldElementProps {
-  input: string | undefined;
+  input: TMaybeUndefined<string>;
   errors: TFieldErrors;
   label: string;
   isOptional?: boolean;

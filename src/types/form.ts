@@ -1,7 +1,7 @@
 import { type RequiredPath } from '@formisch/react';
 
-import { type TNonEmptyArray } from './utils';
+import { type TMaybeNull, type TNonEmptyArray } from './utils';
 
 export type TFormFieldPath = RequiredPath;
 
-export type TFieldErrors = TNonEmptyArray<string> | null;
+export type TFieldErrors = TMaybeNull<TNonEmptyArray<string>>;
