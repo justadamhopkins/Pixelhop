@@ -18,7 +18,7 @@ export const outlineDisplayVariants = sva({
     },
     size: {
       fill: {
-        root: 'type-retro-display-fill whitespace-nowrap',
+        root: 'pl-[0.02em] type-retro-display-fill whitespace-nowrap',
         echo: '[-webkit-text-stroke-width:clamp(1.5px,0.014em,4px)]',
         word: '[-webkit-text-stroke-width:clamp(3px,0.028em,8px)]',
       },
