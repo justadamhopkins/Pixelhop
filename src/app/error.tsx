@@ -11,7 +11,7 @@ interface IErrorPage {
 const ErrorPage = ({ retry }: IErrorPage) => (
   <ServerErrorHero
     page={SERVER_ERROR}
-    onRetry={() => retry()}
+    onRetry={retry}
   />
 );
 

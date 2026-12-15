@@ -35,7 +35,7 @@ const GlobalErrorPage = ({ retry }: IGlobalErrorPage) => (
         <AppContainer>
           <ServerErrorHero
             page={SERVER_ERROR}
-            onRetry={() => retry()}
+            onRetry={retry}
           />
         </AppContainer>
         <SiteFooter footer={FOOTER} />
