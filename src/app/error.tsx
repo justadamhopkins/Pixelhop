@@ -9,10 +9,13 @@ interface IErrorPage {
 }
 
 const ErrorPage = ({ retry }: IErrorPage) => (
-  <ServerErrorHero
-    page={SERVER_ERROR}
-    onRetry={retry}
-  />
+  <>
+    <title>Something broke | Pixelhop</title>
+    <ServerErrorHero
+      page={SERVER_ERROR}
+      onRetry={retry}
+    />
+  </>
 );
 
 export default ErrorPage;
