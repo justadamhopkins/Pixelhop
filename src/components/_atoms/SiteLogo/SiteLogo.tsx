@@ -30,7 +30,7 @@ export const SiteLogo = ({
     className={siteLogoVariants({ variant })}
   >
     <Logo
-      label=""
+      isDecorative={true}
       variant={variant}
       layout={layout}
       size={size}

@@ -5,7 +5,7 @@ export const AppContainer = ({ children }: PropsWithChildren) => {
   return (
     <main
       id={MAIN_CONTENT_ID}
-      className="flex-1"
+      className="flex flex-1 flex-col"
     >
       {children}
     </main>

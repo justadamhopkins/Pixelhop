@@ -17,7 +17,7 @@ export const WordmarkCell = ({ cell }: IWordmarkCell) => {
           layout="mark"
           size="inherit"
           variant="onInk"
-          label=""
+          isDecorative={true}
         />
       </span>
     );

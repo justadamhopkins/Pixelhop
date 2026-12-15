@@ -75,7 +75,7 @@ export const TileHero = ({
                         layout="mark"
                         size="inherit"
                         variant="onInk"
-                        label=""
+                        isDecorative={true}
                       />
                     </span>
                   </span>
