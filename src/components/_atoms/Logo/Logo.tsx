@@ -6,24 +6,22 @@ import { type TLogoVariants, logoVariants } from './Logo.variants';
 
 export interface ILogoProps
   extends TLogoVariants, TWithoutClassName<ComponentPropsWithoutRef<'span'>> {
-  /**
-   * Accessible name. Defaults to "Pixelhop". Pass `""` when the logo is
-   * decorative (e.g. a link or heading next to it already names the brand).
-   */
   label?: string;
+  isDecorative?: boolean;
 }
 
 export const Logo = ({
   label = 'Pixelhop',
+  isDecorative,
   variant,
   layout = 'full',
   size,
   ...rest
 }: ILogoProps) => {
   const classNames = logoVariants({ variant, layout, size });
-  const ariaProps = label
-    ? { role: 'img', 'aria-label': label }
-    : { 'aria-hidden': true };
+  const ariaProps = isDecorative
+    ? { 'aria-hidden': true }
+    : { role: 'img', 'aria-label': label };
 
   return (
     <span

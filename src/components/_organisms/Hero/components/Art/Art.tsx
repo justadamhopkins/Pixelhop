@@ -30,7 +30,7 @@ export const Art = ({ children }: THeroArtProps) => (
         >
           <Logo
             layout="mark"
-            label=""
+            isDecorative={true}
           />
         </div>
       </div>

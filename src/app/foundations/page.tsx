@@ -398,7 +398,7 @@ const FoundationsPage = () => {
               <span>8</span>
               <Logo
                 layout="mark"
-                label=""
+                isDecorative={true}
               />
             </Reel>
           </div>
@@ -698,7 +698,7 @@ const FoundationsPage = () => {
             <Logo />
             <Logo layout="mark" />
             <Logo layout="wordmark" />
-            <Logo label="" />
+            <Logo isDecorative={true} />
           </div>
           <div className="flex flex-wrap items-center gap-space-l bg-retro-ink p-space-l">
             <Logo variant="onInk" />
@@ -1582,13 +1582,13 @@ const FoundationsPage = () => {
           <Reel>
             <Logo
               layout="mark"
-              label=""
+              isDecorative={true}
             />
           </Reel>
           <Reel variant="secondary">
             <Logo
               layout="mark"
-              label=""
+              isDecorative={true}
             />
           </Reel>
           <Reel variant="accentBlue">
