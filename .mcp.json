@@ -3,6 +3,10 @@
     "traits": {
       "command": "pnpm",
       "args": ["exec", "varlock", "run", "--", "traits"]
+    },
+    "formisch": {
+      "type": "http",
+      "url": "https://formisch.dev/mcp"
     }
   }
 }

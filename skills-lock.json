@@ -6,6 +6,12 @@
       "source": "lynstack/recipe",
       "sourceType": "github"
     },
+    "formisch": {
+      "computedHash": "eaba41ef4fc50162e7552d9463561847c4f8427519af1a4343d53b33513246fe",
+      "skillPath": "skills/formisch/SKILL.md",
+      "source": "open-circle/agent-skills",
+      "sourceType": "github"
+    },
     "modern-web-guidance": {
       "computedHash": "9e69ce00dc314b64f6664031b70295ea46c7de93ac682c624808df6e48e08b66",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
@@ -22,6 +28,12 @@
       "computedHash": "0feea79a8dfeebf24fd991f608d0ae468d7edc1733d1688157164496121e9d27",
       "source": "./node_modules/traits",
       "sourceType": "local"
+    },
+    "valibot": {
+      "computedHash": "5792dc3f1fe0d09b69be700a75b3ea643ce7ed97fba659082f5da2f7f024ea12",
+      "skillPath": "skills/valibot/SKILL.md",
+      "source": "open-circle/agent-skills",
+      "sourceType": "github"
     },
     "varlock": {
       "computedHash": "",
