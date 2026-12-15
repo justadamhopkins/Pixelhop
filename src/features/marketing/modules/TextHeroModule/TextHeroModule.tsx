@@ -13,6 +13,7 @@ export type TTextHeroModuleData = TModuleBase & {
   title: string;
   highlight?: string;
   intro?: string;
+  tilePattern?: ITileHeroProps['pattern'];
 };
 
 export const TextHeroModule = ({
@@ -21,11 +22,13 @@ export const TextHeroModule = ({
   title,
   highlight,
   intro,
+  tilePattern,
 }: TTextHeroModuleData) => (
   <TileHero
     id={anchorId}
     variant={heroVariantMap[appearance?.accent ?? 'pink']}
     intro={intro}
+    pattern={tilePattern}
     word={[title, highlight].filter(Boolean).join(' ')}
   />
 );
