@@ -1,26 +1,17 @@
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type TAccent, type TModuleBase } from '@features/page/types';
 import { OutlineHero, type IOutlineHeroProps } from '@organisms/OutlineHero';
-import { type TMaybeUndefined } from '@typings/utils';
+
+const heroVariantMap = {
+  yellow: 'accentGreen',
+  pink: 'accentPink',
+  blue: 'accentBlue',
+} as const satisfies Record<TAccent, IOutlineHeroProps['variant']>;
 
 export type TOutlineHeroModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.OUTLINE_HERO;
   title: string;
   intro?: string;
-};
-
-const transformAccent = (
-  accent: TMaybeUndefined<TAccent>,
-): IOutlineHeroProps['variant'] => {
-  if (accent === 'blue') {
-    return 'accentBlue';
-  }
-
-  if (accent === 'pink') {
-    return 'accentPink';
-  }
-
-  return 'accentGreen';
 };
 
 export const OutlineHeroModule = ({
@@ -31,7 +22,7 @@ export const OutlineHeroModule = ({
 }: TOutlineHeroModuleData) => (
   <OutlineHero
     id={anchorId}
-    variant={transformAccent(appearance?.accent)}
+    variant={heroVariantMap[appearance?.accent ?? 'yellow']}
     size="fill"
     text={title}
     markCharacter="o"
