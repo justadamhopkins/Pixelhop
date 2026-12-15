@@ -1,4 +1,3 @@
-import { TextLink } from '@atoms/TextLink';
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type TAccent, type TModuleBase } from '@features/page/types';
 import { OutlineHero, type IOutlineHeroProps } from '@organisms/OutlineHero';
@@ -8,7 +7,6 @@ export type TOutlineHeroModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.OUTLINE_HERO;
   title: string;
   intro?: string;
-  email?: string;
 };
 
 const transformAccent = (
@@ -30,7 +28,6 @@ export const OutlineHeroModule = ({
   appearance,
   title,
   intro,
-  email,
 }: TOutlineHeroModuleData) => (
   <OutlineHero
     id={anchorId}
@@ -39,7 +36,5 @@ export const OutlineHeroModule = ({
     text={title}
     markCharacter="o"
     lede={intro}
-  >
-    {email && <TextLink href={`mailto:${email}`}>{email}</TextLink>}
-  </OutlineHero>
+  />
 );

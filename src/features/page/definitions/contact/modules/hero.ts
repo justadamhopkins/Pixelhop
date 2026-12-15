@@ -8,5 +8,4 @@ export const createOutlineHeroModule = (): TOutlineHeroModuleData => ({
   appearance: { accent: 'blue' },
   intro:
     "Tell us about your business and what you need. You'll talk directly with whoever builds your site. We reply within [reply time].",
-  email: 'hello@pixelhop.example',
 });
