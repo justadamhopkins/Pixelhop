@@ -12,6 +12,7 @@ export const MODULE_TYPE = {
   OUTLINE_HERO: 'OUTLINE_HERO',
   ABOUT_INTRO: 'ABOUT_INTRO',
   WHY_PIXELHOP: 'WHY_PIXELHOP',
+  CONTACT_FORM: 'CONTACT_FORM',
 } as const;
 
 export type TModuleType = TValueOf<typeof MODULE_TYPE>;

@@ -18,8 +18,14 @@ export const cardVariants = cva({
       none: '',
       tilt: 'motion-safe:transition-transform motion-safe:duration-retro-base motion-safe:ease-retro-spring motion-safe:hover:-rotate-[0.6deg]',
     },
+    rotate: { none: '', tilt: 'sm:-rotate-[0.3deg]' },
   },
-  defaultVariants: { variant: 'primary', size: 'md', hover: 'none' },
+  defaultVariants: {
+    variant: 'primary',
+    size: 'md',
+    hover: 'none',
+    rotate: 'none',
+  },
 });
 
 export type TCardVariants = VariantsOf<typeof cardVariants>;

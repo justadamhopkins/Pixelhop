@@ -758,6 +758,7 @@ const FoundationsPage = () => {
             >
               Interactive card as a Link. Lifts 2px, shadow grows.
             </Card>
+            <Card rotate="tilt">Tilted card, -0.3deg from sm up.</Card>
             <Card
               as="figure"
               size="lg"

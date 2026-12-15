@@ -1,3 +1,4 @@
+import { ContactFormModule } from '@features/contact/modules/ContactFormModule';
 import { AboutIntroModule } from '@features/marketing/modules/AboutIntroModule';
 import { HeroModule } from '@features/marketing/modules/HeroModule';
 import { NextLaunchModule } from '@features/marketing/modules/NextLaunchModule';
@@ -42,6 +43,8 @@ export const ModuleRenderer = ({ module }: IModuleRenderer) => {
       return <AboutIntroModule {...module} />;
     case MODULE_TYPE.WHY_PIXELHOP:
       return <WhyPixelhopModule {...module} />;
+    case MODULE_TYPE.CONTACT_FORM:
+      return <ContactFormModule {...module} />;
     default:
       return assertNever(module);
   }

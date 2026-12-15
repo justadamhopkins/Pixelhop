@@ -8,7 +8,7 @@ import { type TFieldErrors } from '@typings/form';
 import { type TMaybeUndefined } from '@typings/utils';
 import { ListRenderer } from '@utilities/ListRenderer';
 import { isNull } from '@utils/primitives/boolean';
-import { useId } from 'react';
+import { type Ref, useId } from 'react';
 
 import { radioChipFieldVariants } from './RadioChipField.variants';
 
@@ -24,6 +24,10 @@ export interface IRadioChipFieldProps {
   label: string;
   hint?: string;
   items: IRadioChipFieldItem[];
+  isOptional?: boolean;
+  inputRef?: Ref<HTMLInputElement>;
+  onFocus?: () => void;
+  onBlur?: () => void;
 }
 
 export const RadioChipField = ({
@@ -33,6 +37,10 @@ export const RadioChipField = ({
   label,
   hint,
   items,
+  isOptional = false,
+  inputRef,
+  onFocus,
+  onBlur,
 }: IRadioChipFieldProps) => {
   const errorId = useId();
   const hintId = useId();
@@ -46,26 +54,30 @@ export const RadioChipField = ({
         <Fieldset.Legend className={labelVariants().root}>
           {label}
         </Fieldset.Legend>
-        <FieldError
-          id={errorId}
-          errors={errors}
-        />
         <RadioChipGroup
           value={value ?? ''}
           onValueChange={onValueChange}
+          isRequired={!isOptional}
+          onFocus={onFocus}
+          onBlur={onBlur}
           aria-describedby={describedBy}
         >
           <ListRenderer
             items={items}
             getId={({ item }) => item.value}
-            render={({ item }) => (
+            render={({ item, index }) => (
               <RadioChipGroup.Item
                 value={item.value}
                 label={item.label}
+                inputRef={index === 0 ? inputRef : undefined}
               />
             )}
           />
         </RadioChipGroup>
+        <FieldError
+          id={errorId}
+          errors={errors}
+        />
         {hint && <FieldHint id={hintId}>{hint}</FieldHint>}
       </Fieldset.Root>
     </BaseField.Root>
