@@ -7,8 +7,6 @@ export const NEED_ITEMS = [
   { value: 'not-sure', label: 'Not sure yet' },
 ];
 
-export const NEED_FIELD_ID = 'need';
-
 export const ENQUIRY_SCHEMA = v.object({
   name: v.pipe(v.string('Enter your name.'), v.nonEmpty('Enter your name.')),
   email: v.pipe(

@@ -8,7 +8,7 @@ import { type TFieldErrors } from '@typings/form';
 import { type TMaybeUndefined } from '@typings/utils';
 import { ListRenderer } from '@utilities/ListRenderer';
 import { isNull } from '@utils/primitives/boolean';
-import { useId } from 'react';
+import { type Ref, useId } from 'react';
 
 import { radioChipFieldVariants } from './RadioChipField.variants';
 
@@ -24,6 +24,7 @@ export interface IRadioChipFieldProps {
   label: string;
   hint?: string;
   items: IRadioChipFieldItem[];
+  inputRef?: Ref<HTMLInputElement>;
 }
 
 export const RadioChipField = ({
@@ -33,6 +34,7 @@ export const RadioChipField = ({
   label,
   hint,
   items,
+  inputRef,
 }: IRadioChipFieldProps) => {
   const errorId = useId();
   const hintId = useId();
@@ -58,10 +60,11 @@ export const RadioChipField = ({
           <ListRenderer
             items={items}
             getId={({ item }) => item.value}
-            render={({ item }) => (
+            render={({ item, index }) => (
               <RadioChipGroup.Item
                 value={item.value}
                 label={item.label}
+                inputRef={index === 0 ? inputRef : undefined}
               />
             )}
           />

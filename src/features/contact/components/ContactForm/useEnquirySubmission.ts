@@ -14,11 +14,7 @@ import { useState } from 'react';
 import { objectEntries } from 'ts-extras';
 import type * as v from 'valibot';
 
-import {
-  type ENQUIRY_SCHEMA,
-  NEED_FIELD_ID,
-  type TEnquiryValues,
-} from './enquirySchema';
+import { type ENQUIRY_SCHEMA, type TEnquiryValues } from './enquirySchema';
 
 const SEND_FAILED_MESSAGE = "Your enquiry didn't send.";
 
@@ -40,17 +36,8 @@ export const useEnquirySubmission = (
   const toFieldPath = (path: TFormFieldPath) =>
     path as ValidPath<v.InferInput<typeof ENQUIRY_SCHEMA>, TFormFieldPath>;
 
-  const focusField = (path: TFormFieldPath) => {
-    if (path[0] === NEED_FIELD_ID) {
-      document
-        .getElementById(NEED_FIELD_ID)
-        ?.querySelector<HTMLElement>('[role="radio"]')
-        ?.focus();
-      return;
-    }
-
+  const focusField = (path: TFormFieldPath) =>
     focus(form, { path: toFieldPath(path) });
-  };
 
   const handleSubmit: SubmitHandler<typeof ENQUIRY_SCHEMA> = async values => {
     const sent = await makeAsyncSafe(onSend)(values);

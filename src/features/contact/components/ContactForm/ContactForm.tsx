@@ -19,7 +19,6 @@ import { useEffect, useEffectEvent, useRef } from 'react';
 
 import {
   ENQUIRY_SCHEMA,
-  NEED_FIELD_ID,
   NEED_ITEMS,
   type TEnquiryValues,
 } from './enquirySchema';
@@ -248,10 +247,7 @@ export const ContactForm = ({
                   )}
                 </Field>
               </div>
-              <div
-                id={NEED_FIELD_ID}
-                className="sm:col-span-2"
-              >
+              <div className="sm:col-span-2">
                 <Field
                   of={form}
                   path={['need']}
@@ -261,6 +257,7 @@ export const ContactForm = ({
                       value={field.input}
                       onValueChange={field.onChange}
                       errors={field.errors}
+                      inputRef={field.props.ref}
                       label="What do you need?"
                       hint={needHint}
                       items={NEED_ITEMS}
