@@ -23,7 +23,7 @@ export const ServiceCardShowcase = () => (
             <ServiceCard.Text>
               A custom design shaped around your business.
             </ServiceCard.Text>
-            <ServiceCard.Cta label="Website design" />
+            <ServiceCard.Cta />
           </ServiceCard.Footer>
         </ServiceCard>
       </li>
@@ -34,7 +34,7 @@ export const ServiceCardShowcase = () => (
             <ServiceCard.Text>
               Sites that load fast and work on phones.
             </ServiceCard.Text>
-            <ServiceCard.Cta label="Website development" />
+            <ServiceCard.Cta />
           </ServiceCard.Footer>
         </ServiceCard>
       </li>
@@ -51,7 +51,7 @@ export const ServiceCardShowcase = () => (
             <ServiceCard.Text>
               A new look, or a fresh one, that fits your business.
             </ServiceCard.Text>
-            <ServiceCard.Cta label="Branding and rebrands" />
+            <ServiceCard.Cta />
           </ServiceCard.Footer>
         </ServiceCard>
       </li>
@@ -62,7 +62,7 @@ export const ServiceCardShowcase = () => (
             <ServiceCard.Text>
               We keep your site up to date after launch.
             </ServiceCard.Text>
-            <ServiceCard.Cta label="Care and updates" />
+            <ServiceCard.Cta />
           </ServiceCard.Footer>
         </ServiceCard>
       </li>

@@ -1,15 +1,11 @@
 import { IconButton } from '@molecules/IconButton';
 
-export interface IServiceCardCtaProps {
-  label: string;
-}
-
-export const Cta = ({ label }: IServiceCardCtaProps) => (
+export const Cta = () => (
   <IconButton
     as="span"
     aria-hidden={true}
     icon="arrow-right"
-    label={label}
+    label=""
     variant="secondary"
     size="lg"
   />

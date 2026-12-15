@@ -1,5 +1,5 @@
 import { Logo } from '@atoms/Logo';
-import { Tile } from '@atoms/Tile';
+import { Tile, type TTileVariants } from '@atoms/Tile';
 import {
   SectionLayout,
   type TSectionLayoutVariants,
@@ -16,10 +16,18 @@ export interface ITileHeroProps extends TWithoutClassName<
 > {
   variant?: Exclude<TSectionLayoutVariants['variant'], 'onInk'>;
   word: string;
+  /** Tile colours per row and letter; letters left out alternate. */
+  pattern?: NonNullable<TTileVariants['variant']>[][];
   intro?: string;
 }
 
-export const TileHero = ({ variant, word, intro, ...rest }: ITileHeroProps) => {
+export const TileHero = ({
+  variant,
+  word,
+  pattern,
+  intro,
+  ...rest
+}: ITileHeroProps) => {
   const classNames = tileHeroVariants();
   const rows = word
     .split(' ')
@@ -52,7 +60,10 @@ export const TileHero = ({ variant, word, intro, ...rest }: ITileHeroProps) => {
                       <Tile
                         letter={item.letter}
                         size="fluid"
-                        variant={index % 2 === 0 ? 'primary' : 'secondary'}
+                        variant={
+                          pattern?.[rowIndex]?.[index] ??
+                          (index % 2 === 0 ? 'primary' : 'secondary')
+                        }
                       />
                     </span>
                   )}

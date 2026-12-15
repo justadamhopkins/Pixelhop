@@ -33,6 +33,6 @@ export const NextLaunchModule = ({
         />
       </ActionGroup>
     </CallToAction.Copy>
-    <BrowserSlot>{slotLabel}</BrowserSlot>
+    <BrowserSlot aria-hidden="true">{slotLabel}</BrowserSlot>
   </CallToAction>
 );

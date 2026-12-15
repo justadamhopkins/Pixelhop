@@ -36,6 +36,7 @@ export const CaseStudyItem = ({
         label={sticker}
         variant="accentBlue"
         layout="ring"
+        tilt="right"
       />
     )}
     <CaseStudy.Body>
