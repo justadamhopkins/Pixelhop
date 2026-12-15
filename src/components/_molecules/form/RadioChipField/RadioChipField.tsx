@@ -25,6 +25,8 @@ export interface IRadioChipFieldProps {
   hint?: string;
   items: IRadioChipFieldItem[];
   inputRef?: Ref<HTMLInputElement>;
+  onFocus?: () => void;
+  onBlur?: () => void;
 }
 
 export const RadioChipField = ({
@@ -35,6 +37,8 @@ export const RadioChipField = ({
   hint,
   items,
   inputRef,
+  onFocus,
+  onBlur,
 }: IRadioChipFieldProps) => {
   const errorId = useId();
   const hintId = useId();
@@ -55,6 +59,8 @@ export const RadioChipField = ({
         <RadioChipGroup
           value={value ?? ''}
           onValueChange={onValueChange}
+          onFocus={onFocus}
+          onBlur={onBlur}
           aria-describedby={describedBy}
         >
           <ListRenderer
