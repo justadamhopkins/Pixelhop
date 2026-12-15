@@ -41,14 +41,42 @@ export const stickerVariants = sva({
       },
     },
     layout: {
-      stamp: { root: 'block -rotate-8' },
-      ring: { root: 'block -rotate-12' },
+      stamp: { root: 'block' },
+      ring: { root: 'block' },
       oval: {
-        root: 'inline-block rotate-5 rounded-retro-round border-retro px-5 py-2.5 text-center font-retro-display text-[0.9375rem] leading-none font-black text-balance uppercase',
+        root: 'inline-block rounded-retro-round border-retro px-5 py-2.5 text-center font-retro-display text-[0.9375rem] leading-none font-black text-balance uppercase',
       },
+    },
+    tilt: {
+      left: {},
+      right: {},
     },
   },
   compoundVariants: [
+    {
+      variants: { layout: 'stamp', tilt: 'left' },
+      classNames: { root: '-rotate-8' },
+    },
+    {
+      variants: { layout: 'stamp', tilt: 'right' },
+      classNames: { root: 'rotate-8' },
+    },
+    {
+      variants: { layout: 'ring', tilt: 'left' },
+      classNames: { root: '-rotate-12' },
+    },
+    {
+      variants: { layout: 'ring', tilt: 'right' },
+      classNames: { root: 'rotate-12' },
+    },
+    {
+      variants: { layout: 'oval', tilt: 'left' },
+      classNames: { root: '-rotate-5' },
+    },
+    {
+      variants: { layout: 'oval', tilt: 'right' },
+      classNames: { root: 'rotate-5' },
+    },
     {
       variants: { layout: 'oval', variant: 'primary' },
       classNames: { root: 'border-retro-ink bg-retro-surface' },

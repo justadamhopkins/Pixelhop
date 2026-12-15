@@ -7,12 +7,13 @@ import { caseStudyVariants } from '../../CaseStudy.variants';
 export type TCaseStudyStickerProps = TWithoutClassName<
   Omit<ComponentPropsWithoutRef<'div'>, 'children'>
 > &
-  Pick<IStickerProps, 'label' | 'variant' | 'layout'>;
+  Pick<IStickerProps, 'label' | 'variant' | 'layout' | 'tilt'>;
 
 export const Sticker = ({
   label,
   variant,
   layout,
+  tilt,
   ...rest
 }: TCaseStudyStickerProps) => {
   const classNames = caseStudyVariants();
@@ -26,6 +27,7 @@ export const Sticker = ({
         label={label}
         variant={variant}
         layout={layout}
+        tilt={tilt}
       />
     </div>
   );

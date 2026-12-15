@@ -17,9 +17,11 @@ const STICKER_LAYOUTS = {
 
 export interface IStickerProps
   extends
-    TStickerVariants,
+    Omit<TStickerVariants, 'tilt'>,
     TWithoutClassName<Omit<ComponentPropsWithoutRef<'span'>, 'children'>> {
   label: string;
+  /** Defaults to right for ovals, left otherwise. */
+  tilt?: TStickerVariants['tilt'];
   /** Pass `false` when the words matter to the page. */
   isDecorative?: boolean;
 }
@@ -28,10 +30,11 @@ export const Sticker = ({
   label,
   variant,
   layout = 'oval',
+  tilt = layout === 'oval' ? 'right' : 'left',
   isDecorative = true,
   ...rest
 }: IStickerProps) => {
-  const classNames = stickerVariants({ variant, layout });
+  const classNames = stickerVariants({ variant, layout, tilt });
   const Layout =
     STICKER_LAYOUTS[layout.toUpperCase() as keyof typeof STICKER_LAYOUTS];
 
