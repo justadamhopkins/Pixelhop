@@ -25,6 +25,7 @@ export const NotFoundHero = ({ page }: INotFoundHero) => {
         <Reel variant="secondary">
           <Logo
             layout="mark"
+            size="inherit"
             label=""
           />
         </Reel>

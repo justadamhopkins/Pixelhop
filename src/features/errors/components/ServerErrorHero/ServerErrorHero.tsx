@@ -23,12 +23,14 @@ export const ServerErrorHero = ({ page, onRetry }: IServerErrorHero) => {
         <Reel>
           <Logo
             layout="mark"
+            size="inherit"
             label=""
           />
         </Reel>
         <Reel variant="secondary">
           <Logo
             layout="mark"
+            size="inherit"
             label=""
           />
         </Reel>
