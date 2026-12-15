@@ -29,7 +29,7 @@ export const ServiceItem = ({
     )}
     <ServiceCard.Footer>
       <ServiceCard.Text>{text}</ServiceCard.Text>
-      <ServiceCard.Cta label={title} />
+      <ServiceCard.Cta />
     </ServiceCard.Footer>
   </ServiceCard>
 );

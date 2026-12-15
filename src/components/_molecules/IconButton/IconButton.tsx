@@ -31,7 +31,7 @@ export const IconButton = <C extends ElementType = 'button'>({
     <Component
       {...(Component === 'button' && { type: 'button' })}
       {...rest}
-      aria-label={label}
+      aria-label={label || undefined}
       className={iconButtonVariants({ variant, size })}
     >
       <Icon
