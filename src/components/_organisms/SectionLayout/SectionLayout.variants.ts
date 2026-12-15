@@ -20,6 +20,7 @@ export const sectionLayoutVariants = sva({
     },
     size: {
       md: { root: 'py-retro-section' },
+      afterHero: { root: 'pt-retro-section-after-hero pb-retro-section' },
       sm: { root: 'pt-retro-page-top pb-retro-page-bottom' },
       none: {},
     },

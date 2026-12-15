@@ -28,6 +28,7 @@ export const CaseStudiesModule = ({
   <ProjectList
     id={anchorId}
     variant="primary"
+    size="afterHero"
   >
     <ProjectList.Items
       items={caseStudies}
