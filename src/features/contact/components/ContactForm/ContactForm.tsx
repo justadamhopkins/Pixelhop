@@ -2,7 +2,7 @@
 
 import { Card } from '@atoms/Card';
 import { Heading } from '@atoms/Heading';
-import { Action } from '@features/shared/components/Action';
+import { Action, type TAction } from '@features/shared/components/Action';
 import { Field, Form, useForm } from '@formisch/react';
 import { FormAlert } from '@molecules/form/FormAlert';
 import { FormErrorSummary } from '@molecules/form/FormErrorSummary';
@@ -25,39 +25,44 @@ import {
 } from './enquirySchema';
 import { useEnquirySubmission } from './useEnquirySubmission';
 
-const PROJECT_DETAILS_TITLE = 'Project details';
-const REQUIRED_NOTE = 'All fields required unless marked optional';
-const NEED_HINT = 'Choose one. Not sure yet is fine.';
-const MESSAGE_HINT =
-  'What does your business do, and what should the new site help with?';
-const FAILED_TITLE = "Your enquiry didn't send";
-const FAILED_BODY =
-  'Your answers are still here. Check your connection, then press Send enquiry again.';
-const SEND_LABEL = 'Send enquiry';
 const SENDING_LABEL = 'Sending…';
 const SENDING_STATUS = 'Sending your message';
-const PRIVACY_NOTE = 'We only use your details to reply to you.';
-const SENT_TITLE = "Thanks. We've got it.";
-const SENT_LEDE =
-  "We'll reply by email within [reply time]. Here's what happens next.";
-const NEXT_STEPS = [
-  {
-    lead: 'Chat.',
-    text: 'We have a chat about your business and what you need.',
-  },
-  { lead: 'Design.', text: 'We design your site and shape it with you.' },
-  { lead: 'Build.', text: 'We build it. You see it as it goes.' },
-  { lead: 'Launch.', text: 'Your new site goes live.' },
-];
 
 const transformSummaryTitle = (count: number) =>
   `Check ${count} ${count === 1 ? 'thing' : 'things'} before sending`;
 
-export interface IContactForm {
+export type TContactFormCopy = {
+  title: string;
+  requiredNote: string;
+  needHint: string;
+  messageHint: string;
+  sendLabel: string;
+  privacyNote: string;
+  failed: { title: string; body: string };
+  sent: {
+    title: string;
+    lede: string;
+    steps: { lead: string; text: string }[];
+    primaryAction: TAction;
+    secondaryAction: TAction;
+  };
+};
+
+export interface IContactForm extends TContactFormCopy {
   onSend: (values: TEnquiryValues) => Promise<TFormActionResult>;
 }
 
-export const ContactForm = ({ onSend }: IContactForm) => {
+export const ContactForm = ({
+  onSend,
+  title,
+  requiredNote,
+  needHint,
+  messageHint,
+  sendLabel,
+  privacyNote,
+  failed,
+  sent,
+}: IContactForm) => {
   const form = useForm({ schema: ENQUIRY_SCHEMA });
   const {
     handleSubmit,
@@ -93,12 +98,12 @@ export const ContactForm = ({ onSend }: IContactForm) => {
     return (
       <Confirmation
         ref={confirmationRef}
-        title={SENT_TITLE}
-        lede={SENT_LEDE}
+        title={sent.title}
+        lede={sent.lede}
       >
         <Confirmation.Steps>
           <ListRenderer
-            items={NEXT_STEPS}
+            items={sent.steps}
             getId={({ item }) => item.lead}
             render={({ item, index }) => (
               <NextStep
@@ -113,11 +118,11 @@ export const ContactForm = ({ onSend }: IContactForm) => {
         </Confirmation.Steps>
         <Confirmation.Actions>
           <Action
-            action={{ label: 'See our latest project', href: '/work' }}
+            action={sent.primaryAction}
             icon="arrow-right"
           />
           <Action
-            action={{ label: 'See how we work', href: '/services' }}
+            action={sent.secondaryAction}
             variant="secondary"
           />
         </Confirmation.Actions>
@@ -141,9 +146,9 @@ export const ContactForm = ({ onSend }: IContactForm) => {
                 as="h2"
                 size="titleM"
               >
-                {PROJECT_DETAILS_TITLE}
+                {title}
               </Heading>
-              <p className="type-retro-small font-semibold">{REQUIRED_NOTE}</p>
+              <p className="type-retro-small font-semibold">{requiredNote}</p>
             </div>
             <VisuallyHidden>
               <span role="status">{isSending ? SENDING_STATUS : ''}</span>
@@ -159,10 +164,10 @@ export const ContactForm = ({ onSend }: IContactForm) => {
             )}
             {isSendFailed && (
               <FormAlert
-                title={FAILED_TITLE}
+                title={failed.title}
                 headingAs="h3"
               >
-                {FAILED_BODY}
+                {failed.body}
               </FormAlert>
             )}
             <div className="grid grid-cols-1 gap-retro-xl sm:grid-cols-2">
@@ -257,7 +262,7 @@ export const ContactForm = ({ onSend }: IContactForm) => {
                       onValueChange={field.onChange}
                       errors={field.errors}
                       label="What do you need?"
-                      hint={NEED_HINT}
+                      hint={needHint}
                       items={NEED_ITEMS}
                     />
                   )}
@@ -274,7 +279,7 @@ export const ContactForm = ({ onSend }: IContactForm) => {
                       input={field.input}
                       errors={field.errors}
                       label="Message"
-                      hint={MESSAGE_HINT}
+                      hint={messageHint}
                     />
                   )}
                 </Field>
@@ -285,9 +290,9 @@ export const ContactForm = ({ onSend }: IContactForm) => {
                 isSending={isSending}
                 sendingLabel={SENDING_LABEL}
               >
-                {SEND_LABEL}
+                {sendLabel}
               </FormSubmitButton>
-              <p className="type-retro-small font-semibold">{PRIVACY_NOTE}</p>
+              <p className="type-retro-small font-semibold">{privacyNote}</p>
             </div>
           </div>
         </Card>
