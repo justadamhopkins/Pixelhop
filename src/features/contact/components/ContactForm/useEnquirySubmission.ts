@@ -2,7 +2,6 @@ import {
   focus,
   type FormStore,
   getDeepErrorEntries,
-  getDeepErrorEntry,
   setErrors,
   type SubmitHandler,
   type ValidPath,
@@ -65,12 +64,6 @@ export const useEnquirySubmission = (
         errors: message ? [message] : null,
       }),
     );
-
-    const firstPath = getDeepErrorEntry(form)?.path;
-
-    if (hasArrayGotValues(firstPath)) {
-      focusField(firstPath);
-    }
   };
 
   return {
