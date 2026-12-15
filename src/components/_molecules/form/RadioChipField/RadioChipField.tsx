@@ -54,10 +54,6 @@ export const RadioChipField = ({
         <Fieldset.Legend className={labelVariants().root}>
           {label}
         </Fieldset.Legend>
-        <FieldError
-          id={errorId}
-          errors={errors}
-        />
         <RadioChipGroup
           value={value ?? ''}
           onValueChange={onValueChange}
@@ -78,6 +74,10 @@ export const RadioChipField = ({
             )}
           />
         </RadioChipGroup>
+        <FieldError
+          id={errorId}
+          errors={errors}
+        />
         {hint && <FieldHint id={hintId}>{hint}</FieldHint>}
       </Fieldset.Root>
     </BaseField.Root>

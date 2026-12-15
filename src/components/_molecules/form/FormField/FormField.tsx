@@ -27,8 +27,8 @@ export const FormField = ({
     className={formFieldVariants()}
   >
     <Label isOptional={isOptional}>{label}</Label>
-    <FieldError errors={errors} />
     {children}
+    <FieldError errors={errors} />
     {hint && <FieldHint>{hint}</FieldHint>}
   </BaseField.Root>
 );
