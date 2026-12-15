@@ -21,6 +21,9 @@ export const sectionLayoutVariants = sva({
     size: {
       md: { root: 'py-retro-section' },
       sm: { root: 'pt-retro-page-top pb-retro-page-bottom' },
+      status: {
+        root: 'flex-1 border-t-retro pt-retro-head pb-retro-status-bottom',
+      },
       none: {},
     },
   },

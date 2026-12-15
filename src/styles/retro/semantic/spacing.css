@@ -14,5 +14,8 @@
   --spacing-retro-head: utopia.clamp(32, 56);
   --spacing-retro-page-top: utopia.clamp(48, 104);
   --spacing-retro-page-bottom: utopia.clamp(56, 96);
+  --spacing-retro-status-bottom: utopia.clamp(40, 72);
+  --spacing-retro-status-gap: utopia.clamp(28, 48);
+  --spacing-retro-status-body: utopia.clamp(24, 40);
   --spacing-retro-gutter: utopia.clamp(20, 56);
 }

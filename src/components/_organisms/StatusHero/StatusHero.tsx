@@ -24,7 +24,7 @@ export const StatusHero = ({
   <SectionLayout
     {...rest}
     variant={variant}
-    size="sm"
+    size="status"
   >
     <div className={statusHeroVariants().root}>{children}</div>
   </SectionLayout>
