@@ -13,6 +13,7 @@ export interface IRadioChipGroupProps extends TRadioChipGroupVariants {
   value: string;
   onValueChange: (value: string) => void;
   name?: string;
+  isRequired?: boolean;
   onFocus?: () => void;
   onBlur?: () => void;
   'aria-labelledby'?: string;
@@ -24,6 +25,7 @@ export const RadioChipGroup = ({
   value,
   onValueChange,
   name,
+  isRequired,
   onFocus,
   onBlur,
   variant,
@@ -41,6 +43,7 @@ export const RadioChipGroup = ({
       value={value}
       onValueChange={onValueChange}
       name={name}
+      required={isRequired}
       onFocus={onFocus}
       onBlur={handleBlur}
       className={radioChipGroupVariants({ variant }).root}

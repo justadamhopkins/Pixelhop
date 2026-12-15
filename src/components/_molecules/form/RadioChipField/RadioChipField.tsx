@@ -24,6 +24,7 @@ export interface IRadioChipFieldProps {
   label: string;
   hint?: string;
   items: IRadioChipFieldItem[];
+  isOptional?: boolean;
   inputRef?: Ref<HTMLInputElement>;
   onFocus?: () => void;
   onBlur?: () => void;
@@ -36,6 +37,7 @@ export const RadioChipField = ({
   label,
   hint,
   items,
+  isOptional = false,
   inputRef,
   onFocus,
   onBlur,
@@ -59,6 +61,7 @@ export const RadioChipField = ({
         <RadioChipGroup
           value={value ?? ''}
           onValueChange={onValueChange}
+          isRequired={!isOptional}
           onFocus={onFocus}
           onBlur={onBlur}
           aria-describedby={describedBy}
