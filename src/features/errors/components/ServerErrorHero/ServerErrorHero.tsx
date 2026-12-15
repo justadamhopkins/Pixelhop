@@ -2,9 +2,7 @@ import { Button } from '@atoms/Button';
 import { Icon } from '@atoms/Icon';
 import { Logo } from '@atoms/Logo';
 import { Reel } from '@atoms/Reel';
-import { TextLink } from '@atoms/TextLink';
 import { Action } from '@features/shared/components/Action';
-import { ContactLine } from '@molecules/ContactLine';
 import { StatusHero } from '@organisms/StatusHero';
 
 import { type TErrorPage } from '../../types';
@@ -15,7 +13,7 @@ export interface IServerErrorHero {
 }
 
 export const ServerErrorHero = ({ page, onRetry }: IServerErrorHero) => {
-  const { label, title, lede, primaryAction, secondaryAction, email } = page;
+  const { label, title, lede, primaryAction, secondaryAction } = page;
 
   return (
     <StatusHero variant="accentPink">
@@ -61,17 +59,6 @@ export const ServerErrorHero = ({ page, onRetry }: IServerErrorHero) => {
             variant="secondary"
           />
         </StatusHero.Actions>
-        {email && (
-          <ContactLine>
-            Email{' '}
-            <TextLink
-              as="a"
-              href={`mailto:${email}`}
-            >
-              {email}
-            </TextLink>
-          </ContactLine>
-        )}
       </StatusHero.Body>
     </StatusHero>
   );

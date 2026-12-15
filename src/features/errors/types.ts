@@ -6,5 +6,4 @@ export type TErrorPage = {
   lede: string;
   primaryAction: TAction;
   secondaryAction: TAction;
-  email?: string;
 };

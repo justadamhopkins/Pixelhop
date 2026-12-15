@@ -6,5 +6,4 @@ export const SERVER_ERROR: TErrorPage = {
   lede: "It's not you. Try again in a moment.",
   primaryAction: { label: 'Try again', href: '/' },
   secondaryAction: { label: 'Back to home', href: '/' },
-  email: 'hello@pixelhop.example',
 };
