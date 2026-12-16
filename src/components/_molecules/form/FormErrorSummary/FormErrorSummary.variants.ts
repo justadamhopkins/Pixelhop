@@ -6,7 +6,7 @@ export const formErrorSummaryVariants = sva({
   base: {
     root: 'flex flex-col gap-2.5 rounded-retro-card border-retro px-6 py-5',
     list: 'flex list-disc flex-col gap-1 pl-5 font-bold',
-    item: 'text-left underline',
+    item: 'text-left wrap-anywhere underline',
   },
   variants: {
     variant: {
