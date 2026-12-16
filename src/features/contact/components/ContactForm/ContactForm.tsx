@@ -136,9 +136,12 @@ export const ContactForm = ({
     >
       <Card
         variant="accentYellow"
-        size="lg"
+        size="fluidMd"
       >
-        <Card rotate="tilt">
+        <Card
+          size="fluidLg"
+          rotate="tilt"
+        >
           <div className="flex flex-col gap-retro-xl">
             <div className="flex flex-col gap-retro-3xs">
               <Heading
