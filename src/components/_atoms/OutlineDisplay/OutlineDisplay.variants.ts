@@ -22,6 +22,11 @@ export const outlineDisplayVariants = sva({
         echo: '[-webkit-text-stroke-width:clamp(1.5px,0.014em,4px)]',
         word: '[-webkit-text-stroke-width:clamp(3px,0.028em,8px)]',
       },
+      fillLong: {
+        root: 'type-retro-display-fill-long whitespace-nowrap',
+        echo: '[-webkit-text-stroke-width:clamp(1.5px,0.014em,4px)]',
+        word: '[-webkit-text-stroke-width:clamp(3px,0.028em,8px)]',
+      },
       displayXl: { root: 'type-retro-display-xl' },
       displayL: { root: 'type-retro-display-l' },
       displayM: { root: 'type-retro-display-m' },

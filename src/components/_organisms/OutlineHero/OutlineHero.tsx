@@ -15,7 +15,10 @@ export interface IOutlineHeroProps extends TWithoutClassName<
   ComponentPropsWithoutRef<'section'>
 > {
   variant?: Exclude<TSectionLayoutVariants['variant'], 'onInk'>;
-  size?: Extract<TOutlineDisplayProps['size'], 'displayXl' | 'fill'>;
+  size?: Extract<
+    TOutlineDisplayProps['size'],
+    'displayXl' | 'fill' | 'fillLong'
+  >;
   text: string;
   markCharacter?: string;
   lede?: string;
