@@ -23,7 +23,7 @@ export const OutlineHeroModule = ({
   <OutlineHero
     id={anchorId}
     variant={heroVariantMap[appearance?.accent ?? 'yellow']}
-    size="fill"
+    size={title.length > 8 ? 'fillLong' : 'fill'}
     text={title}
     markCharacter="o"
     lede={intro}

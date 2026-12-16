@@ -24,6 +24,8 @@
   --text-tile: min(72cqw, 160px);
   /* shortcut: fills the container for 8-character headings like "About us", add a size per length if needed */
   --text-retro-display-fill: clamp(3rem, 18.6cqw, 14.5rem);
+  /* 10-character headings like "Contact us": fill scaled by 8/10 */
+  --text-retro-display-fill-long: clamp(2.4rem, 14.8cqw, 11.6rem);
 }
 
 @utility type-retro-display-xl {
@@ -38,6 +40,15 @@
 @utility type-retro-display-fill {
   font-family: var(--font-retro-display);
   font-size: var(--text-retro-display-fill);
+  line-height: 0.76;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@utility type-retro-display-fill-long {
+  font-family: var(--font-retro-display);
+  font-size: var(--text-retro-display-fill-long);
   line-height: 0.76;
   letter-spacing: -0.04em;
   font-weight: 900;

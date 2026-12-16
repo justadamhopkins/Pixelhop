@@ -27,6 +27,7 @@ const twMerge = extendTailwindMerge<'text-stroke'>({
         'small',
         'retro-display-xl',
         'retro-display-fill',
+        'retro-display-fill-long',
         'retro-display-l',
         'retro-display-m',
         'retro-display-s',
