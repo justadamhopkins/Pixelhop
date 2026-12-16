@@ -31,7 +31,6 @@ export const FormErrorSummary = ({
   return (
     <div
       ref={ref}
-      role="alert"
       tabIndex={-1}
       className={classNames.root}
     >
