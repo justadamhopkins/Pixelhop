@@ -1,6 +1,5 @@
 'use client';
 
-import { Heading } from '@atoms/Heading';
 import { type TFormFieldPath } from '@typings/form';
 import { type Ref } from 'react';
 
@@ -23,25 +22,30 @@ export const FormErrorSummary = ({
   title,
   items,
   onItemSelect,
-  headingAs = 'h2',
+  headingAs: HeadingTag = 'h2',
   variant,
   ref,
-}: IFormErrorSummaryProps) => (
-  <div
-    ref={ref}
-    role="alert"
-    tabIndex={-1}
-    className={formErrorSummaryVariants({ variant }).root}
-  >
-    <Heading
-      as={headingAs}
-      size="titleS"
+}: IFormErrorSummaryProps) => {
+  const classNames = formErrorSummaryVariants({ variant });
+
+  return (
+    <div
+      ref={ref}
+      role="alert"
+      tabIndex={-1}
+      className={classNames.root}
     >
-      {title}
-    </Heading>
-    <List
-      items={items}
-      onSelect={onItemSelect}
-    />
-  </div>
-);
+      <span
+        aria-hidden={true}
+        className={classNames.count}
+      >
+        {items.length}
+      </span>
+      <HeadingTag className={classNames.title}>{title}</HeadingTag>
+      <List
+        items={items}
+        onSelect={onItemSelect}
+      />
+    </div>
+  );
+};
