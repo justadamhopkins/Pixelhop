@@ -8,8 +8,6 @@ export const SITE_DESCRIPTION =
 /** Paper surface colour, `--palette-paper` in `src/styles/primitives.css`. */
 export const THEME_COLOUR = '#FFFBEF';
 
-export const SITEMAP_PATHS = ['/', '/work', '/services', '/about', '/contact'];
-
 export const SITE_SHARE_IMAGE = {
   url: '/og-image.png',
   width: 1200,
