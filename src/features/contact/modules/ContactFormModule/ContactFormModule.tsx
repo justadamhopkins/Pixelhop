@@ -1,4 +1,4 @@
-import { sendEnquiry } from '@features/contact/actions/sendEnquiry';
+import { sendEnquiry } from '@actions/sendEnquiry';
 import {
   ContactForm,
   type TContactFormCopy,
