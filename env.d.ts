@@ -45,13 +45,21 @@ export type CoercedEnvSchema = {
    */
   RESEND_API_KEY: string;
   
+  /**
+   * **ENQUIRY_TO_EMAIL** 🔐 _sensitive_  
+   * Studio inbox that contact form enquiries are sent to. Never shown on the site  
+   * Set it locally in .env.local and in Vercel project env vars  
+   * ![icon](data:image/svg+xml;utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23808080%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M17.5%2019.125A9%209%200%201%201%2021%2012c0%205.5-6%205.5-6%202V8%22%2F%3E%3Cpath%20d%3D%22M15%2012v-1.5C15%209.12%2013.657%208%2012%208s-3%201.12-3%202.5V12m6%200v1.5c0%201.38-1.343%202.5-3%202.5s-3-1.12-3-2.5V12%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E)   
+   */
+  ENQUIRY_TO_EMAIL: string;
+  
 };
 
-type _CoercedEnvSchema_7693b5b5 = CoercedEnvSchema;
+type _CoercedEnvSchema_370d35a7 = CoercedEnvSchema;
 
 declare module 'varlock/env' {
-  export interface TypedEnvSchema extends Readonly<_CoercedEnvSchema_7693b5b5> {}
-  export interface PublicTypedEnvSchema extends Readonly<Pick<_CoercedEnvSchema_7693b5b5, 'VERCEL_ENV' | 'APP_ENV' | 'NEXT_PUBLIC_SITE_URL'>> {}
+  export interface TypedEnvSchema extends Readonly<_CoercedEnvSchema_370d35a7> {}
+  export interface PublicTypedEnvSchema extends Readonly<Pick<_CoercedEnvSchema_370d35a7, 'VERCEL_ENV' | 'APP_ENV' | 'NEXT_PUBLIC_SITE_URL'>> {}
 }
 
 
@@ -61,17 +69,17 @@ export type EnvSchemaAsStrings = {
       : (NonNullable<CoercedEnvSchema[Property]> extends boolean ? ('true' | 'false') : string)
 };
 
-type _EnvSchemaAsStrings_7693b5b5 = EnvSchemaAsStrings;
+type _EnvSchemaAsStrings_370d35a7 = EnvSchemaAsStrings;
 declare global {
 
   // add types for global import.meta.env
-  interface ImportMetaEnv extends _EnvSchemaAsStrings_7693b5b5 {}
+  interface ImportMetaEnv extends _EnvSchemaAsStrings_370d35a7 {}
   interface ImportMeta {
     readonly env: ImportMetaEnv;
   }
 
   // add types for global process.env
   namespace NodeJS {
-    interface ProcessEnv extends _EnvSchemaAsStrings_7693b5b5 {}
+    interface ProcessEnv extends _EnvSchemaAsStrings_370d35a7 {}
   }
 }
