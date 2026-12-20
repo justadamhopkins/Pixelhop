@@ -9,19 +9,18 @@ import { FormSubmitButton } from '@molecules/form/FormSubmitButton';
 import { RadioChipField } from '@molecules/form/RadioChipField';
 import { TextareaField } from '@molecules/form/TextareaField';
 import { TextField } from '@molecules/form/TextField';
+import { TurnstileWidget } from '@molecules/form/TurnstileWidget';
 import { NextStep } from '@molecules/NextStep';
 import { Confirmation } from '@organisms/Confirmation';
-import { type TFormActionResult } from '@typings/form';
 import { ListRenderer } from '@utilities/ListRenderer';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import { useEffect, useEffectEvent, useId, useRef } from 'react';
 
+import { ENQUIRY_SCHEMA, NEED_ITEMS } from './enquirySchema';
 import {
-  ENQUIRY_SCHEMA,
-  NEED_ITEMS,
-  type TEnquiryValues,
-} from './enquirySchema';
-import { useEnquirySubmission } from './useEnquirySubmission';
+  type TSendEnquiry,
+  useEnquirySubmission,
+} from './useEnquirySubmission';
 
 const SENDING_LABEL = 'Sending…';
 const SENDING_STATUS = 'Sending your message';
@@ -47,7 +46,7 @@ export type TContactFormCopy = {
 };
 
 export interface IContactForm extends TContactFormCopy {
-  onSend: (values: TEnquiryValues) => Promise<TFormActionResult>;
+  onSend: TSendEnquiry;
 }
 
 export const ContactForm = ({
@@ -70,6 +69,7 @@ export const ContactForm = ({
     isSummaryShown,
     summaryItems,
     focusField,
+    turnstile,
   } = useEnquirySubmission(form, onSend);
   const summaryRef = useRef<HTMLDivElement>(null);
   const confirmationRef = useRef<HTMLDivElement>(null);
@@ -281,6 +281,10 @@ export const ContactForm = ({
           </Field>
         </div>
       </div>
+      <TurnstileWidget
+        containerRef={turnstile.containerRef}
+        onScriptReady={turnstile.onScriptReady}
+      />
       <div className="flex flex-wrap items-center gap-retro-m">
         <FormSubmitButton
           isSending={isSending}

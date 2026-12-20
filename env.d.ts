@@ -53,13 +53,39 @@ export type CoercedEnvSchema = {
    */
   ENQUIRY_TO_EMAIL: string;
   
+  /**
+   * **NEXT_PUBLIC_TURNSTILE_SITE_KEY**  
+   * Cloudflare Turnstile site key (public by design, it is sent to the browser)  
+   * Only used in production. Every other environment uses Cloudflare's test keys  
+   * ![icon](data:image/svg+xml;utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23808080%22%20d%3D%22M29%2022h-5a2.003%202.003%200%200%201-2-2v-6a2%202%200%200%201%202-2h5v2h-5v6h5ZM18%2012h-4V8h-2v14h6a2.003%202.003%200%200%200%202-2v-6a2%202%200%200%200-2-2m-4%208v-6h4v6Zm-6-8H3v2h5v2H4a2%202%200%200%200-2%202v2a2%202%200%200%200%202%202h6v-8a2%202%200%200%200-2-2m0%208H4v-2h4Z%22%2F%3E%3C%2Fsvg%3E)   
+   *   
+   * 📚 {@link https://developers.cloudflare.com/turnstile/}  
+   */
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: string;
+  
+  /**
+   * **TURNSTILE_SECRET** 🔐 _sensitive_  
+   * Cloudflare Turnstile widget secret, used to verify form tokens (server-only)  
+   * Set it in Vercel project env vars, for production only  
+   * ![icon](data:image/svg+xml;utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23808080%22%20d%3D%22M29%2022h-5a2.003%202.003%200%200%201-2-2v-6a2%202%200%200%201%202-2h5v2h-5v6h5ZM18%2012h-4V8h-2v14h6a2.003%202.003%200%200%200%202-2v-6a2%202%200%200%200-2-2m-4%208v-6h4v6Zm-6-8H3v2h5v2H4a2%202%200%200%200-2%202v2a2%202%200%200%200%202%202h6v-8a2%202%200%200%200-2-2m0%208H4v-2h4Z%22%2F%3E%3C%2Fsvg%3E)   
+   */
+  TURNSTILE_SECRET?: string;
+  
+  /**
+   * **TURNSTILE_HOSTNAMES**  
+   * Comma-separated hostnames that may submit forms. Must not include localhost  
+   * Set it in Vercel project env vars, for production only  
+   * ![icon](data:image/svg+xml;utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23808080%22%20d%3D%22M29%2022h-5a2.003%202.003%200%200%201-2-2v-6a2%202%200%200%201%202-2h5v2h-5v6h5ZM18%2012h-4V8h-2v14h6a2.003%202.003%200%200%200%202-2v-6a2%202%200%200%200-2-2m-4%208v-6h4v6Zm-6-8H3v2h5v2H4a2%202%200%200%200-2%202v2a2%202%200%200%200%202%202h6v-8a2%202%200%200%200-2-2m0%208H4v-2h4Z%22%2F%3E%3C%2Fsvg%3E)   
+   */
+  TURNSTILE_HOSTNAMES?: string;
+  
 };
 
-type _CoercedEnvSchema_370d35a7 = CoercedEnvSchema;
+type _CoercedEnvSchema_d06310e2 = CoercedEnvSchema;
 
 declare module 'varlock/env' {
-  export interface TypedEnvSchema extends Readonly<_CoercedEnvSchema_370d35a7> {}
-  export interface PublicTypedEnvSchema extends Readonly<Pick<_CoercedEnvSchema_370d35a7, 'VERCEL_ENV' | 'APP_ENV' | 'NEXT_PUBLIC_SITE_URL'>> {}
+  export interface TypedEnvSchema extends Readonly<_CoercedEnvSchema_d06310e2> {}
+  export interface PublicTypedEnvSchema extends Readonly<Pick<_CoercedEnvSchema_d06310e2, 'VERCEL_ENV' | 'APP_ENV' | 'NEXT_PUBLIC_SITE_URL' | 'NEXT_PUBLIC_TURNSTILE_SITE_KEY' | 'TURNSTILE_HOSTNAMES'>> {}
 }
 
 
@@ -69,17 +95,17 @@ export type EnvSchemaAsStrings = {
       : (NonNullable<CoercedEnvSchema[Property]> extends boolean ? ('true' | 'false') : string)
 };
 
-type _EnvSchemaAsStrings_370d35a7 = EnvSchemaAsStrings;
+type _EnvSchemaAsStrings_d06310e2 = EnvSchemaAsStrings;
 declare global {
 
   // add types for global import.meta.env
-  interface ImportMetaEnv extends _EnvSchemaAsStrings_370d35a7 {}
+  interface ImportMetaEnv extends _EnvSchemaAsStrings_d06310e2 {}
   interface ImportMeta {
     readonly env: ImportMetaEnv;
   }
 
   // add types for global process.env
   namespace NodeJS {
-    interface ProcessEnv extends _EnvSchemaAsStrings_370d35a7 {}
+    interface ProcessEnv extends _EnvSchemaAsStrings_d06310e2 {}
   }
 }
