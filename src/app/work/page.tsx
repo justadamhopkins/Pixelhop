@@ -1,12 +1,13 @@
 import { WORK_PAGE } from '@features/page/definitions/work';
+import { buildPageMetadata } from '@helpers/metadata';
 import { WorkTemplate } from '@templates/WorkTemplate';
-import { type Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Work | Pixelhop',
+export const metadata = buildPageMetadata({
+  title: 'Work',
   description:
     'Projects we have designed and built for clients launching something new, rebranding or replacing something dated.',
-};
+  path: '/work',
+});
 
 const WorkPage = () => <WorkTemplate pageData={WORK_PAGE} />;
 

@@ -1,12 +1,13 @@
 import { ABOUT_PAGE } from '@features/page/definitions/about';
+import { buildPageMetadata } from '@helpers/metadata';
 import { AboutTemplate } from '@templates/AboutTemplate';
-import { type Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'About | Pixelhop',
+export const metadata = buildPageMetadata({
+  title: 'About',
   description:
     'Pixelhop is an AI-native studio in Buckinghamshire building websites and applications. You work directly with the person doing the work.',
-};
+  path: '/about',
+});
 
 const AboutPage = () => <AboutTemplate pageData={ABOUT_PAGE} />;
 

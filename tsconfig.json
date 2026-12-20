@@ -39,6 +39,7 @@
       "@services/*": ["./src/services/*"],
       "@typings/*": ["./src/types/*"],
       "@libs/*": ["./src/libs/*"],
+      "@actions/*": ["./src/actions/*"],
       "@tests/*": ["./src/tests/*"]
     },
     "incremental": true,

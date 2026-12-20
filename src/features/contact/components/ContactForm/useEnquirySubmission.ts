@@ -1,3 +1,4 @@
+import { TURNSTILE_ACTION } from '@constants/turnstile';
 import {
   focus,
   type FormStore,
@@ -6,7 +7,9 @@ import {
   type SubmitHandler,
   type ValidPath,
 } from '@formisch/react';
+import { useTurnstile } from '@hooks/useTurnstile';
 import { type TFormActionResult, type TFormFieldPath } from '@typings/form';
+import { type TMaybeUndefined } from '@typings/utils';
 import { hasArrayGotValues, isNull } from '@utils/primitives/boolean';
 import { isFailure, makeAsyncSafe } from '@utils/primitives/promise';
 import { useState } from 'react';
@@ -17,13 +20,21 @@ import { type ENQUIRY_SCHEMA, type TEnquiryValues } from './enquirySchema';
 
 const SEND_FAILED_MESSAGE = "Your enquiry didn't send.";
 
+export type TSendEnquiry = (
+  values: TEnquiryValues,
+  turnstileToken: TMaybeUndefined<string>,
+) => Promise<TFormActionResult>;
+
 type TEnquiryForm = FormStore<typeof ENQUIRY_SCHEMA>;
 
 export const useEnquirySubmission = (
   form: TEnquiryForm,
-  onSend: (values: TEnquiryValues) => Promise<TFormActionResult>,
+  onSend: TSendEnquiry,
 ) => {
   const [isSent, setIsSent] = useState(false);
+  const { containerRef, getToken, reset, onScriptReady } = useTurnstile(
+    TURNSTILE_ACTION.ENQUIRY,
+  );
 
   const summaryItems = getDeepErrorEntries(form).flatMap(({ path, errors }) =>
     hasArrayGotValues(path) ? [{ path, message: errors[0] }] : [],
@@ -39,7 +50,9 @@ export const useEnquirySubmission = (
     focus(form, { path: toFieldPath(path) });
 
   const handleSubmit: SubmitHandler<typeof ENQUIRY_SCHEMA> = async values => {
-    const sent = await makeAsyncSafe(onSend)(values);
+    const sent = await makeAsyncSafe(onSend)(values, getToken());
+
+    reset();
 
     if (isFailure(sent)) {
       setErrors(form, { errors: [SEND_FAILED_MESSAGE] });
@@ -74,5 +87,6 @@ export const useEnquirySubmission = (
     isSummaryShown,
     summaryItems,
     focusField,
+    turnstile: { containerRef, onScriptReady },
   };
 };

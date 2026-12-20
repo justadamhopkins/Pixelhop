@@ -1,7 +1,7 @@
 'use client';
 
-import { Card } from '@atoms/Card';
 import { Heading } from '@atoms/Heading';
+import { TurnstileWidget } from '@core/TurnstileWidget';
 import { Action, type TAction } from '@features/shared/components/Action';
 import { Field, Form, useForm } from '@formisch/react';
 import { FormAlert } from '@molecules/form/FormAlert';
@@ -12,17 +12,15 @@ import { TextareaField } from '@molecules/form/TextareaField';
 import { TextField } from '@molecules/form/TextField';
 import { NextStep } from '@molecules/NextStep';
 import { Confirmation } from '@organisms/Confirmation';
-import { type TFormActionResult } from '@typings/form';
 import { ListRenderer } from '@utilities/ListRenderer';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
-import { useEffect, useEffectEvent, useRef } from 'react';
+import { useEffect, useEffectEvent, useId, useRef } from 'react';
 
+import { ENQUIRY_SCHEMA, NEED_ITEMS } from './enquirySchema';
 import {
-  ENQUIRY_SCHEMA,
-  NEED_ITEMS,
-  type TEnquiryValues,
-} from './enquirySchema';
-import { useEnquirySubmission } from './useEnquirySubmission';
+  type TSendEnquiry,
+  useEnquirySubmission,
+} from './useEnquirySubmission';
 
 const SENDING_LABEL = 'Sending…';
 const SENDING_STATUS = 'Sending your message';
@@ -48,7 +46,7 @@ export type TContactFormCopy = {
 };
 
 export interface IContactForm extends TContactFormCopy {
-  onSend: (values: TEnquiryValues) => Promise<TFormActionResult>;
+  onSend: TSendEnquiry;
 }
 
 export const ContactForm = ({
@@ -71,9 +69,11 @@ export const ContactForm = ({
     isSummaryShown,
     summaryItems,
     focusField,
+    turnstile,
   } = useEnquirySubmission(form, onSend);
   const summaryRef = useRef<HTMLDivElement>(null);
   const confirmationRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
 
   const focusSummary = useEffectEvent(() => {
     if (isSummaryShown) {
@@ -133,169 +133,167 @@ export const ContactForm = ({
     <Form
       of={form}
       onSubmit={handleSubmit}
+      aria-labelledby={titleId}
+      className="flex flex-col gap-retro-xl"
     >
-      <Card
-        variant="accentYellow"
-        size="lg"
-      >
-        <Card rotate="tilt">
-          <div className="flex flex-col gap-retro-xl">
-            <div className="flex flex-col gap-retro-3xs">
-              <Heading
-                as="h2"
-                size="titleM"
-              >
-                {title}
-              </Heading>
-              <p className="type-retro-small font-semibold">{requiredNote}</p>
-            </div>
-            <VisuallyHidden>
-              <span role="status">{isSending ? SENDING_STATUS : ''}</span>
-            </VisuallyHidden>
-            {isSummaryShown && (
-              <FormErrorSummary
-                ref={summaryRef}
-                title={transformSummaryTitle(summaryItems.length)}
-                headingAs="h3"
-                items={summaryItems}
-                onItemSelect={focusField}
+      <div className="flex flex-col gap-retro-3xs">
+        <Heading
+          id={titleId}
+          as="h2"
+          size="titleM"
+        >
+          {title}
+        </Heading>
+        <p className="type-retro-small font-semibold">{requiredNote}</p>
+      </div>
+      <VisuallyHidden>
+        <span role="status">{isSending ? SENDING_STATUS : ''}</span>
+      </VisuallyHidden>
+      {isSummaryShown && (
+        <FormErrorSummary
+          ref={summaryRef}
+          title={transformSummaryTitle(summaryItems.length)}
+          headingAs="h3"
+          items={summaryItems}
+          onItemSelect={focusField}
+        />
+      )}
+      {isSendFailed && (
+        <FormAlert
+          title={failed.title}
+          headingAs="h3"
+        >
+          {failed.body}
+        </FormAlert>
+      )}
+      <div className="grid grid-cols-1 gap-retro-xl sm:grid-cols-2">
+        <Field
+          of={form}
+          path={['name']}
+        >
+          {field => (
+            <TextField
+              {...field.props}
+              input={field.input}
+              errors={field.errors}
+              label="Name"
+              autoComplete="name"
+            />
+          )}
+        </Field>
+        <Field
+          of={form}
+          path={['email']}
+        >
+          {field => (
+            <TextField
+              {...field.props}
+              input={field.input}
+              errors={field.errors}
+              label="Email"
+              type="email"
+              autoComplete="email"
+            />
+          )}
+        </Field>
+        <Field
+          of={form}
+          path={['phone']}
+        >
+          {field => (
+            <TextField
+              {...field.props}
+              input={field.input}
+              errors={field.errors}
+              label="Phone"
+              type="tel"
+              autoComplete="tel"
+              isOptional={true}
+            />
+          )}
+        </Field>
+        <Field
+          of={form}
+          path={['business']}
+        >
+          {field => (
+            <TextField
+              {...field.props}
+              input={field.input}
+              errors={field.errors}
+              label="Business name"
+              autoComplete="organization"
+            />
+          )}
+        </Field>
+        <div className="sm:col-span-2">
+          <Field
+            of={form}
+            path={['website']}
+          >
+            {field => (
+              <TextField
+                {...field.props}
+                input={field.input}
+                errors={field.errors}
+                label="Current website"
+                type="url"
+                autoComplete="url"
+                isOptional={true}
               />
             )}
-            {isSendFailed && (
-              <FormAlert
-                title={failed.title}
-                headingAs="h3"
-              >
-                {failed.body}
-              </FormAlert>
+          </Field>
+        </div>
+        <div className="sm:col-span-2">
+          <Field
+            of={form}
+            path={['need']}
+          >
+            {field => (
+              <RadioChipField
+                value={field.input}
+                onValueChange={field.onChange}
+                errors={field.errors}
+                inputRef={field.props.ref}
+                onFocus={field.props.onFocus}
+                onBlur={field.props.onBlur}
+                label="What do you need?"
+                hint={needHint}
+                items={NEED_ITEMS}
+              />
             )}
-            <div className="grid grid-cols-1 gap-retro-xl sm:grid-cols-2">
-              <Field
-                of={form}
-                path={['name']}
-              >
-                {field => (
-                  <TextField
-                    {...field.props}
-                    input={field.input}
-                    errors={field.errors}
-                    label="Name"
-                    autoComplete="name"
-                  />
-                )}
-              </Field>
-              <Field
-                of={form}
-                path={['email']}
-              >
-                {field => (
-                  <TextField
-                    {...field.props}
-                    input={field.input}
-                    errors={field.errors}
-                    label="Email"
-                    type="email"
-                    autoComplete="email"
-                  />
-                )}
-              </Field>
-              <Field
-                of={form}
-                path={['phone']}
-              >
-                {field => (
-                  <TextField
-                    {...field.props}
-                    input={field.input}
-                    errors={field.errors}
-                    label="Phone"
-                    type="tel"
-                    autoComplete="tel"
-                    isOptional={true}
-                  />
-                )}
-              </Field>
-              <Field
-                of={form}
-                path={['business']}
-              >
-                {field => (
-                  <TextField
-                    {...field.props}
-                    input={field.input}
-                    errors={field.errors}
-                    label="Business name"
-                    autoComplete="organization"
-                  />
-                )}
-              </Field>
-              <div className="sm:col-span-2">
-                <Field
-                  of={form}
-                  path={['website']}
-                >
-                  {field => (
-                    <TextField
-                      {...field.props}
-                      input={field.input}
-                      errors={field.errors}
-                      label="Current website"
-                      type="url"
-                      autoComplete="url"
-                      isOptional={true}
-                    />
-                  )}
-                </Field>
-              </div>
-              <div className="sm:col-span-2">
-                <Field
-                  of={form}
-                  path={['need']}
-                >
-                  {field => (
-                    <RadioChipField
-                      value={field.input}
-                      onValueChange={field.onChange}
-                      errors={field.errors}
-                      inputRef={field.props.ref}
-                      onFocus={field.props.onFocus}
-                      onBlur={field.props.onBlur}
-                      label="What do you need?"
-                      hint={needHint}
-                      items={NEED_ITEMS}
-                    />
-                  )}
-                </Field>
-              </div>
-              <div className="sm:col-span-2">
-                <Field
-                  of={form}
-                  path={['message']}
-                >
-                  {field => (
-                    <TextareaField
-                      {...field.props}
-                      input={field.input}
-                      errors={field.errors}
-                      label="Message"
-                      hint={messageHint}
-                    />
-                  )}
-                </Field>
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-retro-m">
-              <FormSubmitButton
-                isSending={isSending}
-                sendingLabel={SENDING_LABEL}
-              >
-                {sendLabel}
-              </FormSubmitButton>
-              <p className="type-retro-small font-semibold">{privacyNote}</p>
-            </div>
-          </div>
-        </Card>
-      </Card>
+          </Field>
+        </div>
+        <div className="sm:col-span-2">
+          <Field
+            of={form}
+            path={['message']}
+          >
+            {field => (
+              <TextareaField
+                {...field.props}
+                input={field.input}
+                errors={field.errors}
+                label="Message"
+                hint={messageHint}
+              />
+            )}
+          </Field>
+        </div>
+      </div>
+      <TurnstileWidget
+        containerRef={turnstile.containerRef}
+        onScriptReady={turnstile.onScriptReady}
+      />
+      <div className="flex flex-wrap items-center gap-retro-m">
+        <FormSubmitButton
+          isSending={isSending}
+          sendingLabel={SENDING_LABEL}
+        >
+          {sendLabel}
+        </FormSubmitButton>
+        <p className="type-retro-small font-semibold">{privacyNote}</p>
+      </div>
     </Form>
   );
 };
