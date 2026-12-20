@@ -1,5 +1,6 @@
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
+import { type TAction } from '@features/shared/components/Action';
 import { ProjectList } from '@organisms/ProjectList';
 import { type TImage } from '@typings/client';
 
@@ -13,6 +14,7 @@ export type TCaseStudy = {
   brief: string;
   whatWeDid: string;
   sticker?: string;
+  action?: TAction;
   image: TImage;
 };
 
@@ -40,6 +42,7 @@ export const CaseStudiesModule = ({
           brief={item.brief}
           whatWeDid={item.whatWeDid}
           sticker={item.sticker}
+          action={item.action}
           imageSrc={item.image.src}
           imageAlt={item.image.alt}
         />

@@ -12,7 +12,6 @@ export const createFeaturedWorkModule = (): TFeaturedWorkModuleData => ({
       title: 'Speech Hoppy',
       description:
         'A rebrand and a new website for Speech Hoppy, designed and built by us.',
-      sticker: 'LAUNCHING_SOON',
       href: '/work',
       ctaLabel: 'View project',
       image: {
