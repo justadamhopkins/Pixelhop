@@ -4,7 +4,7 @@ import { Illustration, type TIllustrationName } from '@atoms/Illustration';
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
 import { Action, type TAction } from '@features/shared/components/Action';
-import { HighlightTitle } from '@features/shared/components/HighlightTitle';
+import { WordRotate } from '@molecules/WordRotate';
 import { Hero } from '@organisms/Hero';
 
 export type THeroBadge = {
@@ -15,7 +15,8 @@ export type THeroBadge = {
 export type THeroModuleData = TModuleBase & {
   type: typeof MODULE_TYPE.HERO;
   title: string;
-  highlight?: string;
+  highlightPrefix: string;
+  highlights: string[];
   intro: string;
   primaryAction: TAction;
   secondaryAction?: TAction;
@@ -35,7 +36,8 @@ const artIllustrationMap = {
 export const HeroModule = ({
   anchorId,
   title,
-  highlight,
+  highlightPrefix,
+  highlights,
   intro,
   primaryAction,
   secondaryAction,
@@ -46,10 +48,13 @@ export const HeroModule = ({
   <Hero
     id={anchorId}
     title={
-      <HighlightTitle
-        title={title}
-        highlight={highlight}
-      />
+      <>
+        {title}{' '}
+        <WordRotate
+          prefix={highlightPrefix}
+          words={highlights}
+        />
+      </>
     }
     intro={intro}
   >

@@ -31,6 +31,7 @@
     "postcss-utopia": "1.1.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "react-use": "17.6.1",
     "resend": "^6.47.0",
     "safe-stable-stringify": "3.0.1",
     "schema-dts": "2.1.0",
