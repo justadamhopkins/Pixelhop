@@ -3,13 +3,19 @@
 import { Highlight } from '@atoms/Highlight';
 import { ListRenderer } from '@utilities/ListRenderer';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from 'motion/react';
+import { useRef, useState } from 'react';
 import { useInterval } from 'react-use';
 
 import { wordRotateVariants } from './WordRotate.variants';
 
 const INTERVAL_MS = 2500;
+const TRANSITION = { type: 'spring', bounce: 0.3, duration: 0.6 } as const;
 
 export interface IWordRotateProps {
   prefix: string;
@@ -19,17 +25,20 @@ export interface IWordRotateProps {
 export const WordRotate = ({ prefix, words }: IWordRotateProps) => {
   const [index, setIndex] = useState(0);
   const isReducedMotion = useReducedMotion();
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(rootRef);
   const classNames = wordRotateVariants();
 
   useInterval(
     () => setIndex(current => (current + 1) % words.length),
-    isReducedMotion ? null : INTERVAL_MS,
+    isReducedMotion || !isInView ? null : INTERVAL_MS,
   );
 
   return (
     <>
       <VisuallyHidden>{`${prefix} ${words[0]}`}</VisuallyHidden>
       <span
+        ref={rootRef}
         aria-hidden={true}
         className={classNames.root}
       >
@@ -45,13 +54,15 @@ export const WordRotate = ({ prefix, words }: IWordRotateProps) => {
             )}
           />
           <span className={classNames.pill}>
-            <Highlight
-              as={motion.span}
+            <motion.span
               layout={true}
+              transition={TRANSITION}
+              className={classNames.border}
             >
               <motion.span
                 layout={true}
-                className={classNames.clip}
+                transition={TRANSITION}
+                className={classNames.fill}
               >
                 <AnimatePresence
                   mode="popLayout"
@@ -63,14 +74,14 @@ export const WordRotate = ({ prefix, words }: IWordRotateProps) => {
                     initial={{ y: '100%', opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: '-100%', opacity: 0 }}
-                    transition={{ type: 'spring', bounce: 0.3, duration: 0.6 }}
+                    transition={TRANSITION}
                     className={classNames.word}
                   >
                     {words[index]}
                   </motion.span>
                 </AnimatePresence>
               </motion.span>
-            </Highlight>
+            </motion.span>
           </span>
         </span>
       </span>
