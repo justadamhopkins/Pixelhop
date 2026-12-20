@@ -13,9 +13,9 @@ export const createHeroModule = (): THeroModuleData => ({
   badge: { icon: 'BUILT_RIGHT', label: 'Built right, built fast' },
   sticker: 'AI-native',
   image: {
-    src: '/images/work/speech-hoppy.webp',
+    src: '/images/home/hero-blocks.svg',
     alt: '',
-    width: 1379,
-    height: 920,
+    width: 600,
+    height: 400,
   },
 });
