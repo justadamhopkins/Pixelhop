@@ -24,7 +24,7 @@ interface IGlobalErrorPage {
 
 const GlobalErrorPage = ({ retry }: IGlobalErrorPage) => (
   <html
-    lang="en"
+    lang="en-GB"
     className={`${FONT_ARCHIVO_BLACK.variable} ${FONT_SPACE_GROTESK.variable} ${FONT_ARCHIVO.variable}`}
   >
     <body id="top">

@@ -18,6 +18,7 @@ export const buildPageMetadata = ({
 }: TPageMetadata): Metadata => ({
   title,
   description,
+  alternates: { canonical: path },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,

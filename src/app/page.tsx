@@ -3,6 +3,11 @@ import { createOrganization } from '@features/seo/builders/organization';
 import { createWebsite } from '@features/seo/builders/website';
 import { HomeTemplate } from '@templates/HomeTemplate';
 import { JsonLd } from '@utilities/JsonLd';
+import { type Metadata } from 'next';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 const HomePage = () => (
   <>
