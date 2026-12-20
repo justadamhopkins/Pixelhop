@@ -16,3 +16,6 @@ export const SITE_SHARE_IMAGE = {
   height: 630,
   alt: 'Pixelhop: Your first proper website. Built right.',
 };
+
+export const FOUNDER_NAME = 'Adam Hopkins';
+export const FOUNDER_JOB_TITLE = 'Founder';
