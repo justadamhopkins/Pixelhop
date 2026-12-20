@@ -12,6 +12,7 @@ import { type TFormActionResult, type TFormFieldPath } from '@typings/form';
 import { type TMaybeUndefined } from '@typings/utils';
 import { hasArrayGotValues, isNull } from '@utils/primitives/boolean';
 import { isFailure, makeAsyncSafe } from '@utils/primitives/promise';
+import posthog from 'posthog-js';
 import { useState } from 'react';
 import { objectEntries } from 'ts-extras';
 import type * as v from 'valibot';
@@ -55,6 +56,10 @@ export const useEnquirySubmission = (
     reset();
 
     if (isFailure(sent)) {
+      posthog.capture('enquiry_submit_failed', {
+        need: values.need,
+        reason: 'request_error',
+      });
       setErrors(form, { errors: [SEND_FAILED_MESSAGE] });
       return;
     }
@@ -62,9 +67,19 @@ export const useEnquirySubmission = (
     const result = sent.result;
 
     if (result.success) {
+      posthog.capture('enquiry_submitted', {
+        need: values.need,
+        has_phone: Boolean(values.phone),
+        has_website: Boolean(values.website),
+      });
       setIsSent(true);
       return;
     }
+
+    posthog.capture('enquiry_submit_failed', {
+      need: values.need,
+      reason: result.fieldErrors ? 'validation' : 'send_error',
+    });
 
     if (!result.fieldErrors) {
       setErrors(form, { errors: [result.message ?? SEND_FAILED_MESSAGE] });

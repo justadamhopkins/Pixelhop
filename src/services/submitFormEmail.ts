@@ -1,5 +1,6 @@
 import { type TTurnstileAction } from '@constants/turnstile';
 import { type TEnquiryValues } from '@features/contact/components/ContactForm/enquirySchema';
+import { getPostHogServer } from '@libs/posthog-server';
 import { sendFormEmail, type TResendTemplateId } from '@services/sendFormEmail';
 import { verifyTurnstileToken } from '@services/verifyTurnstileToken';
 import { type TFormActionResult } from '@typings/form';
@@ -21,6 +22,36 @@ const toFieldErrors = (issues: v.FlatErrors<undefined>['nested']) =>
       messages ? [[field, messages[0]] as const] : [],
     ),
   );
+
+const reportFailure = async (error: Error, templateId: TResendTemplateId) => {
+  const reported = await makeAsyncSafe(() =>
+    getPostHogServer().captureExceptionImmediate(error, {
+      properties: { templateId },
+    }),
+  )();
+
+  if (isFailure(reported)) {
+    console.error('Form email failure not reported', {
+      error,
+      reportingError: reported.error,
+    });
+  }
+};
+
+const reportSent = async (emailId: string, templateId: TResendTemplateId) => {
+  const reported = await makeAsyncSafe(() =>
+    getPostHogServer().captureImmediate({
+      event: 'form_email_sent',
+      properties: { emailId, templateId, $process_person_profile: false },
+    }),
+  )();
+
+  if (isFailure(reported)) {
+    console.error('Form email success not reported', {
+      reportingError: reported.error,
+    });
+  }
+};
 
 export const submitFormEmail = async ({
   schema,
@@ -45,10 +76,7 @@ export const submitFormEmail = async ({
   });
 
   if (isFailure(verified)) {
-    console.error('Turnstile token not verified', {
-      templateId,
-      error: verified.error,
-    });
+    await reportFailure(verified.error, templateId);
 
     return { success: false };
   }
@@ -63,10 +91,12 @@ export const submitFormEmail = async ({
   });
 
   if (isFailure(sent)) {
-    console.error('Form email not sent', { templateId, error: sent.error });
+    await reportFailure(sent.error, templateId);
 
     return { success: false };
   }
+
+  await reportSent(sent.result.emailId, templateId);
 
   return { success: true };
 };
