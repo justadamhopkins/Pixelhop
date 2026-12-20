@@ -1,6 +1,7 @@
 'use client';
 
 import { Heading } from '@atoms/Heading';
+import { TurnstileWidget } from '@core/TurnstileWidget';
 import { Action, type TAction } from '@features/shared/components/Action';
 import { Field, Form, useForm } from '@formisch/react';
 import { FormAlert } from '@molecules/form/FormAlert';
@@ -9,7 +10,6 @@ import { FormSubmitButton } from '@molecules/form/FormSubmitButton';
 import { RadioChipField } from '@molecules/form/RadioChipField';
 import { TextareaField } from '@molecules/form/TextareaField';
 import { TextField } from '@molecules/form/TextField';
-import { TurnstileWidget } from '@molecules/form/TurnstileWidget';
 import { NextStep } from '@molecules/NextStep';
 import { Confirmation } from '@organisms/Confirmation';
 import { ListRenderer } from '@utilities/ListRenderer';
