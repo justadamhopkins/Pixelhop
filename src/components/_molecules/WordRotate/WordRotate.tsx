@@ -1,6 +1,7 @@
 'use client';
 
 import { Highlight } from '@atoms/Highlight';
+import { ListRenderer } from '@utilities/ListRenderer';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
@@ -34,14 +35,15 @@ export const WordRotate = ({ prefix, words }: IWordRotateProps) => {
       >
         {prefix}{' '}
         <span className={classNames.slot}>
-          {words.map(word => (
-            <span
-              key={word}
-              className={classNames.sizer}
-            >
-              <Highlight>{word}</Highlight>
-            </span>
-          ))}
+          <ListRenderer
+            items={words}
+            getId={({ item }) => item}
+            render={({ item }) => (
+              <span className={classNames.sizer}>
+                <Highlight>{item}</Highlight>
+              </span>
+            )}
+          />
           <span className={classNames.pill}>
             <Highlight
               as={motion.span}
