@@ -16,7 +16,7 @@ export const createServiceDetailsModule = (): TServiceDetailsModuleData => ({
     {
       slug: 'development',
       title: 'Development',
-      text: "Whether it's a site you can update yourself, an online shop or a custom web app, we build it to load fast and work properly on any device, with SEO foundations considered from the start. AI workflows take on the repetitive work, so you go live sooner.",
+      text: 'A site you can update yourself, an online shop or a custom web app, built to load fast on any device with SEO foundations considered from the start. AI workflows get you live sooner.',
       art: 'WEBSITE_DEVELOPMENT',
       action: { label: 'Start your project', href: '/contact' },
     },
