@@ -53,3 +53,5 @@ storybook-static
 
 # impeccable live preview (local)
 .impeccable/live/
+.env*
+!.env.schema
