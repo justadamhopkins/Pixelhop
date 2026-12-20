@@ -14,6 +14,8 @@ import {
   FONT_ARCHIVO_BLACK,
   FONT_SPACE_GROTESK,
 } from '@styles/fonts';
+import posthog from 'posthog-js';
+import { useEffect } from 'react';
 
 import '@styles/index.css';
 
@@ -22,26 +24,32 @@ interface IGlobalErrorPage {
   retry: () => void;
 }
 
-const GlobalErrorPage = ({ retry }: IGlobalErrorPage) => (
-  <html
-    lang="en-GB"
-    className={`${FONT_ARCHIVO_BLACK.variable} ${FONT_SPACE_GROTESK.variable} ${FONT_ARCHIVO.variable}`}
-  >
-    <body id="top">
-      <title>Something broke | Pixelhop</title>
-      <SkipLink />
-      <PageWrapper>
-        <SiteHeader navigation={MAIN_NAVIGATION} />
-        <AppContainer>
-          <ServerErrorHero
-            page={SERVER_ERROR}
-            onRetry={retry}
-          />
-        </AppContainer>
-        <SiteFooter footer={FOOTER} />
-      </PageWrapper>
-    </body>
-  </html>
-);
+const GlobalErrorPage = ({ error, retry }: IGlobalErrorPage) => {
+  useEffect(() => {
+    posthog.captureException(error);
+  }, [error]);
+
+  return (
+    <html
+      lang="en-GB"
+      className={`${FONT_ARCHIVO_BLACK.variable} ${FONT_SPACE_GROTESK.variable} ${FONT_ARCHIVO.variable}`}
+    >
+      <body id="top">
+        <title>Something broke | Pixelhop</title>
+        <SkipLink />
+        <PageWrapper>
+          <SiteHeader navigation={MAIN_NAVIGATION} />
+          <AppContainer>
+            <ServerErrorHero
+              page={SERVER_ERROR}
+              onRetry={retry}
+            />
+          </AppContainer>
+          <SiteFooter footer={FOOTER} />
+        </PageWrapper>
+      </body>
+    </html>
+  );
+};
 
 export default GlobalErrorPage;
