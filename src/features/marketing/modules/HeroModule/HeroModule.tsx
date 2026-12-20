@@ -1,12 +1,11 @@
 import { BrowserFrame } from '@atoms/BrowserFrame';
 import { type TIconName } from '@atoms/Icon';
+import { Illustration, type TIllustrationName } from '@atoms/Illustration';
 import { type MODULE_TYPE } from '@features/page/constants';
 import { type TModuleBase } from '@features/page/types';
 import { Action, type TAction } from '@features/shared/components/Action';
 import { HighlightTitle } from '@features/shared/components/HighlightTitle';
 import { Hero } from '@organisms/Hero';
-import { type TImage } from '@typings/client';
-import Image from 'next/image';
 
 export type THeroBadge = {
   icon: 'BUILT_RIGHT';
@@ -22,12 +21,16 @@ export type THeroModuleData = TModuleBase & {
   secondaryAction?: TAction;
   badge: THeroBadge;
   sticker: string;
-  image: TImage;
+  art: 'BLOCKS';
 };
 
 const badgeIconMap = {
   BUILT_RIGHT: 'sticker-ring',
 } satisfies Record<THeroBadge['icon'], TIconName>;
+
+const artIllustrationMap = {
+  BLOCKS: 'hero-blocks',
+} satisfies Record<THeroModuleData['art'], TIllustrationName>;
 
 export const HeroModule = ({
   anchorId,
@@ -38,7 +41,7 @@ export const HeroModule = ({
   secondaryAction,
   badge,
   sticker,
-  image,
+  art,
 }: THeroModuleData) => (
   <Hero
     id={anchorId}
@@ -67,15 +70,7 @@ export const HeroModule = ({
     <Hero.Art>
       <Hero.Frame>
         <BrowserFrame>
-          <Image
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            sizes="(min-width: 62rem) 40vw, 90vw"
-            loading="eager"
-            fetchPriority="high"
-          />
+          <Illustration name={artIllustrationMap[art]} />
         </BrowserFrame>
       </Hero.Frame>
       <Hero.Badge

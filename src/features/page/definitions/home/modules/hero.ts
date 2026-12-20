@@ -12,10 +12,5 @@ export const createHeroModule = (): THeroModuleData => ({
   secondaryAction: { label: 'See our work', href: '/work' },
   badge: { icon: 'BUILT_RIGHT', label: 'Built right, built fast' },
   sticker: 'AI-native',
-  image: {
-    src: '/images/home/hero-blocks.svg',
-    alt: '',
-    width: 600,
-    height: 400,
-  },
+  art: 'BLOCKS',
 });

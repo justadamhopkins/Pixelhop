@@ -5,6 +5,7 @@ import { illustrationVariants } from './Illustration.variants';
 import Branding from './illustrations/branding.inline.svg';
 import Bunny from './illustrations/bunny.inline.svg';
 import Care from './illustrations/care.inline.svg';
+import HeroBlocks from './illustrations/hero-blocks.inline.svg';
 import WebsiteDesign from './illustrations/website-design.inline.svg';
 import WebsiteDevelopment from './illustrations/website-development.inline.svg';
 
@@ -14,6 +15,7 @@ const INLINE_ILLUSTRATION_MAP = {
   'website-development': WebsiteDevelopment,
   branding: Branding,
   care: Care,
+  'hero-blocks': HeroBlocks,
 };
 
 export type TIllustrationName = keyof typeof INLINE_ILLUSTRATION_MAP;
