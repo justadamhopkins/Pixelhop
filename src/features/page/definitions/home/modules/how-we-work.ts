@@ -9,7 +9,7 @@ export const createHowWeWorkModule = (): THowWeWorkModuleData => ({
   steps: [
     {
       title: 'Chat',
-      text: 'Tell us about your business, who it serves and what you need it to do.',
+      text: 'Tell us about your business and what you need it to do.',
     },
     {
       title: 'Design',
