@@ -3,9 +3,9 @@ import { buildPageMetadata } from '@helpers/metadata';
 import { ServicesTemplate } from '@templates/ServicesTemplate';
 
 export const metadata = buildPageMetadata({
-  title: 'Services',
+  title: 'Web design and development services',
   description:
-    'Design, development, branding and care after launch for websites and applications, all from one studio.',
+    'Design, development, branding and care after launch for websites and applications, from a Buckinghamshire studio. Projects start from £1,000.',
   path: '/services',
 });
 

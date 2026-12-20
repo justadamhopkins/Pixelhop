@@ -3,9 +3,9 @@ import { buildPageMetadata } from '@helpers/metadata';
 import { AboutTemplate } from '@templates/AboutTemplate';
 
 export const metadata = buildPageMetadata({
-  title: 'About',
+  title: 'About our Buckinghamshire design studio',
   description:
-    'Pixelhop is an AI-native studio in Buckinghamshire building websites and applications. You work directly with the person doing the work.',
+    'Pixelhop is an AI-native digital design studio in Buckinghamshire building websites and applications. You work directly with the person doing the work.',
   path: '/about',
 });
 

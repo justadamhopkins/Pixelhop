@@ -3,9 +3,9 @@ import { buildPageMetadata } from '@helpers/metadata';
 import { WorkTemplate } from '@templates/WorkTemplate';
 
 export const metadata = buildPageMetadata({
-  title: 'Work',
+  title: 'Our work',
   description:
-    'Projects we have designed and built for clients launching something new, rebranding or replacing something dated.',
+    'Websites and applications we have designed and built for clients launching something new, rebranding or replacing something dated.',
   path: '/work',
 });
 

@@ -5,7 +5,7 @@ export const SITE_URL = ENV.NEXT_PUBLIC_SITE_URL;
 export const SITE_TITLE =
   'Pixelhop | Digital design and web development studio';
 export const SITE_DESCRIPTION =
-  'An AI-native studio that designs and builds websites and applications. You work directly with the person building yours.';
+  'Pixelhop is an AI-native digital design studio in Buckinghamshire, designing and building websites and applications. Projects start from £1,000.';
 
 /** Paper surface colour, `--palette-paper` in `src/styles/primitives.css`. */
 export const THEME_COLOUR = '#FFFBEF';
