@@ -1,8 +1,8 @@
 import * as v from 'valibot';
 
 export const NEED_ITEMS = [
-  { value: 'new-site', label: 'New site' },
-  { value: 'replace', label: 'Replace my site' },
+  { value: 'new-site', label: 'New project' },
+  { value: 'replace', label: 'Replace what I have' },
   { value: 'rebrand', label: 'Rebrand' },
   { value: 'not-sure', label: 'Not sure yet' },
 ];

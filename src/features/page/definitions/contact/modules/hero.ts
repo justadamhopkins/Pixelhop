@@ -7,5 +7,5 @@ export const createOutlineHeroModule = (): TOutlineHeroModuleData => ({
   title: 'Contact us',
   appearance: { accent: 'blue' },
   intro:
-    "Tell us about your business and what you need. You'll talk directly with whoever builds your site. We reply within [reply time].",
+    "Tell us about your business and what you want to build. We'll reply by email, and from then on you'll talk directly with the person building it.",
 });

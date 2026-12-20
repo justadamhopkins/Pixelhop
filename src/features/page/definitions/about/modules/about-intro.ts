@@ -6,8 +6,8 @@ export const createAboutIntroModule = (): TAboutIntroModuleData => ({
   _key: 'about-intro',
   title: 'Who we are',
   paragraphs: [
-    'Pixelhop is an AI-native web studio. We design, write and build your site with current AI tools, so it goes live sooner.',
-    "The tools do the heavy lifting. We make the calls: what your site says, how it looks, and when it's ready to launch.",
-    'You talk to whoever does the work, directly, the whole way through.',
+    'Pixelhop is an AI-native digital design studio based in Buckinghamshire. We design, write and build websites and applications, from a site you can update yourself to an online shop or a custom web app.',
+    "AI workflows do the heavy lifting, so your project goes live sooner. We make the calls: what it says, how it looks, and when it's ready to launch.",
+    'There are no account managers or hand-offs. The person you speak to on day one is the person building your project.',
   ],
 });

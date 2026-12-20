@@ -7,5 +7,5 @@ export const createTextHeroModule = (): TTextHeroModuleData => ({
   title: 'Our',
   highlight: 'craft',
   intro:
-    'Everything a small business needs to launch online or rebrand, from one studio.',
+    'Everything you need to get online or refresh your look: design, build, branding and care after launch, all from one studio. Every project is scoped to your budget.',
 });

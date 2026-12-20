@@ -7,11 +7,14 @@ export const createCaseStudiesModule = (): TCaseStudiesModuleData => ({
   caseStudies: [
     {
       slug: 'speech-hoppy',
-      tag: 'Web design',
+      tag: 'Rebrand and website',
       title: 'Speech Hoppy',
-      description: '[One line on the project and what we built]',
-      brief: '[What Speech Hoppy needed from its site]',
-      whatWeDid: '[Design, build and anything else we delivered]',
+      description:
+        'A rebrand and a new website for Speech Hoppy, designed and built by us.',
+      brief:
+        'Speech Hoppy needed a new look and a website to introduce the business and what it offers.',
+      whatWeDid:
+        "A full rebrand, then a new website designed and built around it. More on this project once it's live.",
       sticker: 'Launching soon •',
       image: {
         src: '/images/work/speech-hoppy.webp',

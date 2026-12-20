@@ -5,7 +5,7 @@ import { type Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Work | Pixelhop',
   description:
-    'Websites for business owners launching their first site, rebranding, or replacing a dated one.',
+    'Projects we have designed and built for clients launching something new, rebranding or replacing something dated.',
 };
 
 const WorkPage = () => <WorkTemplate pageData={WORK_PAGE} />;

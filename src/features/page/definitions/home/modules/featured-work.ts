@@ -8,9 +8,10 @@ export const createFeaturedWorkModule = (): TFeaturedWorkModuleData => ({
   projects: [
     {
       slug: 'speech-hoppy',
-      tag: 'Web design',
+      tag: 'Rebrand and website',
       title: 'Speech Hoppy',
-      description: '[One line on the project and what we built]',
+      description:
+        'A rebrand and a new website for Speech Hoppy, designed and built by us.',
       sticker: 'LAUNCHING_SOON',
       href: '/work',
       ctaLabel: 'View project',

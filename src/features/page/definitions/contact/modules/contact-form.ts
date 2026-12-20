@@ -8,7 +8,7 @@ export const createContactFormModule = (): TContactFormModuleData => ({
   requiredNote: 'All fields required unless marked optional',
   needHint: 'Choose one. Not sure yet is fine.',
   messageHint:
-    'What does your business do, and what should the new site help with?',
+    'What does your business do, what do you want to build, and do you have a budget in mind?',
   sendLabel: 'Send enquiry',
   privacyNote: 'We only use your details to reply to you.',
   failed: {
@@ -17,15 +17,21 @@ export const createContactFormModule = (): TContactFormModuleData => ({
   },
   sent: {
     title: "Thanks. We've got it.",
-    lede: "We'll reply by email within [reply time]. Here's what happens next.",
+    lede: "We'll reply by email. Here's what happens next.",
     steps: [
       {
         lead: 'Chat.',
-        text: 'We have a chat about your business and what you need.',
+        text: 'We have a chat about your business, who it serves and what you need it to do.',
       },
-      { lead: 'Design.', text: 'We design your site and shape it with you.' },
-      { lead: 'Build.', text: 'We build it. You see it as it goes.' },
-      { lead: 'Launch.', text: 'Your new site goes live.' },
+      {
+        lead: 'Design.',
+        text: 'We design it and shape it with you until it feels right.',
+      },
+      { lead: 'Build.', text: 'We build it, and you see progress as it goes.' },
+      {
+        lead: 'Launch.',
+        text: "You go live, and we're here if you need us after.",
+      },
     ],
     primaryAction: { label: 'See our latest project', href: '/work' },
     secondaryAction: { label: 'See how we work', href: '/services' },

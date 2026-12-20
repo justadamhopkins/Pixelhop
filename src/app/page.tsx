@@ -3,9 +3,9 @@ import { HomeTemplate } from '@templates/HomeTemplate';
 import { type Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Pixelhop',
+  title: 'Pixelhop | Web design and development studio',
   description:
-    'An AI-native studio helping businesses launch and rebrand, working directly with you, no layers in between.',
+    'An AI-native studio that designs and builds websites and applications. You work directly with the person building yours.',
 };
 
 const HomePage = () => <HomeTemplate pageData={HOME_PAGE} />;

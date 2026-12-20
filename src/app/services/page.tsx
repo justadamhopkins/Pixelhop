@@ -5,7 +5,7 @@ import { type Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Services | Pixelhop',
   description:
-    'Everything a small business needs to launch online or rebrand, from one studio.',
+    'Design, development, branding and care after launch for websites and applications, all from one studio.',
 };
 
 const ServicesPage = () => <ServicesTemplate pageData={SERVICES_PAGE} />;

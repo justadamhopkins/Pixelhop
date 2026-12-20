@@ -4,7 +4,8 @@ import { type Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'About | Pixelhop',
-  description: 'An AI-native web studio. You deal with whoever does the work.',
+  description:
+    'Pixelhop is an AI-native studio in Buckinghamshire building websites and applications. You work directly with the person doing the work.',
 };
 
 const AboutPage = () => <AboutTemplate pageData={ABOUT_PAGE} />;

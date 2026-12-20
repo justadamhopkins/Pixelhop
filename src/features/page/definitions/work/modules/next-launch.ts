@@ -6,5 +6,5 @@ export const createNextLaunchModule = (): TNextLaunchModuleData => ({
   _key: 'next-launch',
   title: 'Next launch: yours.',
   action: { label: 'Start your project', href: '/contact' },
-  slotLabel: 'Your site here',
+  slotLabel: 'Your project here',
 });

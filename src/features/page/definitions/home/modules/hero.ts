@@ -4,13 +4,13 @@ import { MODULE_TYPE } from '@features/page/constants';
 export const createHeroModule = (): THeroModuleData => ({
   type: MODULE_TYPE.HERO,
   _key: 'hero',
-  title: 'Your first proper website.',
+  title: 'Your next project.',
   highlight: 'Built right.',
   intro:
-    'An AI-native studio helping businesses launch and rebrand, working directly with you, no layers in between. We use current AI tools, so your site goes live sooner.',
+    "We're a digital design studio building websites and applications, whether you're launching for the first time, selling online or need something custom. You work directly with the person building it, and AI workflows get you live sooner.",
   primaryAction: { label: 'Start your project', href: '/contact' },
   secondaryAction: { label: 'See our work', href: '/work' },
-  badge: { icon: 'BUILT_RIGHT', label: 'Built right, built fast' },
+  badge: { icon: 'BUILT_RIGHT', label: 'Design and build, one studio' },
   sticker: 'AI-native',
   image: {
     src: '/images/work/speech-hoppy.webp',

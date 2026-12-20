@@ -5,5 +5,6 @@ export const createOutlineHeroModule = (): TOutlineHeroModuleData => ({
   type: MODULE_TYPE.OUTLINE_HERO,
   _key: 'hero',
   title: 'About us',
-  intro: 'An AI-native web studio. You deal with whoever does the work.',
+  intro:
+    'An AI-native studio that designs and builds websites and applications. You work directly with the person building yours.',
 });
