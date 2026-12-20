@@ -9,7 +9,7 @@ export const formErrorSummaryVariants = sva({
       'absolute -top-5 -right-2.5 grid aspect-square min-w-17 rotate-10 place-items-center rounded-retro-round border-retro p-3 font-retro-display text-[2rem] leading-none font-black',
     title: 'pr-16 type-retro-body-xl text-balance wrap-break-word',
     list: 'flex flex-wrap gap-retro-2xs',
-    item: 'inline-flex min-h-11 items-center rounded-retro-card border-retro px-3.5 py-2 text-left type-retro-small font-bold',
+    item: 'inline-flex min-h-11 items-center rounded-retro-card border-retro px-3.5 py-2 text-left type-retro-small font-bold wrap-anywhere',
   },
   variants: {
     variant: {
