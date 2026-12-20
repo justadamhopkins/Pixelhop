@@ -34,12 +34,6 @@ export const FormErrorSummary = ({
       tabIndex={-1}
       className={classNames.root}
     >
-      <span
-        aria-hidden={true}
-        className={classNames.count}
-      >
-        {items.length}
-      </span>
       <HeadingTag className={classNames.title}>{title}</HeadingTag>
       <List
         items={items}
