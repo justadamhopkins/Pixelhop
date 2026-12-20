@@ -14,7 +14,7 @@ export const SITE_SHARE_IMAGE = {
   url: '/og-image.png',
   width: 1200,
   height: 630,
-  alt: 'Pixelhop: Your first proper website. Built right.',
+  alt: 'Pixelhop: Your next project. Built right.',
 };
 
 export const FOUNDER_NAME = 'Adam Hopkins';
