@@ -14,8 +14,8 @@ export const createCaseStudiesModule = (): TCaseStudiesModuleData => ({
       brief:
         'Speech Hoppy needed a new look and a website to introduce the business and what it offers.',
       whatWeDid:
-        "A full rebrand, then a new website designed and built around it. More on this project once it's live.",
-      sticker: 'Launching soon •',
+        'A full rebrand, then a new website designed and built around it.',
+      action: { label: 'Visit site', href: 'https://www.speechhoppy.com' },
       image: {
         src: '/images/work/speech-hoppy.webp',
         alt: 'Two children stretching pink slime at a classroom table',

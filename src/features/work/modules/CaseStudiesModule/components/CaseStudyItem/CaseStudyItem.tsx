@@ -1,3 +1,4 @@
+import { Action, type TAction } from '@features/shared/components/Action';
 import { CaseStudy } from '@molecules/CaseStudy';
 import Image from 'next/image';
 
@@ -8,6 +9,7 @@ export interface ICaseStudyItem {
   brief: string;
   whatWeDid: string;
   sticker?: string;
+  action?: TAction;
   imageSrc: string;
   imageAlt: string;
 }
@@ -19,6 +21,7 @@ export const CaseStudyItem = ({
   brief,
   whatWeDid,
   sticker,
+  action,
   imageSrc,
   imageAlt,
 }: ICaseStudyItem) => (
@@ -44,6 +47,14 @@ export const CaseStudyItem = ({
         <CaseStudy.Tag>{tag}</CaseStudy.Tag>
         <CaseStudy.Title>{title}</CaseStudy.Title>
         <CaseStudy.Description>{description}</CaseStudy.Description>
+        {action && (
+          <Action
+            action={action}
+            variant="secondary"
+            size="sm"
+            icon="arrow-up-right"
+          />
+        )}
       </CaseStudy.Content>
       <CaseStudy.Detail title="The brief">{brief}</CaseStudy.Detail>
       <CaseStudy.Detail title="What we did">{whatWeDid}</CaseStudy.Detail>
