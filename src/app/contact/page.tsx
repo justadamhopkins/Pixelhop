@@ -4,8 +4,7 @@ import { ContactTemplate } from '@templates/ContactTemplate';
 
 export const metadata = buildPageMetadata({
   title: 'Contact',
-  description:
-    'Tell us about your business and what you want to build. You will hear back from the person who builds it.',
+  description: 'Tell us about your business and what you want to build.',
   path: '/contact',
 });
 
