@@ -10,7 +10,6 @@ export const getPostHogServer = () => {
   }
 
   posthogClient = new PostHog(ENV.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
-    // Ad blockers only run in the browser, so the server skips the reverse proxy
     host: ENV.NEXT_PUBLIC_POSTHOG_HOST,
     flushAt: 1,
     flushInterval: 0,
