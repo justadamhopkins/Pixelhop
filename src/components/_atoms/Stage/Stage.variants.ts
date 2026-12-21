@@ -9,7 +9,7 @@ export const stageVariants = cva({
       accentBlue: 'bg-retro-accent-blue',
     },
     hasDots: {
-      true: 'grid aspect-square place-items-center overflow-hidden bg-[radial-gradient(var(--color-retro-ink)_1.5px,transparent_1.5px)] bg-size-[24px_24px] bg-position-[12px_12px]',
+      true: 'grid aspect-square place-items-center overflow-hidden bg-[radial-gradient(var(--color-retro-ink)_1.5px,transparent_1.5px)] bg-size-[24px_24px] bg-position-[12px_12px] min-[30rem]:max-lg:aspect-auto min-[30rem]:max-lg:*:w-60',
       false: '',
     },
   },
