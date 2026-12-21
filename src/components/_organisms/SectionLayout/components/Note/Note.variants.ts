@@ -2,7 +2,7 @@ import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
 
 export const noteVariants = cva({
-  base: 'max-w-[26ch] type-retro-body font-bold text-balance sm:text-right',
+  base: 'max-w-[26ch] type-retro-body font-bold text-balance lg:text-right',
   variants: {
     variant: { primary: 'text-retro-ink' },
   },
