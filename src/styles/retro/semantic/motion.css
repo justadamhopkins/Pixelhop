@@ -39,7 +39,7 @@
 
   @keyframes bunny-hop {
     0% {
-      transform: translate(85%, 45%) rotate(18deg);
+      transform: translate(60%, 45%) rotate(18deg);
     }
     45% {
       transform: translate(35%, -30%) rotate(6deg);
