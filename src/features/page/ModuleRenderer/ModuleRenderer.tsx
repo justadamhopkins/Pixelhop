@@ -1,3 +1,5 @@
+import { assertNever } from 'ts-extras';
+
 import { ContactFormModule } from '@features/contact/modules/ContactFormModule';
 import { AboutIntroModule } from '@features/marketing/modules/AboutIntroModule';
 import { HeroModule } from '@features/marketing/modules/HeroModule';
@@ -10,7 +12,6 @@ import { ServiceDetailsModule } from '@features/services/modules/ServiceDetailsM
 import { ServicesModule } from '@features/services/modules/ServicesModule';
 import { CaseStudiesModule } from '@features/work/modules/CaseStudiesModule';
 import { FeaturedWorkModule } from '@features/work/modules/FeaturedWorkModule';
-import { assertNever } from 'ts-extras';
 
 import { MODULE_TYPE } from '../constants';
 import { type TModule } from '../types';

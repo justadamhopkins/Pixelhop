@@ -1,5 +1,6 @@
-import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { cva } from '@libs/classRecipe/recipe';
 
 export const inputVariants = cva({
   base: 'w-full rounded-retro-frame border-retro px-4 type-retro-body font-semibold outline-offset-3 focus-visible:outline-3',

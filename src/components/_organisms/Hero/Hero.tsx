@@ -1,6 +1,7 @@
+import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
+
 import { SectionLayout } from '@organisms/SectionLayout';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
 import { Actions } from './components/Actions';
 import { Art } from './components/Art';

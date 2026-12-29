@@ -15,7 +15,7 @@ interface ITurnstile {
 }
 
 declare global {
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- must match the DOM type to merge with it
+  // oxlint-disable-next-line naming/type-prefix -- must match the DOM type to merge with it
   interface Window {
     turnstile?: ITurnstile;
   }

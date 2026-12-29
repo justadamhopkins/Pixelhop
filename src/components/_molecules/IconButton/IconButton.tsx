@@ -1,6 +1,7 @@
+import { type ElementType } from 'react';
+
 import { Icon, type TIconName } from '@atoms/Icon';
 import { type TPolymorphicProps } from '@typings/polymorphic';
-import { type ElementType } from 'react';
 
 import {
   type TIconButtonVariants,

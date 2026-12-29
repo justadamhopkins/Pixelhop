@@ -1,5 +1,6 @@
-import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { cva } from '@libs/classRecipe/recipe';
 
 export const iconVariants = cva({
   base: 'shrink-0',

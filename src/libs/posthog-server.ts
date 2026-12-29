@@ -1,6 +1,7 @@
-import { type TMaybeNull } from '@typings/utils';
 import { PostHog } from 'posthog-node';
 import { ENV } from 'varlock/env';
+
+import { type TMaybeNull } from '@typings/utils';
 
 let posthogClient: TMaybeNull<PostHog> = null;
 

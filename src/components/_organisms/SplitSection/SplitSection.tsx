@@ -1,9 +1,10 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import {
   SectionLayout,
   type TSectionLayoutVariants,
 } from '@organisms/SectionLayout';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 import { Art } from './components/Art';
 import { Copy } from './components/Copy';

@@ -1,3 +1,5 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { Logo } from '@atoms/Logo';
 import { Tile, type TTileVariants } from '@atoms/Tile';
 import {
@@ -7,7 +9,6 @@ import {
 import { type TWithoutClassName } from '@typings/utils';
 import { ListRenderer } from '@utilities/ListRenderer';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
-import { type ComponentPropsWithoutRef } from 'react';
 
 import { tileHeroVariants } from './TileHero.variants';
 

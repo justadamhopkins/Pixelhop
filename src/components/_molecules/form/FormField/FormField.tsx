@@ -1,10 +1,11 @@
+import { Field as BaseField } from '@base-ui/react/field';
+import { type PropsWithChildren } from 'react';
+
 import { FieldError } from '@atoms/form/FieldError';
 import { FieldHint } from '@atoms/form/FieldHint';
 import { Label } from '@atoms/form/Label';
-import { Field as BaseField } from '@base-ui/react/field';
 import { type TFieldErrors } from '@typings/form';
 import { isNull } from '@utils/primitives/boolean';
-import { type PropsWithChildren } from 'react';
 
 import { formFieldVariants } from './FormField.variants';
 

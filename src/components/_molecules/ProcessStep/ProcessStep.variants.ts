@@ -1,5 +1,6 @@
-import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { sva } from '@libs/classRecipe/recipe';
 
 export const processStepVariants = sva({
   slots: ['root', 'layout', 'name', 'number', 'body', 'text', 'detail'],

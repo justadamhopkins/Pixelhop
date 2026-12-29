@@ -1,8 +1,5 @@
 'use client';
 
-import { Highlight } from '@atoms/Highlight';
-import { ListRenderer } from '@utilities/ListRenderer';
-import { VisuallyHidden } from '@utilities/VisuallyHidden';
 import {
   AnimatePresence,
   motion,
@@ -11,6 +8,10 @@ import {
 } from 'motion/react';
 import { useRef, useState } from 'react';
 import { useInterval } from 'react-use';
+
+import { Highlight } from '@atoms/Highlight';
+import { ListRenderer } from '@utilities/ListRenderer';
+import { VisuallyHidden } from '@utilities/VisuallyHidden';
 
 import { wordRotateVariants } from './WordRotate.variants';
 

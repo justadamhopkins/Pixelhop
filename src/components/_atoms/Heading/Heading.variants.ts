@@ -1,5 +1,6 @@
-import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { cva } from '@libs/classRecipe/recipe';
 
 export const headingVariants = cva({
   base: 'text-balance wrap-break-word',

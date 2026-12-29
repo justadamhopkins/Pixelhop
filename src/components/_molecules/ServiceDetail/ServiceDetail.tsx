@@ -1,6 +1,7 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { Card } from '@atoms/Card';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 import { Art } from './components/Art';
 import { Content } from './components/Content';

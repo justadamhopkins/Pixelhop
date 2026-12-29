@@ -1,5 +1,6 @@
-import { AppContainer } from '@core/AppContainer';
 import { type Meta, type StoryObj } from '@storybook/nextjs-vite';
+
+import { AppContainer } from '@core/AppContainer';
 
 const meta = {
   title: 'Core/AppContainer',

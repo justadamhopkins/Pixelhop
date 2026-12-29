@@ -1,5 +1,6 @@
-import { Input } from '@atoms/form/Input';
 import { type FieldElementProps } from '@formisch/react';
+
+import { Input } from '@atoms/form/Input';
 import { FormField } from '@molecules/form/FormField';
 import { type TFieldErrors } from '@typings/form';
 import { type TMaybeUndefined } from '@typings/utils';

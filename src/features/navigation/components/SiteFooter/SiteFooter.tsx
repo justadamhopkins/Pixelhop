@@ -29,6 +29,7 @@ export const SiteFooter = ({ footer }: ISiteFooter) => {
               items={transformFooterLinks(navigation.links)}
             />
             <p className="type-retro-label-s">
+              {/* oxlint-disable-next-line react/purity -- year is stable across renders */}
               <small className="text-[1em]">{`© ${new Date().getFullYear()} ${copyright}`}</small>
             </p>
           </div>

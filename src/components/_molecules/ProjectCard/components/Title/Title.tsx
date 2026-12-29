@@ -1,7 +1,8 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { Card } from '@atoms/Card';
 import { Heading } from '@atoms/Heading';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 export interface IProjectCardTitleProps extends TWithoutClassName<
   Omit<ComponentPropsWithoutRef<'h3'>, 'color'>

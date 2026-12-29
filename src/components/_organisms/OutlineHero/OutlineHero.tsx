@@ -1,3 +1,5 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import {
   OutlineDisplay,
   type TOutlineDisplayProps,
@@ -7,7 +9,6 @@ import {
   type TSectionLayoutVariants,
 } from '@organisms/SectionLayout';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 import { outlineHeroVariants } from './OutlineHero.variants';
 

@@ -1,6 +1,7 @@
-import { useMediaQuery } from '@hooks/useMediaQuery';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+
+import { useMediaQuery } from '@hooks/useMediaQuery';
 
 const DESKTOP_MEDIA_QUERY = '(min-width: 48rem)';
 

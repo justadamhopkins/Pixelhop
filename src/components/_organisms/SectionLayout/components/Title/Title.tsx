@@ -1,6 +1,7 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { Heading, type THeadingVariants } from '@atoms/Heading';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 export interface ISectionLayoutTitleProps extends TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'h2'>, 'id' | 'children'>

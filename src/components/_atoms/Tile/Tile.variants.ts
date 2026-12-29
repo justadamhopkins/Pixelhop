@@ -1,5 +1,6 @@
-import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { cva } from '@libs/classRecipe/recipe';
 
 export const tileVariants = cva({
   base: 'inline-grid shrink-0 place-items-center px-[0.12em] pt-[0.16em] pb-[0.1em] font-retro-display font-black tracking-[-0.03em] uppercase',

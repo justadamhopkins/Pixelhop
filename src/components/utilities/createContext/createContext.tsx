@@ -1,6 +1,7 @@
-import { type TMaybeUndefined } from '@typings/utils';
 import React, { type FC, type PropsWithChildren, use, useMemo } from 'react';
 import { isDefined } from 'ts-extras';
+
+import { type TMaybeUndefined } from '@typings/utils';
 
 export const createContext = <ContextValueType extends object>(
   rootComponentName: string,
@@ -15,7 +16,7 @@ export const createContext = <ContextValueType extends object>(
 
     const value = useMemo(
       () => context,
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+      // oxlint-disable-next-line react/exhaustive-deps
       Object.values(context),
     ) as ContextValueType;
     return <Context value={value}>{children}</Context>;

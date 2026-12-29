@@ -1,8 +1,9 @@
 'use client';
 
-import { type TMaybeNull } from '@typings/utils';
 import { useMotionValueEvent, useScroll } from 'motion/react';
 import { useCallback, useRef, useState, type RefObject } from 'react';
+
+import { type TMaybeNull } from '@typings/utils';
 
 export const useHideOnScroll = (
   ref: RefObject<TMaybeNull<HTMLElement>>,

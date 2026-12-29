@@ -1,5 +1,6 @@
-import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
+
+import { type TWithoutClassName } from '@typings/utils';
 
 import { illustrationVariants } from './Illustration.variants';
 import Branding from './illustrations/branding.inline.svg';

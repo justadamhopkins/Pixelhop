@@ -1,7 +1,8 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { Button, type TButtonVariants } from '@atoms/Button';
 import { Icon } from '@atoms/Icon';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 export type TProjectCardCtaProps = TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'span'>, 'children'>

@@ -1,5 +1,8 @@
 'use client';
 
+import posthog from 'posthog-js';
+import { useEffect } from 'react';
+
 import { AppContainer } from '@core/AppContainer';
 import { PageWrapper } from '@core/PageWrapper';
 import { SkipLink } from '@core/SkipLink';
@@ -14,8 +17,6 @@ import {
   FONT_ARCHIVO_BLACK,
   FONT_SPACE_GROTESK,
 } from '@styles/fonts';
-import posthog from 'posthog-js';
-import { useEffect } from 'react';
 
 import '@styles/index.css';
 

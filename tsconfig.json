@@ -50,6 +50,7 @@
     ]
   },
   "include": [
+    "src/types/global/svg.d.ts",
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
@@ -63,7 +64,6 @@
     "next.config.js",
     "postcss.config.js",
     ".next",
-    "src/**/__mocks__/*",
-    "prettier.config.js"
+    "src/**/__mocks__/*"
   ]
 }

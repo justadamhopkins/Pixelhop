@@ -1,4 +1,7 @@
 export default {
-  '*.{mjs,js,jsx,ts,mts,tsx,css}': ['prettier --write', 'eslint --cache --fix'],
-  '*.{json,md}': ['prettier --write'],
+  '*.{mjs,js,jsx,ts,tsx}': [
+    'oxfmt --no-error-on-unmatched-pattern',
+    'oxlint --fix --no-error-on-unmatched-pattern',
+  ],
+  '*.{css,json,md}': ['oxfmt --no-error-on-unmatched-pattern'],
 };

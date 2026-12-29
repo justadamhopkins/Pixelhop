@@ -1,5 +1,6 @@
-import { Icon } from '@atoms/Icon';
 import { Field as BaseField } from '@base-ui/react/field';
+
+import { Icon } from '@atoms/Icon';
 import { type TFieldErrors } from '@typings/form';
 import { isNull } from '@utils/primitives/boolean';
 

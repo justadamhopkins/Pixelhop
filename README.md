@@ -9,7 +9,7 @@ The business website for the Pixelhop design studio. Built with Next.js, TypeScr
 - 📘 **TypeScript** - Type safety and better DX
 - 🧪 **Vitest** - Fast unit testing with React Testing Library
 - 📖 **Storybook** - Component development and documentation
-- 🔍 **ESLint & Prettier** - Code quality and formatting
+- 🔍 **Oxlint & Oxfmt** - Code quality and formatting
 - 🧩 **Base UI** - Unstyled, accessible React components
 - 📝 **React Hook Form + Zod** - Forms with schema validation
 - 🔐 **Varlock** - Typed, validated environment variables
@@ -62,6 +62,8 @@ pnpm start        # Start production server
 pnpm test         # Run tests with Vitest
 pnpm lint         # Lint code
 pnpm lint:fix     # Fix linting issues
+pnpm ox:format    # Format code
+pnpm ox:check     # Check formatting
 pnpm typecheck    # Type check with TypeScript
 pnpm sb:dev       # Run Storybook
 pnpm sb:build     # Build Storybook

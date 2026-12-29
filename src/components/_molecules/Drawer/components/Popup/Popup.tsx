@@ -1,8 +1,9 @@
 'use client';
 
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
-import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
+
+import { type TWithoutClassName } from '@typings/utils';
 
 import { drawerVariants, type TDrawerVariants } from '../../Drawer.variants';
 

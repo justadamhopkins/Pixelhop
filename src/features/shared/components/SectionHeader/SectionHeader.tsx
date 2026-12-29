@@ -1,5 +1,6 @@
-import { SectionLayout } from '@organisms/SectionLayout';
 import { type ComponentPropsWithoutRef } from 'react';
+
+import { SectionLayout } from '@organisms/SectionLayout';
 
 export interface ISectionHeader extends Pick<
   ComponentPropsWithoutRef<'header'>,

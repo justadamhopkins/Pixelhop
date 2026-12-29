@@ -1,0 +1,61 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "bracketSpacing": true,
+  "singleQuote": true,
+  "semi": true,
+  "printWidth": 80,
+  "tabWidth": 2,
+  "trailingComma": "all",
+  "arrowParens": "avoid",
+  "singleAttributePerLine": true,
+  "sortPackageJson": false,
+  "sortImports": {
+    "groups": [
+      "builtin",
+      "external",
+      "internal",
+      "parent",
+      "sibling",
+      "index",
+      "style",
+      "unknown"
+    ],
+    "internalPattern": [
+      "@atoms/",
+      "@molecules/",
+      "@organisms/",
+      "@features/",
+      "@core/",
+      "@templates/",
+      "@utilities/",
+      "@hooks/",
+      "@styles/",
+      "@helpers/",
+      "@constants/",
+      "@utils/",
+      "@services/",
+      "@typings/",
+      "@libs/",
+      "@actions/",
+      "@tests/"
+    ]
+  },
+  "sortTailwindcss": {
+    "stylesheet": "./src/styles/index.css",
+    "functions": ["cva", "cx", "sva"]
+  },
+  "ignorePatterns": [
+    "node_modules/",
+    "public/",
+    "build/",
+    ".next/",
+    ".vscode/",
+    "env.d.ts",
+    "pnpm-lock.yaml",
+    "skills-lock.json",
+    ".agents/",
+    ".claude/",
+    "coverage/",
+    "storybook-static/"
+  ]
+}

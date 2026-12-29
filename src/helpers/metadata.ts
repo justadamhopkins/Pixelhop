@@ -1,5 +1,6 @@
-import { SITE_NAME, SITE_SHARE_IMAGE } from '@constants/site';
 import { type Metadata } from 'next';
+
+import { SITE_NAME, SITE_SHARE_IMAGE } from '@constants/site';
 
 type TPageMetadata = {
   title: string;

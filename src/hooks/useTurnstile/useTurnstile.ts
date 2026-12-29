@@ -1,10 +1,11 @@
+import { useEffect, useRef, useState } from 'react';
+import { ENV } from 'varlock/env';
+
 import {
   TURNSTILE_TEST_KEY,
   type TTurnstileAction,
 } from '@constants/turnstile';
 import { isProdAppEnv } from '@utils/env';
-import { useEffect, useRef, useState } from 'react';
-import { ENV } from 'varlock/env';
 
 const SITE_KEY = isProdAppEnv()
   ? ENV.NEXT_PUBLIC_TURNSTILE_SITE_KEY

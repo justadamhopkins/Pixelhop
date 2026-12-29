@@ -1,9 +1,10 @@
 'use client';
 
-import { ServerErrorHero } from '@features/errors/components/ServerErrorHero';
-import { SERVER_ERROR } from '@features/errors/definitions/serverError';
 import posthog from 'posthog-js';
 import { useEffect } from 'react';
+
+import { ServerErrorHero } from '@features/errors/components/ServerErrorHero';
+import { SERVER_ERROR } from '@features/errors/definitions/serverError';
 
 interface IErrorPage {
   error: Error & { digest?: string };

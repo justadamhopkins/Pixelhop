@@ -1,5 +1,6 @@
-import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
+
+import { type TWithoutClassName } from '@typings/utils';
 
 import { Oval } from './components/Oval';
 import { Ring } from './components/Ring';

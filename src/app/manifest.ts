@@ -1,5 +1,6 @@
-import { SITE_DESCRIPTION, SITE_NAME, THEME_COLOUR } from '@constants/site';
 import { type MetadataRoute } from 'next';
+
+import { SITE_DESCRIPTION, SITE_NAME, THEME_COLOUR } from '@constants/site';
 
 const manifest = (): MetadataRoute.Manifest => ({
   name: SITE_NAME,

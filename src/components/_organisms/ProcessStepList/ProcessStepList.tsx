@@ -1,10 +1,11 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import {
   SectionLayout,
   type TSectionLayoutVariants,
 } from '@organisms/SectionLayout';
 import { type TWithoutClassName } from '@typings/utils';
 import { ListRenderer } from '@utilities/ListRenderer';
-import { type ComponentPropsWithoutRef } from 'react';
 
 import {
   type TProcessStepItemProps,

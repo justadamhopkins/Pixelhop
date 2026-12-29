@@ -1,6 +1,7 @@
+import Image from 'next/image';
+
 import { type TIconName } from '@atoms/Icon';
 import { ProjectCard } from '@molecules/ProjectCard';
-import Image from 'next/image';
 
 export interface IProjectItem {
   tag: string;

@@ -1,7 +1,8 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { Logo } from '@atoms/Logo';
 import { Stage } from '@atoms/Stage';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 export type THeroArtProps = TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'div'>, 'children'>

@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import { Button } from '@atoms/Button';
 import { Icon } from '@atoms/Icon';
 import { Illustration, type TIllustrationName } from '@atoms/Illustration';
@@ -7,7 +9,6 @@ import {
   type TServiceDetailVariants,
 } from '@molecules/ServiceDetail';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
-import Link from 'next/link';
 
 export interface IServiceDetailItem extends TServiceDetailVariants {
   slug: string;

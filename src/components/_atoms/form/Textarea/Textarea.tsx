@@ -1,6 +1,7 @@
 import { Field as BaseField } from '@base-ui/react/field';
-import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentProps } from 'react';
+
+import { type TWithoutClassName } from '@typings/utils';
 
 import { type TInputVariants, inputVariants } from '../Input/Input.variants';
 

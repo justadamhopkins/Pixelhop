@@ -1,6 +1,7 @@
+import Link from 'next/link';
+
 import { Button, type TButtonVariants } from '@atoms/Button';
 import { Icon, type TIconName } from '@atoms/Icon';
-import Link from 'next/link';
 
 export type TAction = {
   label: string;

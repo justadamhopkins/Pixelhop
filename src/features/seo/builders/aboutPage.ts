@@ -1,5 +1,6 @@
-import { SCHEMA_ID, toAbsoluteUrl } from '@features/seo/constants';
 import { type AboutPage, type WithContext } from 'schema-dts';
+
+import { SCHEMA_ID, toAbsoluteUrl } from '@features/seo/constants';
 
 type TAboutPage = {
   name: string;

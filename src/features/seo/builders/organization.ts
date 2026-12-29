@@ -1,3 +1,5 @@
+import { type ProfessionalService } from 'schema-dts';
+
 import {
   FOUNDER_JOB_TITLE,
   FOUNDER_NAME,
@@ -6,7 +8,6 @@ import {
 } from '@constants/site';
 import { createServiceDetailsModule } from '@features/page/definitions/services/modules/service-details';
 import { SCHEMA_ID, toAbsoluteUrl } from '@features/seo/constants';
-import { type ProfessionalService } from 'schema-dts';
 
 export const createOrganization = (): ProfessionalService => ({
   '@type': 'ProfessionalService',

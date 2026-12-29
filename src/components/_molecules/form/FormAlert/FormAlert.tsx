@@ -1,5 +1,6 @@
-import { Heading } from '@atoms/Heading';
 import { type PropsWithChildren } from 'react';
+
+import { Heading } from '@atoms/Heading';
 
 import {
   type TFormAlertVariants,

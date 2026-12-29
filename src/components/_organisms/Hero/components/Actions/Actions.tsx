@@ -1,6 +1,7 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { ActionGroup } from '@atoms/ActionGroup';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 export type THeroActionsProps = TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'div'>, 'children'>
