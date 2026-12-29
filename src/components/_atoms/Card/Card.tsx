@@ -1,5 +1,6 @@
-import { type TPolymorphicProps } from '@typings/polymorphic';
 import { type ElementType } from 'react';
+
+import { type TPolymorphicProps } from '@typings/polymorphic';
 
 import { type TCardVariants, cardVariants } from './Card.variants';
 import { Link } from './components/Link';

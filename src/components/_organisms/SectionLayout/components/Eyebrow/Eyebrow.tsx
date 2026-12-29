@@ -1,6 +1,7 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { Eyebrow as EyebrowAtom, type TEyebrowVariants } from '@atoms/Eyebrow';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 export interface ISectionLayoutEyebrowProps extends TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'p'>, 'children'>

@@ -1,5 +1,6 @@
-import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { sva } from '@libs/classRecipe/recipe';
 
 export const formErrorSummaryVariants = sva({
   slots: ['root', 'title', 'list', 'item'],

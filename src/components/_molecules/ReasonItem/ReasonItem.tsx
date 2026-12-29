@@ -1,7 +1,8 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { Heading } from '@atoms/Heading';
 import { Icon, type TIconName } from '@atoms/Icon';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 import {
   type TReasonItemVariants,

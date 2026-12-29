@@ -1,5 +1,6 @@
-import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { cva } from '@libs/classRecipe/recipe';
 
 export const dividerVariants = cva({
   base: 'border-0 border-t-retro',

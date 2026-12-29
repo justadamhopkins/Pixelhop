@@ -1,6 +1,7 @@
+import Image from 'next/image';
+
 import { Action, type TAction } from '@features/shared/components/Action';
 import { CaseStudy } from '@molecules/CaseStudy';
-import Image from 'next/image';
 
 export interface ICaseStudyItem {
   tag: string;

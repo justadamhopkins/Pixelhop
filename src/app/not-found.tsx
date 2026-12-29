@@ -1,6 +1,7 @@
+import { type Metadata } from 'next';
+
 import { NotFoundHero } from '@features/errors/components/NotFoundHero';
 import { NOT_FOUND } from '@features/errors/definitions/notFound';
-import { type Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Page not found',

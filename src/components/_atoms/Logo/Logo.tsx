@@ -1,6 +1,7 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { Icon } from '@atoms/Icon';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 import { type TLogoVariants, logoVariants } from './Logo.variants';
 

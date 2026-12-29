@@ -1,6 +1,7 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { Container } from '@atoms/Container';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 import { Eyebrow } from './components/Eyebrow';
 import { Header } from './components/Header';

@@ -1,5 +1,6 @@
-import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { cva } from '@libs/classRecipe/recipe';
 
 export const navLinkVariants = cva({
   base: 'no-underline decoration-3 underline-offset-5 hover:underline aria-[current=page]:underline',

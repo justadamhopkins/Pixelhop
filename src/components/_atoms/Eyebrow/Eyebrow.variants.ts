@@ -1,5 +1,6 @@
-import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { cva } from '@libs/classRecipe/recipe';
 
 export const eyebrowVariants = cva({
   base: "inline-flex items-center gap-2.5 type-retro-label-s before:size-3 before:content-['']",

@@ -1,5 +1,6 @@
-import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { cva } from '@libs/classRecipe/recipe';
 
 export const tagVariants = cva({
   base: 'inline-block rounded-retro-pill border-retro px-3.5 py-1 type-retro-tag',

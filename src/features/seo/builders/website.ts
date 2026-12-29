@@ -1,6 +1,7 @@
+import { type WebSite } from 'schema-dts';
+
 import { SITE_NAME } from '@constants/site';
 import { SCHEMA_ID, toAbsoluteUrl } from '@features/seo/constants';
-import { type WebSite } from 'schema-dts';
 
 export const createWebsite = (): WebSite => ({
   '@type': 'WebSite',

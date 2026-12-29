@@ -1,6 +1,7 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { BrowserFrame } from '@atoms/BrowserFrame';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 import { caseStudyVariants } from '../../CaseStudy.variants';
 

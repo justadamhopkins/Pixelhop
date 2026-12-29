@@ -1,5 +1,6 @@
-import { sva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { sva } from '@libs/classRecipe/recipe';
 
 export const browserSlotCardVariants = sva({
   slots: ['root', 'layout', 'content', 'stage'],

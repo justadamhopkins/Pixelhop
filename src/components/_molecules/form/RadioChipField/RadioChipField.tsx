@@ -1,14 +1,15 @@
+import { Field as BaseField } from '@base-ui/react/field';
+import { Fieldset } from '@base-ui/react/fieldset';
+import { type Ref, useId } from 'react';
+
 import { FieldError } from '@atoms/form/FieldError';
 import { FieldHint } from '@atoms/form/FieldHint';
 import { labelVariants } from '@atoms/form/Label';
 import { RadioChipGroup } from '@atoms/form/RadioChipGroup';
-import { Field as BaseField } from '@base-ui/react/field';
-import { Fieldset } from '@base-ui/react/fieldset';
 import { type TFieldErrors } from '@typings/form';
 import { type TMaybeUndefined } from '@typings/utils';
 import { ListRenderer } from '@utilities/ListRenderer';
 import { isNull } from '@utils/primitives/boolean';
-import { type Ref, useId } from 'react';
 
 import { radioChipFieldVariants } from './RadioChipField.variants';
 

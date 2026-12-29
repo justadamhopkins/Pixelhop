@@ -1,6 +1,7 @@
 import { Input as BaseInput } from '@base-ui/react/input';
-import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentProps } from 'react';
+
+import { type TWithoutClassName } from '@typings/utils';
 
 import { type TInputVariants, inputVariants } from './Input.variants';
 

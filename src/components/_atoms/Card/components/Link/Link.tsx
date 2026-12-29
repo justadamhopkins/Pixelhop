@@ -1,6 +1,7 @@
-import { type TWithoutClassName } from '@typings/utils';
 import NextLink from 'next/link';
 import { type ComponentProps } from 'react';
+
+import { type TWithoutClassName } from '@typings/utils';
 
 import { cardLinkVariants } from './Link.variants';
 

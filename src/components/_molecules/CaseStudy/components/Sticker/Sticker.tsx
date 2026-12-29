@@ -1,6 +1,7 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { type IStickerProps, Sticker as StickerAtom } from '@atoms/Sticker';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 import { caseStudyVariants } from '../../CaseStudy.variants';
 

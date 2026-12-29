@@ -1,6 +1,7 @@
-import { type TMaybeNull } from '@typings/utils';
 import { Resend } from 'resend';
 import { ENV } from 'varlock/env';
+
+import { type TMaybeNull } from '@typings/utils';
 
 let resendClient: TMaybeNull<Resend> = null;
 

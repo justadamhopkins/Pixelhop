@@ -1,6 +1,7 @@
+import { type ComponentPropsWithRef } from 'react';
+
 import { Heading } from '@atoms/Heading';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithRef } from 'react';
 
 import { Actions } from './components/Actions';
 import { Steps } from './components/Steps';

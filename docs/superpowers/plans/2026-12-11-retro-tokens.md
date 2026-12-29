@@ -79,11 +79,12 @@ git commit -m "feat: load archivo variable font for retro tokens"
 Compiles a virtual entry with PostCSS using the project's plugins, forcing the retro classes with `@source inline`, then asserts:
 
 ```js
-import postcss from 'postcss';
-import tailwind from '@tailwindcss/postcss';
-import utopia from 'postcss-utopia';
-import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+import tailwind from '@tailwindcss/postcss';
+import postcss from 'postcss';
+import utopia from 'postcss-utopia';
 
 const root = '/Users/adamhopkins/orca/workspaces/Pixelhop/design-tokens';
 const classes =

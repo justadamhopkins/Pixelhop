@@ -1,7 +1,8 @@
-import { Logo, type ILogoProps } from '@atoms/Logo';
-import { type TWithoutClassName } from '@typings/utils';
 import Link from 'next/link';
 import { type ComponentPropsWithoutRef } from 'react';
+
+import { Logo, type ILogoProps } from '@atoms/Logo';
+import { type TWithoutClassName } from '@typings/utils';
 
 import { type TSiteLogoVariants, siteLogoVariants } from './SiteLogo.variants';
 

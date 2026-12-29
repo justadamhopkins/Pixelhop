@@ -1,7 +1,8 @@
 'use client';
 
-import { type TWithoutClassName } from '@typings/utils';
 import { useRef, type ComponentPropsWithoutRef } from 'react';
+
+import { type TWithoutClassName } from '@typings/utils';
 
 import { headRoomVariants, type THeadRoomVariants } from './HeadRoom.variants';
 import { useHideOnScroll } from './hooks/useHideOnScroll';

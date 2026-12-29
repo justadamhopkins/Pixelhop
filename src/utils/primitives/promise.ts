@@ -1,5 +1,6 @@
 export type TSafeResult<T> =
-  { type: 'success'; result: T } | { type: 'failure'; error: Error };
+  | { type: 'success'; result: T }
+  | { type: 'failure'; error: Error };
 
 export const makeAsyncSafe =
   <T extends (...args: never[]) => Promise<unknown>>(func: T) =>

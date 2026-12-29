@@ -1,6 +1,7 @@
+import { type ElementType } from 'react';
+
 import { NumberBadge } from '@atoms/NumberBadge';
 import { type TPolymorphicProps } from '@typings/polymorphic';
-import { type ElementType } from 'react';
 
 import { type TNextStepVariants, nextStepVariants } from './NextStep.variants';
 

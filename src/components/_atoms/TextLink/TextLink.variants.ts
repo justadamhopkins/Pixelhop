@@ -1,5 +1,6 @@
-import { cva } from '@libs/classRecipe/recipe';
 import { type VariantsOf } from '@lynstack/class-recipe';
+
+import { cva } from '@libs/classRecipe/recipe';
 
 export const textLinkVariants = cva({
   base: 'inline-flex items-center gap-2 wrap-anywhere underline decoration-3 underline-offset-5 transition-colors duration-retro-fast',

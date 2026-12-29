@@ -1,6 +1,7 @@
+import { type PropsWithChildren } from 'react';
+
 import { Button, type TButtonVariants } from '@atoms/Button';
 import { Icon } from '@atoms/Icon';
-import { type PropsWithChildren } from 'react';
 
 export interface IFormSubmitButtonProps {
   isSending: boolean;

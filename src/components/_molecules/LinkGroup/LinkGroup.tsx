@@ -1,6 +1,7 @@
+import { type ElementType } from 'react';
+
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { ListRenderer } from '@utilities/ListRenderer';
-import { type ElementType } from 'react';
 
 import { LinkGroupItem } from './components/LinkGroupItem';
 import {

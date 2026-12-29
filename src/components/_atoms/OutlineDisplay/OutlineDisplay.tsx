@@ -1,7 +1,8 @@
+import { type ElementType } from 'react';
+
 import { Icon } from '@atoms/Icon';
 import { type TPolymorphicProps } from '@typings/polymorphic';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
-import { type ElementType } from 'react';
 
 import {
   type TOutlineDisplayVariants,

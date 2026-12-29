@@ -1,6 +1,7 @@
+import { type ComponentPropsWithoutRef } from 'react';
+
 import { Icon, type TIconName } from '@atoms/Icon';
 import { type TWithoutClassName } from '@typings/utils';
-import { type ComponentPropsWithoutRef } from 'react';
 
 import { projectCardVariants } from '../../ProjectCard.variants';
 

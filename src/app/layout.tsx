@@ -1,3 +1,6 @@
+import { type Metadata, type Viewport } from 'next';
+import { type PropsWithChildren } from 'react';
+
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -18,8 +21,6 @@ import {
   FONT_ARCHIVO_BLACK,
   FONT_SPACE_GROTESK,
 } from '@styles/fonts';
-import { type Metadata, type Viewport } from 'next';
-import { type PropsWithChildren } from 'react';
 
 import '@styles/index.css';
 

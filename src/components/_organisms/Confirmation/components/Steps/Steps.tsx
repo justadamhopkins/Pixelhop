@@ -1,5 +1,6 @@
-import { type TWithoutClassName } from '@typings/utils';
 import { type ComponentPropsWithoutRef } from 'react';
+
+import { type TWithoutClassName } from '@typings/utils';
 
 export type TConfirmationStepsProps = TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'ol'>, 'children'>

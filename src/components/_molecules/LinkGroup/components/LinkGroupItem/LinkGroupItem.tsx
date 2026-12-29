@@ -1,5 +1,6 @@
-import { TextLink } from '@atoms/TextLink';
 import Link from 'next/link';
+
+import { TextLink } from '@atoms/TextLink';
 
 import { type TLinkGroupVariants } from '../../LinkGroup.variants';
 

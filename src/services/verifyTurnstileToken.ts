@@ -1,11 +1,12 @@
+import * as v from 'valibot';
+import { ENV } from 'varlock/env';
+
 import {
   TURNSTILE_TEST_KEY,
   type TTurnstileAction,
 } from '@constants/turnstile';
 import { isProdAppEnv } from '@utils/env';
 import { hasArrayGotValues, isString } from '@utils/primitives/boolean';
-import * as v from 'valibot';
-import { ENV } from 'varlock/env';
 
 const SITEVERIFY_URL =
   'https://challenges.cloudflare.com/turnstile/v0/siteverify';

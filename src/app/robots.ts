@@ -1,5 +1,6 @@
-import { SITE_URL } from '@constants/site';
 import { type MetadataRoute } from 'next';
+
+import { SITE_URL } from '@constants/site';
 
 const robots = (): MetadataRoute.Robots => ({
   rules: { userAgent: '*', allow: '/' },

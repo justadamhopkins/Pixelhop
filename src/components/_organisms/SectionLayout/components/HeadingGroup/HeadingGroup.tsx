@@ -1,5 +1,6 @@
-import { type TWithoutClassName } from '@typings/utils';
 import { Children, type ComponentPropsWithoutRef } from 'react';
+
+import { type TWithoutClassName } from '@typings/utils';
 
 export type TSectionLayoutHeadingGroupProps = TWithoutClassName<
   Pick<ComponentPropsWithoutRef<'hgroup'>, 'children'>

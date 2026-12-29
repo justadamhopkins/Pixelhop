@@ -1,6 +1,7 @@
+import Link from 'next/link';
+
 import { Icon } from '@atoms/Icon';
 import { NavLink, type TNavLinkVariants } from '@atoms/NavLink';
-import Link from 'next/link';
 
 import {
   type TNavListItemVariants,

@@ -1,8 +1,9 @@
 'use client';
 
-import { type TMaybeNull } from '@typings/utils';
 import Script from 'next/script';
 import { type RefObject } from 'react';
+
+import { type TMaybeNull } from '@typings/utils';
 
 export interface ITurnstileWidgetProps {
   containerRef: RefObject<TMaybeNull<HTMLDivElement>>;

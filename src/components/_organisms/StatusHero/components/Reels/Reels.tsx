@@ -1,5 +1,6 @@
-import { type TWithoutClassName } from '@typings/utils';
 import { Children, type ComponentPropsWithoutRef } from 'react';
+
+import { type TWithoutClassName } from '@typings/utils';
 
 import { reelsVariants } from './Reels.variants';
 
