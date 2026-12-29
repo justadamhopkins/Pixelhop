@@ -2,7 +2,7 @@ import { type ComponentPropsWithoutRef } from 'react';
 
 import { Heading } from '@atoms/Heading';
 import { Icon, type TIconName } from '@atoms/Icon';
-import { type TWithoutClassName } from '@typings/utils';
+import { type TMaybeUndefined, type TWithoutClassName } from '@typings/utils';
 
 import {
   type TReasonItemVariants,
@@ -18,7 +18,7 @@ export interface IReasonItemProps
   extends
     TReasonItemVariants,
     TWithoutClassName<Omit<ComponentPropsWithoutRef<'div'>, 'title'>> {
-  icon?: TReasonIcon;
+  icon?: TMaybeUndefined<TReasonIcon>;
   title: string;
 }
 

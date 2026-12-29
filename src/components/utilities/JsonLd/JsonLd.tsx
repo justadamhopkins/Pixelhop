@@ -7,6 +7,7 @@ export interface IJsonLdProps {
   data: TJsonLdData;
 }
 
+// @ts-expect-error -- `undefined` drops circular keys; the library supports it but its types leave it out
 const stringify = configure({ bigint: true, circularValue: undefined });
 
 // Escape "<" so "</script>" or "<!--" inside a string can't break out of the tag

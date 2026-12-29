@@ -3,6 +3,8 @@
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { type FocusEvent, type PropsWithChildren } from 'react';
 
+import { type TMaybeUndefined } from '@typings/utils';
+
 import { Item } from './components/Item';
 import {
   type TRadioChipGroupVariants,
@@ -14,11 +16,11 @@ export interface IRadioChipGroupProps extends TRadioChipGroupVariants {
   onValueChange: (value: string) => void;
   name?: string;
   isRequired?: boolean;
-  onFocus?: () => void;
-  onBlur?: () => void;
+  onFocus?: TMaybeUndefined<() => void>;
+  onBlur?: TMaybeUndefined<() => void>;
   'aria-labelledby'?: string;
   'aria-label'?: string;
-  'aria-describedby'?: string;
+  'aria-describedby'?: TMaybeUndefined<string>;
 }
 
 export const RadioChipGroup = ({

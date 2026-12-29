@@ -2,6 +2,7 @@ import { type ElementType } from 'react';
 
 import { Icon } from '@atoms/Icon';
 import { type TPolymorphicProps } from '@typings/polymorphic';
+import { type TMaybeUndefined } from '@typings/utils';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
 
 import {
@@ -14,7 +15,7 @@ export type TOutlineDisplayProps<C extends ElementType = 'p'> =
     C,
     TOutlineDisplayVariants & {
       text: string;
-      markCharacter?: string;
+      markCharacter?: TMaybeUndefined<string>;
       children?: never;
     }
   >;

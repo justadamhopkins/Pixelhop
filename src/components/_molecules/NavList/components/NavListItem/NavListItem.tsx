@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { Icon } from '@atoms/Icon';
 import { NavLink, type TNavLinkVariants } from '@atoms/NavLink';
+import { type TMaybeUndefined } from '@typings/utils';
 
 import {
   type TNavListItemVariants,
@@ -22,7 +23,7 @@ const NAV_LINK_VARIANT = {
 export interface INavListItemProps extends TNavListItemVariants {
   href: string;
   label: string;
-  isCurrent?: boolean;
+  isCurrent?: TMaybeUndefined<boolean>;
 }
 
 export const NavListItem = ({

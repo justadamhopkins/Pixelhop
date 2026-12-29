@@ -2,6 +2,7 @@ import Image from 'next/image';
 
 import { Action, type TAction } from '@features/shared/components/Action';
 import { CaseStudy } from '@molecules/CaseStudy';
+import { type TMaybeUndefined } from '@typings/utils';
 
 export interface ICaseStudyItem {
   tag: string;
@@ -9,8 +10,8 @@ export interface ICaseStudyItem {
   description: string;
   brief: string;
   whatWeDid: string;
-  sticker?: string;
-  action?: TAction;
+  sticker?: TMaybeUndefined<string>;
+  action?: TMaybeUndefined<TAction>;
   imageSrc: string;
   imageAlt: string;
 }

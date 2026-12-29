@@ -21,6 +21,7 @@
     "noImplicitThis": true,
     "noImplicitAny": false,
     "strictNullChecks": true,
+    "exactOptionalPropertyTypes": true,
     "noUnusedLocals": true,
     "allowSyntheticDefaultImports": true,
     "paths": {

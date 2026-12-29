@@ -6,7 +6,7 @@ import {
   SectionLayout,
   type TSectionLayoutVariants,
 } from '@organisms/SectionLayout';
-import { type TWithoutClassName } from '@typings/utils';
+import { type TMaybeUndefined, type TWithoutClassName } from '@typings/utils';
 import { ListRenderer } from '@utilities/ListRenderer';
 import { VisuallyHidden } from '@utilities/VisuallyHidden';
 
@@ -18,8 +18,8 @@ export interface ITileHeroProps extends TWithoutClassName<
   variant?: Exclude<TSectionLayoutVariants['variant'], 'onInk'>;
   word: string;
   /** Tile colours per row and letter; letters left out alternate. */
-  pattern?: NonNullable<TTileVariants['variant']>[][];
-  intro?: string;
+  pattern?: TMaybeUndefined<NonNullable<TTileVariants['variant']>[][]>;
+  intro?: TMaybeUndefined<string>;
 }
 
 export const TileHero = ({

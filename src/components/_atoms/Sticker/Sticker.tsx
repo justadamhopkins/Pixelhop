@@ -1,6 +1,6 @@
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react';
 
-import { type TWithoutClassName } from '@typings/utils';
+import { type TMaybeUndefined, type TWithoutClassName } from '@typings/utils';
 
 import { Oval } from './components/Oval';
 import { Ring } from './components/Ring';
@@ -22,7 +22,7 @@ export interface IStickerProps
     TWithoutClassName<Omit<ComponentPropsWithoutRef<'span'>, 'children'>> {
   label: string;
   /** Defaults to right for ovals, left otherwise. */
-  tilt?: TStickerVariants['tilt'];
+  tilt?: TMaybeUndefined<TStickerVariants['tilt']>;
   /** Pass `false` when the words matter to the page. */
   isDecorative?: boolean;
 }

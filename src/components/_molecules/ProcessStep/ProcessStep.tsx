@@ -1,7 +1,7 @@
 import { type ComponentPropsWithoutRef } from 'react';
 
 import { Heading, type THeadingVariants } from '@atoms/Heading';
-import { type TWithoutClassName } from '@typings/utils';
+import { type TMaybeUndefined, type TWithoutClassName } from '@typings/utils';
 
 import {
   type TProcessStepVariants,
@@ -21,9 +21,9 @@ export interface IProcessStepProps
   extends
     TProcessStepVariants,
     TWithoutClassName<Omit<ComponentPropsWithoutRef<'div'>, 'title'>> {
-  number?: string;
+  number?: TMaybeUndefined<string>;
   title: string;
-  detail?: string;
+  detail?: TMaybeUndefined<string>;
 }
 
 export const ProcessStep = ({
