@@ -6,7 +6,7 @@
     "types": ["vitest/globals"],
     "allowJs": true,
     "skipLibCheck": true,
-    "strict": false,
+    "strict": true,
     "inlineSourceMap": false,
     "forceConsistentCasingInFileNames": true,
     "noEmit": true,
@@ -19,8 +19,8 @@
     "sourceMap": true,
     "noImplicitReturns": true,
     "noImplicitThis": true,
-    "noImplicitAny": false,
     "strictNullChecks": true,
+    "exactOptionalPropertyTypes": true,
     "noUnusedLocals": true,
     "allowSyntheticDefaultImports": true,
     "paths": {

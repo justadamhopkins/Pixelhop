@@ -1,13 +1,14 @@
 import { type ElementType } from 'react';
 
 import { type TPolymorphicProps } from '@typings/polymorphic';
+import { type TMaybeUndefined } from '@typings/utils';
 
 import { type TNavLinkVariants, navLinkVariants } from './NavLink.variants';
 
 export type TNavLinkProps<C extends ElementType = 'a'> = TPolymorphicProps<
   C,
   TNavLinkVariants & {
-    isCurrent?: boolean;
+    isCurrent?: TMaybeUndefined<boolean>;
   }
 >;
 

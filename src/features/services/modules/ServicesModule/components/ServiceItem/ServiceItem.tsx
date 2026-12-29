@@ -1,11 +1,12 @@
 import { Illustration, type TIllustrationName } from '@atoms/Illustration';
 import { ServiceCard, type TServiceCardVariants } from '@molecules/ServiceCard';
+import { type TMaybeUndefined } from '@typings/utils';
 
 export interface IServiceItem extends TServiceCardVariants {
   title: string;
   text: string;
   href: string;
-  art?: TIllustrationName;
+  art?: TMaybeUndefined<TIllustrationName>;
 }
 
 export const ServiceItem = ({

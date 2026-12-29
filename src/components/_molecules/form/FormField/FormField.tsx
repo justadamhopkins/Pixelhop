@@ -5,6 +5,7 @@ import { FieldError } from '@atoms/form/FieldError';
 import { FieldHint } from '@atoms/form/FieldHint';
 import { Label } from '@atoms/form/Label';
 import { type TFieldErrors } from '@typings/form';
+import { type TMaybeUndefined } from '@typings/utils';
 import { isNull } from '@utils/primitives/boolean';
 
 import { formFieldVariants } from './FormField.variants';
@@ -12,7 +13,7 @@ import { formFieldVariants } from './FormField.variants';
 export interface IFormFieldProps {
   label: string;
   isOptional?: boolean;
-  hint?: string;
+  hint?: TMaybeUndefined<string>;
   errors: TFieldErrors;
 }
 

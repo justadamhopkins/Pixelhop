@@ -1,12 +1,13 @@
 import { type ComponentPropsWithoutRef } from 'react';
 
 import { SectionLayout } from '@organisms/SectionLayout';
+import { type TMaybeUndefined } from '@typings/utils';
 
 export interface ISectionHeader extends Pick<
   ComponentPropsWithoutRef<'header'>,
   'children'
 > {
-  eyebrow?: string;
+  eyebrow?: TMaybeUndefined<string>;
   title: string;
   intro?: string;
   variant?: 'primary' | 'onInk';

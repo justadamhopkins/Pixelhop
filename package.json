@@ -39,7 +39,7 @@
     "schema-dts": "2.1.0",
     "tailwind-merge": "3.7.3",
     "tailwindcss": "4.3.5",
-    "ts-extras": "2.0.0",
+    "ts-extras": "3.1.0",
     "valibot": "1.6.0",
     "varlock": "1.26.0"
   },

@@ -3,12 +3,14 @@
 import { Radio } from '@base-ui/react/radio';
 import { type Ref } from 'react';
 
+import { type TMaybeUndefined } from '@typings/utils';
+
 import { radioChipGroupVariants } from '../../RadioChipGroup.variants';
 
 export interface IItemProps {
   value: string;
   label: string;
-  inputRef?: Ref<HTMLInputElement>;
+  inputRef?: TMaybeUndefined<Ref<HTMLInputElement>>;
 }
 
 export const Item = ({ value, label, inputRef }: IItemProps) => {

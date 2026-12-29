@@ -8,7 +8,7 @@ import {
   SectionLayout,
   type TSectionLayoutVariants,
 } from '@organisms/SectionLayout';
-import { type TWithoutClassName } from '@typings/utils';
+import { type TMaybeUndefined, type TWithoutClassName } from '@typings/utils';
 
 import { outlineHeroVariants } from './OutlineHero.variants';
 
@@ -22,7 +22,7 @@ export interface IOutlineHeroProps extends TWithoutClassName<
   >;
   text: string;
   markCharacter?: string;
-  lede?: string;
+  lede?: TMaybeUndefined<string>;
 }
 
 export const OutlineHero = ({

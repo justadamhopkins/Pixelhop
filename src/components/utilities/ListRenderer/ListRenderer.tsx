@@ -1,5 +1,7 @@
 import { Fragment, type Key, type ReactNode } from 'react';
 
+import { type TMaybeUndefined } from '@typings/utils';
+
 type TMaybeWithId<T> = T & { id?: string };
 
 type TListRendererArgs<T> = {
@@ -11,7 +13,7 @@ type TListRendererArgs<T> = {
 export type TListRendererProps<T> = {
   items: TMaybeWithId<T>[];
   render: (args: TListRendererArgs<T>) => ReactNode;
-  getId?: (args: TListRendererArgs<T>) => Key;
+  getId?: TMaybeUndefined<(args: TListRendererArgs<T>) => Key>;
 };
 
 export function ListRenderer<T>({
