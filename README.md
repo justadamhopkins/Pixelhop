@@ -38,7 +38,7 @@ src/
 
 ### Prerequisites
 
-- Node.js 24 (see `.nvmrc`)
+- Node.js 26 (see `.nvmrc`)
 - pnpm (recommended)
 
 ### Installation

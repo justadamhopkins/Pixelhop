@@ -3,4 +3,4 @@ allowBuilds:
   msw: false
 
 overrides:
-  '@next/env': 'npm:@varlock/nextjs-integration@1.2.4'
+  '@next/env': 'npm:@varlock/nextjs-integration@2.0.1'

@@ -2,7 +2,7 @@
 
 Business website for the Pixelhop design studio (Next.js 16, TypeScript, Tailwind 4).
 
-- Package manager: pnpm. Node 24 (`.nvmrc`).
+- Package manager: pnpm. Node 26 (`.nvmrc`).
 - Dev: `pnpm dev` runs via portless at https://pixelhop.localhost. Without portless: `pnpm next dev`.
 - Check before finishing: `pnpm typecheck`, `pnpm lint`, `pnpm test`.
 
@@ -43,3 +43,11 @@ This folder sends data to PostHog project 409879 on https://eu.posthog.com, set 
 - Anything else: `hog skills search <keywords>`
 
 <!-- posthog:setup:end -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
