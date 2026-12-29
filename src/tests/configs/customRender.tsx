@@ -56,8 +56,9 @@ export function createCustomAsyncComponentRenderer<Props>(
     const resolvedComponent = await AsyncComponent({
       ...baseProps,
       ...props,
-    } as Props);
+    });
 
+    // oxlint-disable-next-line typescript/require-await -- async act flushes Suspense
     return await act(async () =>
       customRender(
         <Suspense fallback="loading...">{resolvedComponent}</Suspense>,
