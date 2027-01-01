@@ -23,6 +23,7 @@
     "@base-ui/react": "1.10.0",
     "@formisch/react": "1.2.0",
     "@lynstack/class-recipe": "2.0.0",
+    "@posthog/next": "0.11.1",
     "@tailwindcss/postcss": "4.3.5",
     "@varlock/nextjs-integration": "2.0.1",
     "escape-html": "1.0.3",
