@@ -13,7 +13,10 @@ interface IErrorPage {
 
 const ErrorPage = ({ error, retry }: IErrorPage) => {
   useEffect(() => {
-    posthog.captureException(error);
+    // Errors with a digest came from the server, which already reported them
+    if (!error.digest) {
+      posthog.captureException(error);
+    }
   }, [error]);
 
   return (
